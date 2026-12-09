@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annote Library: zoomable timeline and Hand off</title>
+<style>
+  /* Native windows follow the macOS theme (PRD 5.8). Tokens are swapped by the system setting. */
+  :root {
+    color-scheme: light dark;
+    --page:#e3e3e6; --win:#fff; --side:#f4f4f5; --ink:#1d1d1f; --mid:#6e6e73; --line:#d9d9de;
+    --card:#fff; --edge:#dcdce0; --pill:#f1f1f3; --hover:#e7e7ea; --solid:#111; --on-solid:#fff;
+    --l1:92%; --l2:84%; --scrim:rgba(0,0,0,.25); --focus:#0a64d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page:#111113; --win:#1e1e20; --side:#2a2a2d; --ink:#f2f2f4; --mid:#a1a1a8; --line:#3a3a3f;
+      --card:#26262a; --edge:#3a3a40; --pill:#2c2c30; --hover:#38383d; --solid:#f2f2f4; --on-solid:#111;
+      --l1:26%; --l2:20%; --scrim:rgba(0,0,0,.5); --focus:#5aa2ff;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:13px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  button { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  [hidden] { display:none !important; }
+
+  .stage { display:flex; gap:20px; padding:20px; align-items:flex-start; }
+  .window { position:relative; width:1180px; height:760px; flex:none; display:grid; grid-template-columns:220px minmax(0,1fr); grid-template-rows:minmax(0,1fr); background:var(--win); border-radius:12px; overflow:hidden; box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.22); }
+
+  /* sidebar */
+  .side { min-height:0; background:var(--side); padding:14px 10px; display:flex; flex-direction:column; border-right:1px solid var(--line); }
+  .lights { display:flex; gap:8px; padding:0 6px 18px; } .lights i { width:12px; height:12px; border-radius:50%; background:#c9c9ce; }
+  .side h3 { margin:6px 8px 4px; font-size:11px; font-weight:500; color:var(--mid); }
+  .proj { display:flex; align-items:center; gap:10px; width:100%; padding:6px 8px; border:0; border-radius:8px; background:none; text-align:left; cursor:pointer; font-size:14px; }
+  .proj:hover { background:var(--hover); } .proj[aria-current=true] { background:var(--hover); font-weight:600; }
+  .tile { width:26px; height:26px; border-radius:6px; flex:none; display:grid; place-items:center; font-size:12px; font-weight:600; color:#fff; background:hsl(var(--h) 45% 42%); }
+  .spacer { flex:1; }
+  .side .act { display:block; width:100%; text-align:left; padding:8px; border:0; border-top:1px solid var(--line); border-radius:0; background:none; font-size:14px; cursor:pointer; }
+  .side .act:hover:not(:disabled) { background:var(--hover); } .side .act:disabled { color:var(--mid); cursor:default; opacity:.6; }
+
+  /* main */
+  .main { position:relative; min-width:0; min-height:0; display:flex; flex-direction:column; }
+  .bar { height:62px; flex:none; display:grid; place-items:center; }
+
+  /* zoom control: one slider, four stops. Thumb is the black bar from the reference. */
+  .zoom { position:relative; width:540px; height:38px; border-radius:10px; background:var(--pill); display:flex; align-items:center; justify-content:space-between; padding:0 18px; cursor:pointer; user-select:none; touch-action:none; }
+  .zoom[aria-disabled=true] { opacity:.45; cursor:default; }
+  .zoom .end { font-size:17px; color:var(--mid); transition:color .12s; pointer-events:none; }
+  .zoom .end.on { color:var(--ink); }
+  .zoom .tick { position:absolute; top:15px; width:1px; height:8px; background:var(--mid); opacity:.5; pointer-events:none; }
+  .zoom .thumb { position:absolute; top:-6px; width:3px; height:50px; margin-left:-1.5px; border-radius:2px; background:var(--solid); transition:left .14s ease; pointer-events:none; }
+
+  .scroller { flex:1; min-height:0; overflow:auto; padding:18px 44px 120px 24px; }
+  .entry { position:relative; display:grid; grid-template-columns:128px 28px 1fr; padding-bottom:var(--gap,56px); }
+  .entry::before { content:""; position:absolute; left:calc(128px + 14px); top:12px; bottom:-12px; width:1px; background:var(--line); }
+  .entry:last-child::before { bottom:auto; height:calc(100% - 12px); }
+  .meta { text-align:right; padding-right:6px; }
+  .when { font-size:17px; line-height:26px; } .count { font:12px/1.6 ui-monospace,Menlo,monospace; color:var(--mid); }
+  .rail { position:relative; } .dot { position:absolute; left:9px; top:8px; width:10px; height:10px; border-radius:50%; background:var(--solid); }
+  .body h2 { margin:0 0 14px; font-size:var(--h2,22px); line-height:26px; font-weight:600; letter-spacing:-.01em; }
+  .things { display:grid; gap:var(--cgap,24px 18px); align-items:start; }
+  .l1 { --h2:22px; --gap:60px; grid-template-columns:repeat(2,minmax(0,1fr)); --cgap:30px 20px; }
+  .l2 { --h2:20px; --gap:40px; grid-template-columns:repeat(auto-fill,150px); --cgap:22px 14px; }
+  .l3 { --h2:18px; --gap:30px; grid-template-columns:repeat(auto-fill,100px); --cgap:10px; }
+  .l4 { --h2:18px; --gap:22px; grid-template-columns:repeat(auto-fill,60px); --cgap:6px; }
+  .entry:has(.l1) { --gap:60px; } .entry:has(.l2) { --gap:40px; } .entry:has(.l3) { --gap:30px; } .entry:has(.l4) { --gap:22px; }
+  .swap .things { animation:swap .16s ease-out; }
+  @keyframes swap { from { opacity:.35; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .swap .things { animation:none; } .zoom .thumb { transition:none; } .zoom .end { transition:none; } }
+
+  figure { margin:0; min-width:0; container-type:inline-size; }
+  .card { aspect-ratio:16/10; overflow:hidden; border:1px solid var(--edge); border-radius:3px; background:var(--card); position:relative; }
+  .l3 .card, .l4 .card { border-radius:2px; }
+  .card.note { padding:7cqw 7cqw; } .card.note b { display:block; font-size:7.2cqw; line-height:1.25; margin-bottom:3cqw; } .card.note span { display:block; font-size:6cqw; line-height:1.4; color:var(--mid); }
+  .card.art { border:0; background:linear-gradient(135deg,hsl(var(--h) 60% var(--l1)),hsl(calc(var(--h) + 40) 55% var(--l2))); }
+  .card.art i { position:absolute; left:9cqw; height:3.4cqw; border-radius:2cqw; background:rgba(255,255,255,.65); }
+  .card.art i:nth-child(1) { top:14cqw; width:46cqw; height:5cqw; } .card.art i:nth-child(2) { top:28cqw; width:62cqw; } .card.art i:nth-child(3) { top:36cqw; width:54cqw; }
+  .card.art.image::before { content:""; position:absolute; inset:0 0 auto 0; height:7cqw; background:rgba(0,0,0,.14); }
+  .card.art em { position:absolute; right:7cqw; bottom:6cqw; width:26cqw; height:17cqw; border-radius:2cqw; background:rgba(255,255,255,.5); }
+  .card.text { padding:8cqw 8cqw 8cqw 11cqw; font-size:6.4cqw; line-height:1.45; } .card.text::before { content:""; position:absolute; left:6cqw; top:8cqw; bottom:8cqw; width:1cqw; background:var(--mid); opacity:.6; }
+  .card.build { padding:7cqw; background:var(--side); font:5.4cqw/1.55 ui-monospace,Menlo,monospace; color:var(--mid); white-space:nowrap; }
+  figcaption { margin-top:9px; font-size:13px; line-height:1.4; }
+  figcaption b { display:block; font-size:15px; font-weight:600; } .l1 .why { display:block; color:var(--mid); margin-top:2px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .tag { font:11px/1.6 ui-monospace,Menlo,monospace; color:var(--mid); }
+  .l2 figcaption { font-size:12px; margin-top:6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+
+  .empty { margin:120px auto 0; text-align:center; color:var(--mid); font-size:15px; max-width:340px; }
+  .empty p { margin:0 0 6px; color:var(--ink); font-size:17px; }
+  kbd { font:12px ui-monospace,Menlo,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--card); }
+
+  /* Hand off sheet */
+  .scrim { position:absolute; inset:0; background:var(--scrim); display:grid; place-items:start center; padding-top:46px; z-index:10; }
+  .sheet { width:480px; max-height:690px; overflow:auto; background:var(--win); border-radius:14px; box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.3); padding:22px 24px 0; }
+  .sheet header { display:flex; justify-content:space-between; align-items:flex-start; }
+  .sheet h2 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  .linkbtn { border:0; background:none; color:var(--mid); cursor:pointer; font-size:13px; padding:2px 4px; border-radius:4px; text-decoration:underline; }
+  .lead { margin:8px 0 20px; font-size:15px; color:var(--mid); }
+  .lbl { margin:18px 0 8px; font-size:12px; color:var(--mid); }
+  .seg { display:flex; gap:4px; padding:3px; background:var(--pill); border-radius:10px; }
+  .seg button { flex:1; border:0; padding:8px 10px; border-radius:8px; background:none; cursor:pointer; font-size:14px; color:var(--mid); }
+  .seg button[aria-checked=true] { background:var(--solid); color:var(--on-solid); font-weight:600; }
+  .seg button[aria-disabled=true] { opacity:.45; cursor:default; }
+  .seg .n { margin-left:6px; font-weight:400; opacity:.7; }
+  .rows { background:var(--pill); border-radius:12px; padding:2px 14px; }
+  .rows button { display:block; width:100%; text-align:left; border:0; background:none; padding:12px 0; cursor:pointer; font-size:15px; }
+  .rows button + button { border-top:1px solid var(--line); }
+  .rows small { display:block; font-size:13px; color:var(--mid); margin-top:1px; }
+  details { margin:16px 0 0; color:var(--mid); } summary { cursor:pointer; font-size:13px; } details ul { margin:8px 0 0; padding-left:18px; } details li { margin:3px 0; } details code { font:12px ui-monospace,Menlo,monospace; color:var(--ink); }
+  .status { min-height:20px; margin:14px 0 0; font-size:13px; color:var(--mid); }
+  .sheet footer { position:sticky; bottom:0; background:var(--win); border-top:1px solid var(--line); margin:14px -24px 0; padding:14px 24px; display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; }
+  .targets { display:flex; flex-wrap:wrap; gap:4px; padding:3px; background:var(--pill); border-radius:10px; }
+  .targets button { display:flex; align-items:center; gap:7px; border:0; background:none; padding:5px 10px 5px 6px; border-radius:8px; cursor:pointer; font-size:13px; }
+  .targets button[aria-checked=true] { background:var(--win); box-shadow:0 0 0 1px var(--line); font-weight:600; }
+  .targets .tile { width:20px; height:20px; font-size:11px; border-radius:5px; }
+  .primary { margin-left:auto; border:0; border-radius:9px; padding:9px 20px; background:var(--solid); color:var(--on-solid); font-weight:600; font-size:14px; cursor:pointer; }
+  .primary:disabled { opacity:.35; cursor:default; }
+  .addrow { display:flex; gap:8px; align-items:center; width:100%; }
+  .addrow input { flex:1; font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); }
+
+  /* review only: not part of the product */
+  aside { width:300px; flex:none; display:flex; flex-direction:column; gap:12px; font-size:12px; }
+  aside section { background:var(--win); border:1px dashed var(--line); border-radius:8px; padding:10px 12px; }
+  aside h2 { margin:0 0 6px; font-size:12px; } aside pre { margin:0; white-space:pre-wrap; font:11px/1.5 ui-monospace,Menlo,monospace; min-height:32px; }
+  aside small { color:var(--mid); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="window" id="window">
+    <nav class="side" aria-label="Projects">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h3 data-ui>Projects</h3>
+      <div id="projects"></div>
+      <div class="spacer"></div>
+      <button class="act" id="handoff-open" data-ui>Hand off</button>
+    </nav>
+    <div class="main" id="main">
+      <div class="bar">
+        <div class="zoom" id="zoom" role="slider" tabindex="0" aria-label="Zoom" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+          <span class="end" data-end="1" data-ui>Close-up</span>
+          <i class="tick" style="left:33.33%"></i><i class="tick" style="left:66.66%"></i>
+          <span class="end" data-end="4" data-ui>Big picture</span>
+          <b class="thumb" id="thumb"></b>
+        </div>
+      </div>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="Timeline"></div>
+    </div>
+    <div class="scrim" id="scrim" hidden>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ho-title"></div>
+    </div>
+  </div>
+
+  <aside aria-label="Review only">
+    <section><h2>Review only: clipboard</h2><pre id="clipbox"></pre></section>
+    <section><h2>Review only: what the app would do</h2><pre id="fxbox"></pre><small>Stand-in for the file system, the clipboard and opening an app.</small></section>
+    <section><h2>Review only: controls</h2><small>Zoom: click or drag the bar, arrow keys, or pinch (Control and scroll in a browser). The native app uses a pinch gesture.</small></section>
+  </aside>
+</div>
+
+<script>
+'use strict';
+/* ---------- constants ---------- */
+const NOW = new Date(2026, 11, 8);       // fixed so the sample does not drift. The app uses the real date.
+const ROOT = '~/Annote';                 // the folder name is data, kept in one place (PRD section 8)
+const LEVELS = [
+  { n:1, by:'day',   text:'Close-up, by day' },
+  { n:2, by:'day',   text:'Medium, by day' },
+  { n:3, by:'week',  text:'Small, by week' },
+  { n:4, by:'month', text:'Big picture, by month' },
+];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const short = d => `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}${d.getFullYear() === NOW.getFullYear() ? '' : ', ' + d.getFullYear()}`;
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return { year:t.getUTCFullYear(), week:Math.ceil(((t - y0) / 864e5 + 1) / 7) };
+}
+
+/* ---------- invented sample data (no real work) ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const SUBJECTS = ['Home screen','Checkout','Onboarding','Settings','Search results','Profile','Empty state','Error toast','Nav bar','Pricing page'];
+const VARIANTS = ['v2','dark','mobile','loading','step 2','compact'];
+const REASONS = ['Cut the extra step. People stalled there in the crit.','Moved the main action closer to the thumb.','Kept the grey. Colour pulled focus from the content.','Bigger text. Two people missed the label.','Matches what we shipped last month.','Tested with three people. Two preferred this one.','Removed the icon. The label says it already.','Tighter spacing so the list fits on one screen.','Rejected the carousel. Too slow to scan.','Aligned to the 8 point grid.','Kept the old name until the team agrees.','This version reads better in the deck.','Contrast failed on the first try. Fixed here.','Simplest version that still answers the question.'];
+const NOTES = [['Cut onboarding to three steps','People stalled on step four in the crit.'],['Keep the grey nav','A brighter nav pulled attention from the content.'],['Ship search without filters','Filters need their own round of work.'],['Use plain words on buttons','"Save" tested better than "Capture".'],['Drop the tour','Nobody finished it in testing.'],['One accent colour only','Two accents made the page feel busy.'],['Show prices up front','Hiding them cost trust in the interviews.'],['Keep the sidebar open','Closing it hid the project switch.'],['Round the corners less','Heavy radii looked like a toy.'],['Write the error first','Then design around the words.'],['Delay the empty state art','Words first. Art only if it earns space.'],['Cap the list at ten','More than ten was never read.']];
+const QUOTES = ['People read the first two words of each line, then skim.','A short label beats a clever one in every test we ran.','Users forgive a slow screen sooner than a confusing one.','Show the next step, not the whole map.','Consistency lets people stop thinking about the interface.','Most errors come from the user guessing what a button does.'];
+const TOPICS = ['reading patterns','labels','loading','navigation','forms','trust'];
+const BRANCHES = ['feat/onboarding','feat/checkout','fix/nav-focus','feat/search'];
+const FILES = ['Sources/App/Onboarding.swift','Sources/App/Checkout.swift','Sources/Views/NavBar.swift','Sources/Views/Search.swift','Tests/OnboardingTests.swift'];
+const PAGES = ['Flows','Components','Explorations','Handoff'];
+const APPS = [['Preview','Mockups.pdf'],['Safari','Pricing study'],['Notes','Crit notes'],['Keynote','Review deck']];
+
+function build(name, hue, seed, from, to, density, kindsOverride) {
+  const r = rng(seed), out = [], pick = a => a[Math.floor(r() * a.length)];
+  for (let d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) {
+    const weekend = d.getDay() === 0 || d.getDay() === 6;
+    if (r() > (weekend ? density * .3 : density)) continue;
+    const count = 1 + Math.floor(r() * r() * 5);
+    for (let i = 0; i < count; i++) {
+      const x = r(), kind = kindsOverride ? pick(kindsOverride) : x < .3 ? 'Frame' : x < .5 ? 'Note' : x < .7 ? 'Image' : x < .85 ? 'Text' : 'Build';
+      const why = r() < .2 ? '' : pick(REASONS), subject = pick(SUBJECTS);
+      const it = { project:name, kind, date:ymd(d), d:new Date(d), t:`${pad(9 + Math.floor(r() * 9))}:${pad(Math.floor(r() * 60))}`, why, props:{} };
+      if (kind === 'Frame') { it.title = `${subject}, ${pick(VARIANTS)}`; it.props = { file:`${name} UI`, page:pick(PAGES), size:'390 x 844' }; }
+      else if (kind === 'Image') { const [app, window] = pick(APPS); it.title = `Screenshot, ${subject}`; it.props = { app, window, size:'1440 x 900' }; }
+      else if (kind === 'Text') { it.title = `Notes on ${pick(TOPICS)}`; it.props = { site:'example.com', quote:pick(QUOTES) }; }
+      else if (kind === 'Build') { const b = pick(BRANCHES); it.title = `Build ${b}`; it.props = { repo:`${name.toLowerCase().replace(/ /g, '-')}-app`, branch:b, files:[pick(FILES), pick(FILES)] }; }
+      else { const [t, w] = pick(NOTES); it.title = t; it.why = w; }
+      out.push(it);
+    }
+  }
+  return { name, hue, items:out };
+}
+const PROJECTS = [
+  build('Harbor', 205, 7, new Date(2026, 9, 1), NOW, .75),
+  build('Field notes', 28, 3, new Date(2026, 10, 9), new Date(2026, 10, 13), .9, ['Note','Text']),
+  { name:'Studio', hue:285, items:[] },
+];
+/* item numbers are unique across projects (PRD 5.6): number everything in time order */
+PROJECTS.flatMap(p => p.items).sort((a, b) => (a.date + a.t).localeCompare(b.date + b.t)).forEach((it, i) => { it.id = 101 + i; it.stamp = it.date + ' ' + it.t; });
+
+/* ---------- pure logic: grouping and labels ---------- */
+function groupKey(it, by) {
+  if (by === 'day') return it.date;
+  if (by === 'month') return it.date.slice(0, 7);
+  const w = isoWeek(it.d); return `${w.year}-W${pad(w.week)}`;
+}
+function groups(items, by) {
+  const map = new Map();
+  for (const it of [...items].sort((a, b) => b.stamp.localeCompare(a.stamp))) {
+    const k = groupKey(it, by); if (!map.has(k)) map.set(k, []); map.get(k).push(it);
+  }
+  return [...map].map(([key, list]) => {
+    const newest = list[0].d, oldest = list[list.length - 1].d;
+    const label = by === 'day' ? short(newest) : by === 'week' ? `Week ${isoWeek(newest).week}` : MONTHS[newest.getMonth()] + (newest.getFullYear() === NOW.getFullYear() ? '' : ' ' + newest.getFullYear());
+    /* No invented titles (02b issue 10). A day shows its newest item's title. A week or month shows its date range. */
+    const heading = by === 'day' ? list[0].title : (ymd(oldest) === ymd(newest) ? short(newest) : `${short(oldest)} to ${short(newest)}`);
+    return { key, list, label, heading };
+  });
+}
+
+/* ---------- state ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('annote.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('annote.' + k, JSON.stringify(v)); } catch {} },
+};
+const S = {
+  project: 'Harbor',
+  level: Math.min(4, Math.max(1, store.get('zoom', 1))),
+  ho: { open:false, scope:'all', adding:false, status:'' },
+  /* Hand off targets are data: a name, and in the app the app the user picked. Nothing here knows an agent. */
+  targets: store.get('targets', [{ name:'Terminal' }, { name:'Cursor' }]),
+  target: store.get('target', 'Terminal'),
+};
+const proj = () => PROJECTS.find(p => p.name === S.project);
+window.__fx = []; window.__clip = '';
+
+/* ---------- tiny DOM helper ---------- */
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const $ = id => document.getElementById(id);
+
+/* ---------- sidebar ---------- */
+function renderSide() {
+  $('projects').replaceChildren(...PROJECTS.map(p => h('button', { class:'proj', 'aria-current':String(p.name === S.project), 'data-project':p.name, onclick:() => { S.project = p.name; $('scroller').scrollTop = 0; render(); } },
+    h('span', { class:'tile', style:`--h:${p.hue}`, 'aria-hidden':'true' }, p.name[0]), p.name)));
+  const none = proj().items.length === 0;
+  $('handoff-open').disabled = none;
+}
+
+/* ---------- zoom ---------- */
+function renderZoom() {
+  const z = $('zoom'), none = proj().items.length === 0;
+  z.setAttribute('aria-valuenow', S.level); z.setAttribute('aria-valuetext', LEVELS[S.level - 1].text);
+  z.setAttribute('aria-disabled', String(none)); z.tabIndex = none ? -1 : 0;
+  $('thumb').style.left = `${(S.level - 1) / 3 * 100}%`;
+  z.querySelectorAll('.end').forEach(e => e.classList.toggle('on', +e.dataset.end === S.level));
+}
+function anchor() {
+  const sc = $('scroller'), top = sc.getBoundingClientRect().top;
+  /* Anchor on the first item that starts inside the view. If none does, use the first one still showing.
+     Clamp the offset to 0: an item that was half scrolled off must come back into view when it shrinks. */
+  const figs = [...sc.querySelectorAll('[data-id]')];
+  const f = figs.find(x => x.getBoundingClientRect().top >= top - 1) || figs.find(x => x.getBoundingClientRect().bottom > top + 8);
+  if (f) return { id:f.dataset.id, off:Math.max(0, f.getBoundingClientRect().top - top) };
+}
+function setLevel(n) {
+  n = Math.min(4, Math.max(1, n));
+  if (n === S.level || proj().items.length === 0) return;
+  const a = anchor();
+  S.level = n; store.set('zoom', n);
+  renderZoom(); renderTimeline();
+  const sc = $('scroller');
+  if (a) { const f = sc.querySelector(`[data-id="${a.id}"]`); if (f) sc.scrollTop += (f.getBoundingClientRect().top - sc.getBoundingClientRect().top) - a.off; }
+  sc.classList.remove('swap'); void sc.offsetWidth; sc.classList.add('swap');
+}
+(function wireZoom() {
+  const z = $('zoom');
+  const fromX = x => { const r = z.getBoundingClientRect(); setLevel(Math.round(Math.min(1, Math.max(0, (x - r.left) / r.width)) * 3) + 1); };
+  z.addEventListener('pointerdown', e => { if (z.getAttribute('aria-disabled') === 'true') return; z.setPointerCapture(e.pointerId); fromX(e.clientX); z.focus(); });
+  z.addEventListener('pointermove', e => { if (z.hasPointerCapture(e.pointerId)) fromX(e.clientX); });
+  z.addEventListener('keydown', e => {
+    const k = { ArrowRight:S.level + 1, ArrowUp:S.level + 1, ArrowLeft:S.level - 1, ArrowDown:S.level - 1, Home:1, End:4 }[e.key];
+    if (k != null) { e.preventDefault(); setLevel(k); }
+  });
+  /* A pinch arrives as a wheel event with Control held in a browser. Pinch out (negative) goes closer. */
+  let acc = 0, tm;
+  $('main').addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault(); acc += e.deltaY;
+    if (Math.abs(acc) >= 60) { setLevel(S.level + (acc > 0 ? 1 : -1)); acc = 0; }
+    clearTimeout(tm); tm = setTimeout(() => acc = 0, 200);
+  }, { passive:false });
+})();
+
+/* ---------- timeline ---------- */
+function card(it) {
+  const p = it.props, hue = (it.id * 47) % 360;
+  if (it.kind === 'Note') return h('div', { class:'card note' }, h('b', {}, it.title), h('span', {}, it.why));
+  if (it.kind === 'Text') return h('div', { class:'card text' }, p.quote);
+  if (it.kind === 'Build') return h('div', { class:'card build' }, p.files.map(f => h('div', {}, f)));
+  return h('div', { class:'card art ' + it.kind.toLowerCase(), style:`--h:${hue}` }, h('i'), h('i'), h('i'), h('em'));
+}
+function thumb(it, level) {
+  const label = `#${it.id} ${it.kind}, ${it.title}. ${it.why || 'No note'}`;
+  const cap = level === 1 ? h('figcaption', {}, h('b', {}, it.title), h('span', { class:'why' }, it.why || 'No note'), h('span', { class:'tag' }, `#${it.id} ${it.kind}`))
+    : level === 2 ? h('figcaption', {}, h('span', { class:'tag' }, `#${it.id} `), it.title) : null;
+  return h('figure', { 'data-id':it.id, 'data-kind':it.kind, 'aria-label':label, title:level >= 3 ? `#${it.id} ${it.title}` : null }, card(it), cap);
+}
+function renderTimeline() {
+  const sc = $('scroller'), items = proj().items, level = S.level, by = LEVELS[level - 1].by;
+  if (!items.length) {
+    sc.replaceChildren(h('div', { class:'empty' }, h('p', {}, 'Nothing saved yet.'), h('kbd', {}, '⌃⌥Space'), ' saves what you’re looking at.'));
+    return;
+  }
+  sc.replaceChildren(...groups(items, by).map((g, i) => h('section', { class:'entry', 'data-key':g.key, 'aria-labelledby':'g' + i },
+    h('div', { class:'meta' }, h('div', { class:'when' }, g.label), h('div', { class:'count', 'data-ui':true }, `${g.list.length} ${g.list.length === 1 ? 'item' : 'items'}`)),
+    h('div', { class:'rail', 'aria-hidden':'true' }, h('span', { class:'dot' })),
+    h('div', { class:'body' }, h('h2', { id:'g' + i }, g.heading), h('div', { class:'things l' + level }, g.list.map(it => thumb(it, level)))))));
+}
+
+/* ---------- Hand off ---------- */
+const weekNow = () => isoWeek(NOW);
+const inScope = it => S.ho.scope === 'all' || (isoWeek(it.d).week === weekNow().week && isoWeek(it.d).year === weekNow().year);
+const scoped = () => proj().items.filter(inScope);
+const folderPath = () => `${ROOT}/${S.project}/handoff/${S.ho.scope === 'all' ? 'all' : 'week-' + pad(weekNow().week)}`;
+/* The prompt names no agent and no vendor. Any agent that can read a folder can use it. */
+function handoffPrompt() {
+  const list = scoped(), dates = list.map(i => i.date).sort(), a = new Date(dates[0] + 'T00:00'), b = new Date(dates[dates.length - 1] + 'T00:00');
+  return [
+    'Read HANDOFF.md in this folder first.',
+    `Folder: ${folderPath()}`,
+    `It is the decision log for "${S.project}": ${list.length} ${list.length === 1 ? 'item' : 'items'}, ${short(a)}${ymd(a) === ymd(b) ? '' : ' to ' + short(b)}.`,
+    'Each item has a number, a note on why, and often an image.',
+    'Treat the notes as the reasons. Do not invent a decision that is not written there.',
+  ].join('\n');
+}
+function fx(type, detail) { window.__fx.push({ type, detail }); $('fxbox').textContent = window.__fx.map(f => `${f.type}: ${f.detail}`).join('\n'); }
+function toClipboard(text) { window.__clip = text; $('clipbox').textContent = text; try { navigator.clipboard.writeText(text).catch(() => {}); } catch {} }
+function say(t) { S.ho.status = t; const s = $('ho-status'); if (s) s.textContent = t; }
+
+function renderSheet() {
+  const sh = $('sheet'), all = proj().items.length, week = proj().items.filter(it => isoWeek(it.d).week === weekNow().week && isoWeek(it.d).year === weekNow().year).length;
+  const seg = (v, label, n) => h('button', { role:'radio', 'aria-checked':String(S.ho.scope === v), 'aria-disabled':n === 0 ? 'true' : null, 'data-scope':v,
+    onclick:() => { if (n === 0) return; S.ho.scope = v; say(''); renderSheet(); focusIn('[data-scope="' + v + '"]'); } }, label, h('span', { class:'n', 'data-data':true }, String(n)));
+  const cur = S.targets.find(t => t.name === S.target) || null;
+  sh.replaceChildren(
+    h('header', {}, h('h2', { id:'ho-title' }, 'Hand off'), h('button', { class:'linkbtn', id:'ho-close', onclick:closeSheet }, 'Close')),
+    h('p', { class:'lead' }, h('span', { 'data-data':true }, S.project), ' as a folder any agent can read.'),
+    h('div', { class:'seg', role:'radiogroup', 'aria-label':'What to share' }, seg('all', 'Everything', all), seg('week', 'This week', week)),
+    h('div', { class:'lbl' }, 'Use it yourself'),
+    h('div', { class:'rows' },
+      h('button', { id:'ho-finder', onclick:() => { fx('write-folder', folderPath()); fx('reveal-in-finder', folderPath()); say('Folder ready.'); } }, 'Show in Finder'),
+      h('button', { id:'ho-copy', onclick:() => { fx('write-folder', folderPath()); toClipboard(handoffPrompt()); say('Folder ready. Prompt copied.'); } }, 'Copy the prompt')),
+    h('details', {}, h('summary', {}, 'In the folder'), h('ul', {}, h('li', {}, h('code', {}, 'HANDOFF.md'), ' the log, one comment per item'), h('li', {}, h('code', {}, 'items/'), ' one file per item'), h('li', {}, h('code', {}, 'images/'), ' pictures, named by item number'))),
+    h('p', { class:'status', id:'ho-status', role:'status' }, S.ho.status),
+    h('footer', {},
+      h('span', { class:'lbl', style:'margin:0' }, 'Send to'),
+      h('div', { class:'targets', role:'radiogroup', 'aria-label':'Send to' }, S.targets.map(t => h('button', { role:'radio', 'aria-checked':String(cur === t), 'data-target':t.name, onclick:() => { S.target = t.name; store.set('target', t.name); say(''); renderSheet(); focusIn('[data-target="' + t.name + '"]'); } },
+        h('span', { class:'tile', style:`--h:${[...t.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}`, 'aria-hidden':'true' }, t.name[0].toUpperCase()), h('span', { 'data-data':true }, t.name)))),
+      h('button', { class:'linkbtn', id:'ho-add', onclick:() => { S.ho.adding = true; renderSheet(); focusIn('#ho-name'); } }, 'Add app'),
+      cur && h('button', { class:'linkbtn', id:'ho-remove', onclick:() => { S.targets = S.targets.filter(t => t !== cur); S.target = S.targets[0]?.name || ''; store.set('targets', S.targets); store.set('target', S.target); say(''); renderSheet(); focusIn('#ho-add'); } }, 'Remove ', h('span', { 'data-data':true }, cur.name)),
+      h('button', { class:'primary', id:'ho-send', disabled:!cur, onclick:send }, 'Send'),
+      S.ho.adding && h('form', { class:'addrow', onsubmit:e => { e.preventDefault(); addTarget($('ho-name').value); } },
+        h('input', { id:'ho-name', 'aria-label':'App name', placeholder:'App name', autocomplete:'off' }),
+        h('button', { class:'linkbtn', id:'ho-add-ok', type:'submit' }, 'Add'),
+        h('button', { class:'linkbtn', id:'ho-add-cancel', type:'button', onclick:() => { S.ho.adding = false; renderSheet(); focusIn('#ho-add'); } }, 'Cancel'))));
+  if (!cur && !S.ho.adding) say('Add an app to send to.');
+}
+function addTarget(raw) {
+  const name = raw.trim();
+  if (!name) return;
+  if (S.targets.some(t => t.name.toLowerCase() === name.toLowerCase())) { say('Already in the list.'); return; }
+  S.targets.push({ name }); S.target = name; S.ho.adding = false;
+  store.set('targets', S.targets); store.set('target', name); say(''); renderSheet(); focusIn(`[data-target="${CSS.escape(name)}"]`);
+}
+/* Send: write the folder, put the prompt on the clipboard, open the chosen app. No agent API, no network. */
+function send() {
+  const t = S.targets.find(x => x.name === S.target); if (!t) return;
+  fx('write-folder', folderPath()); toClipboard(handoffPrompt()); fx('open-app', `${t.name} with ${folderPath()}`);
+  say(`Folder ready. Prompt copied. Opened in ${t.name}.`);
+}
+let lastFocus = null;
+const focusIn = sel => requestAnimationFrame(() => $('sheet').querySelector(sel)?.focus());
+function openSheet() {
+  if (proj().items.length === 0) return;
+  lastFocus = document.activeElement; S.ho = { open:true, scope:'all', adding:false, status:'' };
+  renderSheet(); $('scrim').hidden = false; focusIn('[data-scope="all"]');
+}
+function closeSheet() { S.ho.open = false; $('scrim').hidden = true; (lastFocus && lastFocus !== document.body ? lastFocus : $('handoff-open')).focus(); }
+$('handoff-open').addEventListener('click', openSheet);
+document.addEventListener('keydown', e => {
+  if (!S.ho.open) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+  if (e.key === 'Tab') {   /* a sheet is modal to the window: keep Tab inside it */
+    const f = [...$('sheet').querySelectorAll('button:not(:disabled),input,summary,[tabindex="0"]')].filter(x => x.offsetParent);
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+function render() { renderSide(); renderZoom(); renderTimeline(); }
+render();
+</script>
+</body>
+</html>

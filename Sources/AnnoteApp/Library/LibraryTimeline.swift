@@ -1,0 +1,296 @@
+import SwiftUI
+import AppKit
+import AnnoteCore
+
+struct LibraryRowFramesKey: PreferenceKey {
+    static var defaultValue: [Int: LibraryVisibleTracker.Box] = [:]
+    static func reduce(value: inout [Int: LibraryVisibleTracker.Box], nextValue: () -> [Int: LibraryVisibleTracker.Box]) { value.merge(nextValue()) { $1 } }
+}
+
+/// The zoomable timeline (PRD 5.8): date, dot on a line, heading, count, items. Four stops.
+/// Built as a flat list of rows so it is lazy (images decode only for what is on screen) and so a zoom can scroll back to a row by id.
+struct LibraryTimeline: View {
+    let state: LibraryState
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @StateObject private var fade = LibraryLocal(1.0)
+    @StateObject private var pinch = LibraryLocal(false)
+
+    private static let metaWidth: CGFloat = 112, railWidth: CGFloat = 28, leading: CGFloat = 24, trailing: CGFloat = 44
+
+    var body: some View {
+        GeometryReader { geo in
+            let stop = state.stop
+            let avail = max(120, geo.size.width - Self.leading - Self.metaWidth - 6 - Self.railWidth - Self.trailing)
+            let cols = LibraryLayout.columns(stop, width: avail)
+            let cell = LibraryLayout.width(of: stop, columns: cols, available: avail)
+            let groups = LibraryGrouping(now: state.model.now()).groups(state.shownItems, by: stop.by, headings: state.timelineHeadings)
+            let rows = LibraryLayout.rows(groups, columns: cols)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(rows) { row in
+                            TimelineRowView(row: row, state: state, stop: stop, cell: cell, columns: cols)
+                                .id(row.id)
+                                .background(GeometryReader { g in
+                                    let f = g.frame(in: .named("timeline"))
+                                    Color.clear.preference(key: LibraryRowFramesKey.self, value: Dictionary(uniqueKeysWithValues: row.items.map { ($0.id, LibraryVisibleTracker.Box(minY: f.minY, maxY: f.maxY)) }))
+                                })
+                        }
+                    }
+                    .padding(EdgeInsets(top: 18, leading: Self.leading, bottom: 130, trailing: Self.trailing))
+                    .opacity(fade.value)
+                }
+                .coordinateSpace(name: "timeline")
+                .onPreferenceChange(LibraryRowFramesKey.self) { state.tracker.frames = $0 }
+                .onChange(of: state.zoomTick) { _, _ in
+                    // The item the user was reading stays in view: scroll to the row that now holds it.
+                    let anchor = state.anchorID
+                    fade.value = reduceMotion ? 1 : 0.35
+                    if !reduceMotion { withAnimation(.easeOut(duration: 0.16)) { fade.value = 1 } }
+                    guard let anchor else { return }
+                    let target = LibraryTimeline.rowID(of: anchor, in: LibraryLayout.rows(LibraryGrouping(now: state.model.now()).groups(state.shownItems, by: state.stop.by, headings: state.timelineHeadings), columns: cols))
+                    let offset = state.anchorOffset
+                    Task { @MainActor in
+                        guard let target else { return }
+                        // Step 1: bring the row that holds the item to the top. Step 2: once the row is laid out and its height is known,
+                        // move it back down to where the item was, so it keeps its height from the top (check-library.mjs does the same).
+                        await Task.yield()
+                        proxy.scrollTo(target, anchor: .top)
+                        guard offset > 1 else { return }
+                        try? await Task.sleep(nanoseconds: 50_000_000)       // one frame or three: the lazy list has to lay the row out first
+                        let room = state.viewHeight - (state.height(of: anchor) ?? 0)
+                        if room > 1 { proxy.scrollTo(target, anchor: UnitPoint(x: 0, y: min(1, offset / room))) }
+                    }
+                }
+            }
+            .onAppear { state.tracker.viewHeight = geo.size.height }
+            .onChange(of: geo.size.height) { _, h in state.tracker.viewHeight = h }
+            .simultaneousGesture(
+                // A pinch moves one stop. Pinch out (spread) goes closer, pinch in goes to the bigger picture.
+                MagnifyGesture()
+                    .onChanged { v in
+                        guard !pinch.value else { return }
+                        if v.magnification > 1.25 { pinch.value = true; state.step(-1) }
+                        else if v.magnification < 0.8 { pinch.value = true; state.step(1) }
+                    }
+                    .onEnded { _ in pinch.value = false }
+            )
+        }
+    }
+
+    static func rowID(of itemID: Int, in rows: [LibraryLayout.Row]) -> String? { rows.first { $0.items.contains { $0.id == itemID } }?.id }
+}
+
+private struct TimelineRowView: View {
+    let row: LibraryLayout.Row
+    let state: LibraryState
+    let stop: ZoomStop
+    let cell: CGFloat
+    let columns: Int
+
+    private var gap: CGFloat { LibraryLayout.gap[stop] ?? 10 }
+    private var groupGap: CGFloat { switch stop { case .closeUp: 56; case .medium: 40; case .small: 30; case .bigPicture: 22 } }
+    private var headingSize: CGFloat { switch stop { case .closeUp: 22; case .medium: 20; default: 18 } }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            VStack(alignment: .trailing, spacing: 0) {
+                if row.isFirst {
+                    Text(row.group.label).font(.system(size: 17)).frame(height: 26)
+                    Text(Words.Library.itemCount(row.group.items.count)).font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 112, alignment: .trailing).padding(.trailing, 6)
+
+            Rail(showDot: row.isFirst, isTop: row.isTop).frame(width: 28)
+
+            VStack(alignment: .leading, spacing: 0) {
+                if row.isFirst {
+                    TimelineHeading(state: state, group: row.group, size: headingSize, canRename: stop.by == .day)
+                        .frame(minHeight: 26, alignment: .leading).padding(.bottom, 14)
+                }
+                HStack(alignment: .top, spacing: gap) {
+                    ForEach(row.items) { it in
+                        TimelineCard(item: it, state: state, stop: stop).frame(width: cell)
+                    }
+                }
+            }
+            .padding(.bottom, row.isLast ? 0 : (isLastRowOfGroup ? groupGap : gap + (stop == .closeUp ? 10 : 0)))
+        }
+    }
+    /// A row is the last of its group when the next row would start a new group. The row model does not carry that, so it is read from the sizes.
+    private var isLastRowOfGroup: Bool {
+        let shown = row.group.items
+        guard let last = shown.last, let mine = row.items.last else { return true }
+        return last.id == mine.id
+    }
+}
+
+/// A group's heading in the timeline. Renaming here edits the timeline group heading (timeline name) and does NOT
+/// alter any individual item or image's name. Return saves, clicking away saves, Esc cancels.
+private struct TimelineHeading: View {
+    let state: LibraryState
+    let group: LibraryGroup
+    let size: CGFloat
+    let canRename: Bool
+    @StateObject private var editing = LibraryLocal(false)
+    @StateObject private var text = LibraryLocal("")
+    @StateObject private var wasFocused = LibraryLocal(false)
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        if editing.value {
+            TextField(Words.Library.titleField, text: $text.value).textFieldStyle(.plain).font(.system(size: size, weight: .semibold))
+                .focused($focused)
+                .onSubmit { finish() }
+                .onExitCommand { editing.value = false; wasFocused.value = false }
+                .onChange(of: focused) { _, now in
+                    if now {
+                        wasFocused.value = true
+                    } else if wasFocused.value {
+                        wasFocused.value = false
+                        finish()
+                    }
+                }
+                .onAppear {
+                    wasFocused.value = false
+                    focused = true
+                }
+                .accessibilityLabel(Words.Library.titleField)
+        } else if canRename {
+            HStack(spacing: 4) {
+                Text(group.heading).font(.system(size: size, weight: .semibold)).lineLimit(2)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                text.value = group.heading
+                editing.value = true
+            }
+            .help(Words.Library.renameItem)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: Words.Library.renameItem) {
+                text.value = group.heading
+                editing.value = true
+            }
+        } else {
+            Text(group.heading).font(.system(size: size, weight: .semibold)).lineLimit(2)
+        }
+    }
+
+    /// `editing` is cleared first, so the focus change that follows Return or Esc does not save a second time.
+    private func finish() {
+        guard editing.value else { return }
+        editing.value = false
+        state.renameTimelineGroup(group.key, to: text.value)
+    }
+}
+
+/// The line and the dot. The line runs through the whole row so the rows join up.
+private struct Rail: View {
+    let showDot: Bool
+    let isTop: Bool
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Rectangle().fill(Color(nsColor: .separatorColor)).frame(width: 1).padding(.top, isTop ? 12 : 0).offset(x: 14)
+            if showDot { Circle().fill(Color.primary).frame(width: 10, height: 10).offset(x: 9, y: 8) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct TimelineCard: View {
+    let item: Item
+    let state: LibraryState
+    let stop: ZoomStop
+    @StateObject private var hovering = LibraryLocal(false)
+    @StateObject private var addingNote = LibraryLocal(false)
+    @AccessibilityFocusState private var spokenFocus: Bool
+
+    /// PRD 5.16: the strip shows at Close-up and Medium only. Cells at Small and Big picture carry no caption and are too narrow.
+    private var hasStrip: Bool { stop == .closeUp || stop == .medium }
+
+    var body: some View {
+        let selected = state.selectedID == item.id
+        card(selected: selected)
+            // The strip sits beside the card button, never inside it, so a click on an icon is not a click on the card.
+            .overlay(alignment: .topTrailing) {
+                if hasStrip && (hovering.value || addingNote.value) { LibraryHoverStrip(state: state, item: item) .padding(6) }
+            }
+            .overlay(alignment: .topLeading) {
+                // A starred card keeps its mark so the state shows without hovering (PRD 5.17). An icon with a spoken name, not a drawn word.
+                if hasStrip && item.starred { Image(systemName: "star.fill").font(.system(size: 11)).foregroundStyle(.yellow).padding(7).accessibilityHidden(true) }
+            }
+            .onHover { hovering.value = $0 }
+            // Drag onto a project in the sidebar or on All projects to move it there. The menu does the same without dragging.
+            .onDrag { LibraryItemDrag.provider(item.id) }
+            .contextMenu {
+                let others = state.model.projects.filter { $0.id != item.project }
+                Menu(Words.Library.moveTo) { ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } } }.disabled(others.isEmpty)
+            }
+            // Each hover action is also a VoiceOver action on the card (PRD 5.16), so the pointer is never the only way.
+            .accessibilityAction(named: item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
+            .accessibilityAction(named: Words.Library.renameItem) { state.beginRename(item.id) }
+            .accessibilityAction(named: Words.Library.menuNote) { state.openNoteField() }
+            .accessibilityAction(named: Words.Library.delete) { state.deleteItem(item.id) }
+    }
+
+    private func card(selected: Bool) -> some View {
+        Button { state.open(item: item.id) } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                LibraryItemCard(item: item, vault: state.model.vault, maxPixel: LibraryLayout.pixels(stop))
+                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor, lineWidth: selected ? 2.5 : 0))
+                switch stop {
+                case .closeUp:
+                    // The note is the heading of the card, because it is the decision (the owner, 2026-12-08). The item's own title and its
+                    // number and kind are one small line under it. An item with no note shows when it was saved, in the heading's place, quieter.
+                    VStack(alignment: .leading, spacing: 3) {
+                        if item.hasNote {
+                            Text(item.note).font(.system(size: 15, weight: .semibold)).lineLimit(3)
+                        } else {
+                            Text(LibraryGrouping(now: state.model.now()).captureStamp(item.created)).font(.system(size: 15)).foregroundStyle(Color(nsColor: .secondaryLabelColor))
+                        }
+                        Text("#\(item.id) \(item.kind.rawValue)  \(LibraryGrouping.title(item))").font(.system(size: 11, design: .monospaced))
+                            .foregroundStyle(Color(nsColor: .secondaryLabelColor)).lineLimit(1).truncationMode(.tail)
+                    }.padding(.top, 9)
+                case .medium:
+                    (Text("#\(item.id) ").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) + Text(LibraryGrouping.title(item)))
+                        .font(.system(size: 12)).lineLimit(1).truncationMode(.tail).padding(.top, 6)
+                case .small, .bigPicture: EmptyView()
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        // Close-up and Medium show the hover strip, which is the feedback. Small and Big picture have no strip, so the picture gets an outline.
+        .buttonStyle(.hoverOutline(off: selected || hasStrip))
+        .help(stop.rawValue >= 3 ? "#\(item.id) \(LibraryGrouping.title(item))" : "")
+        .accessibilityLabel("#\(item.id) \(item.kind.rawValue), \(LibraryGrouping.title(item)). \(item.hasNote ? item.note : "\(Words.noNote), \(LibraryGrouping(now: state.model.now()).captureStamp(item.created))")" + (item.starred ? ". \(Words.Library.starredMark)" : ""))
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+    }
+}
+
+/// The hover strip (PRD 5.16): four system icon buttons over the top right of the picture, in this order: Starred, Rename, Add, Delete.
+/// Each has a tooltip and a spoken name and no drawn word. Delete is last, away from Starred. Starred, Add and Delete act on their own
+/// card and do not select it. Rename is the one exception: it selects the card and puts the cursor in the title field in the detail.
+/// The same actions are in the detail and are VoiceOver actions on the card, so the pointer is never the only way.
+struct LibraryHoverStrip: View {
+    let state: LibraryState
+    let item: Item
+
+    var body: some View {
+        HStack(spacing: 2) {
+            icon(item.starred ? "star.fill" : "star", item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
+            icon("pencil", Words.Library.renameItem) { state.beginRename(item.id) }
+            LibraryAddMenu(state: state, symbol: "plus", size: 24, name: Words.Library.addToProject, card: item.id)
+            icon("trash", Words.Library.delete) { state.deleteItem(item.id) }
+        }
+        .padding(2)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
+    }
+
+    private func icon(_ symbol: String, _ name: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Image(systemName: symbol).font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle()) }
+            .buttonStyle(.hoverFill(radius: 12)).help(name).accessibilityLabel(name)
+    }
+}

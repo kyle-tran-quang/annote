@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:annote}",
+            "name": "Debug AnnoteChecks",
+            "target": "AnnoteChecks",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug AnnoteChecks"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:annote}",
+            "name": "Release AnnoteChecks",
+            "target": "AnnoteChecks",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release AnnoteChecks"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:annote}",
+            "name": "Debug Annote",
+            "target": "Annote",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Annote"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:annote}",
+            "name": "Release Annote",
+            "target": "Annote",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Annote"
+        }
+    ]
+}

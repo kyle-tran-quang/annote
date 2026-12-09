@@ -1,0 +1,75 @@
+import AppKit
+import AnnoteCore
+
+/// Builds the app, connects the pieces and decides what opens at launch. The services come from `Services.live()` (Wiring.swift).
+@MainActor public final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var model: AppModel?
+    private var services: Services?
+    private var menuBar: MenuBar?
+    // These closures are what keep the island and the Library alive: each one holds its controller.
+    private var showIsland: () -> Void = {}
+    private var showLibrary: () -> Void = {}
+    private var showSettings: () -> Void = {}
+    private var firstRun: FirstRunWindowController?
+
+    /// UserDefaults key. Unset means the Library opens on launch (PRD 5.8). There is no control for it: the lead can set it with `defaults write`.
+    static let libraryOnLaunchKey = "libraryOnLaunch"
+
+    private let vaultRoot: URL
+    private let defaults: UserDefaults
+
+    /// The folder and the preferences are parameters so a launch can be tried against a temporary folder.
+    public init(vaultRoot: URL, defaults: UserDefaults) {
+        self.vaultRoot = vaultRoot; self.defaults = defaults
+        super.init()
+        // No Dock icon until the Library window opens (DockIcon.swift, "Show in Dock" in Settings). Set before the app starts so the Dock
+        // never flashes an icon for a launch that opens no window.
+        NSApplication.shared.setActivationPolicy(.accessory)
+    }
+    public convenience override init() { self.init(vaultRoot: Vault.defaultRoot, defaults: .standard) }
+
+    public func applicationDidFinishLaunching(_ notification: Notification) {
+        let s = Services.live()
+        let model = AppModel(vault: Vault(root: vaultRoot), clipboard: s.clipboard, front: s.front, capture: s.capture, hotkeys: s.hotkeys,
+                             systemShortcuts: s.systemShortcuts, corners: s.corners, scheduler: s.scheduler, defaults: defaults)
+        model.secondsSinceKey = s.secondsSinceKey
+        // UX 2.3.4: pause never survives a quit. The model remembers it, so it is cleared here.
+        if model.paused { model.setPaused(false) }
+        model.start()
+        self.model = model; services = s
+
+        // The windows are made after this, but their buttons can only be pressed later, so the closures look the real ones up when pressed.
+        let open = OpenActions(library: { [weak self] in self?.showLibrary() }, settings: { [weak self] in self?.showSettings() })
+        // Not drawn until the Library window opens and the app gets a Dock icon. Text fields need Edit's key equivalents to paste either way.
+        MainMenu.install(openSettings: open.settings)
+        showIsland = s.makeIsland(model, open)
+        let library = s.makeLibrary(model, s.recorder)
+        showLibrary = library.show; showSettings = library.showSettings
+
+        let bar = MenuBar(model: model, openLibrary: open.library, openSettings: open.settings)
+        bar.install()
+        menuBar = bar
+
+        Wiring.wireCorner(model, s.cornerMonitor)
+        Wiring.refreshWhenNeeded(model)
+
+        showIsland()
+        if FirstRun.shouldShow(model) {
+            // UX 2.2: on the very first launch only this window opens. The Library waits for the next launch.
+            let f = FirstRunWindowController(model: model, openSettings: open.settings)
+            firstRun = f
+            f.show()
+        } else if defaults.object(forKey: Self.libraryOnLaunchKey) as? Bool ?? true {
+            showLibrary()
+        }
+    }
+
+    /// Reopening the running app (Spotlight, the Applications folder, a second launch) opens the Library or brings it forward.
+    public func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showLibrary()
+        return false
+    }
+
+    /// A menu bar app stays alive with no window open.
+    public func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+}

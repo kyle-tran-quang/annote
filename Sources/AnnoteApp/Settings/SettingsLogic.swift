@@ -1,0 +1,216 @@
+import AppKit
+import AnnoteCore
+
+/// Anything that can capture the next key combination. `HotkeyRecorder` (Input/HotkeyRecorder.swift) has exactly this shape,
+/// so connecting it is `extension HotkeyRecorder: HotkeyRecording {}` (Wiring.swift). Settings never imports the recorder itself.
+@MainActor protocol HotkeyRecording: AnyObject {
+    /// `onKey` gets the combination as typed, even one that is not allowed. A plain Esc calls `onCancel`. Each call ends the recording.
+    func start(onKey: @escaping (Hotkey) -> Void, onCancel: @escaping () -> Void)
+    func stop()
+}
+
+/// A recorder that records nothing, for a Library made without the real one.
+@MainActor final class NoRecorder: HotkeyRecording {
+    func start(onKey: @escaping (Hotkey) -> Void, onCancel: @escaping () -> Void) { onCancel() }
+    func stop() {}
+}
+
+/// One row of the Hot corner picker.
+struct SettingsCornerChoice: Equatable, Identifiable {
+    var corner: Corner
+    var label: String
+    var enabled: Bool
+    var id: Corner { corner }
+}
+
+/// The pure parts of Settings, so they can be checked without a window.
+enum SettingsLogic {
+    /// PRD 5.1: the list comes from macOS. A corner macOS uses is DISABLED and says what it does. It is never hidden.
+    /// A corner with no reading yet is disabled too: never offer one that macOS has not confirmed as free.
+    static func cornerChoices(_ statuses: [CornerStatus]) -> [SettingsCornerChoice] {
+        Corner.allCases.map { c in
+            guard let s = statuses.first(where: { $0.corner == c }) else { return SettingsCornerChoice(corner: c, label: c.title, enabled: false) }
+            if let action = s.macAction { return SettingsCornerChoice(corner: c, label: "\(c.title): \(Words.cornerTakenRow(action))", enabled: false) }
+            return SettingsCornerChoice(corner: c, label: c.title, enabled: true)
+        }
+    }
+
+    static func displayLabel(_ d: DisplayStyle) -> String {
+        switch d { case .automatic: Words.automatic; case .notch: Words.notch; case .island: Words.island }
+    }
+
+    static func screenStatus(allowed: Bool) -> String { allowed ? Words.on : Words.off }
+
+    /// The Display demo's "Automatic" follows the screen the island is on (the first one, as `IslandController` picks it). Same test as
+    /// `IslandStyle.make`: a top safe area means a hardware notch. ASSUMED on this Mac's display, as AGENTS.md says of all notch geometry.
+    static func screenHasNotch(safeTop: CGFloat) -> Bool { safeTop > 0 }
+    @MainActor static var thisScreenHasNotch: Bool { screenHasNotch(safeTop: NSScreen.screens.first?.safeAreaInsets.top ?? 0) }
+
+    /// ASSUMED: this deep link opens the Screen Recording pane on macOS 14 and later. Not run here.
+    static let screenRecordingPane = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")
+
+    /// ASSUMED: this deep link opens the Login Items pane on macOS 14 and later. Not run here.
+    static let loginItemsPane = URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")
+
+    /// For VoiceOver. The key caps are symbols that it would read as "control key" or not at all.
+    static func spoken(_ caps: [String]) -> String { caps.map { Words.spokenKeys[$0] ?? $0 }.joined(separator: " ") }
+}
+
+/// The Save shortcut row (PRD 5.1, the owner's request: the hotkey must be assignable). All the rules are here, not in the view.
+///
+/// - Change starts recording. The next combination goes to `model.assignHotkey`.
+/// - A refused combination keeps the old shortcut, shows the reason, and stays in recording so the user can try again.
+/// - Esc, or the Cancel button, stops recording and keeps the old shortcut.
+@MainActor @Observable final class HotkeyEditor {
+    let model: AppModel
+    let recorder: HotkeyRecording
+    var recording = false
+    /// The reason the last attempt was refused. Cleared by a success, by Esc and by a new Change.
+    var attempt: HotkeyProblem?
+
+    init(model: AppModel, recorder: HotkeyRecording) { self.model = model; self.recorder = recorder }
+
+    /// A failed attempt wins over the saved shortcut's own problem (macOS or another app took it after it was set).
+    var message: String? { (attempt ?? model.hotkeyProblem)?.message }
+    /// Only when the shortcut is not the default. Hidden while recording, so there is one thing to do at a time.
+    var showsReset: Bool { model.hotkey != .default && !recording }
+
+    func change() { attempt = nil; listen() }
+
+    func received(_ h: Hotkey) {
+        if let p = model.assignHotkey(h) { attempt = p; listen() }     // refused: stay in recording
+        else { attempt = nil; recording = false }
+    }
+
+    func cancel() { if recording { recorder.stop() }; recording = false; attempt = nil }
+
+    func reset() { attempt = model.resetHotkey() }
+
+    private func listen() {
+        recording = true
+        // The recorder ends each recording by itself, so a retry has to start it again.
+        recorder.start(onKey: { [weak self] h in self?.received(h) }, onCancel: { [weak self] in self?.cancel() })
+    }
+}
+
+/// What the Settings window reads that is not in `AppModel`.
+@MainActor @Observable final class SettingsState {
+    let model: AppModel
+    let editor: HotkeyEditor
+    let login: LoginItem
+    var screenAllowed: Bool
+    var projectName: String
+    var loginState: LoginState
+    /// Why the last change of "Open at login" did not work. Cleared by the next try and when the window opens.
+    var loginMessage: String?
+    /// A folder the user picked, waiting for "Move files" or "Leave them" (PRD 5.15, open #18).
+    var pendingMove: URL?
+    /// Opens the system's folder picker. A closure so AnnoteChecks can answer it without a panel.
+    @ObservationIgnored var pickFolder: () -> URL? = {
+        let p = NSOpenPanel()
+        p.canChooseDirectories = true; p.canChooseFiles = false; p.canCreateDirectories = true; p.allowsMultipleSelection = false
+        p.directoryURL = Vault.defaultRoot.deletingLastPathComponent()
+        return QuietWindows.runModal(p) ? p.url : nil
+    }
+    /// The local model, as the runtime reports it. Filled by `refreshModel`. Settings shows the name, size and runtime, never a path (PRD 5.12).
+    var modelState: LocalModelState = .notFound
+    var modelChosen: String { model.defaults.string(forKey: AskState.chosenKey) ?? modelChoices.first?.name ?? "" }
+    var modelChoices: [LocalModelInfo] { if case .ready(let m) = modelState { m } else { [] } }
+    var modelSummary: String {
+        switch modelState {
+        case .ready(let m): if let c = LocalModel.pick(model.defaults.string(forKey: AskState.chosenKey), from: m) { return [c.name, c.sizeText, "Ollama"].filter { !$0.isEmpty }.joined(separator: ", ") } else { return Words.off }
+        case .notFound: return Words.Library.noLocalModel
+        case .notRunning: return Words.Library.startToAsk
+        case .noModel: return Words.Library.noModelInstalled
+        case .cannotReach: return Words.Library.cannotReachModel
+        }
+    }
+    @ObservationIgnored var client = LocalModel(transport: LocalModel.localTransport(timeout: 4))
+    @ObservationIgnored var runtimeInstalled: () -> Bool = { LocalModel.installPaths.contains { FileManager.default.fileExists(atPath: $0) } }
+    func refreshModel() async { modelState = await client.state(installed: runtimeInstalled()) }
+    func chooseModel(_ name: String) { model.defaults.set(name, forKey: AskState.chosenKey) }
+
+    /// Change opens the picker. The folder is not used until the user says what happens to the files already saved.
+    /// A folder that already holds nothing of Annote's and a log with nothing in it need no question.
+    func chooseSaveFolder() { if let url = pickFolder() { proposeFolder(url) } }
+    /// Use default: the same flow as Change, pointed at `~/Annote`, so files are never moved without being asked.
+    func useDefaultFolder() { proposeFolder(Vault.defaultRoot) }
+    /// Only offered when the save folder is not already the default.
+    var canUseDefaultFolder: Bool { model.saveFolder.standardizedFileURL.path != Vault.defaultRoot.standardizedFileURL.path }
+    /// The folder's own name, for the question. A path would not fit the line and the name is what the person picked.
+    var pendingFolderName: String? { pendingMove.map { $0.lastPathComponent } }
+    private func proposeFolder(_ url: URL) {
+        // The folder in use is not a change: no question, nothing moves.
+        if url.standardizedFileURL.path == model.saveFolder.standardizedFileURL.path { pendingMove = nil; return }
+        if model.vault.movableEntries().isEmpty { _ = model.changeSaveFolder(to: url, move: false); projectName = model.activeName } else { pendingMove = url }
+    }
+    func finishFolderChange(move: Bool) {
+        guard let url = pendingMove else { return }
+        pendingMove = nil
+        _ = model.changeSaveFolder(to: url, move: move)
+        projectName = model.activeName
+    }
+    init(model: AppModel, recorder: HotkeyRecording, login: LoginItem? = nil) {
+        let login = login ?? SystemLoginItem()
+        self.model = model; self.login = login
+        editor = HotkeyEditor(model: model, recorder: recorder)
+        screenAllowed = model.capture.hasPermission
+        projectName = model.activeName
+        loginState = login.state
+    }
+
+    /// The switch is on when macOS has it on, and also while it waits for the user's approval (it IS registered, and says so below).
+    var loginIsOn: Bool { loginState == .on || loginState == .needsApproval }
+    func setLogin(_ on: Bool) {
+        loginMessage = login.set(on)
+        loginState = login.state
+        // Asked on, and macOS says it is still waiting for the user: that is not a failure, but the user has to act, so the message stays.
+        if loginMessage == nil && on && loginState == .off { loginMessage = Words.loginFailed }
+    }
+    /// UNVERIFIED: that the real `hasPermission` reports a grant made in System Settings without a relaunch.
+    func refreshScreen() { screenAllowed = model.capture.hasPermission }
+
+    // MARK: About and updates
+
+    /// The version the running app says it is. A `swift run` build has no bundle, so it reads "0".
+    @ObservationIgnored var currentVersion: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    /// The update check's answer. Nil until the person presses the button. Never run by itself (AGENTS.md: no background network).
+    var update: UpdateResult?
+    var checkingUpdate = false
+    @ObservationIgnored var updateTransport: UpdateTransport = UpdateCheck.githubTransport()
+    func checkForUpdates() async {
+        guard !checkingUpdate else { return }
+        checkingUpdate = true; update = nil
+        update = await UpdateCheck.check(current: currentVersion, transport: updateTransport)
+        checkingUpdate = false
+    }
+
+    /// The MCP guide sheet (owner, 2026-12-09). Made when the button is pressed, dropped when it closes, so it always starts on Figma and empty.
+    var guide: McpGuideState?
+    func openGuide() { guide = McpGuideState(model: model) }
+    func closeGuide() { guide = nil }
+
+    /// Agent setup (PRD 5.15, reading A): puts one agent's setup text on the clipboard. Only writes, never reads. Nothing is run and no
+    /// other app's file is touched. A name that is not in the list copies nothing and says nothing.
+    func copyAgentSetup(_ name: String) {
+        guard let e = AgentSetup.entry(named: name) else { return }
+        model.clipboard.write(e.text)
+        model.show(.confirm(Words.copied))
+    }
+
+    /// Every time the window comes forward (PRD 5.1: the corner list is re-read when Settings opens).
+    func opened() {
+        model.refreshSystem(); refreshScreen(); projectName = model.activeName; loginState = login.state; loginMessage = nil; pendingMove = nil
+        Task { await refreshModel() }
+    }
+
+    /// Return, leaving the field and closing the window all end here. An empty name puts the old one back.
+    func commitName() {
+        let t = projectName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty, t != model.activeName { model.renameActive(t) }
+        projectName = model.activeName
+    }
+
+    /// Esc, Cancel, leaving the window and closing it. The old shortcut stays.
+    func windowLeft() { editor.cancel(); commitName() }
+}

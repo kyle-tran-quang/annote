@@ -1,0 +1,145 @@
+# AGENTS.md: Annote
+
+Annote is a lightweight native macOS app that lives at the top of the screen, in the notch on notched MacBooks and as a floating "dynamic island" pill everywhere else. It keeps a decision log for designers so they can tell honest stories about their work (weekly updates, case studies, meeting decks, moodboards) without breaking flow.
+
+## Status
+
+Built as a SwiftPM prototype (`Package.swift`, `Sources/`, checks in `scripts/check.sh`). No Xcode project yet. `HANDOVER.md` has the current state. Sections marked *(planned)* describe intended structure, not always what is on disk.
+
+Decided in the wireframe: the note field on save, Copy as the only agent interaction, hot corners read from macOS, minimal copy. Not decided: nothing the wireframe asks about. What is unproven is listed under **Unverified** below.
+
+## Product thesis (read before changing scope)
+
+1. **Autosave beats manual capture.** Prefer sources that already keep history (Figma, git, AI-agent transcripts) over asking the user to remember. Saving by hand is the fast fallback.
+2. **The unit is a decision, not an artifact.** An item is something saved plus a one-line note on why. Tools already record what changed. Annote records why.
+3. **Synthesis is the hard part.** Notes roll up into a weekly Summary. A case study is the Summaries, edited.
+4. **Agents need context, not a workflow.** The only agent feature is Copy: one short comment, built from where the item lives and what it is, ready to paste.
+
+## Principles (in priority order)
+
+- **Effortless:** saving takes under 2 seconds and one gesture. The item is saved the instant it's triggered, and the note field is already focused. The note is optional. Skipping it keeps the item and marks it "No note".
+- **Minimal:** the fewest words and controls that work. No explanatory paragraphs, no help text, no settings link in the island. If a control needs a sentence to explain it, change the control. Each state has a word budget (see Language).
+- **Simple:** if a feature needs a settings pane to be understood, cut it or default it.
+
+## Interaction model
+
+Three triggers, one destination. Every trigger ends in the same item model. Don't add a fourth without a stated need.
+
+- **Hotkey** (default `⌃⌥Space`, rebindable): saves what the frontmost app is showing (Figma frame, highlighted browser text, latest terminal build, otherwise a screenshot). The item is written first. Then the **note card** opens with the note field already focused: type, press Return.
+- **Note card:** `Return` saves the note. `⌘Return` saves and copies the comment. `Esc` skips the note and keeps the item. Pressing the hotkey again, or clicking back into the user's app, saves whatever is typed and closes. An empty card hands the keyboard back after ~8 s. A card with text never closes by itself. Copy and Undo are buttons.
+- **Library Add button (bottom right):** on All projects it makes a project. Inside a project it adds a Note to that project. This is a note field in the Library, added on the owner's request, so treat it as a decision to confirm. Remove it by making `LibraryState.add` return nil for `.note`.
+- **Click the notch/island:** opens the panel (Timeline, Summary). The note field at the top is focused.
+- **Hot corner:** see below. Action is always "save". There is no "open panel" corner action.
+
+Key rules, because the island is a non-activating panel:
+
+- Esc and ⌘Return only apply while the island has the keyboard. If the user's app has it, the only live keys are Annote's global hotkeys. Never intercept anything else.
+- ⌘Q quits Annote from the app menu (owner, 2026-12-09), but only while the island does NOT have the keyboard. When the island is the key window the item turns itself off, so ⌘Q never quits mid-note. It works from the Library and Settings, which have a Dock icon and a menu. The rule is read at the keystroke (`MainMenu.islandHasKeyboard`). **Unverified:** that a person pressing ⌘Q with the island open sees nothing happen.
+- Undo is a button, not ⌘Z, for the same reason.
+- Never poll the clipboard. Read it only in response to a hotkey.
+
+## Copy: the one agent interaction
+
+Every item has a **Copy** button (Timeline row, note card). Summary has one too. Copy puts a short comment on the clipboard. The user pastes it into Claude Code, Cursor, a chat, or a Figma comment. Nothing else.
+
+- **Built from location and properties, by template.** No language model in v1, so the same item always gives the same text. It is derived from the item's `props`.
+- **Per kind:**
+  - Frame: name, size, file, page, Figma link, image path, note.
+  - Build: repo, branch, changed files, note.
+  - Text: site, quote, note.
+  - Image: app, window, size, image path, note. A dropped file uses its file name.
+  - Note: the note.
+- **Item numbers** (`#112`) lead every comment so the user and the agent can refer to it.
+- **Short on purpose.** Notes are cut to 280 characters and quotes to 140, ending in "..." when cut. The full note stays in the app. Tested worst cases stay under 560 characters.
+- **No file is read on the agent's behalf.** An image line is a path. A coding agent can open that path. A chat app can't, so the user attaches the file themselves. This is a known limit, not solved.
+- **Quotes are untrusted.** Highlighted web text goes into the comment on a labelled `Quote:` line, and the cap limits it. A page could still hide instruction-like text in a quote. There is deliberately no warning line in the comment, because that adds words to every paste. Reconsider if this proves a problem.
+- Out of scope for v1: sending to an agent from the app, a brief folder, agents writing back into the log.
+
+## Hot corner
+
+Off by default. The user picks one corner. **The list of corners comes from macOS, never from the app.**
+
+- Read the system's Hot Corner settings (`defaults read com.apple.dock wvous-<tl|tr|bl|br>-corner`). Only corners macOS leaves free are selectable. A taken one is disabled and names the macOS action.
+- If the user later gives that corner a macOS action, turn Annote's corner off and say so in the island: "Bottom left now runs Mission Control in macOS. Annote's corner is off."
+- The pointer must rest in the corner ~0.4 s. It is ignored while a mouse button is held (dragging a window or file into a corner never fires) and has a ~1.5 s cooldown.
+- If the user typed in the last ~2 s, the card opens **without taking the keyboard** and says "Click the note to type." A pointer gesture must never swallow a sentence.
+- macOS has no API for third-party apps to register a Hot Corner action, so Annote detects the corner itself. Don't use a transparent window over the corner. It would cover things like the Apple menu.
+- **Unverified:** that a global `NSEvent` mouse-moved monitor works without extra permission; the numeric values in `wvous-*-corner` (14 = Quick Note is from memory, and which values mean "free" is assumed: unset, 0 and 1); whether a corner with a modifier key (`wvous-*-modifier`) should count as taken (assume yes); how Annote learns that the user changed the setting (re-read on launch and each time the panel opens until a notification is confirmed); and detection over full-screen apps and on every display.
+
+## Language
+
+Plain words, short sentences. Say what a control does.
+
+- Say "save", not "capture" or "check out". Tabs are Timeline and Summary.
+- Don't use em dashes, middots as separators, or decorative symbols (✓ ✕ ● ○ ＋ ▾). Use words and real buttons. Key hints use the key's own name, in a key cap.
+- No filler or hype ("seamless", "effortless", "powerful", "simply", "just"), no "AI-powered", no exclamation marks, no emoji.
+- Errors say what's wrong and what to do. No apologies.
+- **Settings demos** (owner, 2026-12-09, PRD 5.22): a row that needs explaining gets a small picture at the right, never a sentence. A demo carries no words, so it does not count toward a budget.
+- **Word budgets** (UI words only, user text excluded): collapsed 4, hover 22, note card 16, drag over 4, reminder 20, errors 12 to 20. Panel title, tabs and footer together: 24 or fewer. The hover state says what the hotkey will save right now.
+
+## Non-negotiables
+
+- Never steal focus unprompted. The island is a non-activating `NSPanel`. It takes the keyboard only when the user saves with the hotkey (so they can type a note) or clicks. It never takes it from someone mid-sentence. No modal from a reminder.
+- Local-first. No network calls except the Figma REST API and the update check. The update check is one GET to `api.github.com` for the latest release, and runs only when the person presses "Check for updates" in Settings. Never in the background. It never downloads or installs anything. No model calls in v1.
+- Screenshots and transcripts are sensitive. Every passive source is opt-in per project. Never log their content.
+- Plain files are the source of truth. The in-memory index must be rebuildable from disk.
+- No third-party runtime dependencies without discussion.
+
+## Stack *(planned)*
+
+- Swift + SwiftUI, AppKit for the panel. Minimum macOS 14. Async/await and actors. UI types are `@MainActor`.
+- Project generated from `project.yml` (XcodeGen), so the repo stays diffable. Confirm XcodeGen is available at M0. Never hand-edit a generated `.xcodeproj`.
+
+## Layout *(planned)*
+
+```
+Annote/App/        app lifecycle
+Annote/Island/     NSPanel, notch geometry, hover/expand, drop target, hot corner, reminders
+Annote/Vault/      item model, markdown + frontmatter I/O
+Annote/Comment/    the Copy templates (one per kind)
+Annote/Sources/    Figma/, Git/, ClaudeCode/, Manual/  (each yields items)
+Annote/Summary/    weekly Summary, export
+AnnoteTests/
+wireframes/             clickable wireframe (exists today)
+```
+
+## Data format *(planned)*
+
+Vault: `~/Annote/<project>/`
+
+- `items/<timestamp>-<slug>.md`: frontmatter `id, kind, title, created, note, props, image`; body unused.
+- `props` holds only what the Copy templates need: `link, file, page, size` (Frame); `repo, branch, files` (Build); `site, quote` (Text); `app, window, size, dropped` (Image).
+- `images/<id>.png`, `summaries/<YYYY-Www>.md`, `project.json`.
+- Kinds: `Frame | Text | Build | Image | Note`. Stacks, URLs and video are later.
+- Changing the format requires a version field and a migration.
+
+## Platform notes
+
+- **Notch and island:** two presentations, one panel. Choose per display from `NSScreen.safeAreaInsets.top > 0`, allow a manual override, re-evaluate on `NSApplication.didChangeScreenParameters`. Notch width comes from `auxiliaryTopLeftArea/RightArea`. **Unverified on this machine's display.** Test on a notched and a non-notched display first.
+- **Typing focus:** whether a non-activating `NSPanel` can take the keyboard on save and give it back cleanly is **unproven**. Prototype it first (M0/M2). If it can't, fall back to "click the card to type".
+- **Permissions:** Screen Recording (ScreenCaptureKit), Accessibility (highlighted text), Automation (browser URL). Request at first use with a one-line reason. Grants are tied to the code signature, so builds need a stable identity. At the time of writing the dev machine has **no signing identity** and `xcode-select` points at Command Line Tools, so `xcodebuild` doesn't run yet.
+- **Figma:** REST only (token in Keychain). Plugins only get events while running, so they can't save silently in the background. Poll `/v1/files/:key/meta` (`last_touched_at`), render via `/v1/images/:key` (URLs expire after 30 days). Respect rate limits and back off on 429. REST can't render motion frames, so video is out of v1. Frame size, file and page for the Copy comment are assumed to come from the same file API: confirm the fields.
+- **Claude Code transcripts:** JSONL in `~/.claude/projects/<encoded-cwd>/` with `cwd`, `gitBranch`, `sessionId`, `timestamp`. Match `cwd` to mapped repos. Treat the schema as unstable and parse defensively. Repo, branch and changed files for a Build come from here and from git.
+
+## Signing and license
+
+- **License: MIT.** `LICENSE` is at the repo root. The copyright line says "Kyle Tran" (owner, 2026-12-09). Any dependency added later must use a permissive license that works with MIT.
+- **Signing: free.** Use an Apple Account with Xcode's "Personal Team" (an Apple Development certificate). There is no paid Developer Program membership, so there is no Developer ID certificate and no notarization.
+- **What that means:** builds run on the developer's own Mac. Apple's membership page says a free account can't distribute apps. Other people build from source with their own free account, or open an unsigned build after approving it in System Settings. Don't promise a one-click download.
+- **Likely paid-only:** iCloud sync, which the iPhone companion would need. Not verified. Check before planning it.
+- **Unverified, check at M0:** that a Personal Team certificate keeps the Screen Recording and Accessibility grants across rebuilds, and whether the 7-day profile expiry applies to a Mac app that needs no special entitlements.
+- If the app is ever shipped to other people, the path is the $99 per year Apple Developer Program, then Developer ID and notarization, distributed outside the Mac App Store. The App Store sandbox would likely block Accessibility and reading `~/.claude`. That is general knowledge, not checked.
+
+## Testing
+
+- Unit-test pure logic: item file I/O, the Copy templates (per kind, length caps, determinism), transcript parsing (synthetic fixtures only, never real transcripts), Figma link parsing, the corner-availability rule.
+- Manual: notch and non-notch display, drop target, no focus theft, permission persistence across rebuilds, hot corner on a display with and without macOS corners set.
+- The wireframe was checked by a throwaway script that drives headless Chrome with real key and mouse events: 45 checks covering the note on save, Copy output per kind, length caps, corners following the simulated macOS settings, removed features staying removed, word budgets, banned words, and escaping. The script lives in `/tmp` and is not in the repo. Re-create equivalent UI tests for the Swift app.
+
+## Working agreements for agents
+
+- Make the smallest change that satisfies the task. Don't add settings, sources or kinds without a stated user need.
+- The Summary cites item numbers (#112). Never invent a decision the user didn't record.
+- Keep the UI copy inside the word budgets. Run the checks before saying a copy change is done.
+- State what you verified and what you didn't. If a platform API behavior is assumed, say so in a code comment or PR.
+- Out of scope for v1: motion-frame video, iPhone companion, MCP server, case-study assembly, sending to an agent from the app. Don't start them unprompted.

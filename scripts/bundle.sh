@@ -1,0 +1,88 @@
+#!/bin/bash
+# Builds a real Annote.app in build/ from the SwiftPM release build.
+#
+#   scripts/bundle.sh                       sign ad hoc
+#   SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
+#
+# Why a bundle: a SwiftPM executable has no Info.plist. Without one, macOS ends the process the first time the app asks
+# for the microphone or speech recognition, and there is no LSUIElement, so a Dock icon appears. The Info.plist written
+# here carries both usage strings (read from scripts/usage-strings.md) and LSUIElement.
+#
+# SIGNING. With no SIGN_IDENTITY the app is signed ad hoc (`codesign --sign -`). An ad hoc signature has no certificate,
+# and its code identity is the hash of this exact build. Every rebuild is therefore a different identity to macOS, so the
+# Screen Recording and Accessibility grants may not survive a rebuild and may need to be granted again. This is the
+# "A free certificate keeps Screen Recording and Accessibility grants across rebuilds" item in PRD 12, NOT verified. There is
+# no signing identity on this Mac yet. With a free Personal Team identity, pass it in SIGN_IDENTITY and compare.
+# Find one with: security find-identity -v -p codesigning
+#
+# This script does not launch the app.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+name="Annote"
+bundle_id="com.annote.app"
+version="$(tr -d '[:space:]' < VERSION)"
+if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then echo "bundle.sh: VERSION must look like 1.2.3, found '$version'" >&2; exit 1; fi
+strings_file="scripts/usage-strings.md"
+app="build/$name.app"
+
+# The two usage strings come from one place, so the file and the bundle cannot disagree.
+usage() {
+  local line
+  line="$(grep -m1 "^$1: " "$strings_file" || true)"
+  if [ -z "$line" ]; then echo "bundle.sh: $1 is missing from $strings_file" >&2; exit 1; fi
+  printf '%s' "${line#"$1: "}"
+}
+mic="$(usage NSMicrophoneUsageDescription)"
+speech="$(usage NSSpeechRecognitionUsageDescription)"
+
+echo "Building release"
+swift build -c release --product "$name"
+bin_dir="$(swift build -c release --show-bin-path)"
+if [ ! -x "$bin_dir/$name" ]; then echo "bundle.sh: $bin_dir/$name was not built" >&2; exit 1; fi
+
+echo "Writing $app"
+rm -rf "$app"
+# A half-made bundle must not look like a finished one. If anything below fails, remove it.
+trap 'status=$?; if [ $status -ne 0 ]; then rm -rf "$root/$app"; echo "bundle.sh: failed, $app removed" >&2; fi' EXIT
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp "$bin_dir/$name" "$app/Contents/MacOS/$name"
+
+# The icon is drawn by the app itself (DockIcon.swift, option 6a of designs/app-icon), so there is no image file to keep in step with it.
+iconset="$(mktemp -d)/$name.iconset"
+"$bin_dir/$name" --render-icon "$iconset"
+iconutil -c icns "$iconset" -o "$app/Contents/Resources/$name.icns"
+rm -rf "$(dirname "$iconset")"
+
+plist="$app/Contents/Info.plist"
+plutil -create xml1 "$plist"
+plutil -insert CFBundleIdentifier         -string "$bundle_id" "$plist"
+plutil -insert CFBundleName               -string "$name" "$plist"
+plutil -insert CFBundleDisplayName        -string "$name" "$plist"
+plutil -insert CFBundleExecutable         -string "$name" "$plist"
+plutil -insert CFBundleIconFile           -string "$name" "$plist"
+plutil -insert CFBundlePackageType        -string "APPL" "$plist"
+plutil -insert CFBundleInfoDictionaryVersion -string "6.0" "$plist"
+plutil -insert CFBundleShortVersionString -string "$version" "$plist"
+plutil -insert CFBundleVersion            -string "$version" "$plist"
+plutil -insert LSMinimumSystemVersion     -string "14.0" "$plist"
+plutil -insert LSUIElement                -bool true "$plist"
+plutil -insert NSPrincipalClass           -string "NSApplication" "$plist"
+plutil -insert NSHumanReadableCopyright   -string "Copyright (c) 2026 Kyle Tran. MIT License." "$plist"
+plutil -insert NSMicrophoneUsageDescription        -string "$mic" "$plist"
+plutil -insert NSSpeechRecognitionUsageDescription -string "$speech" "$plist"
+plutil -lint "$plist"
+
+identity="${SIGN_IDENTITY:--}"
+if [ "$identity" = "-" ]; then
+  echo "Signing ad hoc. Grants may not survive a rebuild (see the header of this script)."
+else
+  echo "Signing with: $identity"
+fi
+# --identifier keeps the identifier the same on every build. With an ad hoc signature the code hash still changes.
+codesign --force --sign "$identity" --identifier "$bundle_id" "$app"
+codesign --verify --strict "$app"
+
+echo "Built $root/$app"

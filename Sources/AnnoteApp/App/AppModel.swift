@@ -1,0 +1,800 @@
+import Foundation
+import Observation
+import ImageIO
+import AnnoteCore
+
+public enum IslandView: Equatable { case collapsed, peek, selecting, card, panel, error(IslandError), confirm(String), reminder(Int) }
+public enum PanelTab: String, Equatable { case timeline, summary }
+public enum IslandError: Equatable {
+    case screenOff, captureFailed, saveFailed, hotkeyLost, paused, folderMissing
+    case cornerTaken(corner: Corner, action: String)
+    public var text: String {
+        switch self {
+        case .screenOff: Words.screenOff
+        case .captureFailed: Words.captureFailed
+        case .saveFailed: Words.saveFailed
+        case .hotkeyLost: Words.hotkeyLost
+        case .paused: Words.paused
+        case .folderMissing: Words.Library.saveFolderMissing
+        case .cornerTaken(let c, let a): Words.cornerTaken(c.title, a)
+        }
+    }
+    public var fix: String? { self == .screenOff ? Words.openSystemSettings : (self == .hotkeyLost || self == .folderMissing) ? Words.openSettings : nil }
+}
+
+public enum DisplayStyle: String, Codable, CaseIterable, Sendable { case automatic, notch, island }
+
+/// The product's state. UI reads it and calls its methods. It never touches AppKit, so the whole save flow is checked against fakes.
+@MainActor @Observable
+public final class AppModel {
+    // services
+    let vault: Vault
+    let clipboard: Clipboard, front: FrontApp, capture: ScreenCapture, hotkeys: HotkeyRegistrar
+    let systemShortcuts: SystemShortcutReader, corners: CornerReader, scheduler: Scheduler
+    let defaults: UserDefaults
+    public var now: () -> Date = { Date() }
+
+    // what the island shows
+    public private(set) var view: IslandView = .collapsed
+    public private(set) var cardItemID: Int?
+    public var draft = ""
+    public private(set) var cardHasKeyboard = false
+    public private(set) var cardCopied = false
+    public var tab: PanelTab = .timeline
+    public var panelDraft = ""
+    public var editingID: Int?
+    public var editDraft = ""
+    public var weekOffset = 0
+    public private(set) var pendingUndo: Int?        // item that Undo would delete, for 6 seconds
+
+    // data
+    public private(set) var projects: [Project] = []
+    public private(set) var items: [Item] = []
+    public private(set) var activeProject = ""
+    public var libraryProject: String?               // nil means All projects. Does not change the active project (PRD 5.6)
+
+    // settings
+    public private(set) var hotkey: Hotkey
+    public private(set) var hotkeyProblem: HotkeyProblem?
+    public private(set) var corner: Corner?
+    public private(set) var cornerStatuses: [CornerStatus] = []
+    public private(set) var display: DisplayStyle
+    public private(set) var paused: Bool
+    /// Hover and click on the notch or island. On unless the user turned it off in the menu bar menu. Off: hovering shows no peek and a click on
+    /// the collapsed island does nothing. The hotkey, the hot corner, and a card, error or reminder already on screen are not affected.
+    public private(set) var notchGestures: Bool
+    /// The reminder (Reminder.swift). Off until the user chooses an interval in Settings. Kept as minutes in preferences, 0 for off.
+    public private(set) var reminder: Reminder
+    @ObservationIgnored var reminderDismissedOn: Date?
+    @ObservationIgnored var reminderShownAt: Date?
+    /// True while the nudge on screen is the sample from Settings. Its Dismiss must not silence the real reminder for the day.
+    @ObservationIgnored var reminderIsSample = false
+    /// Whether the Library window puts an icon in the Dock while it is open (DockIcon.swift). On unless the user turned it off.
+    public private(set) var dockIcon: Bool
+    /// Seconds since the user last pressed a key anywhere. The real value is `CGEventSource.secondsSinceLastEventType`, which needs no permission.
+    /// UNVERIFIED on this Mac: that it reports keystrokes made in other apps while Annote is in the background.
+    public var secondsSinceKey: () -> Double = { 1000 }
+    public private(set) var systemList: [SystemShortcut] = []
+
+    public init(vault: Vault, clipboard: Clipboard, front: FrontApp, capture: ScreenCapture, hotkeys: HotkeyRegistrar,
+                systemShortcuts: SystemShortcutReader, corners: CornerReader, scheduler: Scheduler, defaults: UserDefaults) {
+        self.vault = vault; self.clipboard = clipboard; self.front = front; self.capture = capture; self.hotkeys = hotkeys
+        self.systemShortcuts = systemShortcuts; self.corners = corners; self.scheduler = scheduler; self.defaults = defaults
+        hotkey = (defaults.data(forKey: "hotkey").flatMap { try? JSONDecoder().decode(Hotkey.self, from: $0) }) ?? .default
+        display = DisplayStyle(rawValue: defaults.string(forKey: "display") ?? "") ?? .automatic
+        paused = defaults.bool(forKey: "paused")
+        notchGestures = defaults.object(forKey: "notchGestures") as? Bool ?? true
+        reminder = Reminder(minutes: defaults.integer(forKey: "reminderMinutes"), startHour: defaults.integer(forKey: "reminderStart"),
+                            endHour: defaults.integer(forKey: "reminderEnd"), weekends: defaults.bool(forKey: "reminderWeekends"))
+        dockIcon = defaults.object(forKey: "dockIcon") as? Bool ?? true
+        corner = defaults.string(forKey: "corner").flatMap(Corner.init(rawValue:))
+    }
+
+    /// Reads the vault from disk, makes the first project on first run, registers the hotkey and reads the system lists.
+    public func start() {
+        do {
+            try vault.reload()
+            if vault.projects.isEmpty { try vault.createProject("My project") }
+        } catch { view = .error(.saveFailed) }
+        refresh()
+        activeProject = vault.projects.contains { $0.id == defaults.string(forKey: "active") } ? defaults.string(forKey: "active")! : (vault.projects.first?.id ?? "")
+        if !paused { applyHotkey() }
+        refreshSystem()
+        if reminder.isOn { armReminderTimer() }
+    }
+
+    func refresh() { projects = vault.projects; items = vault.items }
+
+    // MARK: derived
+
+    public var activeName: String { projects.first { $0.id == activeProject }?.name ?? "" }
+    public func name(of project: String) -> String { projects.first { $0.id == project }?.name ?? project }
+    public var cardItem: Item? { cardItemID.flatMap { id in items.first { $0.id == id } } }
+    public var activeItems: [Item] { items.filter { $0.project == activeProject } }
+    public var shownWeek: WeekID { WeekID(now()).shifted(weekOffset) }
+    public func items(in week: WeekID, project: String? = nil) -> [Item] { items.filter { $0.project == (project ?? activeProject) && WeekID($0.created) == week } }
+    public var digest: Digest { Digest(items(in: shownWeek)) }
+    public var summaryText: String { digest.markdown(week: shownWeek, project: activeName) }
+    public func comment(_ i: Item) -> String { Comment.make(i, vault: vault.root) }
+    public var isCornerActive: Bool { corner != nil }
+    /// What the hover state says the hotkey will save. Names the app, never the clipboard.
+    public var doesNow: String { front.bundleID == "com.figma.Desktop" ? Words.doesFigma : Words.doesImage }
+
+    // MARK: settings
+
+    public func setActive(_ id: String) { guard projects.contains(where: { $0.id == id }) else { return }; activeProject = id; defaults.set(id, forKey: "active") }
+    public func setDisplay(_ d: DisplayStyle) { display = d; defaults.set(d.rawValue, forKey: "display") }
+    /// Settings, Reminder. Anything that is not one of `Reminder.choices` turns it off. Starts or stops the minute timer. The hours and the
+    /// weekends choice are kept, so turning it off and on again does not lose them.
+    public func setReminder(minutes: Int) { applyReminder(Reminder(minutes: minutes, startHour: reminder.startHour, endHour: reminder.endHour, weekends: reminder.weekends)) }
+    /// Settings, From and Until. A pair that would leave no hours (Until at or before From) is refused whole and nothing changes.
+    @discardableResult
+    public func setReminderHours(start: Int, end: Int) -> Bool {
+        guard (Reminder.firstHour...Reminder.lastHour).contains(start), (Reminder.firstHour...Reminder.lastHour).contains(end), end > start else { return false }
+        applyReminder(Reminder(minutes: reminder.minutes, startHour: start, endHour: end, weekends: reminder.weekends)); return true
+    }
+    public func setReminderWeekends(_ on: Bool) { applyReminder(Reminder(minutes: reminder.minutes, startHour: reminder.startHour, endHour: reminder.endHour, weekends: on)) }
+    private func applyReminder(_ r: Reminder) {
+        reminder = r
+        defaults.set(r.minutes, forKey: "reminderMinutes"); defaults.set(r.startHour, forKey: "reminderStart")
+        defaults.set(r.endHour, forKey: "reminderEnd"); defaults.set(r.weekends, forKey: "reminderWeekends")
+        reminderDismissedOn = nil; reminderShownAt = nil
+        if r.isOn { armReminderTimer() } else { scheduler.cancel("reminder"); if case .reminder = view { view = .collapsed } }
+    }
+    /// Settings, "Show a sample": the nudge, now, so the person sees what it looks like and where. It says the real time since the last save,
+    /// or the chosen interval when nothing is saved yet. It is shown only when the island is quiet (not over a card, panel or selection),
+    /// does not count as the day's nudge, and its Dismiss does not silence the real one. False when it could not show.
+    @discardableResult
+    public func showReminderSample() -> Bool {
+        if case .error = view { return false }
+        guard !isBusy else { return false }
+        reminderIsSample = true
+        show(.reminder(lastSave.map { Reminder.minutesSince($0, now: now()) } ?? reminder.minutes))
+        return true
+    }
+    func armReminderTimer() {
+        scheduler.cancel("reminder")
+        guard reminder.isOn else { return }
+        scheduler.after(60, "reminder") { [weak self] in self?.checkReminder(); self?.armReminderTimer() }
+    }
+    /// The newest save in any project. nil when nothing was ever saved, and then nothing is overdue.
+    var lastSave: Date? { items.map(\.created).max() }
+    /// Shows the nudge when it is due and the island is quiet. It never replaces a card, a panel, a screenshot selection or an error,
+    /// and never takes the keyboard (the island is a non-activating panel). One check, called once a minute.
+    func checkReminder() {
+        guard view == .collapsed, !isBusy else { return }
+        guard reminder.due(now: now(), lastSave: lastSave, dismissedOn: reminderDismissedOn, shownAt: reminderShownAt, paused: paused) else { return }
+        reminderShownAt = now(); reminderIsSample = false
+        let m = lastSave.map { Reminder.minutesSince($0, now: now()) } ?? 0
+        show(.reminder(m))
+    }
+    /// Dismiss closes it and keeps it quiet for the rest of today. The next day it can show again.
+    /// A sample from Settings is only closed: it is not the day's nudge, so it keeps nothing quiet.
+    public func dismissReminder() { if !reminderIsSample { reminderDismissedOn = now() }; reminderIsSample = false; if case .reminder = view { view = .collapsed } }
+    public func setDockIcon(_ on: Bool) { dockIcon = on; defaults.set(on, forKey: "dockIcon") }
+    public func setNotchGestures(_ on: Bool) {
+        notchGestures = on; defaults.set(on, forKey: "notchGestures")
+        if !on, view == .peek { view = .collapsed }
+    }
+    public func setPaused(_ p: Bool) {
+        paused = p; defaults.set(p, forKey: "paused")
+        if p { hotkeys.unregister() } else if hotkeyProblem == nil || hotkeyProblem == .needsModifier { applyHotkey() }
+    }
+    /// First run and Settings. Goes through the same rename as the Library, so a name another project has is refused here too.
+    public func renameActive(_ name: String) { rename(project: activeProject, to: name) }
+
+    /// Renames any project and its folder in Finder (PRD 5.18). Returns the project's id afterwards, which is a new one whenever the folder
+    /// moved: the id is the folder name. nil, and nothing written or moved, when the name is empty, taken by another project, or the
+    /// folder or project.json cannot be written (the Library says so). A name that differs only in case or spacing is another project's name.
+    @discardableResult
+    public func rename(project id: String, to raw: String) -> String? {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty, projects.contains(where: { $0.id == id }),
+              !projects.contains(where: { $0.id != id && $0.name.caseInsensitiveCompare(t) == .orderedSame }) else { return nil }
+        // A project deleted in the last 6 seconds keeps its folder name for Undo, which refuses to restore over a folder that is there.
+        let new: String
+        do { new = try vault.renameProject(id, to: t, avoiding: deletedProject.map { [$0.id] } ?? []) }
+        catch { tellLibrary(Words.Library.renameFailed); return nil }
+        refresh()
+        if new != id { follow(renamed: id, to: new) }
+        return new
+    }
+
+    /// Everything the model holds by folder name moves to the new one. Item files, themes, stories and Hand off folders were inside the
+    /// folder and moved with it. Names that other types hold are told through `onProjectRenamed`.
+    private func follow(renamed old: String, to new: String) {
+        if activeProject == old { activeProject = new; defaults.set(new, forKey: "active") }
+        if libraryProject == old { libraryProject = new }
+        // A deleted item that Undo would bring back must go to the folder that exists now, not recreate the old one.
+        deletedItems = deletedItems.map { var d = $0; if d.item.project == old { d.item.project = new }; return d }
+        for f in renameObservers { f(old, new) }
+    }
+    @ObservationIgnored private var renameObservers: [(String, String) -> Void] = []
+    /// For types that keep a project's id in a draft or a controller (the Library). Called with the old id and the new one, after the model
+    /// has followed. The closure should hold its owner weakly: there is no way to remove it.
+    public func onProjectRenamed(_ f: @escaping (String, String) -> Void) { renameObservers.append(f) }
+
+    /// The About text of a project (PRD 5.14). Empty when there is none.
+    public func about(of project: String) -> String { projects.first { $0.id == project }?.about ?? "" }
+    /// Saves the About text. False, and the island says the save failed, when project.json cannot be written.
+    /// Only `projects` is refreshed: the items did not change, and the Library must not redraw its timeline on every pause in typing.
+    @discardableResult
+    public func setAbout(_ text: String, in project: String) -> Bool {
+        do { try vault.setAbout(project, text) } catch { tell(.saveFailed); return false }
+        projects = vault.projects
+        return true
+    }
+    public func newProject(_ name: String) { if let p = try? vault.createProject(name) { refresh(); setActive(p.id) } }
+
+    public func refreshSystem() {
+        systemList = systemShortcuts.read()
+        cornerStatuses = HotCornerRule.all(corners.read())
+        // PRD 5.1: if macOS takes our corner later, ours turns off and says so.
+        if let c = corner, let s = cornerStatuses.first(where: { $0.corner == c }), let action = s.macAction {
+            corner = nil; defaults.removeObject(forKey: "corner")
+            tell(.cornerTaken(corner: c, action: action))
+        }
+        // The saved shortcut may have been taken by macOS since last time. Say so once per new problem, not on every refresh.
+        if let p = HotkeyRule.validate(hotkey, system: systemList), case .macOS = p {
+            if hotkeyProblem != p { hotkeyProblem = p; tell(.hotkeyLost) }
+        } else if let old = hotkeyProblem, case .macOS = old { hotkeyProblem = nil }
+    }
+
+    /// Returns the problem, or nil when the new shortcut is now live. A failed attempt keeps the old shortcut.
+    @discardableResult
+    public func assignHotkey(_ h: Hotkey) -> HotkeyProblem? {
+        refreshSystemListOnly()
+        if let p = HotkeyRule.validate(h, system: systemList) { return p }
+        if let p = hotkeys.register(h, handler: { [weak self] in self?.hotkeyPressed() }) { return p }
+        hotkey = h; hotkeyProblem = nil
+        defaults.set(try? JSONEncoder().encode(h), forKey: "hotkey")
+        return nil
+    }
+    public func resetHotkey() -> HotkeyProblem? { assignHotkey(.default) }
+    private func refreshSystemListOnly() { systemList = systemShortcuts.read() }
+    private func applyHotkey() {
+        if let p = hotkeys.register(hotkey, handler: { [weak self] in self?.hotkeyPressed() }) { hotkeyProblem = p; tell(.hotkeyLost) }
+    }
+
+    public func setCorner(_ c: Corner?) {
+        refreshSystem()
+        if let c { guard cornerStatuses.first(where: { $0.corner == c })?.isFree == true else { return }; defaults.set(c.rawValue, forKey: "corner") }
+        else { defaults.removeObject(forKey: "corner") }
+        corner = c
+    }
+
+    // MARK: transitions
+
+    /// A message that arrived while the user was typing. It waits and shows when the island is next idle. A card with text never closes by itself.
+    private(set) var waitingError: IslandError?
+    /// Whether the island is somewhere the user is working. An error from the system must not replace it.
+    var isBusy: Bool { view == .card || view == .panel || view == .selecting }
+    func tell(_ e: IslandError) {
+        if isBusy { waitingError = e } else { show(.error(e)) }
+    }
+
+    func show(_ v: IslandView) {
+        scheduler.cancel("idle"); scheduler.cancel("toast"); scheduler.cancel("error")
+        view = v
+        if !isBusy, let e = waitingError, v == .collapsed { waitingError = nil; view = .error(e); scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .error = self?.view { self?.view = .collapsed } }; return }
+        switch v {
+        case .confirm: scheduler.after(NoteRules.toastSeconds, "toast") { [weak self] in if case .confirm = self?.view { self?.view = .collapsed } }
+        case .error: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .error = self?.view { self?.view = .collapsed } }
+        // The reminder goes away by itself, as in the wireframe. It is not lost: it asks again after one more interval.
+        case .reminder: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .reminder = self?.view { self?.view = .collapsed; self?.reminderIsSample = false } }
+        default: break
+        }
+    }
+    func armIdle(_ s: Double = NoteRules.idleSeconds) {
+        scheduler.cancel("idle")
+        guard view == .card else { return }
+        scheduler.after(s, "idle") { [weak self] in
+            guard let self, self.view == .card, !self.holdIdle, NoteRules.shouldIdleClose(draft: self.draft, pointerInside: self.pointerInside) else { return }
+            self.closeCard(.idle)
+        }
+    }
+    public var pointerInside = false
+    /// True while the microphone is open or its permission prompt is up. An empty card then does not hand the keyboard back.
+    public var holdIdle = false
+    public func pointerEntered() { pointerInside = true; if view == .collapsed, notchGestures { view = .peek }; if view == .card { scheduler.cancel("idle") } }
+    public func pointerLeft() { pointerInside = false; if view == .peek { view = .collapsed }; if view == .card { armIdle(NoteRules.hoverRearmSeconds) } }
+
+    // MARK: save
+
+    /// The hotkey, a click on the screenshot item, or the corner. While the card is open it keeps the note and closes (AGENTS.md).
+    public func hotkeyPressed() { trigger(viaCorner: false) }
+    public func cornerFired() { trigger(viaCorner: true) }
+
+    private var saving = false
+    func trigger(viaCorner: Bool) {
+        if paused { show(.error(.paused)); return }
+        if view == .card { closeCard(.save); return }
+        if view == .selecting || saving { return }
+        if !vault.isAvailable { show(.error(.folderMissing)); return }
+        saving = true
+        flushPanelNote(); pendingUndo = nil
+        let keyboard = !viaCorner || NoteRules.cornerTakesKeyboard(secondsSinceKey: secondsSinceKey())
+        let req = SelectionRequest(frontApp: front.name, frontWindow: front.windowTitle, takesKeyboard: keyboard)
+        // PRD 5.4: Frame only when Figma is in front AND the clipboard holds a Figma link with node-id. Read once, now.
+        let link = front.bundleID == "com.figma.Desktop" ? clipboard.readString().flatMap(FigmaLink.parse) : nil
+        guard capture.hasPermission else { capture.requestPermission(); saving = false; show(.error(.screenOff)); return }
+        show(.selecting)
+        Task { @MainActor in
+            let outcome = await self.capture.select(req)
+            self.saving = false
+            switch outcome {
+            case .cancelled: self.show(.collapsed)
+            case .noPermission: self.show(.error(.screenOff))
+            case .failed: self.show(.error(.captureFailed))
+            case .saved(let shot): self.save(shot: shot, link: link, keyboard: keyboard)
+            }
+        }
+    }
+
+    func save(shot: Shot, link: FigmaLink?, keyboard: Bool) {
+        let t = now()
+        do {
+            let it: Item
+            if let link {
+                it = try vault.add(kind: .frame, title: link.fileName.isEmpty ? "Figma frame" : link.fileName,
+                                   props: Props(link: link.url, file: link.fileName.isEmpty ? nil : link.fileName), image: shot.png, project: activeProject, created: t)
+            } else {
+                it = try vault.add(kind: .image, title: "Screenshot of \(shot.app)", props: Props(app: shot.app, window: shot.window, size: shot.size),
+                                   image: shot.png, project: activeProject, created: t)
+            }
+            refresh(); openCard(it.id, keyboard: keyboard)
+        } catch { show(.error(.saveFailed)) }
+    }
+
+    func openCard(_ id: Int, keyboard: Bool) {
+        cardItemID = id; draft = ""; cardCopied = false; cardHasKeyboard = keyboard; pendingUndo = id
+        show(.card); armIdle()
+    }
+
+    /// The user clicked into the note after a corner trigger that did not take the keyboard.
+    public func cardClicked() { if view == .card { cardHasKeyboard = true; scheduler.cancel("idle") } }
+    public func draftChanged() { if draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { armIdle() } else { scheduler.cancel("idle") } }
+
+    /// Return, clicking away, the hotkey, or the idle timer keep the text. Esc drops it. `copy` is ⌘Return or the Copy button.
+    public func closeCard(_ mode: CloseMode, copy: Bool = false) {
+        guard view == .card, let id = cardItemID else { return }
+        if let n = NoteRules.noteToStore(mode, draft: draft) { try? vault.setNote(id, n) }
+        refresh()
+        let it = items.first { $0.id == id }
+        if copy, let it { clipboard.write(comment(it)) }
+        draft = ""; cardItemID = nil; cardHasKeyboard = false
+        show(copy ? .confirm(Words.savedCopied) : .collapsed)
+    }
+
+    /// Undo is a button, never ⌘Z (AGENTS.md). Removes what this card saved.
+    public func undo() {
+        guard view == .card, let id = cardItemID else { return }
+        try? vault.trash(id); draft = ""; cardItemID = nil; pendingUndo = nil; cardHasKeyboard = false
+        refresh(); show(.confirm(Words.deleted))
+    }
+    public func copyFromCard() { closeCard(.save, copy: true) }
+    /// The card's project menu. It moves this item and makes that project the one saves go to, so the choice is kept: the next hotkey save,
+    /// the panel title and the Library all agree with what the user just picked. The same project again changes nothing.
+    public func moveCardItem(to project: String) {
+        guard let id = cardItemID, projects.contains(where: { $0.id == project }) else { return }
+        if items.first(where: { $0.id == id })?.project != project {
+            do { try vault.move(id, to: project) } catch { tell(.saveFailed); return }
+            refresh()
+        }
+        setActive(project)
+    }
+
+    /// Moves one item to another project (the Library's menu and drag and drop). The picture goes with it. Item numbers do not change.
+    /// False, and nothing moved, when the item or project is unknown or the item is already there. A failed write is told in the Library.
+    /// It does not change the active project: the user is arranging, not saving.
+    @discardableResult
+    public func move(_ id: Int, to project: String) -> Bool {
+        guard let it = items.first(where: { $0.id == id }), it.project != project, projects.contains(where: { $0.id == project }) else { return false }
+        if let c = cardItem, c.id == id { closeCard(.save) }
+        do { try vault.move(id, to: project) } catch { tellLibrary(Words.Library.moveItemFailed); return false }
+        refresh()
+        return true
+    }
+
+    // MARK: thumbnail
+
+    /// What stands for a project in the Library: the picture the user chose, else the newest item that has one. nil gives the letter tile.
+    public func thumbnailURL(of project: String) -> URL? {
+        if let p = projects.first(where: { $0.id == project }), let u = vault.coverURL(p) { return u }
+        return items.first { $0.project == project && $0.image != nil }.flatMap { vault.imageURL($0) }
+    }
+    /// True when the user chose the picture. False means automatic.
+    public func hasChosenThumbnail(_ project: String) -> Bool { projects.first { $0.id == project }.map { vault.coverURL($0) != nil } ?? false }
+    /// The project's own pictures, newest first, for the thumbnail picker.
+    public func images(in project: String) -> [Item] { items.filter { $0.project == project && $0.image != nil } }
+
+    /// Uses one of the project's own item pictures, or nil for automatic. False when the item is not an item of that project with a picture.
+    @discardableResult
+    public func setThumbnail(of project: String, to item: Item?) -> Bool {
+        if let item, item.project != project || item.image == nil { return false }
+        do { try vault.setCover(project, to: item?.image) } catch { tellLibrary(Words.Library.thumbnailFailed); return false }
+        projects = vault.projects
+        return true
+    }
+    /// Uses an image file the user chose. It is read, converted to PNG like any image added by hand, and copied into the project.
+    /// The original is never moved or changed. False when macOS cannot read the file as a whole image, or the copy cannot be written.
+    public func setThumbnail(of project: String, fromFile url: URL) async -> Bool {
+        guard projects.contains(where: { $0.id == project }) else { return false }
+        guard let png = await Task.detached(priority: .userInitiated, operation: { ImageImport.png(from: url) }).value else { tellLibrary(Words.Library.thumbnailRefused); return false }
+        do { try vault.setCoverImage(project, png: png) } catch { tellLibrary(Words.Library.thumbnailFailed); return false }
+        projects = vault.projects
+        return true
+    }
+
+    // MARK: panel
+
+    public func openPanel(_ tab: PanelTab = .timeline) {
+        if view == .card { closeCard(.save) }
+        self.tab = tab; editingID = nil; weekOffset = 0; show(.panel)
+    }
+    public func closePanel(keepText: Bool) {
+        if keepText { flushPanelNote() } else { panelDraft = "" }
+        editingID = nil; show(.collapsed)
+    }
+    @discardableResult
+    public func flushPanelNote() -> Bool {
+        let t = panelDraft.trimmingCharacters(in: .whitespacesAndNewlines); panelDraft = ""
+        return addNote(t, to: activeProject)
+    }
+    /// A Note item: the text is both its title and its note. Used by the panel's field and by the Library's Add button.
+    /// False when the text is empty or the project is unknown. A write that fails tells the user, like any other save.
+    @discardableResult
+    public func addNote(_ text: String, to project: String) -> Bool {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty, projects.contains(where: { $0.id == project }) else { return false }
+        do { _ = try vault.add(kind: .note, title: t, props: Props(), note: t, project: project, created: now()) }
+        catch { tell(.saveFailed); return false }
+        refresh()
+        return true
+    }
+    /// What an import of image files did (PRD 5.14). `added` holds the new item numbers in the order the files were given.
+    /// `refused` counts files macOS cannot read as a whole image, and `failed` counts files that could not be written.
+    public struct ImageImportResult: Equatable, Sendable {
+        public var added: [Int] = [], refused = 0, failed = 0
+        public init(added: [Int] = [], refused: Int = 0, failed: Int = 0) { self.added = added; self.refused = refused; self.failed = failed }
+    }
+
+    /// Adds each file as an Image item in `project`, which is the project in view in the Library and may not be the active one.
+    /// One file at a time and in order, so only one decoded picture is in memory. The conversion runs off the main actor (a 24 megapixel
+    /// JPEG took 1.6 s) and the write runs on it. An item shows as soon as it is written, which is the only progress there is.
+    /// The original file is only read. `paused` is not asked: this is an import into a project the user is looking at, not a save trigger.
+    /// No file content is logged.
+    public func addImages(_ urls: [URL], to project: String) async -> ImageImportResult {
+        var r = ImageImportResult()
+        guard projects.contains(where: { $0.id == project }) else { r.refused = urls.count; return r }
+        var told = false
+        for url in urls {
+            let name = url.lastPathComponent
+            guard let png = await Task.detached(priority: .userInitiated, operation: { ImageImport.png(from: url) }).value else { r.refused += 1; continue }
+            // The project may have been removed while the file was converting. Nothing is written for a project that is not there.
+            guard projects.contains(where: { $0.id == project }) else { r.refused += 1; continue }
+            do {
+                let item = try vault.add(kind: .image, title: ImageImport.title(forFileName: name), props: Props(dropped: name), image: png, note: "", project: project, created: now())
+                r.added.append(item.id)
+            } catch {
+                r.failed += 1
+                if !told { told = true; tell(.saveFailed) }
+            }
+            refresh()
+        }
+        return r
+    }
+
+    /// True when `item` can take a picture of its own: a Note with none. Anything else gets a new Image item instead.
+    public func canAttachImage(to id: Int) -> Bool { items.first { $0.id == id }.map { $0.kind == .note && $0.image == nil } ?? false }
+
+    /// Puts one image file on an existing Note, so the picture joins the decision that was already written (PRD 5.16).
+    /// Same result type as `addImages`: `added` holds the note's number, `refused` is a file that is not an image, `failed` is a write
+    /// that did not work (told once, as in `addImages`). An item that is gone or no longer a Note without a picture changes nothing and counts as neither.
+    /// Same conversion as `addImages`, off the main actor. The original file is only read. No file content is logged.
+    public func attachImage(_ url: URL, to id: Int) async -> ImageImportResult {
+        var r = ImageImportResult()
+        guard canAttachImage(to: id) else { return r }
+        guard let png = await Task.detached(priority: .userInitiated, operation: { ImageImport.png(from: url) }).value else { r.refused = 1; return r }
+        guard canAttachImage(to: id) else { return r }              // the note may have been deleted or filled while the file converted
+        do { if try vault.attachImage(id, png: png, dropped: url.lastPathComponent) { r.added = [id] }; refresh() }
+        catch { r.failed = 1; tell(.saveFailed) }
+        return r
+    }
+
+    /// Adds a screenshot or image from the clipboard into `project` (or attaches it to `card` if specified).
+    /// Returns the item ID if added/attached, or nil if no valid image on clipboard or write failed.
+    @discardableResult
+    public func addScreenshotFromClipboard(to project: String, card: Int? = nil) async -> Int? {
+        guard projects.contains(where: { $0.id == project }) else { return nil }
+        guard let png = clipboard.readImage() else { return nil }
+        if let card, canAttachImage(to: card) {
+            do {
+                if try vault.attachImage(card, png: png, dropped: Words.screenshot) {
+                    refresh()
+                    return card
+                }
+            } catch {
+                tell(.saveFailed)
+                return nil
+            }
+        }
+        let sizeText: String?
+        if let src = CGImageSourceCreateWithData(png as CFData, nil),
+           let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) {
+            sizeText = "\(cg.width) x \(cg.height)"
+        } else {
+            sizeText = nil
+        }
+        do {
+            let item = try vault.add(
+                kind: .image,
+                title: Words.screenshot,
+                props: Props(app: "Clipboard", size: sizeText),
+                image: png,
+                note: "",
+                project: project,
+                created: now()
+            )
+            refresh()
+            return item.id
+        } catch {
+            tell(.saveFailed)
+            return nil
+        }
+    }
+
+    /// Adds raw image data (e.g. dropped from Photos or a browser) as an Image item in `project`.
+    @discardableResult
+    public func addImageData(_ data: Data, suggestedName: String? = nil, to project: String) async -> Int? {
+        guard projects.contains(where: { $0.id == project }) else { return nil }
+        guard let png = await Task.detached(priority: .userInitiated, operation: { ImageImport.png(from: data) }).value else { return nil }
+        guard projects.contains(where: { $0.id == project }) else { return nil }
+        let fileName = suggestedName ?? Words.screenshot
+        let title = ImageImport.title(forFileName: fileName)
+        let droppedName = fileName.contains(".") ? fileName : "\(fileName).png"
+        let sizeText: String?
+        if let src = CGImageSourceCreateWithData(png as CFData, nil),
+           let cg = CGImageSourceCreateImageAtIndex(src, 0, nil) {
+            sizeText = "\(cg.width) x \(cg.height)"
+        } else {
+            sizeText = nil
+        }
+        do {
+            let item = try vault.add(
+                kind: .image,
+                title: title,
+                props: Props(size: sizeText, dropped: droppedName),
+                image: png,
+                note: "",
+                project: project,
+                created: now()
+            )
+            refresh()
+            return item.id
+        } catch {
+            tell(.saveFailed)
+            return nil
+        }
+    }
+
+    /// Sets or clears a custom timeline heading for a day or group key.
+    @discardableResult
+    public func setTimelineHeading(_ key: String, in project: String, to heading: String) -> Bool {
+        guard projects.contains(where: { $0.id == project }) else { return false }
+        do {
+            try vault.setTimelineHeading(project, key: key, heading: heading)
+            refresh()
+            return true
+        } catch {
+            tell(.saveFailed)
+            return false
+        }
+    }
+
+    public func timelineHeadings(of project: String) -> [String: String] {
+        projects.first(where: { $0.id == project })?.timelineHeadings ?? [:]
+    }
+
+    public func submitPanelNote() { flushPanelNote(); tab = .timeline; weekOffset = 0 }
+    public func startEdit(_ id: Int) { editingID = id; editDraft = "" }
+    public func submitEdit() { if let id = editingID, !editDraft.trimmingCharacters(in: .whitespaces).isEmpty { try? vault.setNote(id, editDraft); refresh() }; editingID = nil; editDraft = "" }
+    // MARK: delete and Undo (PRD 5.17, 5.18)
+
+    /// What Undo needs to put an item back: the item as it was (note and star included) and its picture.
+    public struct DeletedItem: Equatable { public var item: Item; var image: Data? }
+    /// A project folder that is in the Trash. `trashed` is where it went, so Undo can move it back.
+    public struct DeletedProject: Equatable { public var id: String; public var name: String; public var count: Int; var trashed: URL }
+    /// What the one Undo bar says (PRD 5.17). The number or the project name is data, not a fixed word.
+    public enum UndoBar: Equatable { case item(Int), project(String) }
+
+    /// A stack: a second delete inside 6 seconds does not lose the first Undo. Each delete restarts the 6 seconds and Undo takes the newest first.
+    public private(set) var deletedItems: [DeletedItem] = []
+    /// A project has a slot of its own, for 6 seconds. Undo moves the folder back and never changes the active project.
+    public private(set) var deletedProject: DeletedProject?
+    private var projectIsNewest = false
+    /// The newest deleted item, for the Library's Undo bar.
+    public var deletedItem: Item? { deletedItems.last?.item }
+    /// One inline message in the Library (not the island) when a delete or an Undo fails. Cleared after a few seconds.
+    public private(set) var libraryError: String?
+
+    public var undoBar: UndoBar? {
+        if projectIsNewest, let p = deletedProject { return .project(p.name) }
+        if let i = deletedItems.last { return .item(i.item.id) }
+        return deletedProject.map { .project($0.name) }
+    }
+
+    func tellLibrary(_ m: String) {
+        libraryError = m
+        scheduler.after(NoteRules.errorSeconds, "library-error") { [weak self] in self?.libraryError = nil }
+    }
+    public func dismissLibraryError() { scheduler.cancel("library-error"); libraryError = nil }
+
+    /// Delete from the panel or Library. The item goes to the Trash. The number is never reused (PRD 7). Undo lasts 6 seconds.
+    public func delete(_ id: Int) {
+        guard let it = items.first(where: { $0.id == id }) else { return }
+        let image = vault.imageURL(it).flatMap { try? Data(contentsOf: $0) }
+        do { try vault.trash(id) } catch { tellLibrary(Words.Library.deleteFailed); return }
+        deletedItems.append(DeletedItem(item: it, image: image)); projectIsNewest = false
+        refresh()
+        scheduler.after(6, "undo-delete") { [weak self] in self?.deletedItems = [] }
+    }
+    /// Brings back the newest deleted item.
+    @discardableResult
+    public func undoDelete() -> Int? {
+        guard let d = deletedItems.last else { return nil }
+        do { try vault.restore(d.item, from: d.item.project, imageData: d.image) } catch { tellLibrary(Words.Library.undoFailed); return nil }
+        deletedItems.removeLast()
+        if deletedItems.isEmpty { scheduler.cancel("undo-delete") }
+        refresh()
+        return d.item.id
+    }
+    /// The Undo bar's button: whichever delete is shown.
+    public func undoLast() {
+        switch undoBar {
+        case .project?: undoDeleteProject()
+        case .item?: undoDelete()
+        case nil: break
+        }
+    }
+
+    /// The project that would take over saving if `id` were deleted while it is active: the one holding the newest item, else the first.
+    public func replacementProject(afterDeleting id: String) -> Project? {
+        let rest = projects.filter { $0.id != id }
+        let newest = items.filter { $0.project != id }.max { ($0.created, $0.id) < ($1.created, $1.id) }
+        return rest.first { $0.id == newest?.project } ?? rest.first
+    }
+    /// How many items a delete would remove, for the alert.
+    public func itemCount(in project: String) -> Int { items.filter { $0.project == project }.count }
+    /// Delete is off on the only project (PRD 5.18).
+    public var canDeleteProject: Bool { projects.count > 1 }
+
+    /// The whole folder to the Trash, with its own Undo slot. The caller has already asked (the alert). False and nothing removed on failure.
+    /// A note card on an item of that project is saved and closed first. Pending item Undos of that project go. If it was the active
+    /// project, saving goes to `replacementProject` (the one time Annote picks the active project). The Library clears its own view.
+    @discardableResult
+    public func deleteProject(_ id: String) -> Bool {
+        guard canDeleteProject, let p = projects.first(where: { $0.id == id }) else { return false }
+        let count = itemCount(in: id)
+        if let c = cardItem, c.project == id { closeCard(.save) }
+        let next = activeProject == id ? replacementProject(afterDeleting: id)?.id : nil
+        let place: URL?
+        do { place = try vault.deleteProject(id) } catch { tellLibrary(Words.Library.deleteProjectFailed); return false }
+        deletedItems.removeAll { $0.item.project == id }
+        if deletedItems.isEmpty { scheduler.cancel("undo-delete") }
+        refresh()
+        if let next { setActive(next) }
+        if libraryProject == id { libraryProject = nil }
+        scheduler.cancel("undo-project")
+        deletedProject = place.map { DeletedProject(id: id, name: p.name, count: count, trashed: $0) }
+        projectIsNewest = deletedProject != nil
+        if deletedProject != nil { scheduler.after(6, "undo-project") { [weak self] in self?.deletedProject = nil } }
+        return true
+    }
+    @discardableResult
+    public func undoDeleteProject() -> String? {
+        guard let d = deletedProject else { return nil }
+        do { try vault.restoreProject(d.id, from: d.trashed) } catch { tellLibrary(Words.Library.undoFailed); return nil }
+        scheduler.cancel("undo-project"); deletedProject = nil
+        refresh()
+        return d.id
+    }
+
+    // MARK: rename, star, copy image (PRD 5.16, 5.17)
+
+    /// Changes the item's title. An empty title keeps the old one. Copy, the Summary and Hand off's log never read it (PRD 5.16).
+    @discardableResult
+    public func rename(_ id: Int, to raw: String) -> Bool {
+        do { let changed = try vault.setTitle(id, raw); if changed { refresh() }; return changed }
+        catch { tell(.saveFailed); return false }
+    }
+    public func setStarred(_ id: Int, _ on: Bool) {
+        do { try vault.setStarred(id, on); refresh() } catch { tell(.saveFailed) }
+    }
+    /// True when the picture is on disk, so the image choices can be offered.
+    public func hasImageFile(_ i: Item) -> Bool { vault.imageURL(i).map { FileManager.default.fileExists(atPath: $0.path) } ?? false }
+    /// "Copy image" and "Copy image and note" (PRD 5.17). Only Frame and Image, only when the user clicks. Never reads the clipboard.
+    /// False, and nothing written, when the picture is missing or when the note was asked for and there is none.
+    @discardableResult
+    public func copyImage(_ i: Item, withNote: Bool = false) -> Bool {
+        guard i.kind == .frame || i.kind == .image, let u = vault.imageURL(i), let png = try? Data(contentsOf: u) else { return false }
+        var text: String?
+        if withNote { guard let t = Comment.imageNote(i) else { return false }; text = t }
+        clipboard.write(png: png, text: text)
+        show(.confirm(Words.copied))
+        return true
+    }
+
+    // MARK: a screenshot started in the Library (PRD 5.16)
+
+    /// Runs after the Library is hidden, so the app in front is the user's. Replaceable so checks do not wait.
+    public var afterHide: () async -> Void = { try? await Task.sleep(nanoseconds: 150_000_000) }
+
+    /// Add, then Screenshot. Order: check Screen Recording, hide the Library, select, show the Library again on every outcome.
+    /// Never reads the clipboard and only makes an Image item, whatever app is in front. Returns the new item's number.
+    /// Pause stops this. A missing grant shows the island error and the Library stays.
+    public func libraryScreenshot(into project: String, hide: () -> Void, restore: () -> Void) async -> Int? {
+        if paused { show(.error(.paused)); return nil }
+        guard projects.contains(where: { $0.id == project }), !saving, view != .selecting else { return nil }
+        if view == .card { closeCard(.save) }
+        guard capture.hasPermission else { capture.requestPermission(); show(.error(.screenOff)); return nil }
+        saving = true
+        hide()
+        await afterHide()
+        let req = SelectionRequest(frontApp: front.name, frontWindow: front.windowTitle, takesKeyboard: true)
+        show(.selecting)
+        let outcome = await capture.select(req)
+        saving = false
+        restore()
+        switch outcome {
+        case .cancelled: show(.collapsed); return nil
+        case .noPermission: show(.error(.screenOff)); return nil
+        case .failed: show(.error(.captureFailed)); return nil
+        case .saved(let shot):
+            do {
+                let it = try vault.add(kind: .image, title: "Screenshot of \(shot.app)", props: Props(app: shot.app, window: shot.window, size: shot.size),
+                                       image: shot.png, project: project, created: now())
+                refresh(); show(.collapsed)
+                return it.id
+            } catch { show(.error(.saveFailed)); return nil }
+        }
+    }
+    public func copy(_ i: Item) { clipboard.write(comment(i)); show(.confirm(Words.copied)) }
+    public func copySummary() { clipboard.write(summaryText); show(.confirm(Words.copied)) }
+    public func dismissError() { show(.collapsed) }
+    public func reload() { try? vault.reload(); refresh() }
+}
+
+// MARK: - save folder (PRD 5.15)
+
+extension AppModel {
+    public var saveFolder: URL { vault.root }
+    /// "~/Annote" style text for the row in Settings.
+    public var saveFolderText: String { (vault.root.path as NSString).abbreviatingWithTildeInPath }
+    public var saveFolderMissing: Bool { !vault.isAvailable }
+
+    /// Points Annote at another folder (PRD 5.15). `move` moves the projects and the counter there first. Deletes nothing.
+    /// Image paths already pasted into agents point to the old place when files are moved. Known limit.
+    /// False, and nothing changed, if the move fails or the folder is the same. The path goes in preferences, never in the vault.
+    @discardableResult
+    public func changeSaveFolder(to url: URL, move: Bool) -> Bool {
+        let dest = url.standardizedFileURL
+        guard dest.path != vault.root.standardizedFileURL.path else { return true }
+        if move {
+            do { try vault.moveEverything(to: dest) } catch { tellLibrary(Words.Library.moveFailed); return false }
+        }
+        vault.relocate(to: dest)
+        defaults.set(dest.path, forKey: Vault.saveFolderKey)
+        do { try vault.reload() } catch { view = .error(.saveFailed) }
+        refresh()
+        // The folder may hold other projects (or none). Keep the active one if it is there, otherwise the first.
+        if !projects.contains(where: { $0.id == activeProject }) {
+            if projects.isEmpty { _ = try? vault.createProject("My project"); refresh() }
+            if let first = projects.first { setActive(first.id) }
+        }
+        if let l = libraryProject, !projects.contains(where: { $0.id == l }) { libraryProject = nil }
+        deletedItems = []; deletedProject = nil
+        scheduler.cancel("undo-delete"); scheduler.cancel("undo-project")
+        return true
+    }
+}
