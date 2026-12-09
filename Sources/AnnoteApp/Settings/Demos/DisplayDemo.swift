@@ -106,7 +106,7 @@ private struct DisplayDemoScene: View {
         DemoStage {
             ZStack(alignment: .top) {
                 if look.hardwareNotch { DisplayDemoCutout() }
-                DisplayDemoIsland(look: look, open: open)
+                DisplayDemoIsland(look: look, open: open) { DisplayDemoPeek(top: look.contentTop) }
             }
         }
         .task(id: play.run) { await playTimeline() }
@@ -131,7 +131,7 @@ private struct DisplayDemoScene: View {
 }
 
 /// The hardware notch: a black cutout in the menu bar strip, flush with the top edge. The stage's menu items end near x 37 and the cutout starts at x 44, so they do not touch.
-private struct DisplayDemoCutout: View {
+struct DisplayDemoCutout: View {
     var body: some View {
         IslandShape(top: 0, bottom: 2).fill(Color.black)
             .frame(width: DisplayDemoState.hardwareNotch.width, height: DisplayDemoState.hardwareNotch.height)
@@ -141,9 +141,12 @@ private struct DisplayDemoCutout: View {
 
 /// The island in the real island's way: one black box that animates its size from the top edge, with the fill, the hairline (pill only) and a
 /// clip all following it. The content is laid out at its open size and does not move, so the edge reveals it top to bottom.
-private struct DisplayDemoIsland: View {
+/// Shared with the empty project's picture (`EmptyProjectDemo`), which puts its own content in the same island.
+struct DisplayDemoIsland<Content: View>: View {
     let look: DisplayDemoState.Look
     let open: Bool
+    let content: Content
+    init(look: DisplayDemoState.Look, open: Bool, @ViewBuilder content: () -> Content) { self.look = look; self.open = open; self.content = content() }
 
     var body: some View {
         let size = open ? look.open : look.rest
@@ -151,7 +154,7 @@ private struct DisplayDemoIsland: View {
         let shape = IslandShape(top: radii.top, bottom: radii.bottom)
         let isNotch = look.presentation == .notch
         ZStack(alignment: .top) {
-            DisplayDemoPeek(top: look.contentTop)
+            content
                 .frame(width: look.open.width, height: look.open.height, alignment: .top)
                 .opacity(open ? 1 : 0)
                 .animation(open ? IslandMotion.fadeIn : IslandMotion.fadeOut, value: open)

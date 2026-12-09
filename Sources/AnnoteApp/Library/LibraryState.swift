@@ -101,6 +101,8 @@ public final class LibraryState {
 
     @ObservationIgnored let tracker = LibraryVisibleTracker()
     @ObservationIgnored let themeStore: ThemeStore
+    /// Dictation for the note editor. One for the window, so closing the window can stop it. Replaced by a fake in the checks.
+    @ObservationIgnored var mic = LibraryMic()
 
     init(model: AppModel, recorder: HotkeyRecording? = nil, login: LoginItem? = nil) {
         self.model = model
@@ -543,7 +545,7 @@ public final class LibraryState {
         pane = .detail; selectedID = id
     }
     /// Reset when the window closes. The conversation is never kept.
-    public func windowClosed() { ask.close(); pane = .detail }
+    public func windowClosed() { ask.close(); pane = .detail; mic.stop() }
 
     // MARK: theme suggestions (PRD 5.9)
 

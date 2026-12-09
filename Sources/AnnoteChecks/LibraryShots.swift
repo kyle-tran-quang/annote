@@ -84,6 +84,14 @@ import AnnoteCore
     rig.model.libraryProject = harbor; st.projectChanged(); st.setStop(.closeUp); snap("8-about-empty")
     st.aboutDraft = "Guest checkout for first-time buyers.\nGoal: fewer drop-offs between cart and payment."; st.commitAbout(); snap("9-about-filled")
     st.aboutDraft = ""; st.commitAbout()
+    // A project with nothing saved shows the small demo above the one line (owner, 2026-12-09). Studio has no items in the fixture.
+    if let studio = rig.model.projects.first(where: { $0.name == "Studio" })?.id {
+        // The demo plays by itself for about 3 s. One shot partway (the island open) and one after it has finished (the resting frame).
+        rig.model.libraryProject = studio; st.projectChanged(); libSpin(6); shotWindow(w, to: dir.appendingPathComponent("39-empty-project-keys\(suffix).png")); print("wrote 39-empty-project-keys\(suffix).png")
+        libSpin(3); snap("40-empty-project-mid")
+        libSpin(25); snap("41-empty-project-rest")
+        rig.model.libraryProject = harbor; st.projectChanged()
+    }
     print("toolbar items: \(w.toolbar?.items.map(\.itemIdentifier.rawValue) ?? [])")
     for f in every(NSSearchField.self, in: w.contentView!.superview!) { print("search field frame in window: \(f.convert(f.bounds, to: nil)) (window width \(w.frame.width))") }
     if let table = every(NSTableView.self, in: w.contentView!).first(where: { $0.numberOfRows >= 3 }) {

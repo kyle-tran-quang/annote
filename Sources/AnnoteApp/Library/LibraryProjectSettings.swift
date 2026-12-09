@@ -14,6 +14,15 @@ struct LibraryProjectSettings: View {
     var body: some View {
         if let p = state.projectID {
             let f = state.facts(for: p)
+            VStack(spacing: 0) {
+            // Back, top left, like the item page. The toolbar icon opens this page and still closes it, but a toggle that looks the same in both
+            // states did not say so. This one names the way out.
+            HStack {
+                Button { state.leaveProjectSettings() } label: { Label(Words.Library.back, systemImage: "chevron.left") }
+                    .buttonStyle(.bordered).help(Words.Library.back)
+                Spacer()
+            }
+            .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 6)
             Form {
                 Section {
                     HStack(spacing: 14) {
@@ -81,6 +90,7 @@ struct LibraryProjectSettings: View {
                 Button(Words.Library.delete, role: .destructive) { state.confirmDeleteProject() }
             } message: {
                 if let extra = state.deleteAlertExtra { Text(extra) }
+            }
             }
         }
     }

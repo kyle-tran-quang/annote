@@ -56,6 +56,9 @@ struct LibraryItemDetailBody: View {
         }
         // Rename from a card's strip arrives after the detail is already showing this item.
         .onChange(of: state.renamingID) { _, now in if now == item.id, state.consumeRename(item.id) { startRename() } }
+        // The microphone never outlives the note it is typing into: another item, the page closing and the editor closing all stop it.
+        .onDisappear { state.mic.stop() }
+        .onChange(of: editing.value) { _, now in if !now { state.mic.stop() } }
     }
 
     /// The detail's actions are icons with a tooltip and a spoken name and no drawn word, the same rule as the card's hover strip (PRD 5.16).
@@ -117,10 +120,14 @@ struct LibraryItemDetailBody: View {
                 TextField(Words.placeholder, text: $draft.value, axis: .vertical)
                     .textFieldStyle(.roundedBorder).lineLimit(2...8).focused($noteFocused)
                     .onSubmit { commit() }
-                    .onExitCommand { editing.value = false }
+                    .onExitCommand { cancelEdit() }
                     .onAppear { noteFocused = true }
-                HStack { Button(Words.Library.save) { commit() }.disabled(draft.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    Button(Words.Library.cancel) { editing.value = false } }
+                HStack {
+                    Button(Words.Library.save) { commit() }.disabled(draft.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button(Words.Library.cancel) { cancelEdit() }
+                    Spacer(minLength: 0)
+                    micButton
+                }
             }
         } else if item.hasNote {
             VStack(alignment: .leading, spacing: 8) {
@@ -137,8 +144,24 @@ struct LibraryItemDetailBody: View {
     }
 
     private func commit() {
+        state.mic.stop()                              // first, so the last words heard are in the draft before it is read
         model.startEdit(item.id); model.editDraft = draft.value; model.submitEdit()
         editing.value = false
+    }
+
+    private func cancelEdit() { state.mic.stop(); editing.value = false }
+
+    /// Dictation for the note (owner, 2026-12-09). Same icons and words as the island's: Dictate, Stop dictating, Microphone is off.
+    /// Spoken words go after what is typed. The field takes the keyboard back after a press, so Return still saves.
+    private var micButton: some View {
+        let mic = state.mic
+        let name = mic.state == .listening ? Words.islandMicListening : mic.state == .denied ? Words.islandMicDenied : Words.islandMicIdle
+        let symbol = mic.state == .listening ? "mic.fill" : mic.state == .denied ? "mic.slash" : "mic"
+        return Button {
+            mic.toggle(current: draft.value) { draft.value = $0 }
+            noteFocused = true
+        } label: { Image(systemName: symbol).frame(width: 22, height: 18).foregroundStyle(mic.state == .listening ? Color.red : Color.primary) }
+            .buttonStyle(.bordered).help(name).accessibilityLabel(name)
     }
 
     private var rows: [(String, String)] {

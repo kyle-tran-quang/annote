@@ -114,9 +114,8 @@ public enum Words {
     public static let setReminder = "Reminder"
     /// The headings over the Settings cards (owner's reference, 2026-12-09). The page title is `menuSettings`.
     public static let secSaving = "Saving", secApp = "App", secAccess = "Access", secConnections = "Connections", secAbout = "About"
-    /// The About card (owner, 2026-12-09). Version, developer, license, source, and the update check. The developer line is fixed text, not user data.
+    /// The About card (owner, 2026-12-09). Version, developer and the update check. No license or source rows (owner, 2026-12-09). The developer line is fixed text, not user data.
     public static let aboutVersion = "Version", aboutDeveloper = "Developer", aboutDeveloperValue = "Kyle Tran, 2026"
-    public static let aboutLicense = "License", aboutLicenseValue = "MIT", aboutRead = "Read", aboutSource = "Source code", aboutOpen = "Open"
     /// The update check runs only when the button is pressed. `aboutUpToDate` and `aboutChecking` replace the button's neighbour text.
     public static let aboutUpdates = "Updates", aboutCheck = "Check for updates", aboutChecking = "Checking", aboutUpToDate = "Up to date", aboutDownload = "Download"
     public static func aboutAvailable(_ version: String) -> String { "Version \(version) is available" }
@@ -150,7 +149,7 @@ public enum Words {
                        reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow,
                        menuSettings, secSaving, secApp, secAccess, secConnections], 80),
          // The About card, counted apart from the rest of the page (ASSUMED limit 24, like the other cards' own budgets). Worst case: an update is available.
-         ("settings, About (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue, aboutLicense, aboutLicenseValue, aboutRead, aboutSource, aboutOpen,
+         ("settings, About (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue,
                        aboutUpdates, aboutAvailable("0.2"), aboutCheck, aboutDownload], 24),
          // ASSUMED limit, like the Add menu and the Copy pull-down: an open menu is counted apart from the steady page.
          ("settings, the Figma MCP menu is open (limit 8)", AgentSetup.entries.map(\.name), 8),
@@ -160,7 +159,7 @@ public enum Words {
          ("reminder, in the island (limit 20)", [reminderLine(240), "Space", reminderDo, dismiss], 20),
          ("first-run window, shortcut taken", [firstRunTitle, hotkeyLost, openSettings, firstRunDone], 22)]
     }
-    static var settingsStrings: [String] { [secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutLicense, aboutLicenseValue, aboutRead, aboutSource, aboutOpen, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, firstRunTitle, firstRunDone, firstRunLine, setLogin, setDock, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
+    static var settingsStrings: [String] { [secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, firstRunTitle, firstRunDone, firstRunLine, setLogin, setDock, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
     // ===== END SETTINGS BLOCK =====
 }
 
@@ -262,7 +261,7 @@ extension Words {
         public static func deletedProject(_ name: String) -> String { "Deleted \(name)." }
 
         // ---- Project settings (PRD 5.18) ----
-        public static let projectSettings = "Project settings", done = "Done", nameLabel = "Name", aboutLabel = "About", withNote = "With a note"
+        public static let projectSettings = "Project settings", nameLabel = "Name", aboutLabel = "About", withNote = "With a note"
         public static let showProjectFolder = "Show project folder", deleteProject = "Delete project", itemsLabel = "Items"
         public static func withNoteCount(_ n: Int, of total: Int) -> String { "\(n) of \(total)" }
         public static func itemsSummary(_ n: Int, _ from: String, _ to: String) -> String { from == to ? "\(itemCount(n)), \(from)" : "\(itemCount(n)), \(dateRange(from, to))" }
@@ -324,7 +323,7 @@ extension Words {
     public static var libraryV2Strings: [String] {
         typealias L = Library
         return [L.star, L.unstar, L.renameItem, L.addToProject, L.starredOnly, L.starredMark, L.menuNote, L.menuImage, L.menuScreenshot, L.menuPasteScreenshot, L.noImageOnClipboard, L.copyImage, L.copyImageAndNote,
-                L.titleField, L.deleteFailed, L.undoFailed, L.deleteProjectFailed, L.deletedProject("Harbor"), L.projectSettings, L.done, L.nameLabel, L.aboutLabel,
+                L.titleField, L.deleteFailed, L.undoFailed, L.deleteProjectFailed, L.deletedProject("Harbor"), L.projectSettings, L.nameLabel, L.aboutLabel,
                 L.withNote, L.showProjectFolder, L.deleteProject, L.itemsLabel, L.withNoteCount(3, of: 4), L.itemsSummary(4, "Oct 1", "Dec 8"), L.deleteProjectAsk("Harbor", 9),
                 L.savesWillGo("Studio"), L.onlyProject, L.ask, L.askPlaceholder, L.noLocalModel, L.setUp, L.startToAsk, L.start, L.noModelInstalled, L.copyCommand,
                 L.cannotReachModel, L.tryAgain, L.checkAgain, L.downloadStep, L.commandStep, L.askingModel(8, 20), L.wordMatchNote, L.thinking, L.noMatchingItems,
@@ -354,7 +353,7 @@ extension Words {
             // prompt", is 8 words where "Use it yourself" was 3, the title is one word longer, and "Open folder in" says what the row does
             // where "Send to" did not. Nothing else was added. OWNER DECISION NEEDED: keep 47, or shorten one of those.
             ("library, project settings page (PRD 5.18, limit 47)",
-             [L.nameLabel, L.aboutLabel, L.withNote, L.itemsLabel, L.handOff, L.showProjectFolder, L.deleteProject, L.done, L.nameTaken,
+             [L.nameLabel, L.aboutLabel, L.withNote, L.itemsLabel, L.handOff, L.showProjectFolder, L.deleteProject, L.back, L.nameTaken,
               // Handoff is the page's last section (owner, 2026-12-09), so its words are on screen with the rest. The folder's contents sit behind
               // "In the folder" and the app list is one pop-up, so neither is counted beyond the words that show.
               L.everything, L.thisWeek, L.story, L.pointAgent, L.showInFinder, L.copyPrompt, L.inFolder, L.openFolderIn, L.open, L.addApp, L.remove], 47),

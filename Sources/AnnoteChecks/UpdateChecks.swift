@@ -67,7 +67,6 @@ private func release(_ tag: String, url: String? = "https://github.com/kyle-tran
 
     // ---------- the words ----------
     check("about: the developer line is the owner's", Words.aboutDeveloper == "Developer" && Words.aboutDeveloperValue == "Kyle Tran, 2026")
-    check("about: the license is MIT and the repo is the owner's", Words.aboutLicenseValue == "MIT" && UpdateCheck.repoPage.absoluteString == "https://github.com/kyle-tran-quang/annote")
     check("about: the version the checks run under is a real number or 0", AppVersion(SettingsState(model: rig.model, recorder: FakeRecorder()).currentVersion) != nil)
 }
 

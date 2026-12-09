@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annote showcase stage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1600px; height: 1000px; overflow: hidden;
+    background: #0a0a0f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── stage: centres the MacBook frame ───────────────────────────────────── */
+  #stage {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    /* subtle vignette backdrop */
+    background: radial-gradient(ellipse 90% 80% at 50% 50%,
+      #1c1c2e 0%, #0a0a0f 100%);
+  }
+
+  /* ── MacBook Pro frame ───────────────────────────────────────────────────── */
+  #mbp {
+    position: relative;
+    /* 1392 × 920 frame fits nicely in 1600×1000 with breathing room */
+    width: 1392px; height: 920px;
+    flex: none;
+  }
+
+  /* the lid (screen area) SVG sits behind everything */
+  #mbp-svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ── screen viewport: the area inside the bezel ─────────────────────────── */
+  /* On a real 14" MBP the screen‐to‐lid ratio leaves ~4.2% bezel on each side.
+     These numbers are matched to the SVG path. */
+  #screen-viewport {
+    position: absolute;
+    top:    3.6%;   /* 33px  */
+    left:   4.3%;   /* 60px  */
+    right:  4.3%;
+    bottom: 4.0%;   /* 37px  */
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e3e3e6;
+  }
+
+  /* ── iframe holding the prototype ───────────────────────────────────────── */
+  #proto-frame {
+    position: absolute;
+    /* prototype is 1180w × 760h rendered at 1:1 CSS px.
+       Screen viewport = 1392*(1-0.086) = 1272 × 920*(1-0.076) = 850 px  →
+       scale to fill: 1272/1180 = 1.078. Use 1.07 to leave a sliver of wallpaper. */
+    top: 0; left: 0;
+    width:  1180px;
+    height: 760px;
+    border: none;
+    transform-origin: top left;
+    transform: scale(1.078);
+    /* hide the aside panel (review-only) via pointer-events is handled in inject */
+  }
+
+  /* ── notch ───────────────────────────────────────────────────────────────── */
+  /* sits in the top‐center of #screen-viewport, in front of the iframe */
+  #notch {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 126px; height: 36px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    z-index: 50;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 14px; gap: 8px;
+  }
+  /* camera dot */
+  #notch::before {
+    content: '';
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #1a1a1a;
+    flex: none;
+  }
+
+  /* ── note-card overlay ────────────────────────────────────────────────────── */
+  #note-card {
+    position: absolute;
+    top: 36px;        /* flush below notch */
+    left: 50%; transform: translateX(-50%) scaleY(0);
+    transform-origin: top center;
+    width: 420px;
+    background: rgba(28,28,30,0.97);
+    backdrop-filter: blur(32px) saturate(1.5);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 0 0 18px 18px;
+    padding: 16px 18px 14px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.65);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  }
+  #note-card.open {
+    animation: card-open 0.4s cubic-bezier(0.34,1.4,0.64,1) forwards;
+  }
+  #note-card.close {
+    animation: card-close 0.22s ease-in forwards;
+  }
+  @keyframes card-open {
+    from { transform: translateX(-50%) scaleY(0); opacity: 0; }
+    to   { transform: translateX(-50%) scaleY(1); opacity: 1; }
+  }
+  @keyframes card-close {
+    from { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    to   { transform: translateX(-50%) scaleY(0); opacity: 0; }
+  }
+
+  .nc-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .nc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .nc-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .05em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2px 7px;
+  }
+  .nc-thumb {
+    width: 100%; aspect-ratio: 2.6/1; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, #2d3561 0%, #1a1f3e 100%);
+    margin-bottom: 10px; display: flex; flex-direction: column;
+  }
+  .nc-thumb-bar {
+    height: 22%; background: rgba(0,0,0,0.3);
+    display: flex; align-items: center; padding: 0 10px; gap: 5px;
+  }
+  .nc-thumb-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .nc-thumb-body { flex:1; padding: 8px 10px; display: flex; gap: 8px; }
+  .nc-thumb-col { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .nc-thumb-line { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.12); }
+  .nc-thumb-line.hl { background: rgba(100,120,255,0.45); }
+
+  .nc-label { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
+  #nc-input {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
+    padding: 8px 10px;
+    font: 13.5px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    color: rgba(255,255,255,0.88); outline: none; resize: none;
+    box-sizing: border-box; display: block;
+    caret-color: white; min-height: 36px;
+  }
+  #nc-input::placeholder { color: rgba(255,255,255,0.28); }
+  .nc-foot {
+    margin-top: 8px; display: flex; align-items: center; gap: 5px;
+    font-size: 11px; color: rgba(255,255,255,0.35);
+  }
+  .nc-kbd {
+    display: inline-block;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 4px; padding: 1px 5px;
+    font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+    color: rgba(255,255,255,0.65);
+  }
+  .nc-sep { margin: 0 3px; }
+
+  /* ── camera zoom overlay ─────────────────────────────────────────────────── */
+  /* scales up the entire #mbp to zoom into the notch area */
+  #zoom-layer {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    /* animated via JS */
+  }
+
+  /* ── flash overlay ───────────────────────────────────────────────────────── */
+  #flash {
+    position: absolute; inset: 0; background: #fff;
+    opacity: 0; pointer-events: none; z-index: 70;
+    border-radius: 10px;
+  }
+
+  /* ── cursor dot (software cursor, since OS cursor won't show in headless) ── */
+  #cursor {
+    position: absolute; width: 22px; height: 26px;
+    pointer-events: none; z-index: 200; opacity: 0;
+  }
+  #cursor svg { width: 100%; height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- MacBook Pro frame -->
+  <div id="mbp">
+    <!-- SVG device frame (lid only — keyboard/base not needed for a hero video) -->
+    <svg id="mbp-svg" viewBox="0 0 1392 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- outer lid shell -->
+      <rect x="1" y="1" width="1390" height="918" rx="18" ry="18"
+        fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
+      <!-- inner bezel / screen mask -->
+      <rect x="58" y="32" width="1276" height="854" rx="10" ry="10"
+        fill="#000"/>
+      <!-- aluminum inset highlight along top edge -->
+      <path d="M 20 1 Q 696 0 1372 1" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" fill="none"/>
+      <!-- thin inner border glow -->
+      <rect x="58" y="32" width="1276" height="854" rx="10" ry="10"
+        fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <!-- bottom bar / chin -->
+      <rect x="1" y="880" width="1390" height="39" rx="0" ry="0"
+        fill="#161618"/>
+      <rect x="1" y="880" width="1390" height="1"
+        fill="rgba(255,255,255,0.05)"/>
+      <!-- bottom radius cap -->
+      <path d="M 1 880 L 1 900 Q 1 918 18 918 L 1374 918 Q 1391 918 1391 900 L 1391 880 Z"
+        fill="#161618"/>
+      <!-- hinge line -->
+      <rect x="1" y="916" width="1390" height="3" rx="1.5"
+        fill="rgba(255,255,255,0.03)"/>
+    </svg>
+
+    <!-- actual screen area -->
+    <div id="screen-viewport">
+      <!-- the prototype iframe -->
+      <iframe id="proto-frame"
+        src="../designs/prototypes/library-timeline.html"
+        scrolling="no"
+        sandbox="allow-scripts allow-same-origin">
+      </iframe>
+
+      <!-- notch -->
+      <div id="notch">
+        <div style="width:9px;height:9px;border-radius:50%;background:#222;flex:none;margin-right:2px;"></div>
+      </div>
+
+      <!-- note-card -->
+      <div id="note-card">
+        <div class="nc-row">
+          <span class="nc-title">Annote — Component Library</span>
+          <span class="nc-badge">Frame</span>
+        </div>
+        <div class="nc-thumb">
+          <div class="nc-thumb-bar">
+            <div class="nc-thumb-dot" style="background:#ff5f56"></div>
+            <div class="nc-thumb-dot" style="background:#ffbd2e"></div>
+            <div class="nc-thumb-dot" style="background:#27c93f"></div>
+          </div>
+          <div class="nc-thumb-body">
+            <div class="nc-thumb-col">
+              <div class="nc-thumb-line hl" style="width:70%"></div>
+              <div class="nc-thumb-line" style="width:85%"></div>
+              <div class="nc-thumb-line" style="width:55%"></div>
+              <div class="nc-thumb-line" style="width:75%"></div>
+            </div>
+            <div class="nc-thumb-col">
+              <div class="nc-thumb-line" style="width:80%"></div>
+              <div class="nc-thumb-line hl" style="width:65%"></div>
+              <div class="nc-thumb-line" style="width:50%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="nc-label">Why are you saving this?</div>
+        <input id="nc-input" type="text" placeholder="Add a note (optional)" autocomplete="off" spellcheck="false">
+        <div class="nc-foot">
+          <span class="nc-kbd">Return</span><span class="nc-sep">save</span>
+          <span style="margin-left:6px"><span class="nc-kbd">⌘Return</span><span class="nc-sep">save + copy</span></span>
+          <span style="margin-left:6px"><span class="nc-kbd">Esc</span><span class="nc-sep">skip</span></span>
+        </div>
+      </div>
+
+      <!-- flash -->
+      <div id="flash"></div>
+    </div><!-- /screen-viewport -->
+
+    <!-- software cursor (follows glide calls) -->
+    <div id="cursor">
+      <svg viewBox="0 0 22 26" fill="none">
+        <path d="M2 2 L14.5 19 L10 17.5 L7.5 23 L5.5 22 L8 16.5 L3.5 15.5 Z"
+          fill="white" stroke="rgba(0,0,0,.35)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div><!-- /mbp -->
+</div><!-- /stage -->
+
+<script>
+'use strict';
+
+// ── timing constants ──────────────────────────────────────────────────────────
+// Total ~14s:
+//  0.0 – 0.5   fade in MacBook frame
+//  0.5 – 2.0   ZOOM into notch (scale up + pan to notch area)
+//  2.0 – 2.5   hold on notch (zoomed in), notch glows slightly
+//  2.5 – 3.0   ZOOM out (spring back to full frame)
+//  3.0 – 3.5   flash (hotkey fires) + note card opens
+//  3.5 – 4.0   note card settles
+//  4.0 – 7.0   text types
+//  7.0 – 7.5   note saved, card closes
+//  7.5 – 8.0   library reasserts
+//  8.0 – 9.5   cursor glides to Hand off button
+//  9.5 – 10.5  Hand off sheet opens
+// 10.5 – 11.5  cursor glides to Copy the prompt
+// 11.5 – 12.0  click + status text appears
+// 12.0 – 14.0  hold on result
+
+const NOTE_TEXT = 'gap → 24 px so cards breathe at a small viewport';
+
+// Elements
+const mbp      = document.getElementById('mbp');
+const screen   = document.getElementById('screen-viewport');
+const noteCard = document.getElementById('note-card');
+const ncInput  = document.getElementById('nc-input');
+const flash    = document.getElementById('flash');
+const cursor   = document.getElementById('cursor');
+const proto    = document.getElementById('proto-frame');
+
+// ── iframe ready ─────────────────────────────────────────────────────────────
+// Wait for iframe to load before starting the timeline
+let iframeReady = false;
+proto.addEventListener('load', () => {
+  // hide the review sidebar inside the iframe
+  try {
+    const doc = proto.contentDocument;
+    const aside = doc.querySelector('aside[aria-label="Review only"]');
+    if (aside) aside.style.display = 'none';
+    // force light mode (no prefers-color-scheme in headless)
+    doc.documentElement.style.colorScheme = 'light';
+  } catch(e) {}
+  iframeReady = true;
+});
+
+// ── animation state ───────────────────────────────────────────────────────────
+let startT  = null;
+let typedN  = 0;
+let phase   = 'fadein'; // fadein | zoom-in | hold-notch | zoom-out | flash | card-open | typing | card-close | library | glide1 | sheet-open | glide2 | copy-click | done
+
+// Zoom #stage so the notch appears at viewport centre when fully zoomed.
+// Notch centre in stage px (stage = 1600×1000):
+//   #mbp left = (1600-1392)/2 = 104px, #mbp top = (1000-920)/2 = 40px
+//   notch centre X = 104 + 696 = 800px
+//   notch centre Y = 40 + 33(bezel) + 18(half notch height) = 91px
+//
+// Transform: scale(S) from origin (0,0), then translate so notch lands at viewport centre.
+// Point (nx, ny) after scale = (nx*S, ny*S).
+// To place it at (800, 500): tx = 800 - nx*S, ty = 500 - ny*S.
+const NX = 800, NY = 91;
+const VCX = 800, VCY = 420; // pull notch up slightly from centre so lid shows above
+const stage = document.getElementById('stage');
+
+function setZoom(scale) {
+  if (scale <= 1) {
+    stage.style.transform = 'none';
+  } else {
+    const tx = VCX - NX * scale;
+    const ty = VCY - NY * scale;
+    stage.style.transformOrigin = '0 0';
+    stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }
+}
+
+// easing helpers
+const easeOut3  = t => 1 - Math.pow(1-t, 3);
+const easeInOut = t => t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+const spring    = t => { const c4=(2*Math.PI)/3; return t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-0.75)*c4)+1; };
+const lerp      = (a,b,t) => a+(b-a)*t;
+const clamp     = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+
+// phase timing map (cumulative seconds from start)
+const T = {
+  fadeIn:      [0,     0.6],
+  zoomIn:      [0.6,   2.0],   // 1.4s to zoom into notch
+  holdNotch:   [2.0,   3.0],   // 1s holding zoomed in
+  zoomOut:     [3.0,   4.0],   // 1s spring back
+  flash:       [4.0,   4.4],
+  cardOpen:    [4.2,   4.8],   // overlaps with flash tail
+  typing:      [4.8,   8.2],   // ~3.4s, ~50 chars at ~68ms
+  cardClose:   [8.2,   8.6],
+  glide1:      [8.6,  10.2],   // cursor to Hand off
+  sheetOpen:   [10.2, 10.9],
+  glide2:      [10.9, 11.9],   // cursor to Copy prompt
+  copyClick:   [11.9, 12.4],
+  hold:        [12.4, 14.5],
+};
+
+// notch centre in % of #mbp
+// Notch centre in #mbp coordinates:
+//   #screen-viewport top = 3.6% of 920px = ~33px
+//   notch height = 36px → notch centre Y = 33 + 18 = 51px → 51/920 = 5.5%
+//   notch centre X = 696/1392 = 50%
+// Setting transform-origin to this point means the notch stays fixed while
+// the frame scales outward from it, putting the notch at the focal point.
+const ZOOM_SCALE = 2.8;
+
+// Hand off button position in screen-viewport px (approximate, corrected by iframe scale)
+// iframe is scaled 1.078x, so Hand off at ~110px from bottom of 760h iframe = 110*1.078 ≈ 119px from bottom of 850h viewport
+// In screen-viewport coordinates (1272 × 850): x≈120, y≈850-119=731
+// In #mbp coordinates (adds 60px left bezel, 33px top bezel): x≈180, y≈764
+let HO_BTN_MBP  = null;  // resolved from iframe DOM
+let COPY_BTN_MBP = null;
+
+function resolveBtnPositions() {
+  try {
+    const doc   = proto.contentDocument;
+    // screen-viewport bounding rect relative to mbp
+    const svRect = screen.getBoundingClientRect();
+    const mbpRect = mbp.getBoundingClientRect();
+    const svOffX = svRect.left - mbpRect.left;
+    const svOffY = svRect.top  - mbpRect.top;
+
+    const ho   = doc.getElementById('handoff-open');
+    const copy = doc.getElementById('ho-copy');
+
+    if (ho) {
+      const r  = ho.getBoundingClientRect();
+      const sf = proto.getBoundingClientRect();
+      // iframe is positioned at top-left of screen-viewport with scale(1.078)
+      const scale = 1.078;
+      HO_BTN_MBP = {
+        x: svOffX + r.left * scale + (r.width*scale)/2,
+        y: svOffY + r.top  * scale + (r.height*scale)/2,
+      };
+    }
+    if (copy) {
+      const r  = copy.getBoundingClientRect();
+      const scale = 1.078;
+      COPY_BTN_MBP = {
+        x: svOffX + r.left * scale + (r.width*scale)/2,
+        y: svOffY + r.top  * scale + (r.height*scale)/2,
+      };
+    }
+  } catch(e) {}
+}
+
+// cursor position in #mbp coordinates
+let cursorX = 696, cursorY = 500;
+function setCursor(x, y, opacity) {
+  cursorX = x; cursorY = y;
+  cursor.style.left    = x + 'px';
+  cursor.style.top     = y + 'px';
+  if (opacity !== undefined) cursor.style.opacity = opacity;
+}
+
+// ── RAF loop ──────────────────────────────────────────────────────────────────
+function p(key) {
+  const [s, e] = T[key];
+  return clamp((now - s) / (e - s), 0, 1);
+}
+
+let now = 0;
+function tick(ts) {
+  // If the recorder is driving time externally, use that; otherwise real time.
+  if (window.__t !== undefined) {
+    now = window.__t;
+  } else {
+    if (!startT) startT = ts;
+    now = (ts - startT) / 1000;
+  }
+
+  // ── fade in ──────────────────────────────────────────────────────────────
+  if (now < T.fadeIn[1]) {
+    mbp.style.opacity = easeOut3(p('fadeIn'));
+  }
+
+  // ── zoom into notch ───────────────────────────────────────────────────────
+  if (now >= T.zoomIn[0] && now < T.zoomIn[1]) {
+    setZoom(lerp(1, ZOOM_SCALE, easeInOut(p('zoomIn'))));
+  }
+
+  // ── hold notch ───────────────────────────────────────────────────────────
+  if (now >= T.holdNotch[0] && now < T.holdNotch[1]) {
+    setZoom(ZOOM_SCALE);
+  }
+
+  // ── zoom out (spring back) ────────────────────────────────────────────────
+  if (now >= T.zoomOut[0] && now < T.zoomOut[1]) {
+    setZoom(lerp(ZOOM_SCALE, 1, spring(p('zoomOut'))));
+  }
+  if (now >= T.zoomOut[1]) {
+    setZoom(1);
+  }
+
+  // ── flash ─────────────────────────────────────────────────────────────────
+  if (now >= T.flash[0] && now < T.flash[1]) {
+    const fp = p('flash');
+    flash.style.opacity = fp < 0.25 ? lerp(0, 0.8, fp/0.25) : lerp(0.8, 0, (fp-0.25)/0.75);
+  } else if (now >= T.flash[1]) {
+    flash.style.opacity = 0;
+  }
+
+  // ── card open ─────────────────────────────────────────────────────────────
+  if (now >= T.cardOpen[0] && now < T.cardOpen[1] && !noteCard.classList.contains('open')) {
+    noteCard.classList.remove('close');
+    noteCard.classList.add('open');
+    ncInput.focus();
+  }
+
+  // ── typing ────────────────────────────────────────────────────────────────
+  if (now >= T.typing[0] && now < T.typing[1]) {
+    const chars = Math.round(p('typing') * NOTE_TEXT.length);
+    if (chars !== typedN) {
+      typedN = chars;
+      ncInput.value = NOTE_TEXT.slice(0, chars);
+      // move caret to end
+      ncInput.setSelectionRange(chars, chars);
+    }
+  }
+  if (now >= T.typing[1] && typedN < NOTE_TEXT.length) {
+    typedN = NOTE_TEXT.length;
+    ncInput.value = NOTE_TEXT;
+  }
+
+  // ── card close ────────────────────────────────────────────────────────────
+  if (now >= T.cardClose[0] && now < T.cardClose[1] && !noteCard.classList.contains('close')) {
+    noteCard.classList.remove('open');
+    noteCard.classList.add('close');
+  }
+  if (now >= T.cardClose[1]) {
+    noteCard.style.opacity = '0';
+  }
+
+  // ── cursor glide to Hand off ──────────────────────────────────────────────
+  if (now >= T.glide1[0]) {
+    cursor.style.opacity = '1';
+    if (HO_BTN_MBP === null) {
+      resolveBtnPositions();
+      if (!HO_BTN_MBP) HO_BTN_MBP = { x: 160, y: 824 }; // fallback
+    }
+    if (now < T.glide1[1]) {
+      const e = easeInOut(p('glide1'));
+      setCursor(lerp(696, HO_BTN_MBP.x, e), lerp(500, HO_BTN_MBP.y, e));
+    } else {
+      setCursor(HO_BTN_MBP.x, HO_BTN_MBP.y);
+    }
+  }
+
+  // ── open hand-off sheet ───────────────────────────────────────────────────
+  if (now >= T.sheetOpen[0] && now < T.sheetOpen[0] + 0.05 && !window.__sheetOpened) {
+    window.__sheetOpened = true;
+    try { proto.contentWindow.openSheet && proto.contentWindow.openSheet(); } catch(e) {}
+  }
+
+  // ── cursor glide to Copy the prompt ──────────────────────────────────────
+  if (now >= T.glide2[0] && now < T.glide2[1]) {
+    if (COPY_BTN_MBP === null) {
+      resolveBtnPositions();
+      if (!COPY_BTN_MBP) COPY_BTN_MBP = { x: 696, y: 580 }; // fallback
+    }
+    const e = easeInOut(p('glide2'));
+    setCursor(lerp(HO_BTN_MBP.x, COPY_BTN_MBP.x, e), lerp(HO_BTN_MBP.y, COPY_BTN_MBP.y, e));
+  }
+
+  // ── copy click ────────────────────────────────────────────────────────────
+  if (now >= T.copyClick[0] && now < T.copyClick[0] + 0.05 && !window.__copyClicked) {
+    window.__copyClicked = true;
+    try { proto.contentWindow.document.getElementById('ho-copy')?.click(); } catch(e) {}
+  }
+
+}
+
+// ── external API for the recorder ────────────────────────────────────────────
+// Called by record-showcase.mjs once per frame with the exact time in seconds.
+window.renderFrame = function(t) {
+  window.__t = t;
+  tick(0);  // ts arg ignored when __t is set
+};
+
+// ── auto-play for browser preview (not used by recorder) ─────────────────────
+function resetAll() {
+  startT = null; typedN = 0;
+  window.__sheetOpened = false; window.__copyClicked = false;
+  noteCard.classList.remove('open', 'close');
+  noteCard.style.opacity = '0';
+  ncInput.value = '';
+  flash.style.opacity = '0';
+  cursor.style.opacity = '0';
+  mbp.style.opacity = '0';
+  setZoom(1);
+  try { proto.contentWindow.closeSheet && proto.contentWindow.closeSheet(); } catch(e) {}
+}
+
+// Only auto-play when not driven externally
+if (!window.__recorderDriven) {
+  function rafTick(ts) {
+    if (!startT) startT = ts;
+    now = (ts - startT) / 1000;
+    tick(ts);
+    if (now < T.hold[1]) requestAnimationFrame(rafTick);
+    else { resetAll(); setTimeout(() => requestAnimationFrame(rafTick), 400); }
+  }
+  function tryStart() {
+    if (iframeReady) { mbp.style.opacity = '0'; requestAnimationFrame(rafTick); }
+    else setTimeout(tryStart, 100);
+  }
+  setTimeout(() => { iframeReady = true; }, 2000);
+  tryStart();
+}
+</script>
+</body>
+</html>

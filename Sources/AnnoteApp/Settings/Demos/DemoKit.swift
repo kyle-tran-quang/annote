@@ -6,6 +6,8 @@ import AnnoteCore
 // A demo carries no words: shapes, key caps and the island's own tokens (`IslandShape`, `Ink`) on one shared stage.
 // Pure SwiftUI shapes only, because ImageRenderer cannot draw AppKit-backed controls (see `DemoRender`).
 // ASSUMED, not looked at on a real screen yet: the sizes below, and that they read at this scale.
+// Monochrome (owner, 2026-12-09): "not too colorful to fight with the other elements". Every demo is gray, black and white. The only
+// color on a Settings page is the system's own controls, so a demo must not compete with them. Keep it that way: no hue in this folder.
 
 enum DemoMetrics {
     static let width: CGFloat = 112
@@ -19,6 +21,19 @@ enum DemoMetrics {
     static func islandSize(_ p: IslandPresentation, open: Bool) -> CGSize { open ? openSize : (p == .notch ? notch : pill) }
     /// How far the island sits below the top edge. The notch hangs from it, the pill floats.
     static func topGap(_ p: IslandPresentation) -> CGFloat { p == .notch ? 0 : 2 }
+}
+
+// MARK: tone
+
+enum DemoTone {
+    /// The wallpaper: one soft gray, a little darker at the bottom. Fixed, so it looks the same in light and dark.
+    static var wallpaper: some View {
+        LinearGradient(colors: [Color(white: 0.64), Color(white: 0.52)], startPoint: .top, endPoint: .bottom)
+    }
+    /// The light panel of a pretend window, and the lines drawn on it.
+    static let panel = Color(white: 0.96)
+    static let lineStrong = Color.black.opacity(0.18)
+    static let lineSoft = Color.black.opacity(0.10)
 }
 
 // MARK: playing
@@ -51,22 +66,29 @@ enum DemoClock {
 struct DemoFrame<Content: View>: View {
     let replayOn: AnyHashable
     var flexibleHeight: Bool
+    var scale: CGFloat
     let content: (DemoPlay) -> Content
-    @State private var run = 0
-    @State private var seen = false
+    @State private var run: Int
+    @State private var seen: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.demoStill) private var still
 
     /// `flexibleHeight` is for the Reminder demo, which spans the Reminder row and the rows under it. It is never shorter than `DemoMetrics.height`.
-    init<Value: Hashable>(replayOn: Value, flexibleHeight: Bool = false, @ViewBuilder content: @escaping (DemoPlay) -> Content) {
-        self.replayOn = AnyHashable(replayOn); self.flexibleHeight = flexibleHeight; self.content = content
+    /// `scale` draws the same 112 x 70 picture larger (the empty project's demo, which has a whole page to fill). Not used with `flexibleHeight`.
+    /// `playOnAppear` is for a demo that is not inside a scroll view, where "scrolls into view" never happens: it plays as soon as it is drawn.
+    init<Value: Hashable>(replayOn: Value, flexibleHeight: Bool = false, scale: CGFloat = 1, playOnAppear: Bool = false, @ViewBuilder content: @escaping (DemoPlay) -> Content) {
+        self.replayOn = AnyHashable(replayOn); self.flexibleHeight = flexibleHeight; self.scale = scale; self.content = content
+        _run = State(initialValue: playOnAppear ? 1 : 0); _seen = State(initialValue: playOnAppear)
     }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: DemoMetrics.radius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: DemoMetrics.radius * scale, style: .continuous)
         content(DemoPlay(run: run, still: still || reduceMotion))
             .frame(width: DemoMetrics.width)
             .frame(minHeight: DemoMetrics.height, maxHeight: flexibleHeight ? .infinity : DemoMetrics.height)
+            .scaleEffect(scale, anchor: .topLeading)
+            .frame(width: DemoMetrics.width * scale, alignment: .topLeading)
+            .frame(minHeight: DemoMetrics.height * scale, maxHeight: flexibleHeight ? .infinity : DemoMetrics.height * scale, alignment: .topLeading)
             .clipShape(shape)
             .overlay(shape.strokeBorder(Color.black.opacity(0.15), lineWidth: 0.5))
             .contentShape(shape)
@@ -100,8 +122,7 @@ struct DemoStage<Content: View>: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            LinearGradient(colors: [Color(red: 0.33, green: 0.45, blue: 0.82), Color(red: 0.52, green: 0.38, blue: 0.78), Color(red: 0.86, green: 0.55, blue: 0.62)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            DemoTone.wallpaper
             if menuBar { DemoMenuBar() }
             content.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
@@ -202,22 +223,19 @@ struct DemoKeyCap: View {
     }
 }
 
-/// A pretend app window: a light panel with three traffic lights and two lines. It fills the frame it is given.
+/// A pretend app window: a light gray panel with three gray dots and two lines. It fills the frame it is given.
 struct DemoWindow: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 3, style: .continuous)
-        shape.fill(Color(white: 0.96))
+        shape.fill(DemoTone.panel)
             .overlay(shape.strokeBorder(Color.black.opacity(0.12), lineWidth: 0.4))
             .overlay(alignment: .topLeading) {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 1.5) {
-                        ForEach(0..<3, id: \.self) { i in
-                            Circle().fill([Color(red: 1, green: 0.37, blue: 0.34), Color(red: 1, green: 0.74, blue: 0.18), Color(red: 0.16, green: 0.79, blue: 0.25)][i])
-                                .frame(width: 2.5, height: 2.5)
-                        }
+                        ForEach(0..<3, id: \.self) { _ in Circle().fill(Color.black.opacity(0.22)).frame(width: 2.5, height: 2.5) }
                     }
-                    Capsule().fill(Color.black.opacity(0.16)).frame(width: 26, height: 2)
-                    Capsule().fill(Color.black.opacity(0.10)).frame(width: 36, height: 2)
+                    Capsule().fill(DemoTone.lineStrong).frame(width: 26, height: 2)
+                    Capsule().fill(DemoTone.lineSoft).frame(width: 36, height: 2)
                 }
                 .padding(4)
             }

@@ -43,9 +43,7 @@ public typealias UpdateTransport = @Sendable (URL) async throws -> Data
 
 public enum UpdateCheck {
     public static let owner = "kyle-tran-quang", repo = "annote"
-    public static let repoPage = URL(string: "https://github.com/\(owner)/\(repo)")!
     public static let releasesPage = URL(string: "https://github.com/\(owner)/\(repo)/releases")!
-    public static let licensePage = URL(string: "https://github.com/\(owner)/\(repo)/blob/main/LICENSE")!
     public static let latestURL = URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases/latest")!
 
     /// The real transport. Refuses any address that is not api.github.com over https.

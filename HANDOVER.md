@@ -13,10 +13,10 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Thing | State |
 |---|---|
 | App | Builds with SwiftPM (`swift build`). About 8,500 lines in `Sources/`. Menu bar app. Dock icon only while the Library window is open (Settings, Show in Dock) |
-| Checks | `scripts/check.sh`. 1480 pass. Plain executable, because XCTest needs the Xcode license |
+| Checks | `scripts/check.sh`. 1541 pass. Plain executable, because XCTest needs the Xcode license |
 | App bundle | `scripts/bundle.sh` writes `build/Annote.app`, signed ad hoc. The version is the `VERSION` file |
 | Packaging | `scripts/package.sh` writes `dist/Annote-<version>.dmg`, `.zip` and `.sha256`. `scripts/release.sh "note"` pushes and makes the GitHub release. Not notarized |
-| About and updates | Settings, About: version, developer (Kyle Tran, 2026), MIT, source, Check for updates. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Opens the release page, never installs. **Unverified:** the answer for a real release, because none existed when it was built |
+| About and updates | Settings, About: version, developer (Kyle Tran, 2026), Check for updates. No license or source rows (owner, 2026-12-09); the MIT `LICENSE` file stays in the repo. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Opens the release page, never installs. **Unverified:** the answer for a real release, because none existed when it was built |
 | Island | Notch or pill. Hotkey saves, note card, panel (Timeline, Summary), "Open Annote" button in the panel |
 | Library window | Sidebar (folds away), All projects grid, project timeline with zoom, Themes, Hand off, Settings as a sidebar page |
 | Settings | A page of the Library window, not its own window. Includes Open at login. Seven rows get a small demo at the right (PRD 5.22, decided 2026-12-09, in progress: see `Sources/AnnoteApp/Settings/Demos/`) |

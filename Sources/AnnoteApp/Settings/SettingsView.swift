@@ -24,7 +24,7 @@ struct SettingsView: View {
                 section(Words.secAccess) { accessRows }
                 // Connections: the Figma MCP setup for the agent the user picks (copies text, never edits another app's files), and the local model Ask uses.
                 section(Words.secConnections) { connectionRows }
-                // About: the developer, the license, where the code is, and the update check (owner, 2026-12-09).
+                // About: the version, the developer, and the update check (owner, 2026-12-09). No license or source rows (owner, 2026-12-09).
                 section(Words.secAbout) { aboutRows }
             }
             .frame(maxWidth: SettingsStyle.pageWidth, alignment: .leading)
@@ -223,17 +223,6 @@ struct SettingsView: View {
         SettingsRow(Words.aboutVersion) { Text(state.currentVersion).foregroundStyle(.secondary) }
         SettingsDivider()
         SettingsRow(Words.aboutDeveloper) { Text(Words.aboutDeveloperValue).foregroundStyle(.secondary) }
-        SettingsDivider()
-        SettingsRow(Words.aboutLicense) {
-            HStack(spacing: 12) {
-                Text(Words.aboutLicenseValue).foregroundStyle(.secondary)
-                Button(Words.aboutRead) { QuietWindows.open(UpdateCheck.licensePage) }.buttonStyle(.bordered)
-            }
-        }
-        SettingsDivider()
-        SettingsRow(Words.aboutSource) {
-            Button(Words.aboutOpen) { QuietWindows.open(UpdateCheck.repoPage) }.buttonStyle(.bordered)
-        }
         SettingsDivider()
         SettingsRow(Words.aboutUpdates) {
             HStack(spacing: 12) {

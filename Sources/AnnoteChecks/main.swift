@@ -272,6 +272,7 @@ await MainActor.run { }
 stage("model"); await modelChecks { name, ok, detail in check(name, ok, detail) }
 stage("hotkey"); await MainActor.run { hotkeyChecks { name, ok, detail in check(name, ok, detail) } }
 stage("mic"); await micChecks { name, ok, detail in check(name, ok, detail) }
+stage("library mic"); await libraryMicChecks { name, ok, detail in check(name, ok, detail) }
 stage("capture"); await MainActor.run { captureChecks { name, ok, detail in check(name, ok, detail) } }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }

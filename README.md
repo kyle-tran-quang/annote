@@ -1,121 +1,72 @@
 # Annote
 
-A native macOS app that lives in the notch, or as a floating pill on Macs without one. It keeps a decision log for designers, so they can tell honest stories about their work without breaking flow.
+Never lose your design decisions and materials.
 
-One gesture saves what you are looking at. A note field opens at once, already focused. Saved items roll up into a weekly Summary and a visual Library.
+Annote is a free, open source Mac app that lives in your notch, or as a small pill on Macs without one. Press one key to save what you are looking at, then add a line on why. Your notes roll up into a weekly Summary you can edit into a case study.
 
-## Status
+Annote is in beta. Things are not perfect, and [your feedback](https://github.com/kyle-tran-quang/annote/issues) helps.
 
-Prototype. It builds with SwiftPM and runs as a menu bar app. It shows a Dock icon while the Library window is open, and Settings can turn that off. No Xcode project yet. A person has not driven every behavior on a real display, and `PRD.md` and `HANDOVER.md` list what is unproven.
+![The Annote note card](assets/note-card.png)
 
-There are no downloads. Builds are signed ad hoc or with a free Personal Team certificate, so you build it yourself.
+## Download
+
+Get the latest version from the [Releases page](https://github.com/kyle-tran-quang/annote/releases/latest). Download the `.dmg`, open it, and drag Annote to Applications.
+
+Requires macOS 14 or later.
+
+### If macOS says it can't verify Annote
+
+Annote is not signed by Apple yet, because I don't have an Apple Developer account. Signing and notarizing an app costs $99 a year. Until then, macOS may show "Annote can't be opened because Apple cannot check it for malicious software", or "Annote can't be verified", the first time you open it.
+
+The code is open source in this repository, so you can read what it does before you run it. To open it:
+
+1. Drag Annote to your Applications folder.
+2. Open Terminal and run:
+
+   ```
+   xattr -cr /Applications/Annote.app
+   ```
+
+3. Open Annote again.
+
+This removes the quarantine flag macOS puts on files downloaded from the internet. It only affects Annote.
+
+You can also do it without Terminal. Try to open Annote, then open System Settings, go to Privacy & Security, scroll down, and choose Open Anyway.
 
 ## How it works
 
-- **Save.** Press `Control+Option+Space` (rebindable). The item is written first, then the note card opens with the note field focused.
-- **Note card.** `Return` saves the note. `Command+Return` saves and copies the comment. `Esc` skips the note and keeps the item.
-- **Island.** Click the notch or pill to open the panel with the Timeline and Summary.
-- **Hot corner.** Off by default. Only corners macOS leaves free can be chosen.
-- **Library.** A window with projects, a timeline with zoom, Themes, Hand off and Settings.
-- **Copy.** The only agent feature. It puts a short comment on the clipboard, built from a template, ready to paste into a coding agent or chat. No model is involved.
+1. **Save.** Press `Control+Option+Space`. Annote saves what is on your screen, or the Figma frame if you copied its link. You can change the shortcut in Settings.
+2. **Say why.** A note field opens, already focused. Type a line and press `Return`. Press `Esc` to keep the item without a note.
+3. **Look back.** Click the notch or pill to see your Timeline and Summary. Open the Library for projects, themes and search.
+4. **Copy.** Every item has a Copy button. It puts a short comment on your clipboard, ready to paste into Claude Code, Cursor, a chat or a Figma comment.
 
-An item is one of five kinds: Frame, Text, Build, Image or Note.
+An item is a Frame, Text, Build, Image or Note.
 
-## Requirements
+## Permissions
 
-- macOS 14 or later
-- Swift 6 toolchain (Xcode or Command Line Tools)
+Annote asks only when it needs something.
 
-## Build and run
+- **Screen Recording:** to save a screenshot when you press the hotkey.
+- **Microphone and Speech Recognition:** only if you dictate a note. Dictation runs on your Mac.
 
-```
-scripts/bundle.sh
-open build/Annote.app
-```
-
-`scripts/bundle.sh` builds a release binary and writes `build/Annote.app`, signed ad hoc. To sign with a certificate:
-
-```
-SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
-```
-
-Find your identity with `security find-identity -v -p codesigning`.
-
-## Install
-
-Download `Annote-<version>.dmg` from [Releases](https://github.com/kyle-tran-quang/annote/releases), open it and drag Annote to Applications.
-
-The app is not notarized, because that needs a paid Apple Developer membership. The first time, right-click Annote, choose Open, then Open again. If macOS still refuses, go to System Settings, Privacy and Security, and choose Open Anyway.
-
-## Updates
-
-Settings, About, Check for updates. It asks GitHub for the newest release, only when you press it. If there is one, Download opens the release page. Open the new dmg and drag Annote over the old copy. Annote does not update itself, because macOS blocks that for an app that is not notarized.
-
-## Package and release
-
-```
-echo 1.1.0 > VERSION          # the only place the version lives
-scripts/package.sh            # dist/Annote-1.1.0.dmg, .zip and .sha256
-git add -A && git commit -m "Annote 1.1.0"
-scripts/release.sh "One line on what changed"    # pushes, then makes the GitHub release
-```
-
-`release.sh` needs the GitHub CLI signed in to github.com. The tag is `v` plus the version, and the update check compares it with the version inside the app.
-
-Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording and Accessibility again. Whether a free certificate avoids this is not verified.
-
-## Checks
-
-```
-scripts/check.sh
-```
-
-This builds and runs `AnnoteChecks`, a plain executable. It is not an XCTest target, because XCTest needs the Xcode license on the dev machine. It exits non-zero if the build or any check fails.
-
-To see the UI without taking screenshots:
-
-```
-swift run AnnoteChecks --shots <folder>       # Library and Settings to PNG
-swift run Annote --render-previews <folder>   # island states to PNG
-```
-
-## Layout
-
-```
-Sources/AnnoteCore/     pure logic: items, vault, Copy templates, hot corner rules
-Sources/AnnoteApp/      the app: island, Library, capture, input, settings, voice
-Sources/Annote/         app entry point
-Sources/AnnoteChecks/   checks and screenshot tools
-scripts/                bundle.sh, check.sh
-designs/                decisions, UX direction, native component maps
-wireframes/             clickable wireframe (open index.html)
-```
-
-## Where your data lives
-
-Plain files in `~/Annote/`. The in-memory index can be rebuilt from disk.
-
-```
-~/Annote/
-  vault.json            next item number
-  <project>/
-    project.json
-    items/              one Markdown file per item
-    images/
-```
-
-Run `Annote --vault <folder>` to use a different folder.
+Because Annote is not signed, macOS may ask for these again after you update it.
 
 ## Privacy
 
-Local-first. Screenshots are sensitive, so the app never logs their content and never polls the clipboard. It reads the clipboard only when you press the hotkey.
+- Everything is stored as plain files in `~/Annote` on your Mac. You can open, move or delete them.
+- There is no account, no cloud and no analytics.
+- Annote goes online only when you press Check for updates in Settings. It sends a plain request to GitHub for the latest release and nothing else.
+- Annote reads your clipboard only when you press the hotkey. It never watches it.
+- Screenshots and notes are never written to logs.
 
-## Docs
+## Feedback
 
-- `PRD.md`: product requirements. Newer than `AGENTS.md`, and wins on the product where they disagree.
-- `AGENTS.md`: product rules and working agreements for agents.
-- `HANDOVER.md`: current state and next steps.
+Found a bug, or something that gets in your way? [Open an issue](https://github.com/kyle-tran-quang/annote/issues). Say what you did, what you expected, and your macOS version.
+
+## For developers
+
+See [DEVELOPING.md](DEVELOPING.md) for how to build and test Annote.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

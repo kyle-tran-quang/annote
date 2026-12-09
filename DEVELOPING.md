@@ -1,0 +1,121 @@
+# Annote: developing
+
+A native macOS app that lives in the notch, or as a floating pill on Macs without one. It keeps a decision log for designers, so they can tell honest stories about their work without breaking flow.
+
+One gesture saves what you are looking at. A note field opens at once, already focused. Saved items roll up into a weekly Summary and a visual Library.
+
+## Status
+
+Prototype. It builds with SwiftPM and runs as a menu bar app. It shows a Dock icon while the Library window is open, and Settings can turn that off. No Xcode project yet. A person has not driven every behavior on a real display, and `PRD.md` and `HANDOVER.md` list what is unproven.
+
+There are no downloads. Builds are signed ad hoc or with a free Personal Team certificate, so you build it yourself.
+
+## How it works
+
+- **Save.** Press `Control+Option+Space` (rebindable). The item is written first, then the note card opens with the note field focused.
+- **Note card.** `Return` saves the note. `Command+Return` saves and copies the comment. `Esc` skips the note and keeps the item.
+- **Island.** Click the notch or pill to open the panel with the Timeline and Summary.
+- **Hot corner.** Off by default. Only corners macOS leaves free can be chosen.
+- **Library.** A window with projects, a timeline with zoom, Themes, Hand off and Settings.
+- **Copy.** The only agent feature. It puts a short comment on the clipboard, built from a template, ready to paste into a coding agent or chat. No model is involved.
+
+An item is one of five kinds: Frame, Text, Build, Image or Note.
+
+## Requirements
+
+- macOS 14 or later
+- Swift 6 toolchain (Xcode or Command Line Tools)
+
+## Build and run
+
+```
+scripts/bundle.sh
+open build/Annote.app
+```
+
+`scripts/bundle.sh` builds a release binary and writes `build/Annote.app`, signed ad hoc. To sign with a certificate:
+
+```
+SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
+```
+
+Find your identity with `security find-identity -v -p codesigning`.
+
+## Install
+
+Download `Annote-<version>.dmg` from [Releases](https://github.com/kyle-tran-quang/annote/releases), open it and drag Annote to Applications.
+
+The app is not notarized, because that needs a paid Apple Developer membership. The first time, right-click Annote, choose Open, then Open again. If macOS still refuses, go to System Settings, Privacy and Security, and choose Open Anyway.
+
+## Updates
+
+Settings, About, Check for updates. It asks GitHub for the newest release, only when you press it. If there is one, Download opens the release page. Open the new dmg and drag Annote over the old copy. Annote does not update itself, because macOS blocks that for an app that is not notarized.
+
+## Package and release
+
+```
+echo 1.1.0 > VERSION          # the only place the version lives
+scripts/package.sh            # dist/Annote-1.1.0.dmg, .zip and .sha256
+git add -A && git commit -m "Annote 1.1.0"
+scripts/release.sh "One line on what changed"    # pushes, then makes the GitHub release
+```
+
+`release.sh` needs the GitHub CLI signed in to github.com. The tag is `v` plus the version, and the update check compares it with the version inside the app.
+
+Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording and Accessibility again. Whether a free certificate avoids this is not verified.
+
+## Checks
+
+```
+scripts/check.sh
+```
+
+This builds and runs `AnnoteChecks`, a plain executable. It is not an XCTest target, because XCTest needs the Xcode license on the dev machine. It exits non-zero if the build or any check fails.
+
+To see the UI without taking screenshots:
+
+```
+swift run AnnoteChecks --shots <folder>       # Library and Settings to PNG
+swift run Annote --render-previews <folder>   # island states to PNG
+```
+
+## Layout
+
+```
+Sources/AnnoteCore/     pure logic: items, vault, Copy templates, hot corner rules
+Sources/AnnoteApp/      the app: island, Library, capture, input, settings, voice
+Sources/Annote/         app entry point
+Sources/AnnoteChecks/   checks and screenshot tools
+scripts/                bundle.sh, check.sh
+designs/                decisions, UX direction, native component maps
+wireframes/             clickable wireframe (open index.html)
+```
+
+## Where your data lives
+
+Plain files in `~/Annote/`. The in-memory index can be rebuilt from disk.
+
+```
+~/Annote/
+  vault.json            next item number
+  <project>/
+    project.json
+    items/              one Markdown file per item
+    images/
+```
+
+Run `Annote --vault <folder>` to use a different folder.
+
+## Privacy
+
+Local-first. Screenshots are sensitive, so the app never logs their content and never polls the clipboard. It reads the clipboard only when you press the hotkey.
+
+## Docs
+
+- `PRD.md`: product requirements. Newer than `AGENTS.md`, and wins on the product where they disagree.
+- `AGENTS.md`: product rules and working agreements for agents.
+- `HANDOVER.md`: current state and next steps.
+
+## License
+
+MIT. See `LICENSE`.

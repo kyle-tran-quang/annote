@@ -89,14 +89,19 @@ public struct LibraryView: View {
         else { LibraryTimeline(state: state) }
     }
 
+    /// A project with nothing saved (PRD 5.8). The picture is a small demo of how it fills up (owner, 2026-12-09), above the one line.
+    /// It carries no words, so the "library, empty project" budget does not change.
     private var empty: some View {
-        VStack(spacing: 6) {
-            Text(Words.nothingYet).font(.system(size: 17))
-            HStack(spacing: 6) {
-                Text(model.hotkey.display).font(.system(size: 12, design: .monospaced)).padding(.horizontal, 5)
-                    .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color(nsColor: .separatorColor)))
-                Text(Words.Library.savesWhatYouSee)
-            }.foregroundStyle(.secondary)
+        VStack(spacing: 22) {
+            EmptyProjectDemo(caps: model.hotkey.caps, style: model.display, screenHasNotch: SettingsLogic.thisScreenHasNotch)
+            VStack(spacing: 6) {
+                Text(Words.nothingYet).font(.system(size: 17))
+                HStack(spacing: 6) {
+                    Text(model.hotkey.display).font(.system(size: 12, design: .monospaced)).padding(.horizontal, 5)
+                        .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color(nsColor: .separatorColor)))
+                    Text(Words.Library.savesWhatYouSee)
+                }.foregroundStyle(.secondary)
+            }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
