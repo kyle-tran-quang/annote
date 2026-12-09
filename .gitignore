@@ -6,3 +6,9 @@ dist/
 .swiftpm/
 graphify-out/
 .claude/
+
+# Video build: frames written by scripts/record-showcase.mjs
+scripts/_frames/
+
+# Design notes and prototypes
+designs/
