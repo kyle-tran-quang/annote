@@ -3,597 +3,709 @@
 <head>
 <meta charset="utf-8">
 <title>Annote showcase stage</title>
+<!--
+  The landing page video, drawn as one page that is a pure function of time: window.render(t), t in seconds.
+  scripts/record-showcase.mjs steps t frame by frame and encodes the result. Open this file in a browser to watch it
+  (add ?t=4.2 to freeze on one moment). Nothing here uses CSS transitions or animations, so every frame is repeatable.
+
+  What it shows: the real island states and Library/Handoff wording from Sources/ (see Words.swift, NoteCardView.swift,
+  IslandViews.swift, HandoffController.swift), drawn in HTML. It is a mock, not a capture of the app.
+  There is no drawing tool in Annote, so "annotate" is the note card: type why, press Return.
+-->
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1600px; height: 1000px; overflow: hidden;
-    background: #0a0a0f;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+  :root { --bg1:#f5f5f7; --bg2:#d8d9df; --ink:#1d1d1f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1920px; height:1200px; overflow:hidden; background:#e4e4e8;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif; -webkit-font-smoothing:antialiased; }
+  .abs { position:absolute; }
+  .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
 
-  /* ── stage: centres the MacBook frame ───────────────────────────────────── */
-  #stage {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    /* subtle vignette backdrop */
-    background: radial-gradient(ellipse 90% 80% at 50% 50%,
-      #1c1c2e 0%, #0a0a0f 100%);
-  }
+  #frame { position:absolute; inset:0; overflow:hidden;
+    background:radial-gradient(ellipse 85% 75% at 50% 40%, var(--bg1) 0%, var(--bg2) 100%); }
+  #world { position:absolute; left:0; top:0; width:1920px; height:1200px; transform-origin:0 0; }
 
-  /* ── MacBook Pro frame ───────────────────────────────────────────────────── */
-  #mbp {
-    position: relative;
-    /* 1392 × 920 frame fits nicely in 1600×1000 with breathing room */
-    width: 1392px; height: 920px;
-    flex: none;
-  }
+  /* ---------- MacBook Pro 14", front view (world px) ---------- */
+  #shadow1 { position:absolute; left:250px; top:1096px; width:1420px; height:34px; border-radius:50%;
+    background:rgba(20,20,30,.38); filter:blur(22px); }
+  #shadow2 { position:absolute; left:120px; top:1070px; width:1680px; height:90px; border-radius:50%;
+    background:rgba(20,20,30,.16); filter:blur(48px); }
+  #base { position:absolute; left:187px; top:1093px; width:1546px; height:25px; border-radius:0 0 24px 24px;
+    background:linear-gradient(180deg,#d9dade 0%,#c3c4c9 55%,#a9aaaf 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 3px rgba(0,0,0,.12); }
+  #scoop { position:absolute; left:50%; top:0; width:230px; height:9px; margin-left:-115px; border-radius:0 0 14px 14px;
+    background:linear-gradient(180deg,#9c9da3,#b5b6bb); box-shadow:inset 0 2px 3px rgba(0,0,0,.22); }
+  #lid { position:absolute; left:187px; top:77px; width:1546px; height:1017px; border-radius:26px 26px 6px 6px;
+    background:linear-gradient(180deg,#e2e3e7,#c5c6cb); box-shadow:inset 0 0 0 1px rgba(255,255,255,.55); }
+  #bezel { position:absolute; left:3px; top:3px; right:3px; bottom:3px; border-radius:23px 23px 4px 4px; background:#050506; }
+  #hinge { position:absolute; left:187px; top:1090px; width:1546px; height:5px;
+    background:linear-gradient(180deg,#8d8e94,#b9babf); border-radius:0 0 2px 2px; }
 
-  /* the lid (screen area) SVG sits behind everything */
-  #mbp-svg {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-  }
+  #screen { position:absolute; left:204px; top:94px; width:1512px; height:982px; border-radius:11px; overflow:hidden; background:#000; }
+  #wall { position:absolute; inset:0;
+    background:
+      radial-gradient(1300px 800px at 88% 112%, rgba(255,160,120,.80), transparent 62%),
+      radial-gradient(900px 700px at 8% -5%, rgba(70,120,255,.60), transparent 62%),
+      radial-gradient(1000px 640px at 62% 38%, rgba(170,90,210,.45), transparent 66%),
+      linear-gradient(160deg,#1a2257,#3a2c74 55%,#7b4a87); }
+  #glare { position:absolute; left:204px; top:94px; width:1512px; height:982px; border-radius:11px; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 28%); }
 
-  /* ── screen viewport: the area inside the bezel ─────────────────────────── */
-  /* On a real 14" MBP the screen‐to‐lid ratio leaves ~4.2% bezel on each side.
-     These numbers are matched to the SVG path. */
-  #screen-viewport {
-    position: absolute;
-    top:    3.6%;   /* 33px  */
-    left:   4.3%;   /* 60px  */
-    right:  4.3%;
-    bottom: 4.0%;   /* 37px  */
-    border-radius: 10px;
-    overflow: hidden;
-    background: #e3e3e6;
-  }
+  /* ---------- menu bar and notch ---------- */
+  #menubar { position:absolute; left:0; top:0; width:1512px; height:32px; background:rgba(18,20,44,.34);
+    backdrop-filter:blur(24px) saturate(1.4); color:rgba(255,255,255,.96); font:500 13.5px/32px -apple-system,sans-serif; }
+  #menubar .l { position:absolute; left:20px; top:0; height:32px; display:flex; gap:20px; white-space:nowrap; }
+  #menubar .r { position:absolute; right:20px; top:0; height:32px; display:flex; gap:16px; align-items:center; white-space:nowrap; }
+  #hwnotch { position:absolute; left:663.5px; top:0; width:185px; height:32px; background:#000; border-radius:0 0 11px 11px; }
+  #hwnotch:before, #hwnotch:after { content:''; position:absolute; top:0; width:9px; height:9px; }
+  #hwnotch:before { left:-9px; background:radial-gradient(circle at 0 100%, transparent 8.4px, #000 9px); }
+  #hwnotch:after  { right:-9px; background:radial-gradient(circle at 100% 100%, transparent 8.4px, #000 9px); }
+  #camdot { position:absolute; left:753px; top:11px; width:7px; height:7px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #2a3140, #0b0d12 70%); box-shadow:0 0 0 1px rgba(255,255,255,.07); z-index:60; }
 
-  /* ── iframe holding the prototype ───────────────────────────────────────── */
-  #proto-frame {
-    position: absolute;
-    /* prototype is 1180w × 760h rendered at 1:1 CSS px.
-       Screen viewport = 1392*(1-0.086) = 1272 × 920*(1-0.076) = 850 px  →
-       scale to fill: 1272/1180 = 1.078. Use 1.07 to leave a sliver of wallpaper. */
-    top: 0; left: 0;
-    width:  1180px;
-    height: 760px;
-    border: none;
-    transform-origin: top left;
-    transform: scale(1.078);
-    /* hide the aside panel (review-only) via pointer-events is handled in inject */
-  }
+  /* ---------- island ---------- */
+  #island { position:absolute; left:0; top:0; background:#000; overflow:hidden; z-index:50; }
+  .st { position:absolute; left:50%; top:0; transform:translateX(-50%); color:rgba(255,255,255,.92); }
+  .i13 { font:600 13px/20px -apple-system,sans-serif; }
+  .i13r { font:400 13px/20px -apple-system,sans-serif; color:rgba(255,255,255,.64); }
+  .i12m { font:400 12px/20px -apple-system,sans-serif; color:rgba(255,255,255,.52); }
+  .i12s { font:400 12px/20px -apple-system,sans-serif; color:rgba(255,255,255,.64); }
+  .cap { display:inline-block; font:500 11px/15px "SF Mono",ui-monospace,monospace; color:rgba(255,255,255,.64);
+    padding:2px 6px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.30); border-radius:5px; white-space:nowrap; }
+  .ibtn { display:inline-block; font:500 12px/18px -apple-system,sans-serif; color:rgba(255,255,255,.92);
+    padding:5px 10px; background:rgba(255,255,255,.09); border-radius:7px; white-space:nowrap; }
 
-  /* ── notch ───────────────────────────────────────────────────────────────── */
-  /* sits in the top‐center of #screen-viewport, in front of the iframe */
-  #notch {
-    position: absolute;
-    top: 0; left: 50%; transform: translateX(-50%);
-    width: 126px; height: 36px;
-    background: #000;
-    border-radius: 0 0 20px 20px;
-    z-index: 50;
-    display: flex; align-items: center; justify-content: flex-end;
-    padding-right: 14px; gap: 8px;
-  }
-  /* camera dot */
-  #notch::before {
-    content: '';
-    width: 10px; height: 10px; border-radius: 50%;
-    background: #1a1a1a;
-    flex: none;
-  }
+  /* ---------- windows ---------- */
+  .win { position:absolute; background:#fff; border-radius:16px; overflow:hidden;
+    box-shadow:0 0 0 1px rgba(0,0,0,.16), 0 40px 100px rgba(0,0,0,.42); }
+  .tl { position:absolute; top:13px; width:13px; height:13px; border-radius:50%; }
+  .tl.r { background:#ff5f57; } .tl.y { background:#febc2e; } .tl.g { background:#28c840; }
 
-  /* ── note-card overlay ────────────────────────────────────────────────────── */
-  #note-card {
-    position: absolute;
-    top: 36px;        /* flush below notch */
-    left: 50%; transform: translateX(-50%) scaleY(0);
-    transform-origin: top center;
-    width: 420px;
-    background: rgba(28,28,30,0.97);
-    backdrop-filter: blur(32px) saturate(1.5);
-    -webkit-backdrop-filter: blur(32px) saturate(1.5);
-    border: 1px solid rgba(255,255,255,0.11);
-    border-radius: 0 0 18px 18px;
-    padding: 16px 18px 14px;
-    box-shadow: 0 20px 70px rgba(0,0,0,0.65);
-    z-index: 60;
-    opacity: 0;
-    pointer-events: none;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  }
-  #note-card.open {
-    animation: card-open 0.4s cubic-bezier(0.34,1.4,0.64,1) forwards;
-  }
-  #note-card.close {
-    animation: card-close 0.22s ease-in forwards;
-  }
-  @keyframes card-open {
-    from { transform: translateX(-50%) scaleY(0); opacity: 0; }
-    to   { transform: translateX(-50%) scaleY(1); opacity: 1; }
-  }
-  @keyframes card-close {
-    from { transform: translateX(-50%) scaleY(1); opacity: 1; }
-    to   { transform: translateX(-50%) scaleY(0); opacity: 0; }
-  }
+  /* figma (the app being saved) */
+  #figma { left:120px; top:52px; width:1272px; height:828px; background:#f7f7f8; }
+  #figma .tb { position:absolute; left:0; top:0; right:0; height:38px; background:#ececef; border-bottom:1px solid #d9d9dd;
+    font:500 13px/38px -apple-system,sans-serif; color:#3a3a3e; text-align:center; }
+  #figma .tool { position:absolute; left:0; top:38px; right:0; height:40px; background:#fff; border-bottom:1px solid #e3e3e6; }
+  #figma .lp { position:absolute; left:0; top:78px; width:220px; bottom:0; background:#fff; border-right:1px solid #e3e3e6; padding:14px 16px; }
+  #figma .rp { position:absolute; right:0; top:78px; width:240px; bottom:0; background:#fff; border-left:1px solid #e3e3e6; padding:16px; }
+  #figma .cv { position:absolute; left:220px; top:78px; right:240px; bottom:0; background:#e5e5e8; overflow:hidden; }
+  .lrow { font:400 12.5px/26px -apple-system,sans-serif; color:#3a3a3e; white-space:nowrap; }
+  .lrow.h { font-weight:600; color:#8a8a90; font-size:11.5px; margin-bottom:6px; }
+  .fld { height:26px; border-radius:6px; background:#f1f1f3; margin-bottom:10px; }
 
-  .nc-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .nc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); }
-  .nc-badge {
-    font-size: 10px; font-weight: 600; letter-spacing: .05em;
-    text-transform: uppercase; color: rgba(255,255,255,0.45);
-    background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2px 7px;
-  }
-  .nc-thumb {
-    width: 100%; aspect-ratio: 2.6/1; border-radius: 8px; overflow: hidden;
-    background: linear-gradient(135deg, #2d3561 0%, #1a1f3e 100%);
-    margin-bottom: 10px; display: flex; flex-direction: column;
-  }
-  .nc-thumb-bar {
-    height: 22%; background: rgba(0,0,0,0.3);
-    display: flex; align-items: center; padding: 0 10px; gap: 5px;
-  }
-  .nc-thumb-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .nc-thumb-body { flex:1; padding: 8px 10px; display: flex; gap: 8px; }
-  .nc-thumb-col { flex:1; display:flex; flex-direction:column; gap:6px; }
-  .nc-thumb-line { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.12); }
-  .nc-thumb-line.hl { background: rgba(100,120,255,0.45); }
+  /* the picture that gets saved: 660x420, a design with 10px of canvas around it */
+  .shot { position:absolute; left:0; top:0; width:660px; height:420px; background:#e5e5e8; transform-origin:0 0; overflow:hidden; }
+  .design { position:absolute; left:10px; top:10px; width:640px; height:400px; background:#fff; overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; }
 
-  .nc-label { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
-  #nc-input {
-    width: 100%; background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
-    padding: 8px 10px;
-    font: 13.5px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    color: rgba(255,255,255,0.88); outline: none; resize: none;
-    box-sizing: border-box; display: block;
-    caret-color: white; min-height: 36px;
-  }
-  #nc-input::placeholder { color: rgba(255,255,255,0.28); }
-  .nc-foot {
-    margin-top: 8px; display: flex; align-items: center; gap: 5px;
-    font-size: 11px; color: rgba(255,255,255,0.35);
-  }
-  .nc-kbd {
-    display: inline-block;
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 4px; padding: 1px 5px;
-    font: 10px ui-monospace, "SF Mono", Menlo, monospace;
-    color: rgba(255,255,255,0.65);
-  }
-  .nc-sep { margin: 0 3px; }
+  /* ---------- Library ---------- */
+  #lib { left:166px; top:96px; width:1180px; height:780px; border-radius:18px; background:#fff; transform-origin:50% 50%; }
+  #lib .side { position:absolute; left:0; top:0; width:220px; bottom:0; background:#f2f2f4; border-right:1px solid #dcdce0; }
+  .srow { position:absolute; left:12px; right:12px; height:36px; border-radius:10px; font:500 14.5px/36px -apple-system,sans-serif;
+    color:#1d1d1f; padding-left:12px; display:flex; align-items:center; gap:10px; }
+  .srow.sel { background:rgba(0,0,0,.075); }
+  .tile { width:24px; height:24px; border-radius:7px; color:#fff; font:700 12px/24px -apple-system,sans-serif; text-align:center; flex:none; }
+  .glass { position:absolute; background:rgba(255,255,255,.88); border:1px solid rgba(0,0,0,.09); border-radius:22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .ico { position:absolute; width:20px; height:20px; }
+  .tl-label { position:absolute; left:236px; width:120px; text-align:right; font:400 16px/22px -apple-system,sans-serif; color:#1d1d1f; }
+  .tl-count { position:absolute; left:236px; width:120px; text-align:right; font:400 12.5px/18px "SF Mono",ui-monospace,monospace; color:#6e6e73; }
+  .tl-dot { position:absolute; width:14px; height:14px; border-radius:50%; background:#1d1d1f; left:369px; }
+  .tl-head { position:absolute; left:390px; font:700 24px/30px -apple-system,sans-serif; color:#1d1d1f; letter-spacing:-.01em; }
+  .tl-cap { position:absolute; left:390px; width:330px; font:700 16px/22px -apple-system,sans-serif; color:#1d1d1f; }
+  .tl-meta { position:absolute; left:390px; font:400 12.5px/18px "SF Mono",ui-monospace,monospace; color:#6e6e73; white-space:nowrap; }
+  .thumb { position:absolute; width:356px; height:226px; border-radius:4px; overflow:hidden; }
 
-  /* ── camera zoom overlay ─────────────────────────────────────────────────── */
-  /* scales up the entire #mbp to zoom into the notch area */
-  #zoom-layer {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    pointer-events: none;
-    /* animated via JS */
-  }
+  /* project page + handoff */
+  .card { position:absolute; background:#f6f6f7; border-radius:20px; }
+  .ph { position:absolute; font:700 15px/22px -apple-system,sans-serif; color:#1d1d1f; }
+  .hr { position:absolute; left:16px; right:16px; height:1px; background:#e2e2e5; }
+  .btn { position:absolute; height:36px; border-radius:11px; background:#e9e9ec; color:#1d1d1f; font:500 14.5px/36px -apple-system,sans-serif; padding:0 14px; white-space:nowrap; }
 
-  /* ── flash overlay ───────────────────────────────────────────────────────── */
-  #flash {
-    position: absolute; inset: 0; background: #fff;
-    opacity: 0; pointer-events: none; z-index: 70;
-    border-radius: 10px;
-  }
+  /* terminal / Claude Code */
+  #term { left:236px; top:150px; width:1040px; height:660px; border-radius:16px; background:#1c1c20; transform-origin:50% 50%; }
+  #term .tb { position:absolute; left:0; top:0; right:0; height:42px; background:#2a2a2f; border-bottom:1px solid #0d0d10;
+    font:500 13px/42px -apple-system,sans-serif; color:rgba(255,255,255,.62); text-align:center; }
+  #term .body { position:absolute; left:28px; right:28px; top:62px; bottom:20px; color:#e8e6e1;
+    font:400 18.5px/1.5 "SF Mono",ui-monospace,Menlo,monospace; white-space:normal; }
+  #term .body .ccbox, #term .body #ccUser, #term .body #ccA1 { white-space:pre-wrap; }
+  .ccbox { border:1.5px solid #d97757; border-radius:8px; padding:10px 16px; margin-bottom:16px; width:580px; }
+  .ccuser { background:#2c2c32; border-radius:8px; padding:10px 14px; margin-bottom:16px; }
+  .dim { color:#9a9aa2; }
+  .bul { display:inline-block; width:9px; height:9px; border-radius:50%; background:#e8e6e1; margin-right:10px; position:relative; top:-1px; }
 
-  /* ── cursor dot (software cursor, since OS cursor won't show in headless) ── */
-  #cursor {
-    position: absolute; width: 22px; height: 26px;
-    pointer-events: none; z-index: 200; opacity: 0;
-  }
-  #cursor svg { width: 100%; height: 100%;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)); }
+  /* ---------- overlays inside the screen ---------- */
+  #marq { position:absolute; border:1.5px solid rgba(255,255,255,.95); box-shadow:0 0 0 2000px rgba(0,0,0,.30); z-index:40; display:none; }
+  #chip { position:absolute; z-index:41; background:rgba(0,0,0,.78); color:#fff; font:500 12.5px/18px "SF Mono",ui-monospace,monospace;
+    padding:3px 8px; border-radius:6px; display:none; }
+  #flash { position:absolute; background:#fff; z-index:42; opacity:0; display:none; }
+  #fly { position:absolute; left:0; top:0; z-index:70; display:none; transform-origin:0 0; }
+  #cursor { position:absolute; z-index:90; left:0; top:0; }
+  #keyhint { position:absolute; z-index:80; left:50%; top:560px; margin-left:-44px; display:none; }
+  .kh { display:inline-block; font:500 18px/26px -apple-system,sans-serif; color:#f2f2f5; padding:6px 14px; border-radius:9px;
+    background:rgba(60,60,68,.92); border:1px solid rgba(255,255,255,.2); box-shadow:0 8px 24px rgba(0,0,0,.4); }
+
+  #dock { position:absolute; left:50%; bottom:10px; height:76px; margin-left:-300px; width:600px; border-radius:26px;
+    background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(26px); display:flex; gap:12px;
+    align-items:center; justify-content:center; }
+  #dock i { width:56px; height:56px; border-radius:15px; display:block; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+
+  /* ---------- captions (fixed to the video frame, not the laptop) ---------- */
+  #caption { position:absolute; left:0; right:0; bottom:44px; display:flex; justify-content:center; pointer-events:none; }
+  #caption span { position:absolute; bottom:0; white-space:nowrap; font:600 54px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+    letter-spacing:-.01em; color:#fff; padding:26px 52px 28px; border-radius:60px; background:rgba(22,22,26,.82);
+    backdrop-filter:blur(18px); box-shadow:0 10px 36px rgba(0,0,0,.22); opacity:0; }
 </style>
 </head>
 <body>
-<div id="stage">
-  <!-- MacBook Pro frame -->
-  <div id="mbp">
-    <!-- SVG device frame (lid only — keyboard/base not needed for a hero video) -->
-    <svg id="mbp-svg" viewBox="0 0 1392 920" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- outer lid shell -->
-      <rect x="1" y="1" width="1390" height="918" rx="18" ry="18"
-        fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5"/>
-      <!-- inner bezel / screen mask -->
-      <rect x="58" y="32" width="1276" height="854" rx="10" ry="10"
-        fill="#000"/>
-      <!-- aluminum inset highlight along top edge -->
-      <path d="M 20 1 Q 696 0 1372 1" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" fill="none"/>
-      <!-- thin inner border glow -->
-      <rect x="58" y="32" width="1276" height="854" rx="10" ry="10"
-        fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-      <!-- bottom bar / chin -->
-      <rect x="1" y="880" width="1390" height="39" rx="0" ry="0"
-        fill="#161618"/>
-      <rect x="1" y="880" width="1390" height="1"
-        fill="rgba(255,255,255,0.05)"/>
-      <!-- bottom radius cap -->
-      <path d="M 1 880 L 1 900 Q 1 918 18 918 L 1374 918 Q 1391 918 1391 900 L 1391 880 Z"
-        fill="#161618"/>
-      <!-- hinge line -->
-      <rect x="1" y="916" width="1390" height="3" rx="1.5"
-        fill="rgba(255,255,255,0.03)"/>
-    </svg>
+<div id="frame">
+  <div id="world">
+    <div id="shadow2"></div><div id="shadow1"></div>
+    <div id="base"><div id="scoop"></div></div>
+    <div id="lid"><div id="bezel"></div></div>
+    <div id="hinge"></div>
 
-    <!-- actual screen area -->
-    <div id="screen-viewport">
-      <!-- the prototype iframe -->
-      <iframe id="proto-frame"
-        src="../designs/prototypes/library-timeline.html"
-        scrolling="no"
-        sandbox="allow-scripts allow-same-origin">
-      </iframe>
+    <div id="screen">
+      <div id="wall"></div>
 
-      <!-- notch -->
-      <div id="notch">
-        <div style="width:9px;height:9px;border-radius:50%;background:#222;flex:none;margin-right:2px;"></div>
-      </div>
-
-      <!-- note-card -->
-      <div id="note-card">
-        <div class="nc-row">
-          <span class="nc-title">Annote — Component Library</span>
-          <span class="nc-badge">Frame</span>
+      <!-- Figma: the app being saved -->
+      <div id="figma" class="win">
+        <div class="tb"><i class="tl r" style="left:16px"></i><i class="tl y" style="left:36px"></i><i class="tl g" style="left:56px"></i>Harbor onboarding</div>
+        <div class="tool">
+          <div class="abs" style="left:18px;top:11px;width:18px;height:18px;border-radius:4px;background:#d5d5da"></div>
+          <div class="abs" style="left:52px;top:11px;width:18px;height:18px;border-radius:4px;background:#e2e2e6"></div>
+          <div class="abs" style="left:86px;top:11px;width:18px;height:18px;border-radius:4px;background:#e2e2e6"></div>
+          <div class="abs" style="left:120px;top:11px;width:18px;height:18px;border-radius:4px;background:#e2e2e6"></div>
+          <div class="abs" style="left:50%;top:0;margin-left:-50px;font:500 13px/40px -apple-system,sans-serif;color:#3a3a3e;width:100px;text-align:center">Onboarding flow</div>
+          <div class="abs" style="right:16px;top:7px;height:26px;padding:0 14px;border-radius:7px;background:#0c8ce9;color:#fff;font:600 12.5px/26px -apple-system,sans-serif">Share</div>
         </div>
-        <div class="nc-thumb">
-          <div class="nc-thumb-bar">
-            <div class="nc-thumb-dot" style="background:#ff5f56"></div>
-            <div class="nc-thumb-dot" style="background:#ffbd2e"></div>
-            <div class="nc-thumb-dot" style="background:#27c93f"></div>
-          </div>
-          <div class="nc-thumb-body">
-            <div class="nc-thumb-col">
-              <div class="nc-thumb-line hl" style="width:70%"></div>
-              <div class="nc-thumb-line" style="width:85%"></div>
-              <div class="nc-thumb-line" style="width:55%"></div>
-              <div class="nc-thumb-line" style="width:75%"></div>
-            </div>
-            <div class="nc-thumb-col">
-              <div class="nc-thumb-line" style="width:80%"></div>
-              <div class="nc-thumb-line hl" style="width:65%"></div>
-              <div class="nc-thumb-line" style="width:50%"></div>
-            </div>
-          </div>
+        <div class="lp">
+          <div class="lrow h">Layers</div>
+          <div class="lrow">Onboarding flow</div>
+          <div class="lrow" style="padding-left:14px;font-weight:600;color:#0c6ac7;background:#e6f1fc;border-radius:6px;margin-left:-6px;padding-left:20px">Welcome</div>
+          <div class="lrow" style="padding-left:14px">Pick a goal</div>
+          <div class="lrow" style="padding-left:14px">Profile, step 2</div>
+          <div class="lrow" style="padding-left:14px">All set</div>
+          <div class="lrow h" style="margin-top:20px">Pages</div>
+          <div class="lrow">Onboarding</div><div class="lrow">Checkout</div><div class="lrow">Archive</div>
         </div>
-        <div class="nc-label">Why are you saving this?</div>
-        <input id="nc-input" type="text" placeholder="Add a note (optional)" autocomplete="off" spellcheck="false">
-        <div class="nc-foot">
-          <span class="nc-kbd">Return</span><span class="nc-sep">save</span>
-          <span style="margin-left:6px"><span class="nc-kbd">⌘Return</span><span class="nc-sep">save + copy</span></span>
-          <span style="margin-left:6px"><span class="nc-kbd">Esc</span><span class="nc-sep">skip</span></span>
+        <div class="cv">
+          <div class="abs" style="left:76px;top:136px;font:500 12.5px/18px -apple-system,sans-serif;color:#8a8a90">Welcome</div>
+          <div id="canvasShot" class="abs" style="left:76px;top:165px;width:660px;height:420px"></div>
+        </div>
+        <div class="rp">
+          <div class="lrow h">Design</div>
+          <div class="fld" style="width:100%"></div><div class="fld" style="width:62%"></div>
+          <div class="lrow h" style="margin-top:14px">Layout</div>
+          <div style="display:flex;gap:10px"><div class="fld" style="flex:1"></div><div class="fld" style="flex:1"></div></div>
+          <div class="fld" style="width:100%"></div>
+          <div class="lrow h" style="margin-top:14px">Fill</div>
+          <div style="display:flex;gap:10px;align-items:center"><div class="fld" style="width:26px"></div><div class="fld" style="flex:1"></div></div>
         </div>
       </div>
 
-      <!-- flash -->
-      <div id="flash"></div>
-    </div><!-- /screen-viewport -->
+      <div id="dock"></div>
 
-    <!-- software cursor (follows glide calls) -->
-    <div id="cursor">
-      <svg viewBox="0 0 22 26" fill="none">
-        <path d="M2 2 L14.5 19 L10 17.5 L7.5 23 L5.5 22 L8 16.5 L3.5 15.5 Z"
-          fill="white" stroke="rgba(0,0,0,.35)" stroke-width="1.2" stroke-linejoin="round"/>
-      </svg>
+      <!-- Library -->
+      <div id="lib" class="win">
+        <div class="side">
+          <i class="tl r" style="left:20px;top:16px"></i><i class="tl y" style="left:40px;top:16px"></i><i class="tl g" style="left:60px;top:16px"></i>
+          <div class="glass" id="sbtn" style="left:92px;top:7px;width:38px;height:38px"></div>
+          <div class="srow" style="top:64px"><span id="ic-grid"></span>All projects</div>
+          <div class="abs" style="left:24px;top:122px;font:500 14.5px/20px -apple-system,sans-serif;color:#8a8a8e">Projects</div>
+          <div class="srow sel" style="top:150px"><span class="tile" style="background:linear-gradient(135deg,#8fc1f0,#6f6fd4)"></span>Harbor</div>
+          <div class="srow" style="top:190px"><span class="tile" style="background:#a56a3c">F</span>Field notes</div>
+          <div class="srow" style="top:230px"><span class="tile" style="background:#7b3fa0">S</span>Studio</div>
+          <div class="srow" style="top:284px"><span id="ic-plus"></span>New project</div>
+          <div class="abs" style="left:0;right:0;top:722px;height:1px;background:#dcdce0"></div>
+          <div class="srow" style="top:732px;height:40px;line-height:40px"><span id="ic-gear"></span>Settings</div>
+        </div>
+
+        <!-- toolbar -->
+        <div id="tbGroup">
+          <div class="glass" style="left:236px;top:8px;width:112px;height:38px"></div>
+          <div class="ico" id="ic-star" style="left:247px;top:17px"></div>
+          <div class="abs" id="slbtn" style="left:269px;top:12px;width:32px;height:30px;border-radius:15px"></div>
+          <div class="ico" id="ic-sliders" style="left:275px;top:17px"></div>
+          <div class="ico" id="ic-spark" style="left:313px;top:17px"></div>
+        </div>
+        <div class="glass" id="backBtn" style="left:236px;top:8px;width:92px;height:38px;opacity:0">
+          <div class="ico" id="ic-back" style="left:14px;top:9px"></div>
+          <div class="abs" style="left:40px;top:0;font:500 15px/36px -apple-system,sans-serif;color:#1d1d1f">Back</div>
+        </div>
+        <div class="glass" style="left:866px;top:8px;width:290px;height:38px">
+          <div class="ico" id="ic-search" style="left:14px;top:9px"></div>
+          <div class="abs" style="left:44px;top:0;font:500 15px/36px -apple-system,sans-serif;color:#1d1d1f">Search</div>
+        </div>
+
+        <!-- timeline view -->
+        <div id="tlView" class="abs" style="left:0;top:0;width:1180px;height:780px">
+          <div class="abs" style="left:376px;top:96px;width:1px;height:700px;background:#d2d2d7"></div>
+
+          <div id="row1">
+            <div class="tl-label" style="top:72px">Today</div>
+            <div class="tl-count" style="top:94px">1 item</div>
+            <div class="tl-dot" style="top:76px"></div>
+            <div class="tl-head" style="top:68px">Today</div>
+            <div class="tl-cap" style="top:346px">Moved the button above the fold</div>
+            <div class="tl-meta" style="top:384px">#163 Image  Figma</div>
+          </div>
+          <div id="libThumb" class="thumb" style="left:390px;top:110px;visibility:hidden"></div>
+
+          <div class="tl-label" style="top:459px">Dec 7</div>
+          <div class="tl-count" style="top:481px">1 item</div>
+          <div class="tl-dot" style="top:463px"></div>
+          <div class="tl-head" style="top:455px">Dec 7</div>
+          <div class="thumb" style="left:390px;top:497px;background:#fff;border:1px solid #dcdce0">
+            <div class="mono" style="padding:22px 24px;font-size:19px;line-height:30px;color:#77777c">Sources/App/Checkout.swift<br>Sources/App/Onboarding.swift</div>
+          </div>
+          <div class="tl-cap" style="top:733px">Kept the grey. Colour pulled focus from the content.</div>
+
+          <div class="glass" style="left:566px;top:704px;width:150px;height:40px"></div>
+          <div class="ico" id="ic-clock" style="left:598px;top:714px"></div>
+          <div class="ico" id="ic-gridsm" style="left:634px;top:714px"></div>
+          <div class="ico" id="ic-list" style="left:670px;top:714px"></div>
+          <div class="ico" id="ic-zm" style="left:240px;top:714px"></div>
+          <div class="ico" id="ic-zp" style="left:330px;top:714px"></div>
+          <div class="abs" style="left:262px;top:722px;width:60px;height:4px;border-radius:2px;background:#d6d6da"></div>
+          <div class="glass" style="left:1104px;top:686px;width:58px;height:58px;border-radius:29px;background:#ececee"></div>
+          <div class="ico" id="ic-plusbig" style="left:1123px;top:705px;width:20px;height:20px"></div>
+        </div>
+
+        <!-- project page -->
+        <div id="pgView" class="abs" style="left:0;top:0;width:1180px;height:780px;opacity:0;overflow:hidden">
+          <div id="pgScroll" class="abs" style="left:0;top:0;width:1180px;height:900px">
+            <div class="card" style="left:360px;top:70px;width:680px;height:104px">
+              <div class="abs" style="left:16px;top:16px;width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,#8fc1f0,#6f6fd4)">
+                <div class="abs" style="left:12px;top:14px;width:30px;height:5px;border-radius:3px;background:rgba(255,255,255,.7)"></div>
+                <div class="abs" style="left:12px;top:26px;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.7)"></div>
+                <div class="abs" style="left:38px;top:42px;width:24px;height:20px;border-radius:5px;background:rgba(255,255,255,.55)"></div>
+              </div>
+              <div class="abs" style="left:106px;top:20px;font:700 27px/32px -apple-system,sans-serif;color:#1d1d1f">Harbor</div>
+              <div class="abs" style="left:106px;top:56px;font:400 16px/22px -apple-system,sans-serif;color:#6e6e73">54 items, Oct 1 to Dec 9</div>
+            </div>
+            <div class="card" style="left:360px;top:190px;width:680px;height:112px">
+              <div class="abs" style="left:18px;top:18px;font:400 15px/22px -apple-system,sans-serif;color:#1d1d1f">With a note</div>
+              <div class="abs" style="right:18px;top:18px;font:400 15px/22px -apple-system,sans-serif;color:#6e6e73">45 of 54</div>
+              <div class="hr" style="top:56px"></div>
+              <div class="abs" style="left:18px;top:70px;font:400 15px/22px -apple-system,sans-serif;color:#1d1d1f">Items</div>
+              <div class="abs" style="right:18px;top:70px;font:400 15px/22px -apple-system,sans-serif;color:#6e6e73">15 Frame, 9 Text, 7 Build, 16 Image, 7 Note</div>
+            </div>
+            <div class="ph" style="left:376px;top:320px">Handoff to agent</div>
+            <div class="card" id="hoCard" style="left:360px;top:352px;width:680px;height:480px">
+              <div class="abs" style="left:16px;top:16px;width:648px;height:36px;border-radius:10px;background:#e4e4e7"></div>
+              <div class="abs" style="left:18px;top:18px;width:214px;height:32px;border-radius:9px;background:#c9c9cd;font:500 14.5px/32px -apple-system,sans-serif;color:#1d1d1f;text-align:center">Everything 54</div>
+              <div class="abs" style="left:232px;top:18px;width:214px;height:32px;font:500 14.5px/32px -apple-system,sans-serif;color:#1d1d1f;text-align:center">This week 1</div>
+              <div class="abs" style="left:446px;top:18px;width:214px;height:32px;font:500 14.5px/32px -apple-system,sans-serif;color:#a0a0a5;text-align:center">Story 0</div>
+              <div class="abs mono" style="left:16px;top:62px;font-size:13px;line-height:20px;color:#6e6e73">~/Annote/harbor/handoff/all</div>
+              <div class="hr" style="top:96px"></div>
+              <div class="abs" style="left:16px;top:114px;font:400 15px/22px -apple-system,sans-serif;color:#1d1d1f">Open folder in</div>
+              <div class="abs" style="left:430px;top:113px;height:24px;display:flex;align-items:center;gap:8px;font:400 15px/24px -apple-system,sans-serif;color:#1d1d1f">
+                <span style="width:20px;height:20px;border-radius:5px;background:#111;display:inline-block;color:#fff;font:700 10px/20px 'SF Mono',monospace;text-align:center">&gt;_</span>Terminal
+                <span id="ic-chevc" style="width:26px;height:26px;border-radius:13px;background:#e4e4e7;display:inline-block"></span>
+              </div>
+              <div class="btn" id="openBtn" style="left:574px;top:106px;width:76px;padding:0;text-align:center">Open</div>
+              <div class="hr" style="top:160px"></div>
+              <div class="abs" style="left:16px;top:172px;font:400 15px/22px -apple-system,sans-serif;color:#1d1d1f">Point AI agent to folder with this prompt</div>
+              <div class="abs mono" style="left:16px;top:204px;width:648px;height:148px;border-radius:12px;background:#e1e1e4;padding:12px 14px;font-size:11.8px;line-height:19px;color:#4a4a4f;white-space:pre-wrap">Read HANDOFF.md in this folder first.
+Folder: ~/Annote/harbor/handoff/all
+It is the decision log for "Harbor": 54 items, Oct 1 to Dec 9.
+Each item has a number, a note on why, and often an image.
+Treat the notes as the reasons. Do not invent a decision that is not written there.</div>
+              <div class="btn" style="left:16px;top:366px">Copy the prompt</div>
+              <div class="btn" style="left:152px;top:366px">Show in Finder</div>
+              <div id="hoStatus" class="abs" style="left:16px;top:414px;width:648px;font:400 14.5px/20px -apple-system,sans-serif;color:#6e6e73;opacity:0">Folder ready. Prompt copied. Opened in Terminal. Paste the prompt there.</div>
+              <div class="hr" style="top:446px"></div>
+              <div class="abs" style="left:16px;top:452px;font:400 15px/22px -apple-system,sans-serif;color:#6e6e73">&rsaquo;&nbsp;&nbsp;In the folder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal with Claude Code -->
+      <div id="term" class="win" style="opacity:0">
+        <div class="tb"><i class="tl r" style="left:16px"></i><i class="tl y" style="left:36px"></i><i class="tl g" style="left:56px"></i>claude</div>
+        <div class="body">
+          <div class="ccbox"><span style="color:#d97757">&#10059;</span> Welcome to <b>Claude Code</b><span style="color:#d97757">.</span>
+<span class="dim">  cwd: ~/Annote/harbor/handoff/all</span></div>
+          <div id="ccUser" class="ccuser" style="opacity:0"><span class="dim">&gt; </span><span id="ccUserText"></span></div>
+          <div id="ccA1" style="opacity:0"><span class="bul"></span>Read(HANDOFF.md)
+<span class="dim">  &#9151;  Read 54 lines</span></div>
+          <div id="ccA2" style="opacity:0;margin-top:16px"><span class="bul"></span><span id="ccA2t"></span></div>
+          <div id="ccA3" style="opacity:0;margin-top:2px;padding-left:19px"><span id="ccA3t"></span></div>
+          <div id="ccIn" class="abs" style="left:0;right:0;bottom:0;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:10px 14px;color:#9a9aa2"><span>&gt; </span><span id="ccCaret" style="display:inline-block;width:9px;height:19px;background:#e8e6e1;vertical-align:-3px"></span></div>
+        </div>
+      </div>
+
+      <div id="menubar">
+        <div class="l" id="mbFigma"><span style="font-size:15px">&#xF8FF;</span><b style="font-weight:700">Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><span>Text</span><span>Arrange</span><span>Plugins</span><span>Window</span><span>Help</span></div>
+        <div class="l" id="mbAnnote" style="opacity:0"><span style="font-size:15px">&#xF8FF;</span><b style="font-weight:700">Annote</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+        <div class="r"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><rect x=".7" y=".7" width="21.6" height="12.6" rx="3.5" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><rect x="2.3" y="2.3" width="15" height="9.4" rx="2" fill="#fff"/><path d="M24 4.6v4.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 4.6a11 11 0 0 1 16 0M3.8 7.6a7 7 0 0 1 10.4 0M6.6 10.6a3 3 0 0 1 4.8 0" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12.4" r="1.2" fill="#fff"/></svg>
+          <span>Wed 9 Dec&nbsp;&nbsp;3:14 PM</span></div>
+      </div>
+
+      <div id="hwnotch"></div>
+      <div id="island"></div>
+      <div id="camdot"></div>
+
+      <div id="marq"></div><div id="chip"></div><div id="flash"></div>
+      <div id="fly"></div>
+      <div id="keyhint"><span class="kh">&#8984;&nbsp;V</span></div>
+      <div id="cursor"></div>
     </div>
-  </div><!-- /mbp -->
-</div><!-- /stage -->
+    <div id="glare"></div>
+  </div>
+  <div id="caption"></div>
+</div>
 
 <script>
 'use strict';
 
-// ── timing constants ──────────────────────────────────────────────────────────
-// Total ~14s:
-//  0.0 – 0.5   fade in MacBook frame
-//  0.5 – 2.0   ZOOM into notch (scale up + pan to notch area)
-//  2.0 – 2.5   hold on notch (zoomed in), notch glows slightly
-//  2.5 – 3.0   ZOOM out (spring back to full frame)
-//  3.0 – 3.5   flash (hotkey fires) + note card opens
-//  3.5 – 4.0   note card settles
-//  4.0 – 7.0   text types
-//  7.0 – 7.5   note saved, card closes
-//  7.5 – 8.0   library reasserts
-//  8.0 – 9.5   cursor glides to Hand off button
-//  9.5 – 10.5  Hand off sheet opens
-// 10.5 – 11.5  cursor glides to Copy the prompt
-// 11.5 – 12.0  click + status text appears
-// 12.0 – 14.0  hold on result
+// ---------- helpers ----------
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;    // cubic in-out, for the camera
+const eIO2 = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;       // gentler in-out, for the pointer
+const eO3 = (x) => 1 - Math.pow(1 - x, 3);
 
-const NOTE_TEXT = 'gap → 24 px so cards breathe at a small viewport';
-
-// Elements
-const mbp      = document.getElementById('mbp');
-const screen   = document.getElementById('screen-viewport');
-const noteCard = document.getElementById('note-card');
-const ncInput  = document.getElementById('nc-input');
-const flash    = document.getElementById('flash');
-const cursor   = document.getElementById('cursor');
-const proto    = document.getElementById('proto-frame');
-
-// ── iframe ready ─────────────────────────────────────────────────────────────
-// Wait for iframe to load before starting the timeline
-let iframeReady = false;
-proto.addEventListener('load', () => {
-  // hide the review sidebar inside the iframe
-  try {
-    const doc = proto.contentDocument;
-    const aside = doc.querySelector('aside[aria-label="Review only"]');
-    if (aside) aside.style.display = 'none';
-    // force light mode (no prefers-color-scheme in headless)
-    doc.documentElement.style.colorScheme = 'light';
-  } catch(e) {}
-  iframeReady = true;
-});
-
-// ── animation state ───────────────────────────────────────────────────────────
-let startT  = null;
-let typedN  = 0;
-let phase   = 'fadein'; // fadein | zoom-in | hold-notch | zoom-out | flash | card-open | typing | card-close | library | glide1 | sheet-open | glide2 | copy-click | done
-
-// Zoom #stage so the notch appears at viewport centre when fully zoomed.
-// Notch centre in stage px (stage = 1600×1000):
-//   #mbp left = (1600-1392)/2 = 104px, #mbp top = (1000-920)/2 = 40px
-//   notch centre X = 104 + 696 = 800px
-//   notch centre Y = 40 + 33(bezel) + 18(half notch height) = 91px
-//
-// Transform: scale(S) from origin (0,0), then translate so notch lands at viewport centre.
-// Point (nx, ny) after scale = (nx*S, ny*S).
-// To place it at (800, 500): tx = 800 - nx*S, ty = 500 - ny*S.
-const NX = 800, NY = 91;
-const VCX = 800, VCY = 420; // pull notch up slightly from centre so lid shows above
-const stage = document.getElementById('stage');
-
-function setZoom(scale) {
-  if (scale <= 1) {
-    stage.style.transform = 'none';
-  } else {
-    const tx = VCX - NX * scale;
-    const ty = VCY - NY * scale;
-    stage.style.transformOrigin = '0 0';
-    stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  }
-}
-
-// easing helpers
-const easeOut3  = t => 1 - Math.pow(1-t, 3);
-const easeInOut = t => t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
-const spring    = t => { const c4=(2*Math.PI)/3; return t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-0.75)*c4)+1; };
-const lerp      = (a,b,t) => a+(b-a)*t;
-const clamp     = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
-
-// phase timing map (cumulative seconds from start)
+// ---------- timeline (seconds) ----------
 const T = {
-  fadeIn:      [0,     0.6],
-  zoomIn:      [0.6,   2.0],   // 1.4s to zoom into notch
-  holdNotch:   [2.0,   3.0],   // 1s holding zoomed in
-  zoomOut:     [3.0,   4.0],   // 1s spring back
-  flash:       [4.0,   4.4],
-  cardOpen:    [4.2,   4.8],   // overlaps with flash tail
-  typing:      [4.8,   8.2],   // ~3.4s, ~50 chars at ~68ms
-  cardClose:   [8.2,   8.6],
-  glide1:      [8.6,  10.2],   // cursor to Hand off
-  sheetOpen:   [10.2, 10.9],
-  glide2:      [10.9, 11.9],   // cursor to Copy prompt
-  copyClick:   [11.9, 12.4],
-  hold:        [12.4, 14.5],
+  total: 12.70,
+  fadeIn: [0, .30], fadeOut: [12.40, 12.70],
+  cursorIn: [.10, .58], peek: .58, press: [1.14, 1.32], selecting: 1.32,
+  zoomOut: [1.32, 2.95], toStart: [1.42, 2.92], drag: [2.97, 3.75], release: 3.75,
+  card: 3.82, flyIn: [3.82, 4.42], pushIn: [3.82, 4.75],
+  type: [4.90, 6.05], ret: [6.28, 6.42], confirm: 6.42, flyOut: [6.42, 7.25], camLib: [6.50, 7.40], libOpen: [6.75, 7.20],
+  close: 7.30, rowText: [7.25, 7.65],
+  toSliders: [7.40, 8.05], click1: 8.12, page: [8.20, 8.66], scroll: [8.70, 9.25], camHand: [8.70, 9.55],
+  toOpen: [8.95, 9.65], click2: 9.74, status: 9.80, termOpen: [9.88, 10.25], camTerm: [9.95, 10.65],
+  paste: 10.50, enter: 10.95, stream: [11.05, 11.65],
 };
+const NOTE = 'Moved the button above the fold';
 
-// notch centre in % of #mbp
-// Notch centre in #mbp coordinates:
-//   #screen-viewport top = 3.6% of 920px = ~33px
-//   notch height = 36px → notch centre Y = 33 + 18 = 51px → 51/920 = 5.5%
-//   notch centre X = 696/1392 = 50%
-// Setting transform-origin to this point means the notch stays fixed while
-// the frame scales outward from it, putting the notch at the focal point.
-const ZOOM_SCALE = 2.8;
+// ---------- geometry ----------
+const OX = 204, OY = 94;                       // screen origin in the world
+const ISLAND_W = 185;
+const LIBX = 166, LIBY = 96;                   // Library window origin in the screen
+const PREVIEW = { x: 756 - 118, y: 78, scale: 150 / 420 };   // note card preview slot (screen coords)
+const THUMB = { x: LIBX + 390, y: LIBY + 110, scale: 356 / 660 };
+const REGION = { x: 416, y: 295, w: 660, h: 420 };
 
-// Hand off button position in screen-viewport px (approximate, corrected by iframe scale)
-// iframe is scaled 1.078x, so Hand off at ~110px from bottom of 760h iframe = 110*1.078 ≈ 119px from bottom of 850h viewport
-// In screen-viewport coordinates (1272 × 850): x≈120, y≈850-119=731
-// In #mbp coordinates (adds 60px left bezel, 33px top bezel): x≈180, y≈764
-let HO_BTN_MBP  = null;  // resolved from iframe DOM
-let COPY_BTN_MBP = null;
-
-function resolveBtnPositions() {
-  try {
-    const doc   = proto.contentDocument;
-    // screen-viewport bounding rect relative to mbp
-    const svRect = screen.getBoundingClientRect();
-    const mbpRect = mbp.getBoundingClientRect();
-    const svOffX = svRect.left - mbpRect.left;
-    const svOffY = svRect.top  - mbpRect.top;
-
-    const ho   = doc.getElementById('handoff-open');
-    const copy = doc.getElementById('ho-copy');
-
-    if (ho) {
-      const r  = ho.getBoundingClientRect();
-      const sf = proto.getBoundingClientRect();
-      // iframe is positioned at top-left of screen-viewport with scale(1.078)
-      const scale = 1.078;
-      HO_BTN_MBP = {
-        x: svOffX + r.left * scale + (r.width*scale)/2,
-        y: svOffY + r.top  * scale + (r.height*scale)/2,
-      };
-    }
-    if (copy) {
-      const r  = copy.getBoundingClientRect();
-      const scale = 1.078;
-      COPY_BTN_MBP = {
-        x: svOffX + r.left * scale + (r.width*scale)/2,
-        y: svOffY + r.top  * scale + (r.height*scale)/2,
-      };
-    }
-  } catch(e) {}
-}
-
-// cursor position in #mbp coordinates
-let cursorX = 696, cursorY = 500;
-function setCursor(x, y, opacity) {
-  cursorX = x; cursorY = y;
-  cursor.style.left    = x + 'px';
-  cursor.style.top     = y + 'px';
-  if (opacity !== undefined) cursor.style.opacity = opacity;
-}
-
-// ── RAF loop ──────────────────────────────────────────────────────────────────
-function p(key) {
-  const [s, e] = T[key];
-  return clamp((now - s) / (e - s), 0, 1);
-}
-
-let now = 0;
-function tick(ts) {
-  // If the recorder is driving time externally, use that; otherwise real time.
-  if (window.__t !== undefined) {
-    now = window.__t;
-  } else {
-    if (!startT) startT = ts;
-    now = (ts - startT) / 1000;
-  }
-
-  // ── fade in ──────────────────────────────────────────────────────────────
-  if (now < T.fadeIn[1]) {
-    mbp.style.opacity = easeOut3(p('fadeIn'));
-  }
-
-  // ── zoom into notch ───────────────────────────────────────────────────────
-  if (now >= T.zoomIn[0] && now < T.zoomIn[1]) {
-    setZoom(lerp(1, ZOOM_SCALE, easeInOut(p('zoomIn'))));
-  }
-
-  // ── hold notch ───────────────────────────────────────────────────────────
-  if (now >= T.holdNotch[0] && now < T.holdNotch[1]) {
-    setZoom(ZOOM_SCALE);
-  }
-
-  // ── zoom out (spring back) ────────────────────────────────────────────────
-  if (now >= T.zoomOut[0] && now < T.zoomOut[1]) {
-    setZoom(lerp(ZOOM_SCALE, 1, spring(p('zoomOut'))));
-  }
-  if (now >= T.zoomOut[1]) {
-    setZoom(1);
-  }
-
-  // ── flash ─────────────────────────────────────────────────────────────────
-  if (now >= T.flash[0] && now < T.flash[1]) {
-    const fp = p('flash');
-    flash.style.opacity = fp < 0.25 ? lerp(0, 0.8, fp/0.25) : lerp(0.8, 0, (fp-0.25)/0.75);
-  } else if (now >= T.flash[1]) {
-    flash.style.opacity = 0;
-  }
-
-  // ── card open ─────────────────────────────────────────────────────────────
-  if (now >= T.cardOpen[0] && now < T.cardOpen[1] && !noteCard.classList.contains('open')) {
-    noteCard.classList.remove('close');
-    noteCard.classList.add('open');
-    ncInput.focus();
-  }
-
-  // ── typing ────────────────────────────────────────────────────────────────
-  if (now >= T.typing[0] && now < T.typing[1]) {
-    const chars = Math.round(p('typing') * NOTE_TEXT.length);
-    if (chars !== typedN) {
-      typedN = chars;
-      ncInput.value = NOTE_TEXT.slice(0, chars);
-      // move caret to end
-      ncInput.setSelectionRange(chars, chars);
-    }
-  }
-  if (now >= T.typing[1] && typedN < NOTE_TEXT.length) {
-    typedN = NOTE_TEXT.length;
-    ncInput.value = NOTE_TEXT;
-  }
-
-  // ── card close ────────────────────────────────────────────────────────────
-  if (now >= T.cardClose[0] && now < T.cardClose[1] && !noteCard.classList.contains('close')) {
-    noteCard.classList.remove('open');
-    noteCard.classList.add('close');
-  }
-  if (now >= T.cardClose[1]) {
-    noteCard.style.opacity = '0';
-  }
-
-  // ── cursor glide to Hand off ──────────────────────────────────────────────
-  if (now >= T.glide1[0]) {
-    cursor.style.opacity = '1';
-    if (HO_BTN_MBP === null) {
-      resolveBtnPositions();
-      if (!HO_BTN_MBP) HO_BTN_MBP = { x: 160, y: 824 }; // fallback
-    }
-    if (now < T.glide1[1]) {
-      const e = easeInOut(p('glide1'));
-      setCursor(lerp(696, HO_BTN_MBP.x, e), lerp(500, HO_BTN_MBP.y, e));
-    } else {
-      setCursor(HO_BTN_MBP.x, HO_BTN_MBP.y);
-    }
-  }
-
-  // ── open hand-off sheet ───────────────────────────────────────────────────
-  if (now >= T.sheetOpen[0] && now < T.sheetOpen[0] + 0.05 && !window.__sheetOpened) {
-    window.__sheetOpened = true;
-    try { proto.contentWindow.openSheet && proto.contentWindow.openSheet(); } catch(e) {}
-  }
-
-  // ── cursor glide to Copy the prompt ──────────────────────────────────────
-  if (now >= T.glide2[0] && now < T.glide2[1]) {
-    if (COPY_BTN_MBP === null) {
-      resolveBtnPositions();
-      if (!COPY_BTN_MBP) COPY_BTN_MBP = { x: 696, y: 580 }; // fallback
-    }
-    const e = easeInOut(p('glide2'));
-    setCursor(lerp(HO_BTN_MBP.x, COPY_BTN_MBP.x, e), lerp(HO_BTN_MBP.y, COPY_BTN_MBP.y, e));
-  }
-
-  // ── copy click ────────────────────────────────────────────────────────────
-  if (now >= T.copyClick[0] && now < T.copyClick[0] + 0.05 && !window.__copyClicked) {
-    window.__copyClicked = true;
-    try { proto.contentWindow.document.getElementById('ho-copy')?.click(); } catch(e) {}
-  }
-
-}
-
-// ── external API for the recorder ────────────────────────────────────────────
-// Called by record-showcase.mjs once per frame with the exact time in seconds.
-window.renderFrame = function(t) {
-  window.__t = t;
-  tick(0);  // ts arg ignored when __t is set
+// ---------- icons ----------
+const svg = (d, w = 20, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const ICONS = {
+  'ic-grid': svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>', 22),
+  'ic-plus': svg('<path d="M12 5v14M5 12h14"/>', 22),
+  'ic-gear': svg('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>', 22),
+  'ic-star': svg('<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>', 22),
+  'ic-sliders': svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', 20),
+  'ic-spark': svg('<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9z"/>', 22),
+  'ic-search': svg('<circle cx="11" cy="11" r="6.5" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke-width="2.2"/>', 22),
+  'ic-back': svg('<path d="M14.5 5.5L8 12l6.5 6.5"/>', 20),
+  'ic-clock': svg('<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', 20),
+  'ic-gridsm': svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>', 20),
+  'ic-list': svg('<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.1M4.5 12h.1M4.5 17h.1"/>', 20),
+  'ic-zm': svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.3 11h5.4"/>', 20),
+  'ic-zp': svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.3 11h5.4M11 8.3v5.4"/>', 20),
+  'ic-plusbig': svg('<path d="M12 4v16M4 12h16"/>', 24),
+  'ic-chevc': svg('<path d="M8 10.5l4 4 4-4"/>', 26),
 };
+for (const id in ICONS) { const el = document.getElementById(id); if (el) el.innerHTML = ICONS[id]; }
+$('#sbtn').innerHTML = `<div class="ico" style="left:9px;top:8px;width:20px;height:20px">${svg('<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9.5 5v14"/>', 20)}</div>`;
 
-// ── auto-play for browser preview (not used by recorder) ─────────────────────
-function resetAll() {
-  startT = null; typedN = 0;
-  window.__sheetOpened = false; window.__copyClicked = false;
-  noteCard.classList.remove('open', 'close');
-  noteCard.style.opacity = '0';
-  ncInput.value = '';
-  flash.style.opacity = '0';
-  cursor.style.opacity = '0';
-  mbp.style.opacity = '0';
-  setZoom(1);
-  try { proto.contentWindow.closeSheet && proto.contentWindow.closeSheet(); } catch(e) {}
+// ---------- the saved picture ----------
+function shotHTML() {
+  return `<div class="design">
+    <div class="abs" style="left:0;top:0;right:0;height:56px;border-bottom:1px solid #eceef2"></div>
+    <div class="abs" style="left:28px;top:16px;width:24px;height:24px;border-radius:7px;background:#1d4ed8"></div>
+    <div class="abs" style="left:62px;top:16px;font:700 17px/24px -apple-system,sans-serif;color:#0f172a">Harbor</div>
+    <div class="abs" style="right:28px;top:18px;font:500 13px/20px -apple-system,sans-serif;color:#64748b;display:flex;gap:22px;white-space:nowrap"><span>Docs</span><span>Pricing</span><span>Sign in</span></div>
+    <div class="abs" style="left:40px;top:96px;font:600 12.5px/18px -apple-system,sans-serif;color:#2563eb;letter-spacing:.04em">STEP 1 OF 3</div>
+    <div class="abs" style="left:40px;top:120px;width:330px;font:800 36px/42px -apple-system,sans-serif;color:#0f172a;letter-spacing:-.02em">Welcome to Harbor</div>
+    <div class="abs" style="left:40px;top:178px;width:300px;font:400 16px/24px -apple-system,sans-serif;color:#475569">Set up your first project in under a minute.</div>
+    <div class="abs" style="left:40px;top:238px;width:156px;height:46px;border-radius:11px;background:#2563eb;color:#fff;font:600 16px/46px -apple-system,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(37,99,235,.35)">Get started</div>
+    <div class="abs" style="left:392px;top:84px;width:216px;height:192px;border-radius:16px;background:linear-gradient(135deg,#93c5fd,#8b7ff0)">
+      <div class="abs" style="left:24px;top:28px;width:96px;height:12px;border-radius:6px;background:rgba(255,255,255,.75)"></div>
+      <div class="abs" style="left:24px;top:56px;width:140px;height:10px;border-radius:5px;background:rgba(255,255,255,.55)"></div>
+      <div class="abs" style="left:24px;top:76px;width:112px;height:10px;border-radius:5px;background:rgba(255,255,255,.55)"></div>
+      <div class="abs" style="left:112px;top:118px;width:78px;height:54px;border-radius:12px;background:rgba(255,255,255,.5)"></div>
+    </div>
+    <div class="abs" style="left:40px;top:312px;width:176px;height:64px;border-radius:12px;background:#f1f5f9"></div>
+    <div class="abs" style="left:232px;top:312px;width:176px;height:64px;border-radius:12px;background:#f1f5f9"></div>
+    <div class="abs" style="left:424px;top:312px;width:176px;height:64px;border-radius:12px;background:#f1f5f9"></div>
+  </div>`;
+}
+const SHOT = shotHTML();
+$('#canvasShot').innerHTML = `<div class="shot">${SHOT}</div>`;
+$('#libThumb').innerHTML = `<div class="shot" style="transform:scale(${THUMB.scale})">${SHOT}</div>`;
+$('#fly').innerHTML = `<div class="shot" style="width:660px;height:420px">${SHOT}</div>`;
+$('#fly').style.width = '660px'; $('#fly').style.height = '420px';
+
+// ---------- dock ----------
+$('#dock').innerHTML = ['#4f8cf0,#3b5fd6', '#f09a4f,#e0573b', '#58c46e,#2f9b57', '#c76fe0,#8a47c9', '#f0d24f,#d9a21f', '#4fc7f0,#2f8fd6', '#9aa0aa,#5d626c', '#f06f8e,#d6415f', '#7a7ff0,#4c4fd0']
+  .map((c) => `<i style="background:linear-gradient(160deg,${c.split(',')[0]},${c.split(',')[1]})"></i>`).join('');
+
+// ---------- island markup ----------
+const isl = $('#island');
+isl.innerHTML = `
+  <div class="st" id="sPeek" style="width:460px;height:112px">
+    <div class="abs" style="left:16px;right:16px;top:42px;height:20px;display:flex;justify-content:space-between;align-items:center">
+      <span class="i13">Harbor</span><span class="i12m">Click to open</span></div>
+    <div class="abs" style="left:16px;right:16px;top:70px;height:28px;display:flex;align-items:center;gap:4px">
+      <span class="cap" id="cap1">&#8963;</span><span class="cap" id="cap2">&#8997;</span><span class="cap" id="cap3">Space</span>
+      <span class="ibtn" style="margin-left:4px">Screenshot</span><span style="flex:1"></span><span class="ibtn">Add note</span></div>
+  </div>
+  <div class="st" id="sSel" style="width:280px;height:72px">
+    <div class="abs" style="left:0;right:0;top:32px;height:40px;text-align:center;font:500 13px/40px -apple-system,sans-serif">Drag an area or click a window.</div>
+  </div>
+  <div class="st" id="sCard" style="width:440px;height:324px">
+    <div class="abs" style="left:16px;right:16px;top:42px;height:24px;display:flex;align-items:center">
+      <span class="i13r">Saved to</span><span class="i13" style="margin-left:6px">Harbor</span>
+      <svg width="11" height="11" viewBox="0 0 12 12" style="margin-left:6px" fill="none" stroke="rgba(255,255,255,.64)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+      <span style="flex:1"></span>
+      <span id="hintEsc" style="display:flex;gap:6px;align-items:center"><span class="cap">esc</span><span class="i12s">to dismiss</span></span>
+      <span id="hintRet" style="display:flex;gap:6px;align-items:center;position:absolute;right:0"><span class="cap" id="capRet">return</span><span class="i12s">to save</span></span>
+    </div>
+    <div class="abs" style="left:16px;top:78px;width:408px;height:150px;border-radius:8px;background:rgba(255,255,255,.06)"></div>
+    <div class="abs" style="left:16px;top:240px;width:408px;height:36px;display:flex;align-items:center;gap:8px">
+      <span style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.64)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+      <span id="noteTxt" style="font:400 14px/36px -apple-system,sans-serif;color:rgba(255,255,255,.92);white-space:nowrap"></span>
+      <span id="caret" style="display:inline-block;width:2px;height:17px;background:#fff;margin-left:-6px"></span>
+      <span id="ph" style="position:absolute;left:36px;font:400 14px/36px -apple-system,sans-serif;color:rgba(255,255,255,.52)">Why this?</span>
+    </div>
+    <div class="abs" style="left:16px;right:16px;top:284px;height:28px;display:flex;justify-content:flex-end;gap:8px">
+      <span class="ibtn">Copy</span><span class="ibtn">Undo</span></div>
+  </div>
+  <div class="st" id="sConf" style="width:200px;height:72px">
+    <div class="abs" style="left:0;right:0;top:32px;height:40px;text-align:center;font:500 13px/40px -apple-system,sans-serif">Saved</div>
+  </div>`;
+const ISL = [
+  { t: 0,            w: 185, h: 32,  r: 11 },
+  { t: T.peek,       w: 460, h: 112, r: 26, d: .38 },
+  { t: T.selecting,  w: 280, h: 72,  r: 26, d: .32 },
+  { t: T.card,       w: 440, h: 324, r: 26, d: .42 },
+  { t: T.confirm,    w: 200, h: 72,  r: 26, d: .30 },
+  { t: T.close,      w: 185, h: 32,  r: 11, d: .34 },
+];
+function islandShape(t) {
+  let i = 0; while (i + 1 < ISL.length && t >= ISL[i + 1].t) i++;
+  const k = ISL[i]; if (i === 0) return k;
+  const p = ISL[i - 1], e = eO3(clamp((t - k.t) / k.d));
+  return { w: lerp(p.w, k.w, e), h: lerp(p.h, k.h, e), r: lerp(p.r, k.r, e) };
+}
+// A state's content fades in just after its shape starts moving and out almost at once (IslandMotion).
+const vis = (t, inAt, outAt) => eO3(prog(t, inAt + .08, inAt + .24)) * (1 - prog(t, outAt, outAt + .08));
+
+// ---------- camera ----------
+// Poses are in screen coordinates: f is the point of the screen that lands on the frame point a.
+const CAMP = [
+  { t0: 0,            t1: 0,            s: 3.10, f: [756, 66],  a: [960, 575] },   // close on the notch
+  { t0: T.zoomOut[0], t1: T.zoomOut[1], s: 0.82, f: [756, 491], a: [960, 530] },   // the whole laptop
+  { t0: T.pushIn[0],  t1: T.pushIn[1],  s: 2.45, f: [756, 150], a: [960, 585] },   // note card close-up
+  { t0: T.camLib[0],  t1: T.camLib[1],  s: 1.32, f: [756, 486], a: [960, 598] },   // Library
+  { t0: T.camHand[0], t1: T.camHand[1], s: 1.75, f: [876, 382], a: [960, 585] },   // Handoff card
+  { t0: T.camTerm[0], t1: T.camTerm[1], s: 1.42, f: [756, 480], a: [960, 575] },   // Terminal
+];
+function camAt(t) {
+  let i = 0; while (i + 1 < CAMP.length && t >= CAMP[i + 1].t0) i++;
+  if (i === 0) return CAMP[0];
+  const A = CAMP[i - 1], B = CAMP[i];
+  const e = eIO(clamp((t - B.t0) / (B.t1 - B.t0)));
+  const s = Math.exp(lerp(Math.log(A.s), Math.log(B.s), e));
+  // Pan follows 1/s, so the point being looked at stays put while the lens pulls back.
+  const u = Math.abs(1 / B.s - 1 / A.s) < 1e-6 ? e : (1 / s - 1 / A.s) / (1 / B.s - 1 / A.s);
+  return { s, f: [lerp(A.f[0], B.f[0], u), lerp(A.f[1], B.f[1], u)], a: [lerp(A.a[0], B.a[0], e), lerp(A.a[1], B.a[1], e)] };
 }
 
-// Only auto-play when not driven externally
-if (!window.__recorderDriven) {
-  function rafTick(ts) {
-    if (!startT) startT = ts;
-    now = (ts - startT) / 1000;
-    tick(ts);
-    if (now < T.hold[1]) requestAnimationFrame(rafTick);
-    else { resetAll(); setTimeout(() => requestAnimationFrame(rafTick), 400); }
-  }
-  function tryStart() {
-    if (iframeReady) { mbp.style.opacity = '0'; requestAnimationFrame(rafTick); }
-    else setTimeout(tryStart, 100);
-  }
-  setTimeout(() => { iframeReady = true; }, 2000);
-  tryStart();
+// ---------- pointer ----------
+const NOTCH_HOVER = [790, 19];
+const SLIDERS = [LIBX + 284, LIBY + 25];
+const OPEN_BTN = [LIBX + 360 + 574 + 38, LIBY + 352 + 106 + 18 - 300];   // after the page has scrolled 300
+const CUR = [
+  { t0: 0,            t1: 0,            x: 1060, y: -14 },
+  { t0: T.cursorIn[0], t1: T.cursorIn[1], x: NOTCH_HOVER[0], y: NOTCH_HOVER[1], bend: 0 },
+  { t0: T.toStart[0], t1: T.toStart[1], x: REGION.x, y: REGION.y, bend: -90 },
+  { t0: T.drag[0],    t1: T.drag[1],    x: REGION.x + REGION.w, y: REGION.y + REGION.h, bend: 0 },
+  { t0: 4.15,         t1: 4.85,         x: 1150, y: 700, bend: 30 },
+  { t0: T.toSliders[0], t1: T.toSliders[1], x: SLIDERS[0], y: SLIDERS[1], bend: -60 },
+  { t0: T.toOpen[0],  t1: T.toOpen[1],  x: OPEN_BTN[0], y: OPEN_BTN[1], bend: 40 },
+  { t0: 9.95,         t1: 10.45,        x: OPEN_BTN[0] + 110, y: OPEN_BTN[1] + 150, bend: 0 },
+];
+function curAt(t) {
+  let i = 0; while (i + 1 < CUR.length && t >= CUR[i + 1].t0) i++;
+  const B = CUR[i]; if (i === 0) return [B.x, B.y];
+  const A = CUR[i - 1], e = eIO2(clamp((t - B.t0) / (B.t1 - B.t0)));
+  const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
+  const off = (B.bend || 0) * Math.sin(Math.PI * e);
+  return [lerp(A.x, B.x, e) + (-dy / len) * off, lerp(A.y, B.y, e) + (dx / len) * off];
 }
+const ARROW = `<svg class="abs" id="arrow" width="27" height="39" viewBox="0 0 17 25" style="left:-2px;top:-2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><path d="M1.2 1.2 L1.2 18.4 L5.8 14.4 L8.8 21.8 L11.6 20.6 L8.6 13.4 L14.8 13.4 Z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+const CROSS = `<svg class="abs" id="cross" width="34" height="34" viewBox="-17 -17 34 34" style="left:-17px;top:-17px"><path d="M-14 0H14M0 -14V14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M-14 0H14M0 -14V14" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+$('#cursor').innerHTML = ARROW + CROSS;
+
+// ---------- captions ----------
+const CAPS = [
+  { text: 'Save what you’re looking at', a: .45, b: 3.62 },
+  { text: 'Add a line on why',               a: 4.05, b: 6.30 },
+  { text: 'It lands in your project',         a: 6.62, b: 8.05 },
+  { text: 'Hand it off to your agent',        a: 8.40, b: 9.95 },
+  { text: 'Your agent reads the reasons',     a: 10.10, b: 12.50 },
+];
+$('#caption').innerHTML = CAPS.map((c) => `<span>${c.text}</span>`).join('');
+const capEls = [...document.querySelectorAll('#caption span')];
+
+// ---------- render ----------
+const el = {
+  world: $('#world'), island: isl, sPeek: $('#sPeek'), sSel: $('#sSel'), sCard: $('#sCard'), sConf: $('#sConf'),
+  hintEsc: $('#hintEsc'), hintRet: $('#hintRet'), capRet: $('#capRet'), noteTxt: $('#noteTxt'), caret: $('#caret'), ph: $('#ph'),
+  marq: $('#marq'), chip: $('#chip'), flash: $('#flash'), fly: $('#fly'), cursor: $('#cursor'), arrow: $('#arrow'), cross: $('#cross'),
+  lib: $('#lib'), tlView: $('#tlView'), pgView: $('#pgView'), pgScroll: $('#pgScroll'), tbGroup: $('#tbGroup'), backBtn: $('#backBtn'),
+  row1: $('#row1'), libThumb: $('#libThumb'), slbtn: $('#slbtn'), openBtn: $('#openBtn'), hoStatus: $('#hoStatus'),
+  term: $('#term'), ccUser: $('#ccUser'), ccUserText: $('#ccUserText'), ccA1: $('#ccA1'), ccA2: $('#ccA2'), ccA2t: $('#ccA2t'),
+  ccA3: $('#ccA3'), ccA3t: $('#ccA3t'), ccIn: $('#ccIn'), keyhint: $('#keyhint'),
+  mbFigma: $('#mbFigma'), mbAnnote: $('#mbAnnote'), cap1: $('#cap1'), cap2: $('#cap2'), cap3: $('#cap3'),
+};
+const PROMPT = 'Read HANDOFF.md in this folder first.\nFolder: ~/Annote/harbor/handoff/all\nIt is the decision log for "Harbor": 54 items, Oct 1 to Dec 9.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there.';
+const A2 = 'This is the Harbor decision log: 54 items, Oct 1 to Dec 9.';
+const A3 = 'Latest, #163: "Moved the button above the fold".';
+const reveal = (s, p) => s.slice(0, Math.round(s.length * clamp(p)));
+
+function setFlyPose(x, y, scale, radiusScreen, ring) {
+  const f = el.fly;
+  f.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+  f.style.borderRadius = `${radiusScreen / scale}px`;
+  f.style.boxShadow = `0 0 0 ${ring / scale}px rgba(128,128,136,.32)`;
+}
+
+function render(t) {
+  t = clamp(t, 0, T.total);
+
+  // camera and fade
+  const c = camAt(t);
+  const tx = c.a[0] - (OX + c.f[0]) * c.s, ty = c.a[1] - (OY + c.f[1]) * c.s;
+  el.world.style.transform = `translate(${tx}px,${ty}px) scale(${c.s})`;
+  const fade = prog(t, T.fadeIn[0], T.fadeIn[1]) * (1 - prog(t, T.fadeOut[0], T.fadeOut[1]));
+  el.world.style.opacity = fade;
+
+  // menu bar: Figma has focus until the Library opens
+  const lp = prog(t, T.libOpen[0], T.libOpen[0] + .25);
+  el.mbFigma.style.opacity = 1 - lp; el.mbAnnote.style.opacity = lp;
+  $('#figma').style.opacity = 1 - eO3(prog(t, T.libOpen[0], T.libOpen[0] + .45));
+
+  // island shape and states
+  const sh = islandShape(t);
+  el.island.style.width = sh.w + 'px'; el.island.style.height = sh.h + 'px'; el.island.style.left = (756 - sh.w / 2) + 'px';
+  el.island.style.borderRadius = `0 0 ${sh.r}px ${sh.r}px`;
+  el.island.style.boxShadow = sh.h > 40 ? `0 14px 40px rgba(0,0,0,${.30 * clamp((sh.h - 40) / 60)})` : 'none';
+  const vPeek = vis(t, T.peek, T.selecting - .02), vSel = vis(t, T.selecting, T.card), vCard = vis(t, T.card, T.confirm), vConf = vis(t, T.confirm, T.close);
+  el.sPeek.style.opacity = vPeek; el.sSel.style.opacity = vSel; el.sCard.style.opacity = vCard; el.sConf.style.opacity = vConf;
+  el.sPeek.style.display = vPeek > 0 ? 'block' : 'none'; el.sSel.style.display = vSel > 0 ? 'block' : 'none';
+  el.sCard.style.display = vCard > 0 ? 'block' : 'none'; el.sConf.style.display = vConf > 0 ? 'block' : 'none';
+
+  // hotkey press lights the three key caps together
+  const pressed = t >= T.press[0] && t <= T.press[1];
+  for (const k of [el.cap1, el.cap2, el.cap3]) { k.style.background = pressed ? 'rgba(255,255,255,.34)' : ''; k.style.color = pressed ? '#fff' : ''; }
+
+  // note card: typing, hint swap, caret
+  const tp = prog(t, T.type[0], T.type[1]);
+  const n = Math.floor(NOTE.length * clamp(tp + .03 * Math.sin(tp * Math.PI * 10) / 2) + (tp >= 1 ? 1 : 0));
+  const chars = tp <= 0 ? 0 : Math.min(NOTE.length, tp >= 1 ? NOTE.length : n);
+  el.noteTxt.textContent = NOTE.slice(0, chars);
+  el.ph.style.display = chars === 0 ? 'block' : 'none';
+  el.hintEsc.style.opacity = chars === 0 ? 1 : 0; el.hintRet.style.opacity = chars === 0 ? 0 : 1;
+  const retOn = t >= T.ret[0] && t <= T.ret[1];
+  el.capRet.style.background = retOn ? 'rgba(255,255,255,.34)' : ''; el.capRet.style.color = retOn ? '#fff' : '';
+  el.caret.style.opacity = (Math.floor(t * 2.2) % 2 === 0 || (tp > 0 && tp < 1)) ? 1 : 0;
+  el.caret.style.marginLeft = chars === 0 ? '-14px' : '-6px';
+
+  // region marquee, size chip, flash
+  const dragP = eIO2(prog(t, T.drag[0], T.drag[1]));
+  const dragging = t >= T.drag[0] && t < T.release;
+  if (dragging) {
+    const x1 = REGION.x + REGION.w * dragP, y1 = REGION.y + REGION.h * dragP;
+    Object.assign(el.marq.style, { display: 'block', left: REGION.x + 'px', top: REGION.y + 'px', width: (x1 - REGION.x) + 'px', height: (y1 - REGION.y) + 'px' });
+    el.chip.style.display = 'block'; el.chip.textContent = `${Math.round(x1 - REGION.x)} × ${Math.round(y1 - REGION.y)}`;
+    el.chip.style.left = (x1 + 16) + 'px'; el.chip.style.top = (y1 + 14) + 'px';
+  } else { el.marq.style.display = 'none'; el.chip.style.display = 'none'; }
+  const fp = prog(t, T.release, T.release + .30);
+  if (fp > 0 && fp < 1) {
+    Object.assign(el.flash.style, { display: 'block', left: REGION.x + 'px', top: REGION.y + 'px', width: REGION.w + 'px', height: REGION.h + 'px' });
+    el.flash.style.opacity = fp < .2 ? lerp(0, .85, fp / .2) : lerp(.85, 0, (fp - .2) / .8);
+  } else el.flash.style.display = 'none';
+
+  // the picture: marquee -> note card -> Library thumbnail
+  const landed = t >= T.flyOut[1];
+  el.libThumb.style.visibility = landed ? 'visible' : 'hidden';
+  if (t >= T.release + .05 && !landed) {
+    const a = eIO(prog(t, T.flyIn[0], T.flyIn[1])), b = eIO(prog(t, T.flyOut[0], T.flyOut[1]));
+    let x = lerp(REGION.x, PREVIEW.x, a), y = lerp(REGION.y, PREVIEW.y, a), s = lerp(1, PREVIEW.scale, a), r = lerp(0, 6, a);
+    if (b > 0) { x = lerp(PREVIEW.x, THUMB.x, b); y = lerp(PREVIEW.y, THUMB.y, b); s = lerp(PREVIEW.scale, THUMB.scale, b); r = lerp(6, 4, b); }
+    el.fly.style.display = 'block'; setFlyPose(x, y, s, r, 1.2);
+    el.fly.style.opacity = prog(t, T.release + .05, T.release + .12);
+  } else el.fly.style.display = 'none';
+
+  // Library window
+  const lo = eO3(prog(t, T.libOpen[0], T.libOpen[1]));
+  el.lib.style.opacity = lo; el.lib.style.transform = `scale(${lerp(.965, 1, lo)})`;
+  el.lib.style.display = lo > 0 ? 'block' : 'none';
+  el.row1.style.opacity = eO3(prog(t, T.rowText[0], T.rowText[1]));
+  const pOut = eIO2(prog(t, T.page[0], T.page[0] + .20)), pIn = eO3(prog(t, T.page[0] + .20, T.page[1]));
+  el.tlView.style.opacity = 1 - pOut; el.tlView.style.transform = `translateX(${-26 * pOut}px)`;
+  el.pgView.style.opacity = pIn; el.pgView.style.transform = `translateX(${(1 - pIn) * 34}px)`;
+  el.tbGroup.style.opacity = 1 - pOut; el.backBtn.style.opacity = pIn;
+  el.pgScroll.style.transform = `translateY(${-300 * eIO(prog(t, T.scroll[0], T.scroll[1]))}px)`;
+  const press1 = t > T.click1 - .06 && t < T.click1 + .14, press2 = t > T.click2 - .06 && t < T.click2 + .14;
+  el.slbtn.style.background = press1 ? 'rgba(0,0,0,.10)' : 'transparent';
+  el.openBtn.style.background = press2 ? '#cfcfd3' : '#e9e9ec';
+  el.hoStatus.style.opacity = eO3(prog(t, T.status, T.status + .2));
+
+  // Terminal
+  const to = eO3(prog(t, T.termOpen[0], T.termOpen[1]));
+  el.term.style.opacity = to; el.term.style.transform = `scale(${lerp(.94, 1, to)})`; el.term.style.display = to > 0 ? 'block' : 'none';
+  const pasted = t >= T.paste, sent = t >= T.enter;
+  el.ccUser.style.opacity = pasted ? 1 : 0;
+  el.ccUserText.textContent = pasted ? PROMPT : '';
+  el.ccIn.style.display = sent ? 'none' : 'block';
+  el.ccIn.style.opacity = pasted && !sent ? 0 : 1;
+  const sp = prog(t, T.stream[0], T.stream[1]);
+  el.ccA1.style.opacity = sent ? 1 : 0;
+  el.ccA2.style.opacity = sp > .05 ? 1 : 0; el.ccA2t.textContent = reveal(A2, prog(sp, .05, .6));
+  el.ccA3.style.opacity = sp > .55 ? 1 : 0; el.ccA3t.textContent = reveal(A3, prog(sp, .55, 1));
+  const kh = prog(t, T.paste - .30, T.paste - .18) * (1 - prog(t, T.paste + .26, T.paste + .42));
+  el.keyhint.style.display = kh > 0 ? 'block' : 'none'; el.keyhint.style.opacity = kh;
+  el.keyhint.style.top = '690px';
+
+  // pointer
+  const [cx, cy] = curAt(t);
+  const selecting = t >= T.selecting && t < T.card;
+  const curVis = prog(t, .05, .2) * (1 - prog(t, 4.55, 4.85)) + prog(t, 7.28, 7.55) * (1 - prog(t, 10.05, 10.30));
+  el.cursor.style.left = cx + 'px'; el.cursor.style.top = cy + 'px';
+  el.cursor.style.opacity = clamp(curVis);
+  el.arrow.style.display = selecting ? 'none' : 'block'; el.cross.style.display = selecting ? 'block' : 'none';
+  const clickPulse = (tc) => Math.max(0, 1 - Math.abs(t - tc) / .09);
+  el.arrow.style.transform = `scale(${1 - .14 * Math.max(clickPulse(T.click1), clickPulse(T.click2))})`;
+  el.arrow.style.transformOrigin = '2px 2px';
+
+  // captions
+  capEls.forEach((s, i) => {
+    const k = CAPS[i], o = prog(t, k.a, k.a + .22) * (1 - prog(t, k.b - .22, k.b));
+    s.style.opacity = o; s.style.transform = `translateY(${(1 - o) * 12}px) scale(${.98 + .02 * o})`;
+    s.style.visibility = o > 0 ? 'visible' : 'hidden';
+  });
+}
+window.render = render; window.TOTAL = T.total;
+
+// ---------- preview in a browser ----------
+const q = new URLSearchParams(location.search);
+if (q.has('t')) render(parseFloat(q.get('t')));
+else if (!q.has('record')) {
+  let t0 = null;
+  const loop = (ts) => { if (t0 === null) t0 = ts; const t = ((ts - t0) / 1000) % (T.total + .4); render(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+} else render(0);
 </script>
 </body>
 </html>

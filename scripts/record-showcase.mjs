@@ -1,113 +1,70 @@
 /**
  * record-showcase.mjs
- * Records the Annote showcase from showcase-stage.html using Playwright.
+ * Renders the landing page video from scripts/showcase-stage.html.
  *
- * The stage page handles all animation logic (MacBook frame, zoom-into-notch,
- * note card, hand-off sheet). This script just captures frames and stitches video.
+ * The stage is a pure function of time (window.render(t)), so this script steps t one frame at a time,
+ * screenshots each step, and hands the frames to ffmpeg. Every run gives the same video.
  *
- * Usage:  node scripts/record-showcase.mjs
- * Output: assets/showcase.webm  assets/showcase.mp4
+ *   node scripts/record-showcase.mjs                   writes assets/showcase.mp4 and assets/showcase.webm
+ *   node scripts/record-showcase.mjs --stills 0,1.5,4  writes one PNG per time (seconds) to /tmp/annote-stills, no video
+ *
+ * Needs Playwright (resolved from any parent node_modules), Chromium installed for it, and ffmpeg on the PATH.
  */
 
 import { chromium } from 'playwright';
-import { execSync }  from 'child_process';
-import { mkdirSync, rmSync, existsSync } from 'fs';
-import { resolve, dirname } from 'path';
+import { execFileSync } from 'child_process';
+import { mkdirSync, mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
-const __dir  = dirname(fileURLToPath(import.meta.url));
-const ROOT   = resolve(__dir, '..');
-const FRAMES = resolve(ROOT, 'scripts', '_frames');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = resolve(ROOT, 'assets');
+const STAGE = `file://${ROOT}/scripts/showcase-stage.html?record`;
 
-// Match the stage page exactly: 1600×1000 CSS px × 2 DPR = 3200×2000 output
-const W   = 1600;
-const H   = 1000;
-const DPR = 2;
-const FPS = 30;
-const MS  = 1000 / FPS;
+const W = 1920, H = 1200, FPS = 30;
 
-// Total duration to capture (seconds) — stage loops at 14.5s + 0.4s pause
-const DURATION_S = 14.9;
+const args = process.argv.slice(2);
+const si = args.indexOf('--stills');
+const stills = si >= 0 ? (args[si + 1] || '').split(',').map(Number).filter(Number.isFinite) : null;
 
-async function run() {
-  if (existsSync(FRAMES)) rmSync(FRAMES, { recursive: true });
-  mkdirSync(FRAMES, { recursive: true });
-  if (!existsSync(ASSETS)) mkdirSync(ASSETS, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const page = await (await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })).newPage();
+await page.goto(STAGE, { waitUntil: 'load' });
+await page.evaluate(() => document.fonts.ready);
+if (!(await page.evaluate(() => typeof window.render === 'function'))) throw new Error('stage has no render()');
+const total = await page.evaluate(() => window.TOTAL);
 
-  const browser = await chromium.launch({
-    headless: true,
-    args: ['--disable-web-security', '--allow-file-access-from-files'],
-  });
-  const ctx = await browser.newContext({
-    viewport: { width: W, height: H },
-    deviceScaleFactor: DPR,
-  });
-  const page = await ctx.newPage();
-
-  // Signal to the stage that we are driving time externally
-  await page.addInitScript(() => { window.__recorderDriven = true; });
-
-  // Load the stage page (which iframes the prototype)
-  const stageURL = `file://${ROOT}/scripts/showcase-stage.html`;
-  await page.goto(stageURL, { waitUntil: 'domcontentloaded' });
-
-  // Wait for the iframe to load
-  console.log('Waiting for iframe…');
-  await page.waitForTimeout(3000);
-
-  // Verify renderFrame is available
-  const hasRender = await page.evaluate(() => typeof window.renderFrame === 'function');
-  if (!hasRender) throw new Error('renderFrame not found on stage page');
-
-  // Drive time frame-by-frame
-  const totalFrames = Math.ceil(DURATION_S * FPS);
-  console.log(`Capturing ${totalFrames} frames @ ${FPS}fps (${DURATION_S}s)…`);
-
-  for (let f = 0; f < totalFrames; f++) {
-    const t = f / FPS;
-    // Advance the animation to exactly this timestamp
-    await page.evaluate((time) => window.renderFrame(time), t);
-    // Small wait for CSS transitions / DOM paint to settle
-    await page.waitForTimeout(16);
-    await page.screenshot({
-      path: `${FRAMES}/${String(f).padStart(5,'0')}.png`,
-      type: 'png',
-    });
-    if (f % 30 === 0) process.stdout.write(`  frame ${f}/${totalFrames} (t=${t.toFixed(2)}s)\r`);
+if (stills) {
+  const out = '/tmp/annote-stills';
+  mkdirSync(out, { recursive: true });
+  for (const t of stills) {
+    await page.evaluate((x) => window.render(x), t);
+    await page.screenshot({ path: `${out}/t${t.toFixed(2).padStart(5, '0')}.png` });
+    console.log(`${out}/t${t.toFixed(2).padStart(5, '0')}.png`);
   }
-  console.log(`\nCapture complete (${totalFrames} frames).`);
-
   await browser.close();
-
-  // ── ffmpeg stitch ────────────────────────────────────────────────────────
-  const inp = `${FRAMES}/%05d.png`;
-  const ow  = W * DPR;   // 3200
-  const oh  = H * DPR;   // 2000
-
-  console.log(`Encoding WebM…`);
-  execSync(
-    `ffmpeg -y -framerate ${FPS} -i "${inp}" ` +
-    `-c:v libvpx-vp9 -crf 28 -b:v 0 -pix_fmt yuv420p ` +
-    `-vf "scale=${ow}:${oh}" "${ASSETS}/showcase.webm"`,
-    { stdio: 'inherit' }
-  );
-
-  console.log(`Encoding MP4…`);
-  execSync(
-    `ffmpeg -y -framerate ${FPS} -i "${inp}" ` +
-    `-c:v libx264 -crf 16 -preset fast -pix_fmt yuv420p ` +
-    `-vf "scale=${ow}:${oh}" "${ASSETS}/showcase.mp4"`,
-    { stdio: 'inherit' }
-  );
-
-  rmSync(FRAMES, { recursive: true });
-
-  const dur = DURATION_S.toFixed(1);
-  console.log(`\nDone.`);
-  console.log(`  assets/showcase.webm`);
-  console.log(`  assets/showcase.mp4`);
-  console.log(`  ${dur}s · ${totalFrames} frames · ${FPS}fps · ${ow}×${oh}`);
+  process.exit(0);
 }
 
-run().catch(e => { console.error(e); process.exit(1); });
+const frames = mkdtempSync(join(tmpdir(), 'annote-frames-'));
+const n = Math.round(total * FPS);
+console.log(`Rendering ${n} frames (${total.toFixed(2)}s at ${FPS} fps, ${W}x${H})`);
+for (let f = 0; f < n; f++) {
+  await page.evaluate((t) => window.render(t), f / FPS);
+  await page.screenshot({ path: `${frames}/${String(f).padStart(5, '0')}.png` });
+  if (f % 30 === 0) process.stdout.write(`  ${f}/${n}\r`);
+}
+await browser.close();
+
+mkdirSync(ASSETS, { recursive: true });
+const src = ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${frames}/%05d.png`];
+try {
+  console.log('\nEncoding MP4');
+  execFileSync('ffmpeg', [...src, '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${ASSETS}/showcase.mp4`], { stdio: 'inherit' });
+  console.log('Encoding WebM');
+  execFileSync('ffmpeg', [...src, '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0', '-row-mt', '1', '-pix_fmt', 'yuv420p', '-an', `${ASSETS}/showcase.webm`], { stdio: 'inherit' });
+} finally {
+  rmSync(frames, { recursive: true, force: true });
+}
+console.log(`Done. assets/showcase.mp4 and assets/showcase.webm, ${total.toFixed(2)}s.`);

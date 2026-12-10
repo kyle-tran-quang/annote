@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annote: keep your design decisions</title>
+<meta name="description" content="A free, open source Mac app that lives in the notch. Press one key to save what you are looking at, add a line on why, and keep a log of your design decisions. Private, with no account.">
+<meta property="og:title" content="Annote">
+<meta property="og:description" content="Never lose your design decisions and materials. Free, open source and private. For macOS.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #000;
+    --muted: #525252;
+    --line: #c6c6c6;
+    --soft: #f4f4f4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.92em;
+    background: var(--soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(32px, 11vw, 160px) clamp(20px, 4vw, 48px) 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+
+  .intro { display: flex; flex-direction: column; gap: 40px; max-width: 568px; }
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    line-height: 1.1;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-secondary { background: var(--soft); color: var(--muted); }
+  .btn:hover { opacity: 0.85; }
+  .note { margin: 0; max-width: 400px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .note a { font-weight: 600; }
+
+  .detail { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .shot { margin: 0; }
+  .shot video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #e4e4e8;
+  }
+
+  .rows { display: flex; flex-direction: column; gap: 24px; }
+  .row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .row:first-child { padding-top: 0; border-top: 0; }
+  .row h2 { margin: 0; font-size: inherit; font-weight: 400; line-height: inherit; }
+  .row p { margin: 0 0 10px; }
+  .row p:last-child { margin-bottom: 0; }
+  .row ol { margin: 0; padding-left: 18px; }
+  .row li { margin-bottom: 6px; }
+  .row li:last-child { margin-bottom: 0; }
+
+  footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px) 48px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 880px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    .intro { max-width: none; gap: 28px; }
+  }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .row h2 { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="intro">
+    <h1>Never lose your design decisions and materials with Annote.</h1>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/kyle-tran-quang/annote/releases/latest">Download now (macOS)</a>
+      <a class="btn btn-secondary" href="https://github.com/kyle-tran-quang/annote">View on GitHub</a>
+    </div>
+    <p class="note">
+      Free, open source and private. Forever.<br>
+      We're currently in beta, so things aren't perfect, and we would really appreciate
+      <a href="https://github.com/kyle-tran-quang/annote/issues">your feedback!</a>
+    </p>
+  </section>
+
+  <section class="detail">
+    <figure class="shot">
+      <video autoplay loop muted playsinline preload="auto" width="1920" height="1200" poster="assets/showcase-poster.jpg"
+             aria-label="Annote demo on a MacBook Pro. The notch opens, a screenshot of a Figma frame is saved with a one line note, it appears in the project timeline, then the Handoff sheet opens the folder in Claude Code with the prompt.">
+        <source src="assets/showcase.webm" type="video/webm">
+        <source src="assets/showcase.mp4"  type="video/mp4">
+      </video>
+    </figure>
+
+    <div class="rows">
+      <div class="row">
+        <h2>What is this</h2>
+        <p>Annote lives in your notch, or as a small pill on Macs without one. Press a keystroke to save what you are looking at, then add a line on why. Your notes roll up into a project you can edit as a basis for your case study, or provide context for your coding agent.</p>
+      </div>
+
+      <div class="row">
+        <h2>Why we value privacy</h2>
+        <p>Screenshots and notes are unfinished work, and often confidential. Everything stays as plain files in <code>~/Annote</code> on your Mac. There is no account, no cloud and no analytics. Annote goes online only when you press Check for updates. It reads your clipboard only when you press the hotkey, and dictation runs on your Mac.</p>
+      </div>
+
+      <div class="row">
+        <h2>How it works</h2>
+        <ol>
+          <li>Press <code>Control</code> <code>Option</code> <code>Space</code>. Annote saves what is on your screen, or the Figma frame if you copied its link.</li>
+          <li>Type why and press <code>Return</code>. Press <code>Esc</code> to keep the item without a note.</li>
+          <li>Open the panel to see your Timeline and Summary. Copy gives you a short comment to paste into Claude Code, Cursor or a chat.</li>
+        </ol>
+      </div>
+
+      <div class="row">
+        <h2>Opening it on a Mac</h2>
+        <div>
+          <p>Annote isn't signed by Apple yet, because I don't have a developer account. macOS may say "Annote can't be verified" the first time you open it. The app is open source, so you can read exactly what it does.</p>
+          <p>Drag Annote to Applications, then run this in Terminal and open it again:</p>
+          <p><code>xattr -cr /Applications/Annote.app</code></p>
+          <p>You can also open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  Annote is MIT licensed. <a href="https://github.com/kyle-tran-quang/annote/blob/main/LICENSE">License</a>
+</footer>
+</body>
+</html>
