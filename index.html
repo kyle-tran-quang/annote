@@ -15,6 +15,7 @@
     --muted: #525252;
     --line: #c6c6c6;
     --soft: #f4f4f4;
+    --top: clamp(32px, 11vw, 160px);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -41,14 +42,17 @@
   main {
     max-width: 1280px;
     margin: 0 auto;
-    padding: clamp(32px, 11vw, 160px) clamp(20px, 4vw, 48px) 80px;
+    padding: var(--top) clamp(20px, 4vw, 48px) 80px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
     gap: clamp(32px, 6vw, 80px);
     align-items: start;
   }
 
+  /* Left column: the intro and the license. On wide screens it stays in place while the right column scrolls. */
+  .side { display: flex; flex-direction: column; gap: 40px; }
   .intro { display: flex; flex-direction: column; gap: 40px; max-width: 568px; }
+  .license { margin: 0; color: var(--muted); font-size: 12px; }
   h1 {
     margin: 0;
     font-size: clamp(30px, 3.2vw, 40px);
@@ -69,6 +73,30 @@
   .btn:hover { opacity: 0.85; }
   .note { margin: 0; max-width: 400px; color: var(--muted); font-size: 14px; line-height: 1.4; }
   .note a { font-weight: 600; }
+
+  /* Feedback form. Closed until the link is followed (:target), so it works with no script. The same Formspree form as Settings in the app. */
+  .feedback { display: none; max-width: 400px; flex-direction: column; gap: 8px; scroll-margin-top: 24px; }
+  .feedback:target, .feedback.is-open { display: flex; }
+  .feedback textarea, .feedback input[type="email"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .feedback textarea { min-height: 96px; resize: vertical; }
+  .feedback textarea:focus-visible, .feedback input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .feedback .send-row { display: flex; align-items: center; gap: 12px; }
+  .feedback button { border: 0; cursor: pointer; font: inherit; }
+  .feedback button:disabled { opacity: 0.5; cursor: default; }
+  .feedback .status { color: var(--muted); font-size: 14px; }
+  .feedback .status.error { color: #b00020; }
+  .feedback .fine { margin: 0; color: var(--muted); font-size: 12px; }
+  .feedback .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
   .detail { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
   .shot { margin: 0; }
@@ -99,16 +127,25 @@
   .row li { margin-bottom: 6px; }
   .row li:last-child { margin-bottom: 0; }
 
-  footer {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 48px) 48px;
-    color: var(--muted);
-    font-size: 12px;
+  @media (min-width: 881px) {
+    .side {
+      position: sticky;
+      /* If the feedback form opens on a short window, the column scrolls on its own instead of running off the screen.
+         The 6px padding keeps focus outlines from being clipped. The negative margin and top offset cancel it,
+         so the heading lines up with the top of the video. */
+      top: calc(var(--top) - 6px);
+      max-height: calc(100vh - var(--top));
+      max-height: calc(100dvh - var(--top));
+      overflow-y: auto;
+      padding: 6px;
+      margin: -6px;
+    }
   }
-
   @media (max-width: 880px) {
     main { grid-template-columns: minmax(0, 1fr); }
+    /* One column: the license goes back to the end of the page. */
+    .side { display: contents; }
+    .license { order: 1; }
     .intro { max-width: none; gap: 28px; }
   }
   @media (max-width: 480px) {
@@ -119,6 +156,7 @@
 </head>
 <body>
 <main>
+  <div class="side">
   <section class="intro">
     <h1>Never lose your design decisions and materials with Annote.</h1>
     <div class="actions">
@@ -128,9 +166,23 @@
     <p class="note">
       Free, open source and private. Forever.<br>
       We're currently in beta, so things aren't perfect, and we would really appreciate
-      <a href="https://github.com/kyle-tran-quang/annote/issues">your feedback!</a>
+      <a href="#feedback" id="feedback-link">your feedback!</a>
     </p>
+    <form class="feedback" id="feedback" action="https://formspree.io/f/xeakevwo" method="POST">
+      <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="source" value="Annote website">
+      <input type="hidden" name="_subject" value="Annote feedback (website)">
+      <textarea name="message" required maxlength="5000" aria-label="What should change?" placeholder="What should change?"></textarea>
+      <input type="email" name="email" maxlength="254" autocomplete="email" aria-label="Email for a reply, optional" placeholder="Email for a reply, optional">
+      <div class="send-row">
+        <button class="btn btn-primary" type="submit">Send</button>
+        <span class="status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="fine">Sent to the developer through Formspree. Your email is used only to reply.</p>
+    </form>
   </section>
+  <p class="license">Annote is MIT licensed. <a href="https://github.com/kyle-tran-quang/annote/blob/main/LICENSE">License</a></p>
+  </div>
 
   <section class="detail">
     <figure class="shot">
@@ -149,7 +201,7 @@
 
       <div class="row">
         <h2>Why we value privacy</h2>
-        <p>Screenshots and notes are unfinished work, and often confidential. Everything stays as plain files in <code>~/Annote</code> on your Mac. There is no account, no cloud and no analytics for your peace of mind. It reads your clipboard only when you press the hotkey, and dictation runs on your Mac.</p>
+        <p>Screenshots and notes are unfinished work, and often confidential. Everything stays as plain files in <code>~/Annote</code> on your Mac. There is no account, no cloud and no analytics for your peace of mind. It reads your clipboard only when you press the hotkey, and dictation runs on your Mac. The only things Annote sends are the feedback you choose to send, and the update check you ask for.</p>
       </div>
 
       <div class="row">
@@ -173,8 +225,50 @@
     </div>
   </section>
 </main>
-<footer>
-  Annote is MIT licensed. <a href="https://github.com/kyle-tran-quang/annote/blob/main/LICENSE">License</a>
-</footer>
+<script>
+  // Sends the feedback form without leaving the page. With no script the form posts normally and Formspree shows its own thank-you page.
+  // The body is the one Settings sends: message, an optional email, and a label for where it came from.
+  (function () {
+    var form = document.getElementById('feedback');
+    var link = document.getElementById('feedback-link');
+    if (!form || !link) return;
+    var status = form.querySelector('.status');
+    var button = form.querySelector('button[type="submit"]');
+    var area = form.querySelector('textarea');
+
+    function open() { form.classList.add('is-open'); area.focus(); }
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (form.classList.contains('is-open')) { form.classList.remove('is-open'); return; }
+      open();
+      history.replaceState(null, '', '#feedback');
+    });
+    // Arriving on the page with #feedback in the address: :target shows the form, so only the focus is needed.
+    if (location.hash === '#feedback') { form.classList.add('is-open'); }
+
+    function say(text, isError) { status.textContent = text; status.classList.toggle('error', !!isError); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      if (data.get('_gotcha')) { return; }      // a bot filled the hidden field
+      var body = { message: String(data.get('message') || '').trim(), source: 'Annote website', _subject: 'Annote feedback (website)' };
+      var email = String(data.get('email') || '').trim();
+      if (email) body.email = email;
+      if (!body.message) { say('Write a message first.', true); area.focus(); return; }
+      button.disabled = true; say('Sending', false);
+      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) {
+          if (r.ok) { form.reset(); say('Sent. Thank you.', false); return; }
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            var bad = (j.errors || []).some(function (x) { return x.field === 'email'; });
+            say(bad ? 'That email does not look right. Check it, or clear the field.' : 'Could not send this. Try again in a minute.', true);
+          });
+        })
+        .catch(function () { say('Could not send this. Check your connection, then try again.', true); })
+        .then(function () { button.disabled = false; });
+    });
+  })();
+</script>
 </body>
 </html>
