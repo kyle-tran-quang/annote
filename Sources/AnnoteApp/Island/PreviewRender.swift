@@ -135,6 +135,7 @@ public enum PreviewRender {
 
     static func image(_ rig: Rig, style: IslandStyle, mic: MicState = .idle) -> NSImage? {
         let env = IslandEnvironment(); env.style = style; env.micState = mic
+        env.panelMic = PanelMic(model: rig.model)
         let input = IslandLayout.input(rig.model)
         let size = IslandLayout.size(input, style)
         let width: CGFloat = 640
@@ -214,6 +215,10 @@ public enum PreviewRender {
             Scene(name: "07-panel-timeline") { r in r.model.openPanel(.timeline) },
             Scene(name: "07b-panel-long-project-name") { r in
                 r.model.newProject("Q4 onboarding redesign for the partner portal and the billing flow"); r.model.openPanel(.timeline)
+            },
+            Scene(name: "07c-panel-editing-row") { r in
+                r.model.openPanel(.timeline)
+                if let i = r.model.items.first(where: { !$0.hasNote }) { r.model.startEdit(i.id); r.model.editDraft = "Competitors hide the price" }
             },
             Scene(name: "08-panel-summary") { r in r.model.openPanel(.summary) },
             Scene(name: "09-panel-summary-last-week") { r in r.model.openPanel(.summary); r.model.weekOffset = -1 },

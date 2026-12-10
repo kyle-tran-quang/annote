@@ -20,6 +20,8 @@ extension HotkeyRecorder: HotkeyRecording {}
 @MainActor struct OpenActions {
     var library: () -> Void
     var settings: () -> Void
+    /// The Library window on one item's page. A row in the island panel calls it.
+    var item: (Int) -> Void = { _ in }
 }
 
 @MainActor struct Services {
@@ -35,8 +37,8 @@ extension HotkeyRecorder: HotkeyRecording {}
     var recorder: HotkeyRecording
     /// The island and the Library need the model, so they are made after it. Each returns what shows its window.
     var makeIsland: (_ model: AppModel, _ open: OpenActions) -> () -> Void
-    /// Returns two closures: show the Library, and show it on the Settings page.
-    var makeLibrary: (_ model: AppModel, _ recorder: HotkeyRecording) -> (show: () -> Void, showSettings: () -> Void)
+    /// Returns three closures: show the Library, show it on the Settings page, and show it on one item.
+    var makeLibrary: (_ model: AppModel, _ recorder: HotkeyRecording) -> (show: () -> Void, showSettings: () -> Void, showItem: (Int) -> Void)
 
     /// The real services, by the names the Input, Capture, Island and Library files actually use.
     static func live() -> Services {
@@ -55,6 +57,8 @@ extension HotkeyRecorder: HotkeyRecording {}
                 let c = IslandController(model: model)
                 c.openSettings = open.settings
                 c.openLibrary = open.library
+                c.openItem = open.item
+                c.panelMic = PanelMic(model: model)
                 let mic = MicBridge(model: model)
                 c.onMic = { [weak c] in mic.toggle(); c?.micState = mic.state }
                 // The button also has to change when dictation ends by itself, so follow the bridge's state.
@@ -63,7 +67,7 @@ extension HotkeyRecorder: HotkeyRecording {}
             },
             makeLibrary: { model, recorder in
                 let c = LibraryWindowController(model: model, recorder: recorder)
-                return (show: { c.show() }, showSettings: { c.showSettings() })
+                return (show: { c.show() }, showSettings: { c.showSettings() }, showItem: { c.show(item: $0) })
             })
     }
 }

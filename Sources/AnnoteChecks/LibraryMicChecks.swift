@@ -10,7 +10,9 @@ import AnnoteCore
     var text = ""
     @ObservationIgnored var starts = 0
     @ObservationIgnored var stops = 0
-    func start() { starts += 1; text = ""; state = .listening }
+    /// The microphone is refused: `start()` ends in `.denied`, as the real recognizer does when permission is off.
+    @ObservationIgnored var refuse = false
+    func start() { starts += 1; text = ""; state = refuse ? .denied : .listening }
     @discardableResult func stop() -> String { stops += 1; if state == .listening { state = .idle }; return text }
 }
 

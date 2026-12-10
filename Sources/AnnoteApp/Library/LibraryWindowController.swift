@@ -137,6 +137,13 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
         state.showSettings()
     }
 
+    /// Brings the window forward on one item's page. Called when a row in the island panel is clicked. The window is shown first, because
+    /// `show()` reloads the items and may move to the project saves go to, and either of those would undo the selection.
+    public func show(item id: Int) {
+        show()
+        state.show(item: id)
+    }
+
     /// Brings the window forward. Called from the menu bar's "Open Library", on launch and on reopening.
     public func show() {
         state.model.reload()

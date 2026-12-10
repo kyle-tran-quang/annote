@@ -56,7 +56,7 @@ let day = Date(timeIntervalSince1970: 1_796_000_000)
 // `await` (layout lands on a different turn: 5 of 21 failed there, with the same code), so they run FIRST, synchronously, like the builder's own runner.
 MainActor.assumeIsolated {
     libraryReport = { name, ok, detail in check(name, ok, detail) }
-    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks()
+    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks(); panelOpenChecks()
 }
 
 // ---------- Copy templates ----------
@@ -273,6 +273,7 @@ stage("model"); await modelChecks { name, ok, detail in check(name, ok, detail) 
 stage("hotkey"); await MainActor.run { hotkeyChecks { name, ok, detail in check(name, ok, detail) } }
 stage("mic"); await micChecks { name, ok, detail in check(name, ok, detail) }
 stage("library mic"); await libraryMicChecks { name, ok, detail in check(name, ok, detail) }
+stage("panel"); await panelChecks { name, ok, detail in check(name, ok, detail) }
 stage("capture"); await MainActor.run { captureChecks { name, ok, detail in check(name, ok, detail) } }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }

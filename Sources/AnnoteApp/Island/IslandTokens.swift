@@ -179,6 +179,26 @@ struct IslandTextButtonStyle: ButtonStyle {
     }
 }
 
+/// A row or line that opens something when clicked (the panel's Timeline rows, Summary lines and "No note" numbers). No box at rest. The
+/// faint well that a word gets under the pointer (`IslandTextButtonStyle`) is drawn 6 pt wider than the label on each side, so the text
+/// does not move and the well is not cut short at the edge. The panel's lists make room for it (`PanelView.listRoom`).
+struct IslandRowStyle: ButtonStyle {
+    static let bleed: CGFloat = 6
+    func makeBody(configuration: Configuration) -> some View { RowLabel(configuration: configuration) }
+    struct RowLabel: View {
+        let configuration: ButtonStyle.Configuration
+        @StateObject private var over = LibraryLocal(false)
+        var body: some View {
+            configuration.label
+                .background(RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .fill(configuration.isPressed ? Ink.well : (over.value ? Ink.wordHover : Color.clear))
+                    .padding(.horizontal, -IslandRowStyle.bleed).padding(.vertical, -4))
+                .contentShape(Rectangle())
+                .onHover { over.value = $0 }
+        }
+    }
+}
+
 /// The only two icons the island has. Everything else is a word.
 struct ChevronMark: View {
     var body: some View { Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.secondary) }

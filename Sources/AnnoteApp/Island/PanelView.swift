@@ -2,20 +2,29 @@ import SwiftUI
 import AnnoteCore
 
 /// The panel (PRD 5.7): project, two tabs, a note field (focused on open), this week, and a footer with the hotkey and a Screenshot button.
+/// A click on a Timeline row, a Summary line or a "No note" number opens that item in the Library window (owner, 2026-12-10).
+/// Both note fields have a microphone (owner, 2026-12-10), when `mic` is given.
 struct PanelView: View {
     @Bindable var model: AppModel
     let style: IslandStyle
+    var mic: PanelMic?
     var openLibrary: () -> Void = {}
+    var openItem: (Int) -> Void = { _ in }
+
+    private func submitTop() { if let mic { mic.submitTop() } else { model.submitPanelNote() } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header.frame(height: 28)
-            NoteField(text: $model.panelDraft, placeholder: Words.addNote, wantsFocus: model.editingID == nil, onSubmit: { model.submitPanelNote() })
-                .padding(.horizontal, 12).frame(height: IslandLayout.fieldHeight)
-                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Ink.well))
-                .padding(.top, 10)
+            HStack(spacing: 4) {
+                if let mic { MicButton(state: mic.state(for: .top), action: { mic.toggle(.top) }) }
+                NoteField(text: $model.panelDraft, placeholder: Words.addNote, wantsFocus: model.editingID == nil, onSubmit: { submitTop() })
+            }
+            .padding(.leading, mic == nil ? 12 : 4).padding(.trailing, 12).frame(height: IslandLayout.fieldHeight)
+            .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Ink.well))
+            .padding(.top, 10)
             Group {
-                if model.tab == .timeline { TimelineList(model: model) } else { SummaryList(model: model) }
+                if model.tab == .timeline { TimelineList(model: model, mic: mic, openItem: openItem) } else { SummaryList(model: model, openItem: openItem) }
             }
             .padding(.top, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -56,6 +65,8 @@ struct PanelView: View {
 
 struct TimelineList: View {
     @Bindable var model: AppModel
+    var mic: PanelMic?
+    var openItem: (Int) -> Void = { _ in }
 
     private var days: [(day: Date, items: [Item])] {
         let cal = Calendar.current
@@ -74,11 +85,13 @@ struct TimelineList: View {
                     ForEach(groups, id: \.day) { g in
                         Text(dayName(g.day)).font(.system(size: 11, weight: .semibold)).foregroundStyle(Ink.muted)
                             .padding(.top, 8).padding(.bottom, 2)
-                        ForEach(g.items) { TimelineRow(model: model, item: $0) }
+                        ForEach(g.items) { TimelineRow(model: model, mic: mic, openItem: openItem, item: $0) }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, IslandRowStyle.bleed)       // room for the hover well, which is wider than the row
             }
+            .padding(.horizontal, -IslandRowStyle.bleed)
         }
     }
 
@@ -90,23 +103,41 @@ struct TimelineList: View {
 
 struct TimelineRow: View {
     @Bindable var model: AppModel
+    var mic: PanelMic?
+    var openItem: (Int) -> Void = { _ in }
     let item: Item
     private var editing: Bool { model.editingID == item.id }
     private var what: String { item.kind == .note ? Kind.note.rawValue : "\(item.kind.rawValue): \(item.title)" }
+    private var meta: some View { Text("#\(item.id) \(what)").font(.system(size: 11)).foregroundStyle(Ink.muted).lineLimit(1) }
+    private func submitEdit() { if let mic { mic.submitEdit() } else { model.submitEdit() } }
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                if editing {
-                    NoteField(text: $model.editDraft, placeholder: Words.addNote, wantsFocus: true, size: 13, onSubmit: { model.submitEdit() })
-                } else if item.hasNote {
-                    Text(item.note).font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.primary).lineLimit(2)
-                } else {
-                    Text(Words.noNote).font(.system(size: 13)).foregroundStyle(Ink.muted)
+            if editing {
+                VStack(alignment: .leading, spacing: 2) {
+                    NoteField(text: $model.editDraft, placeholder: Words.addNote, wantsFocus: true, size: 13, onSubmit: { submitEdit() })
+                    meta
                 }
-                Text("#\(item.id) \(what)").font(.system(size: 11)).foregroundStyle(Ink.muted).lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // Beside Copy, not before the field, so the text column keeps its width and the row keeps its height while it is edited.
+                if let mic { MicButton(state: mic.state(for: .edit(item.id)), action: { mic.toggle(.edit(item.id)) }) }
+            } else {
+                // The note and its number open the item in the Library. Add note and Copy beside it are their own buttons.
+                Button { openItem(item.id) } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        if item.hasNote {
+                            Text(item.note).font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.primary).lineLimit(2)
+                        } else {
+                            Text(Words.noNote).font(.system(size: 13)).foregroundStyle(Ink.muted)
+                        }
+                        meta
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(IslandRowStyle())
+                .accessibilityHint(Words.openItemHint)
             }
-            Spacer(minLength: 8)
             if !item.hasNote && !editing { Button(Words.addNote) { model.startEdit(item.id) }.buttonStyle(IslandTextButtonStyle()) }
             Button(Words.copy) { model.copy(item) }.buttonStyle(IslandButtonStyle())
         }
@@ -119,6 +150,7 @@ struct TimelineRow: View {
 
 struct SummaryList: View {
     @Bindable var model: AppModel
+    var openItem: (Int) -> Void = { _ in }
 
     private var canStepBack: Bool {
         let earliest = model.activeItems.map { WeekID($0.created) }.min { ($0.year, $0.week) < ($1.year, $1.week) }
@@ -146,23 +178,46 @@ struct SummaryList: View {
                         section(Words.shipped, d.shipped)
                         section(Words.decided, d.decided)
                         if !hasNotes { Text(Words.noNotesYet).font(.system(size: 13)).foregroundStyle(Ink.muted) }
-                        if !d.noNote.isEmpty { Text(Words.noNoteList(Digest.cite(d.noNote))).font(.system(size: 12)).foregroundStyle(Ink.muted) }
+                        if !d.noNote.isEmpty { noNoteLine(d.noNote) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, IslandRowStyle.bleed)       // room for the hover well, which is wider than the line
                 }
+                .padding(.horizontal, -IslandRowStyle.bleed)
             }
         }
     }
 
     @ViewBuilder private func section(_ title: String, _ items: [Item]) -> some View {
         if !items.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(Ink.muted)
                 ForEach(items) { i in
-                    (Text(i.note).foregroundColor(Ink.primary) + Text("  #\(i.id)").foregroundColor(Ink.muted))
-                        .font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
+                    Button { openItem(i.id) } label: {
+                        (Text(i.note).foregroundColor(Ink.primary) + Text("  #\(i.id)").foregroundColor(Ink.muted))
+                            .font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(IslandRowStyle())
+                    .accessibilityHint(Words.openItemHint)
                 }
             }
         }
+    }
+
+    /// "No note: #3, #5" with each number a button. Same words as `Words.noNoteList`.
+    private func noNoteLine(_ list: [Item]) -> some View {
+        LibraryFlowLayout(spacing: 4, lineSpacing: 6) {
+            Text(Words.noNotePrefix).font(.system(size: 12)).foregroundStyle(Ink.muted)
+            ForEach(Array(list.enumerated()), id: \.element.id) { n, i in
+                Button { openItem(i.id) } label: {
+                    Text("#\(i.id)" + (n < list.count - 1 ? "," : "")).font(.system(size: 12)).foregroundStyle(Ink.secondary)
+                }
+                .buttonStyle(IslandRowStyle())
+                .accessibilityLabel("#\(i.id)").accessibilityHint(Words.openItemHint)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

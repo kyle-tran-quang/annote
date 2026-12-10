@@ -35,6 +35,10 @@ public final class IslandController {
     public var openSettings: () -> Void = {}
     /// The panel's "Open Annote" button. The panel closes first, so it is not left open behind the window that comes forward.
     public var openLibrary: () -> Void = {}
+    /// A row in the panel. The panel closes first, as for "Open Annote", then the Library comes forward on that item.
+    public var openItem: (Int) -> Void = { _ in }
+    /// Dictation for the panel's note fields. Set by the wiring, like `onMic`.
+    var panelMic: PanelMic? { didSet { env.panelMic = panelMic } }
 
     public init(model: AppModel) {
         self.model = model
@@ -48,6 +52,7 @@ public final class IslandController {
         env.openFromClick = { [weak self] in self?.openFromClick() }
         env.fix = { [weak self] in self?.fix($0) }
         env.openLibrary = { [weak self] in self?.openLibraryFromPanel() }
+        env.openItem = { [weak self] in self?.openItemFromPanel($0) }
     }
 
     public func start() {
@@ -165,6 +170,11 @@ public final class IslandController {
     private func openLibraryFromPanel() {
         model.closePanel(keepText: true)                // a half-typed note is kept, as for any click away
         openLibrary()
+    }
+
+    private func openItemFromPanel(_ id: Int) {
+        model.closePanel(keepText: true)                // what was typed or dictated is kept, as for any click away
+        openItem(id)
     }
 
     private func panelClicked() {

@@ -10,6 +10,7 @@ import AnnoteCore
     private var showIsland: () -> Void = {}
     private var showLibrary: () -> Void = {}
     private var showSettings: () -> Void = {}
+    private var showItem: (Int) -> Void = { _ in }
     private var firstRun: FirstRunWindowController?
 
     /// UserDefaults key. Unset means the Library opens on launch (PRD 5.8). There is no control for it: the lead can set it with `defaults write`.
@@ -39,12 +40,13 @@ import AnnoteCore
         self.model = model; services = s
 
         // The windows are made after this, but their buttons can only be pressed later, so the closures look the real ones up when pressed.
-        let open = OpenActions(library: { [weak self] in self?.showLibrary() }, settings: { [weak self] in self?.showSettings() })
+        let open = OpenActions(library: { [weak self] in self?.showLibrary() }, settings: { [weak self] in self?.showSettings() },
+                               item: { [weak self] in self?.showItem($0) })
         // Not drawn until the Library window opens and the app gets a Dock icon. Text fields need Edit's key equivalents to paste either way.
         MainMenu.install(openSettings: open.settings)
         showIsland = s.makeIsland(model, open)
         let library = s.makeLibrary(model, s.recorder)
-        showLibrary = library.show; showSettings = library.showSettings
+        showLibrary = library.show; showSettings = library.showSettings; showItem = library.showItem
 
         let bar = MenuBar(model: model, openLibrary: open.library, openSettings: open.settings)
         bar.install()

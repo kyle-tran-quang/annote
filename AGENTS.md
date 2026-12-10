@@ -29,6 +29,7 @@ Three triggers, one destination. Every trigger ends in the same item model. Don'
 - **Note card:** `Return` saves the note. `⌘Return` saves and copies the comment. `Esc` skips the note and keeps the item. Pressing the hotkey again, or clicking back into the user's app, saves whatever is typed and closes. An empty card hands the keyboard back after ~8 s. A card with text never closes by itself. Copy and Undo are buttons.
 - **Library Add button (bottom right):** on All projects it makes a project. Inside a project it adds a Note to that project. This is a note field in the Library, added on the owner's request, so treat it as a decision to confirm. Remove it by making `LibraryState.add` return nil for `.note`.
 - **Click the notch/island:** opens the panel (Timeline, Summary). The note field at the top is focused.
+- **Click a note in the panel** (owner, 2026-12-10): a Timeline row, a Summary line or a number in the "No note" line opens that item's page in the Library window. The panel closes first and keeps anything typed or dictated, as for any click away. Add note and Copy on a row are their own buttons and do not open it. Both note fields in the panel (the top one and a row's) have the microphone, same as the note card.
 - **Hot corner:** see below. Action is always "save". There is no "open panel" corner action.
 
 Key rules, because the island is a non-activating panel:

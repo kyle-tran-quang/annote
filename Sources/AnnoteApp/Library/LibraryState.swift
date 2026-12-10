@@ -538,9 +538,12 @@ public final class LibraryState {
         Task { await ask.refresh() }
     }
     public var showsPane: Bool { page == .library && (pane == .ask || selectedItem != nil || model.undoBar != nil || arrange.removed != nil) }
-    /// Clicking a number in an answer shows that item.
+    /// Clicking a number in an answer shows that item. A row in the island panel does the same (`LibraryWindowController.show(item:)`),
+    /// possibly while the window is on Settings or a project's settings, so those pages are left first: the item page only shows on the
+    /// Library page.
     public func show(item id: Int) {
         guard model.items.contains(where: { $0.id == id }) else { return }
+        leaveSettings(); leaveProjectSettings()
         if let p = model.items.first(where: { $0.id == id })?.project, projectID != nil, projectID != p { select(project: p) }
         pane = .detail; selectedID = id
     }

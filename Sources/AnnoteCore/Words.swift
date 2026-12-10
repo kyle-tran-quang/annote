@@ -40,7 +40,9 @@ public enum Words {
 
     // Summary
     public static let shipped = "Shipped", decided = "Decided"
-    public static func noNoteList(_ ids: String) -> String { "No note: \(ids)" }
+    /// The panel draws the numbers after this as buttons, one each, so a click on one opens that item. `noNoteList` is the same words as one line.
+    public static let noNotePrefix = "No note:"
+    public static func noNoteList(_ ids: String) -> String { "\(noNotePrefix) \(ids)" }
     public static let noNotesYet = "No notes yet."
 
     // Errors (12 to 20 words, fixed words only)
@@ -213,9 +215,12 @@ extension Words {
     public static func linkedTo(_ file: String) -> String { "\(linkedToPrefix) \(file)" }
     /// Spoken by VoiceOver only. Never drawn.
     public static let islandMicIdle = "Dictate", islandMicListening = "Stop dictating", islandMicDenied = "Microphone is off"
+    /// Spoken by VoiceOver only, on a Timeline row, a Summary line and a "No note" number in the panel (owner, 2026-12-10: a click opens
+    /// that item in the Library window). Never drawn.
+    public static let openItemHint = "Opens in Annote"
 
     /// `saves`, `doesFigma` and `doesImage` are no longer drawn. They are the Screenshot button's spoken hint, so they stay under the banned-word check.
-    public static var islandStrings: [String] { [linkedToPrefix, islandMicIdle, islandMicListening, islandMicDenied, screenshot, saves, doesFigma, doesImage] }
+    public static var islandStrings: [String] { [linkedToPrefix, islandMicIdle, islandMicListening, islandMicDenied, openItemHint, screenshot, saves, doesFigma, doesImage] }
     /// The note card for a Frame is the longest one: its fixed words plus "Linked to".
     public static var islandBudgets: [(state: String, strings: [String], max: Int)] {
         [("note card, Frame, corner", [savedTo(""), clickToType, placeholder, copy, undo, linkedToPrefix], 16),

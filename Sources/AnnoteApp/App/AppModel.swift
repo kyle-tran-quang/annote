@@ -449,8 +449,10 @@ public final class AppModel {
         guard notchGestures, view == .collapsed else { return }
         openPanel(.timeline)
     }
+    /// `keepText` is every way of leaving that is not "Close" or Esc: clicking away, opening the Library, a click on a row. Both fields keep
+    /// what was typed or dictated: the top one becomes a Note, the inline one becomes the row's note (AGENTS.md: clicking away saves what is typed).
     public func closePanel(keepText: Bool) {
-        if keepText { flushPanelNote() } else { panelDraft = "" }
+        if keepText { submitEdit(); flushPanelNote() } else { panelDraft = "" }
         editingID = nil; show(.collapsed)
     }
     @discardableResult

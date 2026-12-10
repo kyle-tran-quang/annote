@@ -14,6 +14,10 @@ final class IslandEnvironment {
     var fix: (IslandError) -> Void = { _ in }
     /// "Open Annote" in the panel's header. The notch can hide the menu bar icon, so the panel has its own way to the Library.
     var openLibrary: () -> Void = {}
+    /// A click on a row in the panel. Opens that item in the Library window.
+    var openItem: (Int) -> Void = { _ in }
+    /// Dictation for the panel's two note fields. nil draws no microphone (a render, or a build with no voice wired).
+    var panelMic: PanelMic?
     var reduceMotion = false
 }
 
@@ -87,7 +91,7 @@ struct IslandRootView: View {
         case .selecting: SelectingView(style: style)
         case .confirm(let s): ConfirmView(text: s, style: style)
         case .card: NoteCardView(model: model, style: style, micState: env.micState, onMic: env.onMic)
-        case .panel: PanelView(model: model, style: style, openLibrary: env.openLibrary)
+        case .panel: PanelView(model: model, style: style, mic: env.panelMic, openLibrary: env.openLibrary, openItem: env.openItem)
         case .error(let e): ErrorView(error: e, style: style, onFix: { env.fix(e); model.dismissError() }, onDismiss: { model.dismissError() })
         case .reminder(let m): ReminderView(minutes: m, keys: model.hotkey.caps, style: style, onDismiss: { model.dismissReminder() })
         }

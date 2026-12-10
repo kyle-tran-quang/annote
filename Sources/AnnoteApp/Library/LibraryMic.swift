@@ -2,8 +2,9 @@ import Foundation
 import Observation
 import AnnoteCore
 
-/// Dictation for the Library's note editor (owner, 2026-12-09). It is the same recognizer as the island's note card (`Dictation`):
-/// on the device only, and nothing is asked until the first press. This class only carries the words to a text field.
+/// Dictation for the Library's note editor (owner, 2026-12-09), and for the island panel's two note fields (`PanelMic`). It is the same
+/// recognizer as the island's note card (`Dictation`): on the device only, and nothing is asked until the first press. This class only
+/// carries the words to a text field.
 ///
 /// The rules are the card's (`MicBridge`):
 /// - Spoken words are appended to what is already typed, with one space between. They never overwrite it.
@@ -44,6 +45,14 @@ final class LibraryMic {
         generation += 1                                // an observation still in flight from this session is ignored
         apply(dictation.stop())
         sink = nil
+    }
+
+    /// Stops and drops the session without writing anything more. For when the field is already gone (the panel closed, the edit ended):
+    /// `stop()` would put the last words back into a field that was just saved or cleared. Safe at any time, and more than once.
+    func cancel() {
+        generation += 1
+        sink = nil
+        _ = dictation.stop()
     }
 
     /// Words go after what was already typed. Not private: the checks call it with a fake transcript.
