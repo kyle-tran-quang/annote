@@ -54,9 +54,10 @@ import AnnoteCore
         Wiring.refreshWhenNeeded(model)
 
         showIsland()
-        if FirstRun.shouldShow(model) {
+        if let step = FirstRun.stepAtLaunch(model) {
             // UX 2.2: on the very first launch only this window opens. The Library waits for the next launch.
-            let f = FirstRunWindowController(model: model, openSettings: open.settings)
+            // A person who quit at step two comes back to step two.
+            let f = FirstRunWindowController(model: model, step: step, openSettings: open.settings)
             firstRun = f
             f.show()
         } else if defaults.object(forKey: Self.libraryOnLaunchKey) as? Bool ?? true {

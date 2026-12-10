@@ -297,6 +297,26 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.model.hotkeyPressed(); await r.settle()
         check("gestures: off, the hotkey still saves", r.model.items.count == 1, "\(r.model.items.count)")
     }
+    // ---------- display Off: hover only ----------
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        r.model.setDisplay(.off); r.model.pointerEntered()
+        check("display Off: hover shows no peek", r.model.view == .collapsed && r.model.pointerInside && !r.model.hoverOpensPeek, "\(r.model.view)")
+        r.model.pointerLeft()
+        check("display Off: gestures stay on, so a click still opens the panel", r.model.notchGestures)
+        r.model.openPanel(); check("display Off: the panel opens from a click", r.model.view == .panel); r.model.closePanel(keepText: false)
+        r.model.hotkeyPressed(); await r.settle()
+        check("display Off: the save shortcut saves and opens the note card", r.model.items.count == 1 && r.model.view == .card, "\(r.model.view)")
+        r.model.closeCard(.save)
+        r.model.setDisplay(.automatic); r.model.pointerEntered()
+        check("display Off then Automatic: hover shows the peek again", r.model.view == .peek, "\(r.model.view)")
+        r.model.setDisplay(.off)
+        check("choosing Off while the peek is up closes it", r.model.view == .collapsed, "\(r.model.view)")
+        r.model.pointerLeft(); r.model.setDisplay(.notch); r.model.setNotchGestures(false); r.model.pointerEntered()
+        check("menu bar gestures off still turn hover off, whatever Display says", r.model.view == .collapsed && !r.model.hoverOpensPeek, "\(r.model.view)")
+        r.model.pointerLeft(); r.model.setNotchGestures(true)
+        for d in [DisplayStyle.automatic, .notch, .island] { r.model.setDisplay(d); check("hover is on for \(d)", r.model.hoverOpensPeek) }
+    }
     // ---------- pause ----------
     do {
         let r = Rig(); defer { r.cleanup() }

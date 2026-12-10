@@ -7,15 +7,20 @@ import AnnoteCore
 /// Notch chosen on a Mac with no notch still draws a notch-sized tab, as `IslandStyle.make` does.
 /// Replay (first view, a change, a click): the island does what the hover peek does. It grows from its resting shape to an open one and
 /// settles back, so a person sees how each shape opens. It ends on the resting frame. No loop. Run 0 and Reduce Motion show that frame.
+/// Off (owner, 2026-12-10) is about hover only, and the picture says so without a word: the pointer glides onto the island and rests, and
+/// nothing opens. Then the save shortcut's key caps press and the island opens. Its resting frame is the pointer on the closed island.
 /// Keep this initializer: `SettingsView` calls it.
 struct DisplayDemo: View {
     let style: DisplayStyle
     /// Whether this Mac's first screen has a hardware notch (`NSScreen.safeAreaInsets.top > 0`). Read by `SettingsView`.
     let screenHasNotch: Bool
+    /// The live save shortcut, as key caps (`Hotkey.caps`). Only drawn for Off, which presses them.
+    let caps: [String]
 
     var body: some View {
         DemoFrame(replayOn: style) { play in
-            DisplayDemoScene(look: DisplayDemoState.look(style: style, screenHasNotch: screenHasNotch), play: play)
+            DisplayDemoScene(look: DisplayDemoState.look(style: style, screenHasNotch: screenHasNotch),
+                             hoverOff: DisplayDemoState.hoverOff(style), caps: caps, play: play)
         }
     }
 }
@@ -44,6 +49,19 @@ enum DisplayDemoState {
     static let rest = 0.35
     static let hold = 0.9
     static var total: Double { rest + IslandMotion.duration + hold + IslandMotion.duration }
+
+    // Display Off. Seconds. The pointer glides on and rests (nothing opens), glides away while the key caps come up, the keys press and the
+    // island opens with no pointer on it, it closes, and the pointer returns to rest. The pointer is off the island while it is open, so the
+    // picture never reads as "hover opens it". The whole timeline is about 2.5.
+    static let offLead = 0.2, offGlide = 0.25, offStay = 0.4, offPress = 0.14, offHold = 0.4
+    static var offTotal: Double { offLead + offGlide + offStay + offGlide + offPress + IslandMotion.duration + offHold + IslandMotion.duration + offGlide }
+    /// Where the pointer starts a replay: low and to the right, out of the island's way.
+    static let pointerFrom = CGPoint(x: 92, y: 56)
+    /// The pointer's tip rests in the middle of the closed island, whatever its shape and where it hangs.
+    static func pointerRest(_ look: Look) -> CGPoint { CGPoint(x: DemoMetrics.width / 2 - 1, y: look.topGap + look.rest.height / 2) }
+
+    /// Off draws the island as Automatic does, and adds the pointer and the key caps. Nothing else about Off is drawn.
+    static func hoverOff(_ style: DisplayStyle) -> Bool { style == .off }
 
     struct Radii: Equatable { var top: CGFloat; var bottom: CGFloat }
 
@@ -99,14 +117,30 @@ enum DisplayDemoState {
 /// The stage, the cutout and the island, plus the timeline. `open` is the only thing that moves.
 private struct DisplayDemoScene: View {
     let look: DisplayDemoState.Look
+    let hoverOff: Bool
+    let caps: [String]
     let play: DemoPlay
     @State private var open = false
+    // Off only. At rest the pointer is on the island and the key caps are hidden.
+    @State private var pointerOn = true
+    @State private var keysShown = false
+    @State private var pressed = false
 
     var body: some View {
         DemoStage {
             ZStack(alignment: .top) {
                 if look.hardwareNotch { DisplayDemoCutout() }
                 DisplayDemoIsland(look: look, open: open) { DisplayDemoPeek(top: look.contentTop) }
+                if hoverOff {
+                    DemoKeys(caps: caps, pressed: pressed)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        .padding(.bottom, 5)
+                        .opacity(keysShown ? 1 : 0)
+                    let at = pointerOn ? DisplayDemoState.pointerRest(look) : DisplayDemoState.pointerFrom
+                    DemoPointer()
+                        .offset(x: at.x, y: at.y)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
             }
         }
         .task(id: play.run) { await playTimeline() }
@@ -122,11 +156,39 @@ private struct DisplayDemoScene: View {
     /// Run 0 and a still show the final frame, the resting island, at once. A replay starts from it, waits a beat, opens, holds, closes.
     private func playTimeline() async {
         setOpen(false, animated: false)
+        setOff(pointer: true, keys: false, pressed: false)
         guard play.run > 0, !play.still else { return }
+        if hoverOff { await playHoverOff(); return }
         guard await DemoClock.wait(DisplayDemoState.rest) else { return }
         setOpen(true, animated: true)
         guard await DemoClock.wait(IslandMotion.duration + DisplayDemoState.hold) else { return }
         setOpen(false, animated: true)
+    }
+
+    private func setOff(pointer: Bool, keys: Bool, pressed p: Bool) {
+        var t = Transaction(animation: nil)
+        t.disablesAnimations = true
+        withTransaction(t) { pointerOn = pointer; keysShown = keys; pressed = p }
+    }
+
+    /// See `DisplayDemoState.offTotal`. It ends where it began: the pointer on the closed island, the keys gone.
+    private func playHoverOff() async {
+        let t = DisplayDemoState.self
+        setOff(pointer: false, keys: false, pressed: false)
+        guard await DemoClock.wait(t.offLead) else { return }
+        withAnimation(.easeOut(duration: t.offGlide)) { pointerOn = true }
+        guard await DemoClock.wait(t.offGlide + t.offStay) else { return }
+        withAnimation(.easeInOut(duration: t.offGlide)) { pointerOn = false }
+        withAnimation(.easeOut(duration: 0.12).delay(0.08)) { keysShown = true }
+        guard await DemoClock.wait(t.offGlide) else { return }
+        withAnimation(.spring(duration: t.offPress, bounce: 0)) { pressed = true }
+        guard await DemoClock.wait(t.offPress) else { return }
+        setOpen(true, animated: true)
+        guard await DemoClock.wait(IslandMotion.duration + t.offHold) else { return }
+        setOpen(false, animated: true)
+        withAnimation(.easeOut(duration: 0.2)) { keysShown = false; pressed = false }
+        guard await DemoClock.wait(IslandMotion.duration) else { return }
+        withAnimation(.easeOut(duration: t.offGlide)) { pointerOn = true }
     }
 }
 

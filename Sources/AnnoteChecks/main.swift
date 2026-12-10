@@ -276,6 +276,7 @@ stage("library mic"); await libraryMicChecks { name, ok, detail in check(name, o
 stage("capture"); await MainActor.run { captureChecks { name, ok, detail in check(name, ok, detail) } }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }
+stage("feedback"); await feedbackChecks { name, ok, detail in check(name, ok, detail) }
 stage("save folder flow"); await MainActor.run { }; await saveFolderFlowChecks { name, ok, detail in check(name, ok, detail) }
 stage("reminder"); await MainActor.run { reminderChecks { name, ok, detail in check(name, ok, detail) } }
 stage("mcp guide"); await MainActor.run { mcpGuideChecks { name, ok, detail in check(name, ok, detail) } }
@@ -283,6 +284,7 @@ await MainActor.run { libraryReport = { name, ok, detail in check(name, ok, deta
 stage("library"); await libraryChecks()
 stage("image import"); await imageImportStateChecks()
 stage("prd"); await prdChecks()
+stage("trial"); await MainActor.run { trialChecks { name, ok, detail in check(name, ok, detail) } }
 stage("prd done")
 
 

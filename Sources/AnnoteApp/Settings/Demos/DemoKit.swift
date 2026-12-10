@@ -61,8 +61,9 @@ enum DemoClock {
 }
 
 /// The frame every demo sits in: fixed size, clipped, hidden from VoiceOver (the row already says its label and value).
-/// It plays (1) once when it first scrolls into view, (2) each time `replayOn` changes, which is the setting's value, and (3) when clicked.
-/// Not on hover, which would replay as the pointer crossed the page. No endless loop.
+/// It plays (1) once when it first scrolls into view, (2) each time `replayOn` changes, which is the setting's value, (3) when clicked, and
+/// (4) when the pointer comes onto it (owner, 2026-12-10: "a demo plays when it is hovered"). No endless loop.
+/// A hover only counts when the last play began at least `hoverGap` seconds ago, so a pointer jittering on the edge does not restart it.
 struct DemoFrame<Content: View>: View {
     let replayOn: AnyHashable
     var flexibleHeight: Bool
@@ -70,6 +71,8 @@ struct DemoFrame<Content: View>: View {
     let content: (DemoPlay) -> Content
     @State private var run: Int
     @State private var seen: Bool
+    @State private var lastPlay = Date.distantPast
+    private static var hoverGap: TimeInterval { 0.6 }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.demoStill) private var still
 
@@ -92,11 +95,21 @@ struct DemoFrame<Content: View>: View {
             .clipShape(shape)
             .overlay(shape.strokeBorder(Color.black.opacity(0.15), lineWidth: 0.5))
             .contentShape(shape)
-            .onTapGesture { run += 1 }
-            .onChange(of: replayOn) { _, _ in run += 1 }
-            .modifier(PlayWhenSeen { if !seen { seen = true; run += 1 } })
+            .onTapGesture { play() }
+            .onHover { inside in
+                // `seen` too, so a demo hovered before it was scrolled to does not play a second time when it comes into view.
+                guard inside, Date().timeIntervalSince(lastPlay) >= Self.hoverGap else { return }
+                seen = true; play()
+            }
+            .onChange(of: replayOn) { _, _ in play() }
+            .modifier(PlayWhenSeen { if !seen { seen = true; play() } })
             .accessibilityHidden(true)
     }
+}
+
+extension DemoFrame {
+    /// Starts the timeline over. SwiftUI cancels the old `.task(id: play.run)`, so plays never overlap.
+    fileprivate func play() { run += 1; lastPlay = Date() }
 }
 
 /// `onScrollVisibilityChange` needs macOS 15. On macOS 14 the demo plays when the page opens.

@@ -44,7 +44,7 @@ An item is a Frame, Text, Build, Image or Note.
 
 ## Permissions
 
-Annote asks only when it needs something.
+Annote asks when it needs something. The first-run window asks for Screen Recording once, when you press Allow.
 
 - **Screen Recording:** to save a screenshot when you press the hotkey.
 - **Microphone and Speech Recognition:** only if you dictate a note. Dictation runs on your Mac.
@@ -55,13 +55,13 @@ Because Annote is not signed, macOS may ask for these again after you update it.
 
 - Everything is stored as plain files in `~/Annote` on your Mac. You can open, move or delete them.
 - There is no account, no cloud and no analytics.
-- Annote goes online only when you press Check for updates in Settings. It sends a plain request to GitHub for the latest release and nothing else.
+- Annote goes online only when you press a button in Settings. Check for updates sends a plain request to GitHub for the latest release and nothing else. Send, under Feedback, posts the message you typed, and the email if you gave one, to a form that reaches the developer through Formspree. It sends nothing else.
 - Annote reads your clipboard only when you press the hotkey. It never watches it.
 - Screenshots and notes are never written to logs.
 
 ## Feedback
 
-Found a bug, or something that gets in your way? [Open an issue](https://github.com/kyle-tran-quang/annote/issues). Say what you did, what you expected, and your macOS version.
+Found a bug, or something that gets in your way? Use the Feedback card at the bottom of Settings, or the form on the [website](https://kyle-tran-quang.github.io/annote/). Say what you did and what you expected. An email address is optional, and is used only to reply. You can also [open an issue](https://github.com/kyle-tran-quang/annote/issues) if you would like the conversation to be public.
 
 ## For developers
 

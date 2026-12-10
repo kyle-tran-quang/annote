@@ -86,7 +86,7 @@ Sources/AnnoteCore/     pure logic: items, vault, Copy templates, hot corner rul
 Sources/AnnoteApp/      the app: island, Library, capture, input, settings, voice
 Sources/Annote/         app entry point
 Sources/AnnoteChecks/   checks and screenshot tools
-scripts/                bundle.sh, check.sh
+scripts/                bundle.sh, check.sh, try.sh
 designs/                decisions, UX direction, native component maps
 wireframes/             clickable wireframe (open index.html)
 ```
@@ -104,7 +104,7 @@ Plain files in `~/Annote/`. The in-memory index can be rebuilt from disk.
     images/
 ```
 
-Run `Annote --vault <folder>` to use a different folder.
+To try the app without touching your real log, run `scripts/try.sh`. It builds a second app, Annote Trial (`scripts/bundle.sh trial`, bundle id `com.annote.trial`), that keeps its log in `/tmp/annote-trial` and its settings in its own domain. It has its own Screen Recording grant, so `scripts/try.sh --reset-permission` never removes the normal app's. A flag cannot do this: macOS starts an app again with no arguments after a Screen Recording grant, which opened the normal app. `Annote --vault <folder>` still works for one launch, and it now keeps the same settings on every launch.
 
 ## Privacy
 

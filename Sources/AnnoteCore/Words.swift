@@ -86,6 +86,7 @@ public enum Words {
         ("noImageOnClipboard", Library.noImageOnClipboard),
         ("deleteFailed", Library.deleteFailed), ("undoFailed", Library.undoFailed), ("deleteProjectFailed", Library.deleteProjectFailed), ("renameFailed", Library.renameFailed),
         ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("aboutCheckFailed", aboutCheckFailed),
+        ("feedbackFailed", feedbackFailed), ("feedbackBadEmail", feedbackBadEmail),
     ]
     public static var everyString: [String] {
         budgets.flatMap { $0.strings } + errors.map { $0.1 } + [nothingYet, addNote, shipped, decided, noNotesYet, noNote, dragOrClick, saved, savedCopied, deleted, today, savedToPrefix, menuOpen, menuSettings, menuGesturesOff, menuGesturesOn, menuQuit, setShortcut, setCorner, setDisplay, setProject, setAccess, on, off, automatic, notch, island, rename, cornerTakenRow("Quick Note"), openSystemSettings, openSettings, dismiss, hotkeyRecording, hotkeyReset, hotkeyChange, copied] + settingsStrings + islandStrings + libraryStrings
@@ -121,6 +122,14 @@ public enum Words {
     public static func aboutAvailable(_ version: String) -> String { "Version \(version) is available" }
     /// An error, so 12 to 20 words: what is wrong and what to do.
     public static let aboutCheckFailed = "Annote could not check for updates. Check your connection, then try again."
+    /// The Feedback card (owner, 2026-12-10): a message, an optional email for a reply, and Send. `feedbackSendHint` is the Send button's
+    /// tooltip and spoken hint, never drawn: it is how a person learns the text leaves the Mac, without a sentence under a row (AGENTS.md "Language").
+    public static let secFeedback = "Feedback", feedbackPlaceholder = "What should change?", feedbackEmailPlaceholder = "Email for a reply, optional"
+    public static let feedbackSend = "Send", feedbackSending = "Sending", feedbackSent = "Sent. Thank you."
+    public static let feedbackSendHint = "Sends this text to the developer over the internet"
+    /// Errors, so 12 to 20 words each: what is wrong and what to do.
+    public static let feedbackFailed = "Annote could not send this. Check your connection, then try again. Your text is still here."
+    public static let feedbackBadEmail = "That email does not look right. Check it, or clear the field to send without a reply address."
     public static func reminderChoice(_ minutes: Int) -> String { minutes % 60 == 0 ? "\(minutes / 60) \(minutes == 60 ? "hour" : "hours")" : "\(minutes) minutes" }
     /// The island line, 20 words at most (PRD 9): the time since the last save, then the save shortcut as key caps (drawn by the view).
     public static func reminderLine(_ minutes: Int) -> String { "\(Reminder.ago(minutes: minutes)) since your last save." }
@@ -132,34 +141,66 @@ public enum Words {
     public static func reminderHour(_ h: Int) -> String { String(format: "%02d:00", h) }
     public static let loginApprove = "macOS needs your approval. Allow Annote under Login Items in System Settings."
     public static let loginFailed = "Annote could not change this. Open System Settings, then Login Items, and turn Annote on or off."
-    public static let firstRunTitle = "Name your project", firstRunDone = "Done"
+    public static let firstRunTitle = "Name your project", firstRunNext = "Next"
+    /// Step two of first run: the window waits for the person's first save. Skip ends it without saving anything.
+    public static let firstRunTry = "Try it now", firstRunSkip = "Skip"
+    /// The step between the two, shown only while Screen Recording is off. Allow asks macOS. macOS asks once, and afterwards only points to
+    /// System Settings, so the button then says `openSystemSettings`.
+    public static let firstRunAllowTitle = "Allow Screen Recording", firstRunAllowLine = "Annote needs it to save a screenshot.", firstRunAllow = "Allow"
+    /// Spoken for VoiceOver only, never drawn (AGENTS.md: no help text under a row, the Display demo is the picture). Read after Display Off is chosen.
+    public static let displayOffHint = "Hovering the island shows nothing. The save shortcut and a click still open it."
     /// Spoken for VoiceOver only, never drawn: the key caps are symbols.
     public static let spokenKeys: [String: String] = ["⌃": "Control", "⌥": "Option", "⇧": "Shift", "⌘": "Command"]
     /// Drawn after the key caps, so the window reads "[⌃][⌥][Space] saves what you're looking at".
     public static let firstRunLine = "saves what you're looking at"
 
+    /// The welcome step of first run (owner, 2026-12-10): the landing page's video, three use cases and a line on privacy. It is the one
+    /// state allowed more than the usual word budget (70, counted apart below), because it is shown once and carries the reasons to trust the app.
+    public static let welcomeTitle = "Save the why behind your design"
+    /// Heading and line for each use case, in the order drawn.
+    public static let welcomeUses: [(head: String, line: String)] = [
+        ("Weekly updates", "Notes roll up into a Summary."),
+        ("Case studies", "Start from decisions you already wrote down."),
+        ("Coding agents", "Copy gives Claude Code or Cursor the context."),
+    ]
+    /// Every claim here is backed by the code: the only network calls are the update check (a button press), feedback (Send) and the local
+    /// model at 127.0.0.1 (this Mac). Dictation refuses to run off the device. Checked 2026-12-10 against Update.swift, Feedback.swift,
+    /// LocalModel.swift and Dictation.swift. Change the code and this line together.
+    public static let welcomePrivateHead = "Private"
+    public static let welcomePrivate = "Screenshots and notes are plain files on your Mac. No account, no cloud, no analytics. It goes online only for feedback you send and updates you check for."
+    public static let welcomeStart = "Get started"
+    /// Spoken for VoiceOver only, never drawn: what the video shows. The same description the landing page gives.
+    public static let welcomeVideoLabel = "Annote demo on a MacBook Pro. The notch opens, a screenshot of a Figma frame is saved with a one line note, it appears in the project timeline, then the Handoff sheet opens the folder in Claude Code with the prompt."
+    public static var welcomeFixed: [String] { [welcomeTitle] + welcomeUses.flatMap { [$0.head, $0.line] } + [welcomePrivateHead, welcomePrivate, welcomeStart] }
+
     /// First-run window, budget 14 (UX 4.2). The key cap "Space" counts. The project name is user text and does not.
     /// Settings, budget 80 (UX 4.8). Worst case: all four corners taken, each with the longest macOS action, Screen Recording off,
     /// "Use default" showing. The corner names are counted once, because a taken row is the corner name plus "{action} in macOS".
     static var settingsBudgets: [(state: String, strings: [String], max: Int)] {
-        [("first-run window", [firstRunTitle, setProject, firstRunLine, "Space", firstRunDone], 14),
+        [("first-run window, welcome (owner, 2026-12-10: limit 70)", welcomeFixed, 70),
+         ("first-run window, name", [firstRunTitle, setProject, Library.saveFolder, Library.change, firstRunNext], 14),
+         ("first-run window, allow", [firstRunAllowTitle, firstRunAllowLine, firstRunAllow, firstRunSkip], 14),
+         ("first-run window, allow, asked", [firstRunAllowTitle, firstRunAllowLine, openSystemSettings, firstRunSkip], 14),
+         ("first-run window, try it", [firstRunTry, firstRunLine, "Space", firstRunSkip], 14),
          ("settings", [setShortcut, hotkeyChange, hotkeyReset, setCorner, off, "Top left", "Top right", "Bottom left", "Bottom right"]
                       + Array(repeating: cornerTakenRow("Put Display to Sleep"), count: 4) + [
-                       setDisplay, automatic, notch, island, setAccess, off, openSystemSettings, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
+                       setDisplay, automatic, notch, island, off, setAccess, off, openSystemSettings, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
                        reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow,
                        menuSettings, secSaving, secApp, secAccess, secConnections], 80),
          // The About card, counted apart from the rest of the page (ASSUMED limit 24, like the other cards' own budgets). Worst case: an update is available.
          ("settings, About (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue,
                        aboutUpdates, aboutAvailable("0.2"), aboutCheck, aboutDownload], 24),
+         // The Feedback card, counted apart like About (ASSUMED limit 16). The tooltip and the two errors are not drawn at rest, so they are not here.
+         ("settings, Feedback (assumed 16)", [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSent], 16),
          // ASSUMED limit, like the Add menu and the Copy pull-down: an open menu is counted apart from the steady page.
          ("settings, the Figma MCP menu is open (limit 8)", AgentSetup.entries.map(\.name), 8),
          ("settings, the MCP guide, Figma (assumed 30)", [guideTitle, guideFigma, guideOther] + AgentSetup.entries.map(\.name) + [guideStepCopy, guideStepPaste, "Terminal", guideStepSignIn, close], 30),
          ("settings, the MCP guide, another server (assumed 30)", [guideTitle, guideFigma, guideOther, guideName, guideAddress] + AgentSetup.Custom.agents + [guideStepCopy, guideStepPaste, "Terminal", close], 30),
          ("settings, the Reminder menu is open (limit 8)", [off] + Reminder.choices.map(reminderChoice), 8),
          ("reminder, in the island (limit 20)", [reminderLine(240), "Space", reminderDo, dismiss], 20),
-         ("first-run window, shortcut taken", [firstRunTitle, hotkeyLost, openSettings, firstRunDone], 22)]
+         ("first-run window, try it, shortcut taken", [firstRunTry, hotkeyLost, openSettings, firstRunSkip], 22)]
     }
-    static var settingsStrings: [String] { [secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, firstRunTitle, firstRunDone, firstRunLine, setLogin, setDock, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
+    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunTitle, firstRunNext, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllowLine, firstRunAllow, firstRunLine, displayOffHint, setLogin, setDock, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
     // ===== END SETTINGS BLOCK =====
 }
 

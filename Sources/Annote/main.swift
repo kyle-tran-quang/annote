@@ -35,13 +35,12 @@ if let i = CommandLine.arguments.firstIndex(of: "--render-previews"), CommandLin
 #endif
 
 // `Annote --vault /some/folder` keeps everything (items, images, project) in that folder instead of ~/Annote, and its settings in a
-// separate preferences domain, so the app can be tried without touching your real log.
-var vault = Vault.configuredRoot(.standard)       // the folder chosen in Settings (PRD 5.15), else ~/Annote
-var prefs = UserDefaults.standard
-if let i = CommandLine.arguments.firstIndex(of: "--vault"), CommandLine.arguments.indices.contains(i + 1) {
-    vault = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath, isDirectory: true)
-    prefs = UserDefaults(suiteName: "annote.scratch.\(abs(vault.path.hashValue))") ?? .standard
-}
+// separate preferences domain, so the app can be tried without touching your real log. The settings name is the same on every launch.
+// The trial build (`scripts/bundle.sh trial`, bundle id com.annote.trial) does the same with no flag, because macOS starts an app again
+// with no arguments after a Screen Recording grant. See Trial.swift.
+let launch = Trial.launch(arguments: CommandLine.arguments, bundleID: Bundle.main.bundleIdentifier, standard: .standard,
+                          trialDefaults: Trial.isTrial ? UserDefaults.standard : nil, configuredRoot: Vault.configuredRoot)
+let vault = launch.vault, prefs = launch.defaults
 
 MainActor.assumeIsolated {
     let app = NSApplication.shared

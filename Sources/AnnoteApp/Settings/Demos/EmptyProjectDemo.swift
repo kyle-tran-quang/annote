@@ -117,7 +117,8 @@ private struct EmptyProjectDemoScene: View {
 }
 
 /// The save shortcut's key caps on a small dark bar, the way a keystroke overlay shows them. They light up when pressed.
-private struct DemoKeys: View {
+/// Shared with the Display demo, which presses them to show that the shortcut still opens the island when hover is off.
+struct DemoKeys: View {
     let caps: [String]
     let pressed: Bool
 

@@ -29,6 +29,49 @@ import AnnoteCore
         print(fallback ? "--- forced fallback (the macOS 14 to 25 look of our controls)" : "--- glass where this Mac has it")
         libraryScenes(into: dir, suffix: fallback ? "-fallback" : "")
     }
+    firstRunShots(into: dir)
+}
+
+/// A folder holding only the poster, copied from `assets/` (the shots run from the repo root, as `scripts/check.sh` does). The welcome then
+/// draws its still and starts no video player in the shots tool. Nil when the poster is not there, and the frame is drawn plain.
+@MainActor private func posterOnlyBundle() -> Bundle? {
+    let src = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("assets/showcase-poster.jpg")
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("annote-shot-media", isDirectory: true)
+    try? FileManager.default.removeItem(at: dir)
+    guard (try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)) != nil,
+          (try? FileManager.default.copyItem(at: src, to: dir.appendingPathComponent("showcase-poster.jpg"))) != nil else { return nil }
+    return Bundle(path: dir.path)
+}
+
+/// The first-run window in its three looks: the name, the try-it step, and the try-it step when the shortcut could not be registered.
+@MainActor func firstRunShots(into dir: URL) {
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    func scene(_ name: String, step: FirstRun.Step, shortcutTaken: Bool = false, asked: Bool = false) {
+        // An empty vault with the fake services, so the model is what a first launch has. `Rig` has no window of its own.
+        let rig = Rig(); defer { rig.cleanup() }
+        rig.cap.hasPermission = step != .allow          // the allow step is only ever shown while Screen Recording is off
+        var model = rig.model
+        if shortcutTaken {
+            rig.keys.refuse = .taken
+            model = AppModel(vault: Vault(root: rig.root), clipboard: rig.clip, front: rig.front, capture: rig.cap, hotkeys: rig.keys, systemShortcuts: rig.sys, corners: rig.corners, scheduler: rig.sched, defaults: rig.defaults)
+            model.start()
+        }
+        let c = FirstRunWindowController(model: model, step: step, openSettings: {})
+        c.mediaBundle = posterOnlyBundle() ?? .main
+        if asked { c.flow.allow() }          // asks the fake capture once, so the button now opens System Settings
+        c.show()
+        guard let w = NSApp.windows.last(where: { $0.contentViewController is NSHostingController<FirstRunView> }) else { print("no window for \(name)"); return }
+        w.appearance = NSAppearance(named: .aqua)
+        libSpin(6); shotWindow(w, to: dir.appendingPathComponent("\(name).png")); print("wrote \(name).png")
+        w.close()
+    }
+    // An offscreen window does not draw the video layer, so this shows the poster and the words. The video itself is not looked at here.
+    scene("first-run-0-welcome", step: .welcome)
+    scene("first-run-1-name", step: .name)
+    scene("first-run-2a-allow", step: .allow)
+    scene("first-run-2b-allow-asked", step: .allow, asked: true)
+    scene("first-run-2-try", step: .tryIt)
+    scene("first-run-3-try-shortcut-taken", step: .tryIt, shortcutTaken: true)
 }
 
 @MainActor private func libraryScenes(into dir: URL, suffix: String) {
@@ -230,6 +273,9 @@ import AnnoteCore
     print("page after showSettings: \(st.page)")
     for t in every(NSTableView.self, in: w.contentView!) { print("  table rows \(t.numberOfRows), selected \(t.selectedRow)") }
     snap("7-settings-page")
+    // Display Off (owner, 2026-12-10): hover only. The demo rests on the pointer over the closed island.
+    // The timeline is about 2.4 s: the first shot lands with the keys pressed, the second after it ends.
+    rig.model.setDisplay(.off); libSpin(17); snap("7a-settings-display-off-playing"); libSpin(24); snap("7a-settings-display-off"); rig.model.setDisplay(.automatic); libSpin(4)
     // The reminder flow (owner, 2026-12-09): turned on, its hours and weekends rows show. And the folder question after Change.
     rig.model.setReminder(minutes: 60); _ = rig.model.setReminderHours(start: 9, end: 18); libSpin(8); snap("30-settings-reminder-on")
     // The question sits in the Access card, below the fold at the usual height, so this shot uses a tall window.
@@ -238,6 +284,21 @@ import AnnoteCore
     st.settings.pendingMove = nil; w.setContentSize(NSSize(width: 1180, height: 760)); libSpin(6)
     // The page scrolls, so a second picture in a tall window shows every card at once.
     w.setContentSize(NSSize(width: 1180, height: 1500)); libSpin(10); snap("7b-settings-page-tall")
+    // The Feedback and About cards sit at the end of the page, below any window this Mac allows. The page alone, in its own offscreen
+    // window at the page's width and tall enough for every card, filled in and empty. Never ordered front, so nothing shows on screen.
+    do {
+        let host = NSHostingView(rootView: SettingsView(state: st.settings).frame(width: 900, height: 2300).background(Color(nsColor: .windowBackgroundColor)))
+        let alone = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 2300), styleMask: [.borderless], backing: .buffered, defer: false)
+        alone.appearance = NSAppearance(named: .aqua); alone.contentView = host; alone.isReleasedWhenClosed = false
+        host.frame = NSRect(x: 0, y: 0, width: 900, height: 2300); libSpin(8)
+        shotWindow(alone, to: dir.appendingPathComponent("7c-settings-alone\(suffix).png")); print("wrote 7c-settings-alone\(suffix).png")
+        st.settings.feedbackText = "The Settings page is long. Could Feedback sit higher?"; st.settings.feedbackEmail = "someone@example.com"; libSpin(6)
+        shotWindow(alone, to: dir.appendingPathComponent("7d-settings-feedback-filled\(suffix).png")); print("wrote 7d-settings-feedback-filled\(suffix).png")
+        st.settings.feedbackStatus = .failed; libSpin(6)
+        shotWindow(alone, to: dir.appendingPathComponent("7e-settings-feedback-failed\(suffix).png")); print("wrote 7e-settings-feedback-failed\(suffix).png")
+        st.settings.feedbackText = ""; st.settings.feedbackEmail = ""; st.settings.feedbackStatus = .idle
+        alone.close()
+    }
     w.setContentSize(NSSize(width: 1180, height: 760)); libSpin(6)
     // Clicking a project goes back to the project.
     if let table = every(NSTableView.self, in: w.contentView!).first(where: { $0.numberOfRows >= 3 }) {

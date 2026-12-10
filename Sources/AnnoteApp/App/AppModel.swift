@@ -22,7 +22,9 @@ public enum IslandError: Equatable {
     public var fix: String? { self == .screenOff ? Words.openSystemSettings : (self == .hotkeyLost || self == .folderMissing) ? Words.openSettings : nil }
 }
 
-public enum DisplayStyle: String, Codable, CaseIterable, Sendable { case automatic, notch, island }
+/// Settings, Display. `off` is about hover only (owner, 2026-12-10): the island is drawn as Automatic draws it, and still opens for the save
+/// shortcut, the hot corner and a click. What it turns off is the peek that hovering used to open. Keep it last: the picker follows `allCases`.
+public enum DisplayStyle: String, Codable, CaseIterable, Sendable { case automatic, notch, island, off }
 
 /// The product's state. UI reads it and calls its methods. It never touches AppKit, so the whole save flow is checked against fakes.
 @MainActor @Observable
@@ -33,6 +35,9 @@ public final class AppModel {
     let systemShortcuts: SystemShortcutReader, corners: CornerReader, scheduler: Scheduler
     let defaults: UserDefaults
     public var now: () -> Date = { Date() }
+    /// Called at the end of `closeCard` with the item's number and whether the comment was copied. Not called by Undo, which removes the item.
+    /// First run listens here to know the person's first save is done (FirstRun.swift). Nothing else uses it.
+    @ObservationIgnored public var onCardClosed: ((_ id: Int, _ copied: Bool) -> Void)?
 
     // what the island shows
     public private(set) var view: IslandView = .collapsed
@@ -63,6 +68,8 @@ public final class AppModel {
     /// Hover and click on the notch or island. On unless the user turned it off in the menu bar menu. Off: hovering shows no peek and a click on
     /// the collapsed island does nothing. The hotkey, the hot corner, and a card, error or reminder already on screen are not affected.
     public private(set) var notchGestures: Bool
+    /// Whether hovering the collapsed island opens the peek. Both the menu bar's Notch gestures and Display Off can turn it off.
+    public var hoverOpensPeek: Bool { notchGestures && display != .off }
     /// The reminder (Reminder.swift). Off until the user chooses an interval in Settings. Kept as minutes in preferences, 0 for off.
     public private(set) var reminder: Reminder
     @ObservationIgnored var reminderDismissedOn: Date?
@@ -123,7 +130,10 @@ public final class AppModel {
     // MARK: settings
 
     public func setActive(_ id: String) { guard projects.contains(where: { $0.id == id }) else { return }; activeProject = id; defaults.set(id, forKey: "active") }
-    public func setDisplay(_ d: DisplayStyle) { display = d; defaults.set(d.rawValue, forKey: "display") }
+    public func setDisplay(_ d: DisplayStyle) {
+        display = d; defaults.set(d.rawValue, forKey: "display")
+        if !hoverOpensPeek, view == .peek { view = .collapsed }
+    }
     /// Settings, Reminder. Anything that is not one of `Reminder.choices` turns it off. Starts or stops the minute timer. The hours and the
     /// weekends choice are kept, so turning it off and on again does not lose them.
     public func setReminder(minutes: Int) { applyReminder(Reminder(minutes: minutes, startHour: reminder.startHour, endHour: reminder.endHour, weekends: reminder.weekends)) }
@@ -296,7 +306,7 @@ public final class AppModel {
     public var pointerInside = false
     /// True while the microphone is open or its permission prompt is up. An empty card then does not hand the keyboard back.
     public var holdIdle = false
-    public func pointerEntered() { pointerInside = true; if view == .collapsed, notchGestures { view = .peek }; if view == .card { scheduler.cancel("idle") } }
+    public func pointerEntered() { pointerInside = true; if view == .collapsed, hoverOpensPeek { view = .peek }; if view == .card { scheduler.cancel("idle") } }
     public func pointerLeft() { pointerInside = false; if view == .peek { view = .collapsed }; if view == .card { armIdle(NoteRules.hoverRearmSeconds) } }
 
     // MARK: save
@@ -364,6 +374,7 @@ public final class AppModel {
         if copy, let it { clipboard.write(comment(it)) }
         draft = ""; cardItemID = nil; cardHasKeyboard = false
         show(copy ? .confirm(Words.savedCopied) : .collapsed)
+        onCardClosed?(id, copy)
     }
 
     /// Undo is a button, never ⌘Z (AGENTS.md). Removes what this card saved.
@@ -431,6 +442,12 @@ public final class AppModel {
     public func openPanel(_ tab: PanelTab = .timeline) {
         if view == .card { closeCard(.save) }
         self.tab = tab; editingID = nil; weekOffset = 0; show(.panel)
+    }
+    /// The end of first run: the Timeline opens once, so the person sees their own note in the log. It never takes the keyboard (`KeyRule`:
+    /// a panel is key only after a click). Does nothing when Notch gestures are off, or when the island is showing something else.
+    public func showFirstSave() {
+        guard notchGestures, view == .collapsed else { return }
+        openPanel(.timeline)
     }
     public func closePanel(keepText: Bool) {
         if keepText { flushPanelNote() } else { panelDraft = "" }

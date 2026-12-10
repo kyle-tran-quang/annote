@@ -24,12 +24,15 @@ struct SettingsView: View {
                 section(Words.secAccess) { accessRows }
                 // Connections: the Figma MCP setup for the agent the user picks (copies text, never edits another app's files), and the local model Ask uses.
                 section(Words.secConnections) { connectionRows }
+                // Feedback (owner, 2026-12-10): sent to the developer's form when Send is pressed, never otherwise.
+                section(Words.secFeedback) { FeedbackForm(state: state) }
                 // About: the version, the developer, and the update check (owner, 2026-12-09). No license or source rows (owner, 2026-12-09).
                 section(Words.secAbout) { aboutRows }
             }
             .frame(maxWidth: SettingsStyle.pageWidth, alignment: .leading)
             .padding(.horizontal, 28).padding(.top, 28).padding(.bottom, 40)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            // The column sits in the middle of the window (owner, 2026-12-10). The text inside it still starts at the left edge of the cards.
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .sheet(isPresented: Binding(get: { state.guide != nil }, set: { if !$0 { state.closeGuide() } })) {
             if let g = state.guide { McpGuideSheet(guide: g, close: { state.closeGuide() }) }
@@ -121,9 +124,11 @@ struct SettingsView: View {
                     ForEach(DisplayStyle.allCases, id: \.self) { Text(SettingsLogic.displayLabel($0)).tag($0) }
                 }
                 .pickerStyle(.segmented).labelsHidden()
+                // Off is about hover only. The demo shows that as a picture. VoiceOver gets it as words (never drawn).
+                .accessibilityHint(model.display == .off ? Words.displayOffHint : "")
             }
         } demo: {
-            DisplayDemo(style: model.display, screenHasNotch: SettingsLogic.thisScreenHasNotch)
+            DisplayDemo(style: model.display, screenHasNotch: SettingsLogic.thisScreenHasNotch, caps: model.hotkey.caps)
         }
         SettingsDivider()
         loginRows
@@ -240,6 +245,61 @@ struct SettingsView: View {
     }
 }
 
+// MARK: - Feedback
+
+/// The body of the Feedback card: a message, an optional email for a reply, and Send. No sentence explains it. What Send does is its
+/// tooltip and spoken hint (`Words.feedbackSendHint`). Both fields are locked while a send is out, so nothing typed then is lost when the card clears.
+struct FeedbackForm: View {
+    @Bindable var state: SettingsState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: $state.feedbackText)
+                    .font(.body)
+                    .scrollContentBackground(.hidden)
+                    .padding(.horizontal, 4).padding(.vertical, 6)
+                    .accessibilityLabel(Words.feedbackPlaceholder)
+                if state.feedbackText.isEmpty {
+                    Text(Words.feedbackPlaceholder).foregroundStyle(.secondary)
+                        .padding(.horizontal, 9).padding(.vertical, 6)
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+            .frame(height: 96)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(nsColor: .textBackgroundColor)))
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
+
+            TextField(Words.feedbackEmailPlaceholder, text: $state.feedbackEmail)
+                .textFieldStyle(.roundedBorder)
+                .textContentType(.emailAddress)
+                .accessibilityLabel(Words.feedbackEmailPlaceholder)
+
+            HStack(spacing: 12) {
+                status
+                Spacer(minLength: 12)
+                Button(Words.feedbackSend) { Task { await state.sendFeedback() } }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!state.canSendFeedback)
+                    .help(Words.feedbackSendHint)
+                    .accessibilityHint(Words.feedbackSendHint)
+            }
+        }
+        .disabled(state.feedbackStatus == .sending)
+        .padding(12)
+    }
+
+    @ViewBuilder private var status: some View {
+        switch state.feedbackStatus {
+        case .idle: EmptyView()
+        case .sending: Text(Words.feedbackSending).foregroundStyle(.secondary)
+        case .sent: Text(Words.feedbackSent).foregroundStyle(.secondary)
+        case .badEmail: Text(Words.feedbackBadEmail).font(.callout).foregroundStyle(Color(nsColor: .systemRed)).fixedSize(horizontal: false, vertical: true)
+        case .failed: Text(Words.feedbackFailed).font(.callout).foregroundStyle(Color(nsColor: .systemRed)).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 // MARK: - Pieces of the page
 
 /// Sizes and colours of the page, in one place. The card is the system's fill colour, so light and dark both work.
@@ -346,15 +406,17 @@ struct HotkeyMessage: View {
 /// One cap per key, drawn from the key's own symbol or name (AGENTS.md "Language"). Words for VoiceOver, not the symbols.
 struct SettingsKeyCaps: View {
     let caps: [String]
+    /// First run draws the shortcut big, because it is the one thing in that step.
+    var large = false
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: large ? 8 : 4) {
             ForEach(Array(caps.enumerated()), id: \.offset) { _, c in
                 Text(c)
-                    .font(.callout.weight(.medium))
+                    .font((large ? Font.title2 : Font.callout).weight(.medium))
                     .foregroundStyle(.primary)          // LabeledContent would draw it in the secondary colour
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(RoundedRectangle(cornerRadius: 5).fill(Color(nsColor: .quaternarySystemFill)))
-                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
+                    .padding(.horizontal, large ? 12 : 6).padding(.vertical, large ? 6 : 2)
+                    .background(RoundedRectangle(cornerRadius: large ? 8 : 5).fill(Color(nsColor: .quaternarySystemFill)))
+                    .overlay(RoundedRectangle(cornerRadius: large ? 8 : 5).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
             }
         }
         .accessibilityElement(children: .ignore)

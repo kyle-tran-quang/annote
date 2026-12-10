@@ -3,6 +3,12 @@
 #
 #   scripts/bundle.sh                       sign ad hoc
 #   SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
+#   scripts/bundle.sh trial                 write build/AnnoteTrial.app instead (see below)
+#
+# TRIAL. `trial` writes a second app, "Annote Trial", with the bundle id com.annote.trial. It keeps its log in /tmp/annote-trial and
+# its settings in its own preferences domain, so it can be tried without touching ~/Annote. A launch flag cannot do this: macOS starts
+# an app again with no arguments after a Screen Recording grant, which would open the normal app. The trial also has its own Screen
+# Recording grant, so resetting it never removes the normal app's. Use scripts/try.sh. Release packaging never uses it.
 #
 # Why a bundle: a SwiftPM executable has no Info.plist. Without one, macOS ends the process the first time the app asks
 # for the microphone or speech recognition, and there is no LSUIElement, so a Dock icon appears. The Info.plist written
@@ -23,10 +29,17 @@ cd "$root"
 
 name="Annote"
 bundle_id="com.annote.app"
+display_name="Annote"
+variant="${1:-}"
+case "$variant" in
+  "") ;;
+  trial) name_dir="AnnoteTrial"; bundle_id="com.annote.trial"; display_name="Annote Trial" ;;
+  *) echo "bundle.sh: unknown argument '$variant'. The only one is: trial" >&2; exit 2 ;;
+esac
 version="$(tr -d '[:space:]' < VERSION)"
 if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then echo "bundle.sh: VERSION must look like 1.2.3, found '$version'" >&2; exit 1; fi
 strings_file="scripts/usage-strings.md"
-app="build/$name.app"
+app="build/${name_dir:-$name}.app"
 
 # The two usage strings come from one place, so the file and the bundle cannot disagree.
 usage() {
@@ -56,11 +69,18 @@ iconset="$(mktemp -d)/$name.iconset"
 iconutil -c icns "$iconset" -o "$app/Contents/Resources/$name.icns"
 rm -rf "$(dirname "$iconset")"
 
+# The welcome step of first run plays the landing page's video from inside the app, so it needs no network. The same two files the page uses.
+# A missing file stops the build: a welcome with a gray box would ship without anyone noticing.
+for f in showcase.mp4 showcase-poster.jpg; do
+  if [ ! -f "assets/$f" ]; then echo "bundle.sh: assets/$f is missing. The welcome step needs it." >&2; exit 1; fi
+  cp "assets/$f" "$app/Contents/Resources/$f"
+done
+
 plist="$app/Contents/Info.plist"
 plutil -create xml1 "$plist"
 plutil -insert CFBundleIdentifier         -string "$bundle_id" "$plist"
 plutil -insert CFBundleName               -string "$name" "$plist"
-plutil -insert CFBundleDisplayName        -string "$name" "$plist"
+plutil -insert CFBundleDisplayName        -string "$display_name" "$plist"
 plutil -insert CFBundleExecutable         -string "$name" "$plist"
 plutil -insert CFBundleIconFile           -string "$name" "$plist"
 plutil -insert CFBundlePackageType        -string "APPL" "$plist"

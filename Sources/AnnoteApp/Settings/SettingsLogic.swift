@@ -36,7 +36,7 @@ enum SettingsLogic {
     }
 
     static func displayLabel(_ d: DisplayStyle) -> String {
-        switch d { case .automatic: Words.automatic; case .notch: Words.notch; case .island: Words.island }
+        switch d { case .automatic: Words.automatic; case .notch: Words.notch; case .island: Words.island; case .off: Words.off }
     }
 
     static func screenStatus(allowed: Bool) -> String { allowed ? Words.on : Words.off }
@@ -183,6 +183,30 @@ enum SettingsLogic {
         checkingUpdate = true; update = nil
         update = await UpdateCheck.check(current: currentVersion, transport: updateTransport)
         checkingUpdate = false
+    }
+
+    // MARK: Feedback
+
+    /// What the Feedback card is doing. `sent` shows its line until the person types again. The two errors stay until the next try or edit.
+    enum FeedbackStatus: Equatable { case idle, sending, sent, badEmail, failed }
+    var feedbackText = "" { didSet { if feedbackText.count > Feedback.maxLength { feedbackText = String(feedbackText.prefix(Feedback.maxLength)) }; if feedbackStatus != .sending { feedbackStatus = .idle } } }
+    var feedbackEmail = "" { didSet { if feedbackStatus != .sending { feedbackStatus = .idle } } }
+    var feedbackStatus: FeedbackStatus = .idle
+    @ObservationIgnored var feedbackTransport: FeedbackTransport = Feedback.formspreeTransport()
+    /// Send is live only with something typed, and not while a send is out (a double press must not post twice).
+    var canSendFeedback: Bool { feedbackStatus != .sending && !feedbackText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// The one place text leaves the Mac besides the update check. Runs only from the Send button. A failure keeps the text, so nothing typed is lost.
+    func sendFeedback() async {
+        guard canSendFeedback else { return }
+        let (text, email) = (feedbackText, feedbackEmail)
+        feedbackStatus = .sending
+        switch await Feedback.send(message: text, email: email, transport: feedbackTransport) {
+        case .sent:
+            feedbackText = ""; feedbackEmail = ""; feedbackStatus = .sent
+        case .badEmail: feedbackStatus = .badEmail
+        case .empty: feedbackStatus = .idle
+        case .failed: feedbackStatus = .failed
+        }
     }
 
     /// The MCP guide sheet (owner, 2026-12-09). Made when the button is pressed, dropped when it closes, so it always starts on Figma and empty.

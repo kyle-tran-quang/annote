@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import SwiftUI
 import AnnoteCore
 @testable import AnnoteApp
 
@@ -54,7 +55,7 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         coord.onSelect = { picked.append($0) }
         b.selectItem(at: 0); coord.picked(b); b.selectItem(at: 3); coord.picked(b)
         check("pop-up: choosing reports Off then the corner", picked == [nil, .bl], "\(picked)")
-        check("display labels come from Words", DisplayStyle.allCases.map(SettingsLogic.displayLabel) == [Words.automatic, Words.notch, Words.island])
+        check("display labels come from Words, Off last", DisplayStyle.allCases.map(SettingsLogic.displayLabel) == [Words.automatic, Words.notch, Words.island, Words.off])
         check("screen status words", SettingsLogic.screenStatus(allowed: true) == Words.on && SettingsLogic.screenStatus(allowed: false) == Words.off)
         check("VoiceOver hears Control Option Space, not symbols", SettingsLogic.spoken(Hotkey.default.caps) == "Control Option Space", SettingsLogic.spoken(Hotkey.default.caps))
         check("Screen Recording link is the one the brief gives", SettingsLogic.screenRecordingPane?.absoluteString == "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")
@@ -162,6 +163,17 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         check("Off turns the corner off", r.model.corner == nil)
         st.model.setDisplay(.island)
         check("display is stored", r.model.display == .island && r.defaults.string(forKey: "display") == "island")
+        st.model.setDisplay(.off)
+        check("display Off is stored and comes back after a restart", r.model.display == .off && r.defaults.string(forKey: "display") == "off" && Rig(root: r.root, suite: r.suite).model.display == .off)
+        for notch in [true, false] {
+            check("display Off draws the island as Automatic does, notch \(notch)", IslandPresentation.resolve(display: .off, screenHasNotch: notch) == IslandPresentation.resolve(display: .automatic, screenHasNotch: notch))
+            let off = DisplayDemoState.look(style: .off, screenHasNotch: notch), auto = DisplayDemoState.look(style: .automatic, screenHasNotch: notch)
+            check("display Off demo rests on the same island as Automatic, notch \(notch)", off == auto)
+            check("display Off demo: the pointer rests on the closed island, notch \(notch)", { let p = DisplayDemoState.pointerRest(off); return p.y >= off.topGap && p.y <= off.topGap + off.rest.height && p.x > 0 && p.x < DemoMetrics.width }())
+        }
+        check("only Off draws the pointer and key caps in the Display demo", DisplayStyle.allCases.filter(DisplayDemoState.hoverOff) == [.off])
+        check("display Off demo is about 2.5 seconds or less", DisplayDemoState.offTotal <= 2.6, "\(DisplayDemoState.offTotal)")
+        check("display Off has a spoken hint", !Words.displayOffHint.isEmpty && Words.displayOffHint.contains("save shortcut"))
     }
     // ---------- Agent setup (PRD 5.15, reading A) ----------
     do {
@@ -205,6 +217,7 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         r.defaults.set(true, forKey: FirstRun.doneKey)
         check("first run: the flag stops it", !FirstRun.shouldShow(r.model))
     }
+    await firstRunFlowChecks(report)
     // ---------- menu ----------
     do {
         check("menu: the gestures item says Disable while on and Enable while off",
@@ -691,5 +704,392 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         let l = Words.Library.moveAskFolder("My Designs")
         check("folder flow: the question is a sentence with the folder in it", l == "Use My Designs? Move the saved files there?", l)
         check("folder flow: the new words pass the banned words and the budget", Words.everyString.contains(Words.Library.useDefault) && Words.count(l) <= 12, "\(Words.count(l))")
+    }
+}
+
+
+// ---------- first run, the two steps ----------
+/// Drives `FirstRunFlow` against the fake services: no window, no keyboard, no Screen Recording. What these cannot show is whether the real
+/// permission prompt appears and whether a grant needs a relaunch. That stays unverified until a person drives it.
+@MainActor func firstRunFlowChecks(_ report: @escaping (String, Bool, String) -> Void) async {
+    func ok(_ n: String, _ c: Bool, _ d: String = "") { report("first run flow: " + n, c, d) }
+    func fresh() -> (Rig, FirstRunFlow, () -> Int) {
+        let r = Rig()
+        var closes = 0
+        let f = FirstRunFlow(model: r.model)
+        f.closeWindow = { closes += 1 }
+        return (r, f, { closes })
+    }
+    /// The hotkey, then the card's Return. `note` empty is Esc: the item stays with "No note".
+    func save(_ r: Rig, note: String = "", skip: Bool = false) async {
+        r.model.hotkeyPressed(); await r.settle()
+        r.model.draft = note
+        r.model.closeCard(skip ? .skip : .save)
+    }
+
+    // step logic
+    do {
+        let names = ["My project"]
+        ok("a fresh vault opens at the welcome", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: nil, granted: true) == .welcome)
+        ok("a quit at the name resumes at the name, not the video", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .name, granted: true) == .name)
+        ok("a remembered name step is not first run once the vault is used", FirstRun.stepAtLaunch(projectNames: names, itemCount: 2, done: false, saved: .name, granted: true) == nil)
+        ok("a remembered name step is not first run once the project is renamed", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 0, done: false, saved: .name, granted: true) == nil)
+        ok("done wins over the welcome", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: true, saved: nil, granted: true) == nil)
+        ok("the welcome window is the large one", FirstRun.size(for: .welcome).width > FirstRun.size(for: .name).width && FirstRun.size(for: .welcome).height > FirstRun.size(for: .name).height)
+        ok("the three small steps share one size", FirstRun.size(for: .name) == FirstRun.size(for: .allow) && FirstRun.size(for: .allow) == FirstRun.size(for: .tryIt))
+        ok("a quit at step two resumes at step two", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 0, done: false, saved: .tryIt, granted: true) == .tryIt)
+        ok("step two is over once anything is saved", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 1, done: false, saved: .tryIt, granted: true) == nil)
+        ok("done wins over a remembered step", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 0, done: true, saved: .tryIt, granted: true) == nil)
+        ok("an existing user with a renamed project never sees it", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 40, done: false, saved: nil, granted: true) == nil)
+        ok("a renamed project and no saved step is not first run", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 0, done: false, saved: nil, granted: true) == nil)
+    }
+    // the welcome, before the name
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        var closes = 0, sizes: [FirstRun.Step] = []
+        let f = FirstRunFlow(model: r.model, step: .welcome)
+        f.closeWindow = { closes += 1 }; f.stepChanged = { sizes.append($0) }
+        ok("the welcome starts at the welcome", f.step == .welcome && !f.finished)
+        f.next()
+        ok("the name step's button does nothing on the welcome", f.step == .welcome && r.model.activeName == "My project")
+        f.name = "Harbor"; f.begin()
+        ok("Get started goes to the name", f.step == .name && !f.finished && closes == 0)
+        ok("Get started does not rename anything yet", r.model.activeName == "My project", r.model.activeName)
+        ok("the name step is remembered, so a quit does not replay the video", r.defaults.string(forKey: FirstRun.stepKey) == "name")
+        ok("the real model resumes at the name after that", FirstRun.stepAtLaunch(r.model) == .name)
+        ok("the window was told about the change once", sizes == [.name], "\(sizes)")
+        f.begin()
+        ok("Get started twice does nothing more", f.step == .name && sizes == [.name])
+        f.name = "Harbor"; f.next()
+        ok("the name step still works after the welcome", r.model.activeName == "Harbor" && f.step == .tryIt)
+        ok("each step change reaches the window", sizes == [.name, .tryIt], "\(sizes)")
+    }
+    do {
+        // Esc and the close button on the welcome end first run for good and save nothing.
+        let r = Rig(); defer { r.cleanup() }
+        var closes = 0
+        let f = FirstRunFlow(model: r.model, step: .welcome)
+        f.closeWindow = { closes += 1 }
+        f.skip()
+        ok("Esc on the welcome ends first run", f.finished && r.defaults.bool(forKey: FirstRun.doneKey) && closes == 1)
+        ok("Esc on the welcome saves nothing and keeps the name", r.model.items.isEmpty && r.model.activeName == "My project")
+        ok("it is not shown again", FirstRun.stepAtLaunch(r.model) == nil)
+    }
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        let f = FirstRunFlow(model: r.model, step: .welcome)
+        f.windowClosed()
+        ok("the close button on the welcome ends first run", f.finished && r.defaults.bool(forKey: FirstRun.doneKey) && r.model.activeName == "My project")
+    }
+    do {
+        // The shortcut is live from the first second. A save while the video is up is not the lesson, and it must not end first run.
+        let r = Rig(); defer { r.cleanup() }
+        let f = FirstRunFlow(model: r.model, step: .welcome)
+        r.model.hotkeyPressed(); await r.settle(); r.model.closeCard(.save)
+        ok("a save on the welcome does not end first run", !f.finished && f.step == .welcome && r.model.items.count == 1)
+        ok("a save on the welcome opens no Timeline", r.model.view != .panel, "\(r.model.view)")
+        f.begin(); f.name = "Harbor"; f.next()
+        ok("Next after a save on the welcome ends it with no payoff", f.finished && r.model.view != .panel)
+    }
+    do {
+        // The video is a file inside the app. With no bundle there is no file, and the welcome must still build.
+        let empty = Bundle(path: NSTemporaryDirectory()) ?? Bundle()
+        ok("no bundle: no video file", WelcomeMedia.videoURL(in: empty) == nil)
+        ok("no bundle: no poster file", WelcomeMedia.posterURL(in: empty) == nil)
+        ok("the stage keeps the video's 16:10 shape", abs(WelcomeMedia.aspect - 1.6) < 0.001)
+        let r = Rig(); defer { r.cleanup() }
+        let host = NSHostingView(rootView: FirstRunView(model: r.model, flow: FirstRunFlow(model: r.model, step: .welcome), openSettings: {}))
+        host.frame = NSRect(origin: .zero, size: FirstRun.size(for: .welcome)); host.layoutSubtreeIfNeeded()
+        ok("the welcome view lays out at its window size", host.fittingSize.width > 0 && host.fittingSize.height > 0, "\(host.fittingSize)")
+    }
+    // the welcome's words
+    do {
+        let fixed = Words.welcomeFixed
+        let count = fixed.reduce(0) { $0 + Words.count($1) }
+        ok("welcome words: counted as a state of the budget list", Words.budgets.contains { $0.state.hasPrefix("first-run window, welcome") && $0.strings == fixed })
+        ok("welcome words: inside 70", count <= 70, "\(count)")
+        ok("welcome words: every string passes the banned-word list", fixed.allSatisfy { Words.everyString.contains($0) })
+        ok("welcome words: the video label is held to the banned list too", Words.everyString.contains(Words.welcomeVideoLabel))
+        ok("welcome words: no em dash, middot, exclamation mark or symbol", (fixed + [Words.welcomeVideoLabel]).allSatisfy { s in !["—", "·", "!", "✓", "●"].contains { s.contains($0) } })
+        ok("welcome words: three use cases", Words.welcomeUses.count == 3)
+        ok("welcome words: names no cloud service the app does not use", !Words.welcomePrivate.lowercased().contains("icloud"))
+    }
+    // Next renames, moves to step two and remembers it
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.name = "Harbor"; f.next()
+        ok("Next renames the project", r.model.activeName == "Harbor", r.model.activeName)
+        ok("Next moves to step two", f.step == .tryIt)
+        ok("step two is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "tryIt")
+        ok("first run is not done yet", !r.defaults.bool(forKey: FirstRun.doneKey) && !f.finished)
+        ok("the real model resumes at step two after the rename", FirstRun.stepAtLaunch(r.model) == .tryIt)
+    }
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.name = "   "; f.next()
+        ok("an empty name keeps the old one", r.model.activeName == "My project", r.model.activeName)
+        ok("an empty name still moves on", f.step == .tryIt)
+    }
+    // the first save ends it, with the Timeline as the payoff
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        f.next(); await save(r, note: "Single page beats three steps")
+        ok("the first closed card ends first run", f.finished && r.defaults.bool(forKey: FirstRun.doneKey))
+        ok("the window closes once", closes() == 1, "\(closes())")
+        ok("the remembered step is cleared", r.defaults.string(forKey: FirstRun.stepKey) == nil)
+        ok("the Timeline opens", r.model.view == .panel && r.model.tab == .timeline, "\(r.model.view)")
+        ok("the note is in the log", r.model.items.first?.note == "Single page beats three steps")
+        ok("the panel does not take the keyboard", !KeyRule.allowsKey(view: r.model.view, cardHasKeyboard: false, userClicked: false))
+        ok("nothing was invented: one item", r.model.items.count == 1, "\(r.model.items.count)")
+        ok("Annote did not read the clipboard", r.clip.reads == 0, "\(r.clip.reads)")
+    }
+    // Esc on the card still counts: the item is saved with no note
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); await save(r, note: "typed then dropped", skip: true)
+        ok("Esc ends it too", f.finished)
+        ok("Esc keeps the item and drops the note", r.model.items.count == 1 && r.model.items.first?.note.isEmpty == true)
+    }
+    // ⌘Return and the idle timer end it as well
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); r.model.hotkeyPressed(); await r.settle(); r.model.draft = "x"; r.model.closeCard(.save, copy: true)
+        ok("Return and Copy ends it", f.finished && r.model.items.count == 1)
+    }
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); r.model.hotkeyPressed(); await r.settle(); r.sched.fire("idle")
+        ok("the idle timeout ends it", f.finished && r.model.items.count == 1)
+    }
+    // Undo does not end step two
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); r.model.hotkeyPressed(); await r.settle(); r.model.undo()
+        ok("Undo keeps step two waiting", f.step == .tryIt && !f.finished)
+        ok("Undo removed the item", r.model.items.isEmpty)
+        await save(r, note: "again")
+        ok("the next save ends it", f.finished)
+    }
+    // nothing saved: stays on step two
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        f.next(); r.cap.hasPermission = false
+        r.model.hotkeyPressed(); await r.settle()
+        ok("no Screen Recording: the grant is asked for", r.cap.requested == 1, "\(r.cap.requested)")
+        ok("no Screen Recording: the error shows", r.model.view == .error(.screenOff), "\(r.model.view)")
+        ok("no Screen Recording: step two keeps waiting", f.step == .tryIt && !f.finished && closes() == 0)
+        r.cap.hasPermission = true; r.cap.outcome = .cancelled
+        r.model.hotkeyPressed(); await r.settle()
+        ok("a cancelled selection keeps waiting", !f.finished && r.model.items.isEmpty)
+        r.cap.outcome = .failed
+        r.model.hotkeyPressed(); await r.settle()
+        ok("a failed capture keeps waiting", !f.finished && r.model.items.isEmpty)
+        r.cap.outcome = .noPermission
+        r.model.hotkeyPressed(); await r.settle()
+        ok("a grant that has not taken effect keeps waiting", !f.finished && r.model.items.isEmpty)
+    }
+    // the shortcut is already live during step one
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        r.model.hotkeyPressed(); await r.settle(); r.model.closeCard(.save)
+        ok("a save during step one does not end it", !f.finished && f.step == .name)
+        f.name = "Harbor"; f.next()
+        ok("Next after a save skips step two and ends", f.finished && closes() == 1)
+        ok("Next after a save still renames", r.model.activeName == "Harbor")
+        ok("no payoff when it was not the lesson", r.model.view != .panel, "\(r.model.view)")
+    }
+    // Skip, Esc and the close button
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        f.next(); f.skip()
+        ok("Skip ends it for good", f.finished && r.defaults.bool(forKey: FirstRun.doneKey) && closes() == 1)
+        ok("Skip saves nothing", r.model.items.isEmpty)
+        ok("Skip opens no panel", r.model.view == .collapsed, "\(r.model.view)")
+        ok("Skip clears the step", r.defaults.string(forKey: FirstRun.stepKey) == nil)
+        f.skip(); f.windowClosed()
+        ok("it only ends once", closes() == 1, "\(closes())")
+    }
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.name = "Harbor"; f.windowClosed()
+        ok("the close button at step one keeps the typed name", r.model.activeName == "Harbor")
+        ok("the close button at step one ends first run", f.finished && r.defaults.bool(forKey: FirstRun.doneKey))
+    }
+    do {
+        // A save after Skip must not reopen anything.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); f.skip(); await save(r, note: "later")
+        ok("a save after Skip opens no panel", r.model.view != .panel, "\(r.model.view)")
+    }
+    // the shortcut cannot be registered
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        r.keys.refuse = .taken
+        let m = AppModel(vault: Vault(root: r.root), clipboard: r.clip, front: r.front, capture: r.cap, hotkeys: r.keys, systemShortcuts: r.sys, corners: r.corners, scheduler: r.sched, defaults: r.defaults)
+        m.start()
+        ok("setup: the shortcut did not register", m.hotkeyProblem == .taken, "\(String(describing: m.hotkeyProblem))")
+        let f = FirstRunFlow(model: m); f.next()
+        ok("a dead shortcut leaves step two up, for the view to say so", f.step == .tryIt && !f.finished && m.hotkeyProblem != nil)
+        ok("the view's line for it passes the banned-word list", Words.everyString.contains(Words.hotkeyLost))
+        f.skip()
+        ok("Skip still works then", f.finished && r.defaults.bool(forKey: FirstRun.doneKey))
+    }
+    // Notch gestures off: no panel, the card's own Saved is the payoff
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.model.setNotchGestures(false)
+        f.next(); await save(r, note: "x")
+        ok("gestures off: it still ends", f.finished)
+        ok("gestures off: no panel opens", r.model.view != .panel, "\(r.model.view)")
+    }
+    // the island is busy with something else
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); r.model.hotkeyPressed(); await r.settle()
+        r.model.closeCard(.save, copy: true)       // the island now shows the confirmation
+        ok("a busy island is left alone", f.finished && r.model.view != .panel, "\(r.model.view)")
+    }
+    // the hook is released, so a later card does not reach a finished flow
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); f.skip()
+        ok("the hook is released", r.model.onCardClosed == nil)
+    }
+    // the folder is missing (an unplugged drive picked with Change in step one)
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        f.next()
+        r.model.vault.relocate(to: URL(fileURLWithPath: "/Volumes/annote-no-such-drive-\(UUID().uuidString)/Annote"))
+        r.model.hotkeyPressed(); await r.settle()
+        ok("a missing folder says so", r.model.view == .error(.folderMissing), "\(r.model.view)")
+        ok("a missing folder saves nothing and keeps waiting", r.model.items.isEmpty && r.cap.selects.isEmpty && !f.finished && closes() == 0)
+    }
+    // ---- the allow step (Screen Recording), between the name and the try step ----
+    do {
+        let names = ["Harbor"]
+        ok("allow: a remembered try step with no grant goes back to allow", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .tryIt, granted: false) == .allow)
+        ok("allow: a remembered allow step with a grant moves on", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .allow, granted: true) == .tryIt)
+        ok("allow: a remembered allow step with no grant stays", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .allow, granted: false) == .allow)
+        ok("allow: anything saved ends it, grant or not", FirstRun.stepAtLaunch(projectNames: names, itemCount: 2, done: false, saved: .allow, granted: false) == nil)
+        ok("allow: done wins", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: true, saved: .allow, granted: false) == nil)
+        // A missing grant must not skip the welcome or the name: the allow step comes only after them.
+        ok("allow: a fresh vault with no grant still opens at the welcome", FirstRun.stepAtLaunch(projectNames: ["My project"], itemCount: 0, done: false, saved: nil, granted: false) == .welcome)
+        ok("allow: a remembered name step with no grant opens at the name", FirstRun.stepAtLaunch(projectNames: ["My project"], itemCount: 0, done: false, saved: .name, granted: false) == .name)
+    }
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false
+        f.name = "Harbor"; f.next()
+        ok("allow: Next goes to allow when Screen Recording is off", f.step == .allow, "\(f.step)")
+        ok("allow: it is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "allow")
+        ok("allow: nothing is asked until the button is pressed", r.cap.requested == 0, "\(r.cap.requested)")
+        ok("allow: the permission is watched", r.sched.pending[FirstRunFlow.watchKey] != nil)
+        ok("allow: a real model resumes at allow", FirstRun.stepAtLaunch(r.model) == .allow)
+        // the first press asks macOS
+        f.allow()
+        ok("allow: the first press asks macOS once", r.cap.requested == 1 && f.asked, "\(r.cap.requested)")
+        ok("allow: it does not open System Settings the first time", !QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.screenRecordingPane })
+        // macOS does not prompt twice, so the next press opens the pane
+        f.allow()
+        ok("allow: a later press opens the Screen Recording pane", QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.screenRecordingPane })
+        ok("allow: a later press does not ask again", r.cap.requested == 1, "\(r.cap.requested)")
+        // still off: the timer keeps watching and the step stays
+        r.sched.fire(FirstRunFlow.watchKey)
+        ok("allow: still off keeps the step", f.step == .allow && !f.finished)
+        ok("allow: still off keeps watching", r.sched.pending[FirstRunFlow.watchKey] != nil)
+        // granted: moves on by itself
+        r.cap.hasPermission = true
+        r.sched.fire(FirstRunFlow.watchKey)
+        ok("allow: a grant moves to the try step", f.step == .tryIt && !f.finished, "\(f.step)")
+        ok("allow: the try step is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "tryIt")
+        ok("allow: the watch stops once granted", r.sched.pending[FirstRunFlow.watchKey] == nil)
+        await save(r, note: "after the grant")
+        ok("allow: the save after the grant ends first run with the Timeline", f.finished && r.model.view == .panel, "\(r.model.view)")
+    }
+    do {
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next()
+        f.skip()
+        ok("allow: Skip never asks macOS", r.cap.requested == 0, "\(r.cap.requested)")
+        ok("allow: Skip ends it and saves nothing", f.finished && closes() == 1 && r.model.items.isEmpty)
+        ok("allow: Skip stops the watch", r.sched.pending[FirstRunFlow.watchKey] == nil)
+        ok("allow: Skip opens no panel", r.model.view == .collapsed, "\(r.model.view)")
+    }
+    do {
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next(); f.windowClosed()
+        ok("allow: the close button ends it for good", f.finished && r.defaults.bool(forKey: FirstRun.doneKey))
+        ok("allow: the close button stops the watch", r.sched.pending[FirstRunFlow.watchKey] == nil)
+        ok("allow: the close button never asks macOS", r.cap.requested == 0)
+    }
+    do {
+        // The grant lands and the person presses the shortcut before the timer has looked.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next()
+        r.cap.hasPermission = true
+        await save(r, note: "fast")
+        ok("allow: a save that beat the timer still ends it", f.finished && r.model.items.count == 1)
+        ok("allow: and still opens the Timeline", r.model.view == .panel, "\(r.model.view)")
+    }
+    do {
+        // Allow pressed in the same moment the grant landed: move on, do not ask again.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next()
+        r.cap.hasPermission = true
+        f.allow()
+        ok("allow: a press after a grant moves on", f.step == .tryIt)
+        ok("allow: a press after a grant does not ask", r.cap.requested == 0, "\(r.cap.requested)")
+    }
+    do {
+        // A save happens while the allow step is still showing (the grant landed, the person pressed the shortcut, the timer has not looked).
+        // The card is open when the timer ticks. The tick moves to the try step, and the card closing still ends first run.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next()
+        r.cap.hasPermission = true; r.model.hotkeyPressed(); await r.settle()
+        ok("allow: setup, the card is open and the step is still allow", r.model.view == .card && f.step == .allow, "\(r.model.view) \(f.step)")
+        r.sched.fire(FirstRunFlow.watchKey)
+        ok("allow: a tick with a card open moves to try and waits for the card", f.step == .tryIt && !f.finished && r.model.view == .card, "\(f.step) \(f.finished) \(r.model.view)")
+        r.model.draft = "kept"; r.model.closeCard(.save)
+        ok("allow: the card closing ends it with the Timeline", f.finished && r.model.view == .panel, "\(r.model.view)")
+        ok("allow: the note is kept", r.model.items.first?.note == "kept")
+    }
+    do {
+        // Something was saved with no card open (from the panel's field or the Library) while the allow step was up: nothing left to teach.
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        r.cap.hasPermission = false; f.next()
+        _ = r.model.addNote("from the library", to: r.model.activeProject)
+        r.cap.hasPermission = true; r.sched.fire(FirstRunFlow.watchKey)
+        ok("allow: a save made elsewhere ends it quietly", f.finished && closes() == 1 && r.model.view != .panel, "\(f.finished) \(r.model.view)")
+    }
+    do {
+        // Opening on the allow step (a relaunch) arms the watch without Next.
+        let r = Rig(); defer { r.cleanup() }
+        r.cap.hasPermission = false
+        let f = FirstRunFlow(model: r.model, step: .allow)
+        ok("allow: opening on the step watches the permission", r.sched.pending[FirstRunFlow.watchKey] != nil)
+        r.cap.hasPermission = true; r.sched.fire(FirstRunFlow.watchKey)
+        ok("allow: and moves on when granted", f.step == .tryIt)
+    }
+    do {
+        // Already granted: the step never shows.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next()
+        ok("allow: with the grant already given it is skipped", f.step == .tryIt && r.sched.pending[FirstRunFlow.watchKey] == nil)
+    }
+    do {
+        // The grant is taken away again after the allow step moved on (the ad hoc signature changes on a rebuild): the press says so.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        f.next(); r.cap.hasPermission = false
+        r.model.hotkeyPressed(); await r.settle()
+        ok("allow: a lost grant at the try step still waits", f.step == .tryIt && !f.finished && r.model.view == .error(.screenOff), "\(r.model.view)")
+    }
+
+    // the words
+    do {
+        let strings = [Words.firstRunTitle, Words.firstRunNext, Words.firstRunTry, Words.firstRunSkip, Words.firstRunLine, Words.firstRunAllowTitle, Words.firstRunAllowLine, Words.firstRunAllow]
+        ok("the labels pass the banned-word list", strings.allSatisfy { Words.everyString.contains($0) })
+        ok("each step is a counted state", ["first-run window, name", "first-run window, allow", "first-run window, allow, asked", "first-run window, try it", "first-run window, try it, shortcut taken"]
+            .allSatisfy { n in Words.budgets.contains { $0.state == n } })
+        ok("step two says nothing about permissions", !Words.firstRunTry.lowercased().contains("permission") && !Words.firstRunLine.lowercased().contains("permission"))
     }
 }

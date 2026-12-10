@@ -17,6 +17,8 @@ import AnnoteCore
     }
     /// What `NSApp.activate` is for the app. Quiet mode never does it.
     public static func activateApp() { if !on { NSApp.activate(ignoringOtherApps: true) } }
+    /// Hands the front back to the app the person was in. Quiet mode never touches the active app.
+    public static func deactivateApp() { if !on { NSApp.deactivate() } }
 
     /// The Dock icon is the app's activation policy (DockIcon.swift). Quiet mode records the policy and never sets it, so a run of the
     /// checks never puts an icon in the owner's Dock. The app starts as `.accessory`.

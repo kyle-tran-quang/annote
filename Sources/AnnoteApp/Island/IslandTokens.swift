@@ -9,10 +9,10 @@ public enum MicState: Equatable, Sendable { case idle, listening, denied }
 
 public enum IslandPresentation: Equatable, Sendable {
     case notch, island
-    /// `display` is the user's choice (Settings). Automatic follows the screen.
+    /// `display` is the user's choice (Settings). Automatic follows the screen. So does Off, which only changes what hovering does.
     public static func resolve(display: DisplayStyle, screenHasNotch: Bool) -> IslandPresentation {
         switch display {
-        case .automatic: return screenHasNotch ? .notch : .island
+        case .automatic, .off: return screenHasNotch ? .notch : .island
         case .notch: return .notch
         case .island: return .island
         }
