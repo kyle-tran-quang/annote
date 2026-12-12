@@ -22,6 +22,9 @@ import AnnoteCore
         return outcome
     }
     func requestPermission() { requested += 1 }
+    /// Clears this app's own entry and asks again. Counted, never run: a check must not call `tccutil`.
+    var resets = 0
+    func resetPermission() { resets += 1; requestPermission() }
     func release() { gate?.resume(); gate = nil }
 }
 /// Speech Recognition and Microphone as one thing, with no prompt. `request()` grants unless `refuse` is set.

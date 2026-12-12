@@ -108,7 +108,7 @@ public final class IslandController {
     private func observe() {
         withObservationTracking {
             _ = model.view; _ = model.cardHasKeyboard; _ = model.display
-            _ = model.hidesIdleIsland
+            _ = model.hidesIdleIsland; _ = model.watchesReveal
             _ = IslandLayout.input(model)
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in self?.apply(animated: true); self?.observe() }
@@ -137,7 +137,7 @@ public final class IslandController {
         // so a blind write here would re-run this forever (see Wiring.swift).
         let notchless = screen.map { !style.screenHasNotch && $0.safeAreaInsets.top == 0 } ?? false
         if model.islandOnNotchlessScreen != notchless { model.islandOnNotchlessScreen = notchless }
-        if let s = screen { reveal.zone = model.hidesIdleIsland ? RevealGeometry.zone(screen: s.frame) : nil } else { reveal.zone = nil }
+        if let s = screen { reveal.zone = model.watchesReveal ? RevealGeometry.zone(screen: s.frame) : nil } else { reveal.zone = nil }
 
         if model.view != .panel { userClicked = false }
         // Showing comes first, so a card that opens while the island is hidden has a window to appear in.
@@ -308,8 +308,8 @@ public final class IslandController {
     private func fix(_ e: IslandError) {
         switch e {
         case .screenOff:
-            // The Screen Recording pane. UNVERIFIED that this URL still opens that pane on the newest macOS.
-            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") { QuietWindows.open(url) }
+            // Resets this app's own entry and asks, so an entry left behind by an update does not need removing by hand.
+            model.resetScreenAccess()
         case .folderMissing: openSettings()
         default: break
         }

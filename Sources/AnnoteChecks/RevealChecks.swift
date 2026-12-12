@@ -138,10 +138,15 @@ import AnnoteCore
         check("hidden: the setting off shows it", !r.model.islandHidden && !r.model.hidesIdleIsland)
         r.model.setHideWhenIdle(true)
         r.model.setNotchGestures(false)
-        check("hidden: gestures off shows it, because a hidden island nobody can reach is worse", !r.model.islandHidden && !r.model.hidesIdleIsland)
+        // Owner, 2026-12-12: "disabling notch/island gestures gets the island pill persist on display. I don't want that". This used to be the
+        // opposite (gestures off kept it drawn, because a hidden island nobody can hover is out of reach). The way back is now the save
+        // shortcut, the hot corner and the menu bar icon, and the pill still shows for a save, an error or a reminder.
+        check("hidden: gestures off keeps it hidden, it does not stay on screen", r.model.islandHidden && r.model.hidesIdleIsland)
+        check("hidden: and the reveal strip is not watched, because resting the pointer there is a gesture", !r.model.watchesReveal)
         r.model.revealIsland()
-        check("hidden: reveal is ignored when gestures are off", !r.model.islandRevealed)
+        check("hidden: reveal is ignored when gestures are off", !r.model.islandRevealed && r.model.islandHidden)
         r.model.setNotchGestures(true)
+        check("hidden: gestures back on watches the strip again", r.model.watchesReveal && r.model.islandHidden)
         r.model.islandOnNotchlessScreen = false
         check("hidden: a screen with a notch never hides", !r.model.islandHidden)
     }

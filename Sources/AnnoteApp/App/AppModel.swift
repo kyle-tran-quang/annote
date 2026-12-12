@@ -19,7 +19,7 @@ public enum IslandError: Equatable {
         case .cornerTaken(let c, let a): Words.cornerTaken(c.title, a)
         }
     }
-    public var fix: String? { self == .screenOff ? Words.openSystemSettings : self == .folderMissing ? Words.openSettings : nil }
+    public var fix: String? { self == .screenOff ? Words.resetScreen : self == .folderMissing ? Words.openSettings : nil }
 }
 
 /// Settings, Display. `off` is about hover only (owner, 2026-12-10): the island is drawn as Automatic draws it, and still opens for the save
@@ -65,10 +65,18 @@ public final class AppModel {
     /// The problem the shortcut notice window shows (owner, 2026-12-12: the island line vanished too fast). Set when the saved shortcut
     /// cannot work. It stays until the person closes the window or the problem goes away. A closed notice is not raised again for the same problem.
     public private(set) var hotkeyNotice: HotkeyProblem?
-    @ObservationIgnored private var hotkeyNoticeClosed: HotkeyProblem?
+    /// A closed notice is remembered across launches (owner, 2026-12-12: the "next input source" notice came back at every launch, for a
+    /// shortcut the person had already decided to keep). It names the shortcut and the problem, so a different shortcut, or a different
+    /// problem with the same one, is raised again. It is forgotten when the problem goes away or a working shortcut is assigned.
+    private static let noticeClosedKey = "hotkeyNoticeClosed"
+    @ObservationIgnored private var hotkeyNoticeClosed: String? {
+        get { defaults.string(forKey: Self.noticeClosedKey) }
+        set { if let newValue { defaults.set(newValue, forKey: Self.noticeClosedKey) } else { defaults.removeObject(forKey: Self.noticeClosedKey) } }
+    }
+    private func noticeKey(_ p: HotkeyProblem) -> String { "\(hotkey.display)|\(p.key)" }
     /// The person closed the notice window.
-    public func closeHotkeyNotice() { if let p = hotkeyNotice { hotkeyNoticeClosed = p }; hotkeyNotice = nil }
-    private func raiseHotkeyNotice(_ p: HotkeyProblem) { if hotkeyNoticeClosed != p { hotkeyNotice = p } }
+    public func closeHotkeyNotice() { if let p = hotkeyNotice { hotkeyNoticeClosed = noticeKey(p) }; hotkeyNotice = nil }
+    private func raiseHotkeyNotice(_ p: HotkeyProblem) { if hotkeyNoticeClosed != noticeKey(p) { hotkeyNotice = p } }
     private func clearHotkeyNotice() { hotkeyNotice = nil; hotkeyNoticeClosed = nil }
 
     /// Screen Recording is asked once per version of the app (owner, 2026-12-12: it must not ask again and again). macOS lists an app in the
@@ -80,8 +88,13 @@ public final class AppModel {
     @discardableResult func askScreenOnce() -> Bool {
         guard !screenAsked else { return false }
         defaults.set(Self.appVersion, forKey: "screenAskedVersion")
-        capture.requestPermission()
+        capture.resetPermission()        // not just an ask: after an update a stale entry makes a plain ask show nothing
         return true
+    }
+    /// The island error's button and the Settings row's button while access is off. Always acts, whatever was asked before.
+    public func resetScreenAccess() {
+        defaults.set(Self.appVersion, forKey: "screenAskedVersion")
+        capture.resetPermission()
     }
     /// Speech Recognition and Microphone, for the first-run permissions step. Replaceable so the checks never reach the real prompts.
     @ObservationIgnored var voiceAccess: VoiceAccess = SystemVoiceAccess()
@@ -101,12 +114,16 @@ public final class AppModel {
     /// run, a render) never hides anything.
     public var islandOnNotchlessScreen = false
     public private(set) var islandRevealed = false
-    /// Whether the reveal zone is watched at all. With the menu bar's Notch gestures off the island stays drawn: a hidden island that
-    /// cannot be hovered or clicked would be out of reach.
-    public var hidesIdleIsland: Bool { hideWhenIdle && islandOnNotchlessScreen && notchGestures }
+    /// Whether the resting pill is not drawn. Notch gestures do not matter here (owner, 2026-12-12: "disabling notch/island gestures gets
+    /// the island pill persist on display. I don't want that"). They used to keep the pill drawn so it could never be out of reach. Now
+    /// turning them off on a screen with no notch hides it. The way back is the save shortcut, the hot corner or the menu bar icon.
+    public var hidesIdleIsland: Bool { hideWhenIdle && islandOnNotchlessScreen }
+    /// Whether the reveal strip at the top middle is watched. Showing the pill by resting the pointer is a hover gesture, so it is off
+    /// with the rest of them: gestures off means the pill only appears for a save, an error or a reminder.
+    public var watchesReveal: Bool { hidesIdleIsland && notchGestures }
     /// Draw nothing. Every state but the resting one is on screen whatever this says, so a save, a reminder or an error never waits for a reveal.
     public var islandHidden: Bool { view == .collapsed && hidesIdleIsland && !islandRevealed }
-    public func revealIsland() { guard hidesIdleIsland, view == .collapsed || view == .peek else { return }; islandRevealed = true }
+    public func revealIsland() { guard watchesReveal, view == .collapsed || view == .peek else { return }; islandRevealed = true }
     public func unrevealIsland() { islandRevealed = false }
     public func setHideWhenIdle(_ on: Bool) { hideWhenIdle = on; defaults.set(on, forKey: "hideIdleIsland"); islandRevealed = false }
     /// The reminder (Reminder.swift). Off until the user chooses an interval in Settings. Kept as minutes in preferences, 0 for off.

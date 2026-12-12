@@ -74,6 +74,15 @@ if CommandLine.arguments.contains("--only-update") {
     reachedSummary = true
     exit(failed == 0 ? 0 : 1)
 }
+// `AnnoteChecks --only-tap` runs just the double tap, pill, notice and Screen Recording reset checks (a few seconds).
+if CommandLine.arguments.contains("--only-tap") {
+    QuietWindows.on = true
+    await revealChecks { name, ok, detail in check(name, ok, detail) }
+    await doubleTapChecks { name, ok, detail in check(name, ok, detail) }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
 let vaultRoot = URL(fileURLWithPath: "/tmp/annote-vault")
 let day = Date(timeIntervalSince1970: 1_796_000_000)
 
@@ -304,6 +313,7 @@ stage("card"); await cardChecks { name, ok, detail in check(name, ok, detail) }
 stage("capture"); await MainActor.run { captureChecks { name, ok, detail in check(name, ok, detail) } }
 stage("selection"); await selectionChecks { name, ok, detail in check(name, ok, detail) }
 stage("reveal"); await revealChecks { name, ok, detail in check(name, ok, detail) }
+stage("double tap"); await doubleTapChecks { name, ok, detail in check(name, ok, detail) }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }
 stage("update install"); await updateInstallChecks { name, ok, detail in check(name, ok, detail) }

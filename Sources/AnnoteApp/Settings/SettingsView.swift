@@ -179,7 +179,11 @@ struct SettingsView: View {
             SettingsRow(Words.setAccess) {
                 HStack(spacing: 12) {
                     Text(SettingsLogic.screenStatus(allowed: state.screenAllowed)).foregroundStyle(.secondary)
-                    Button(Words.openSystemSettings) { if let u = SettingsLogic.screenRecordingPane { QuietWindows.open(u) } }.buttonStyle(.bordered)
+                    if state.screenAllowed {
+                        Button(Words.openSystemSettings) { if let u = SettingsLogic.screenRecordingPane { QuietWindows.open(u) } }.buttonStyle(.bordered)
+                    } else {
+                        Button(Words.resetScreen) { state.resetScreen() }.buttonStyle(.bordered)
+                    }
                 }
             }
         } demo: {
@@ -427,7 +431,11 @@ struct HotkeyRow: View {
 struct HotkeyMessage: View {
     let editor: HotkeyEditor
     var body: some View {
-        if let m = editor.message { SettingsMessage(m) }
+        if let m = editor.message {
+            SettingsMessage(m) {
+                if editor.offersMacOSPage { Button(Words.openKeyboardShortcuts) { editor.openMacOSPage() }.buttonStyle(.bordered) }
+            }
+        }
     }
 }
 

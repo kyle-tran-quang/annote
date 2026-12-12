@@ -52,7 +52,7 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.cap.hasPermission = false
         r.model.hotkeyPressed(); await r.settle()
         check("no permission: nothing saved, says why, asks once", r.model.items.isEmpty && r.model.view == .error(.screenOff) && r.cap.requested == 1 && r.cap.selects.isEmpty)
-        check("the permission error offers the fix", IslandError.screenOff.fix == Words.openSystemSettings)
+        check("the permission error offers the fix, which resets this app's entry and asks again", IslandError.screenOff.fix == Words.resetScreen)
         r.model.dismissError(); r.model.hotkeyPressed(); await r.settle()
         check("a second save with no permission shows the error and does not ask again", r.model.view == .error(.screenOff) && r.cap.requested == 1, "\(r.cap.requested)")
         r.cap.hasPermission = true; r.model.dismissError()

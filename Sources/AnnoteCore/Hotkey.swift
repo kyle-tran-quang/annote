@@ -8,14 +8,39 @@ public struct Hotkey: Equatable, Codable, Sendable {
 
     public var keyCode: UInt32
     public var modifiers: UInt32
-    public var key: String          // what the key is called: "Space", "K", "F5"
+    public var key: String          // what the key is called: "Space", "K", "F5". For a double tap, the modifier's own symbol.
+    /// A modifier tapped twice (owner, 2026-12-12: "remapping to, for example, double-command press"). `modifiers` is that one modifier,
+    /// `keyCode` is 0 and `key` is its symbol. Carbon cannot register it, so it is watched by `ModifierTapRegistrar`.
+    public var doubleTap: Bool
 
-    public init(keyCode: UInt32, modifiers: UInt32, key: String) { self.keyCode = keyCode; self.modifiers = modifiers; self.key = key }
+    public init(keyCode: UInt32, modifiers: UInt32, key: String, doubleTap: Bool = false) {
+        self.keyCode = keyCode; self.modifiers = modifiers; self.key = key; self.doubleTap = doubleTap
+    }
+
+    /// A shortcut saved by an older version has no `doubleTap`, and must still load.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        keyCode = try c.decode(UInt32.self, forKey: .keyCode); modifiers = try c.decode(UInt32.self, forKey: .modifiers)
+        key = try c.decode(String.self, forKey: .key); doubleTap = try c.decodeIfPresent(Bool.self, forKey: .doubleTap) ?? false
+    }
 
     public static let `default` = Hotkey(keyCode: spaceKeyCode, modifiers: control | option, key: "Space")
 
-    /// Modifier symbols in the order macOS shows them, then the key. Each is drawn as one key cap.
+    /// The four modifiers that can be tapped twice, with the symbol each is drawn as.
+    public static let tappable: [(bit: UInt32, symbol: String)] = [(control, "⌃"), (option, "⌥"), (shift, "⇧"), (cmd, "⌘")]
+    public static func doubleTap(_ modifier: UInt32) -> Hotkey? {
+        guard let m = tappable.first(where: { $0.bit == modifier }) else { return nil }
+        return Hotkey(keyCode: 0, modifiers: m.bit, key: m.symbol, doubleTap: true)
+    }
+    /// Carbon modifier bits from NSEvent or CGEvent flag bits (they are the same bits). The Fn, Caps Lock and device bits are dropped.
+    public static func carbon(fromFlags raw: UInt) -> UInt32 {
+        (raw & UInt(SystemShortcuts.controlFlag) != 0 ? control : 0) | (raw & UInt(SystemShortcuts.optionFlag) != 0 ? option : 0)
+            | (raw & UInt(SystemShortcuts.shiftFlag) != 0 ? shift : 0) | (raw & UInt(SystemShortcuts.cmdFlag) != 0 ? cmd : 0)
+    }
+
+    /// Modifier symbols in the order macOS shows them, then the key. Each is drawn as one key cap. A double tap is its symbol twice.
     public var caps: [String] {
+        if doubleTap { return [key, key] }
         var c: [String] = []
         if modifiers & Hotkey.control != 0 { c.append("⌃") }
         if modifiers & Hotkey.option != 0 { c.append("⌥") }
@@ -93,12 +118,51 @@ public enum HotkeyProblem: Equatable, Sendable {
         case .failed: return Words.hotkeyFailed
         }
     }
+
+    /// Names the problem for the notice the person closed, so a closed notice stays closed at the next launch. The code in `failed` is dropped:
+    /// the same failure with another number is the same notice.
+    public var key: String {
+        switch self {
+        case .needsModifier: return "needsModifier"
+        case .macOS(let what): return "macOS:\(what)"
+        case .taken: return "taken"
+        case .failed: return "failed"
+        }
+    }
+}
+
+/// Where in System Settings a shortcut macOS holds is turned off (owner, 2026-12-12: "change an assigned hotkey ... create a shortcut to the
+/// corresponding macOS settings"). Only a shortcut macOS holds has such a page: one taken by another app is changed in that app.
+///
+/// The names come from this Mac's own Keyboard settings extension (`com.apple.Keyboard-Settings.extension`, whose `Keyboard.searchTerms`
+/// lists the sections `Shortcuts`, `InputSources`, `Spotlight`, `Services`, `FunctionKeys`, `Dictation`). CHECKED: that those names exist.
+/// UNVERIFIED: that `x-apple.systempreferences:<pane>?<section>` lands on that section. `open` returned 0, but this shell has no window
+/// server session to see what opened. That is why `fallback` exists: the pane without a section, which is the Keyboard page itself.
+public enum SystemSettingsPage {
+    public static let keyboardPane = "com.apple.Keyboard-Settings.extension"
+
+    /// The section for what macOS uses the shortcut for (`SystemShortcuts.names`). Spotlight has its own. Every other shortcut, including
+    /// the input source ones, Mission Control and screenshots, is listed under Keyboard Shortcuts.
+    public static func section(forMacOSAction name: String) -> String {
+        name == "Spotlight" || name == "Finder search" ? "Spotlight" : "Shortcuts"
+    }
+
+    /// The link to open for this problem, or nil when there is no page: another app holds it, or the shortcut itself is not allowed.
+    public static func link(for p: HotkeyProblem) -> String? {
+        guard case .macOS(let action) = p else { return nil }
+        return "x-apple.systempreferences:\(keyboardPane)?\(section(forMacOSAction: action))"
+    }
+    /// The same pane with no section. Tried when the section link cannot be opened.
+    public static var fallback: String { "x-apple.systempreferences:\(keyboardPane)" }
 }
 
 public enum HotkeyRule {
     /// A global shortcut with only Command, Shift or nothing would take keys the app in front needs. F-keys are the
     /// one exception, because nothing types with them.
+    /// A double tap needs none of that: it ends at the second release, and a key or a click in between cancels it (`DoubleTap`), so it never
+    /// takes a key someone types with. macOS has no shortcut of this shape to clash with (UNVERIFIED: Dictation can be set to a double press).
     public static func validate(_ h: Hotkey, system: [SystemShortcut]) -> HotkeyProblem? {
+        if h.doubleTap { return Hotkey.tappable.contains { $0.bit == h.modifiers } ? nil : .needsModifier }
         let strong = h.modifiers & (Hotkey.control | Hotkey.option) != 0
         if !strong && !Hotkey.isFunctionKey(h.keyCode) { return .needsModifier }
         if let c = SystemShortcuts.conflict(for: h, in: system) { return .macOS(c.name) }

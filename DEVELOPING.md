@@ -33,13 +33,15 @@ scripts/bundle.sh
 open build/Annote.app
 ```
 
-`scripts/bundle.sh` builds a release binary and writes `build/Annote.app`, signed ad hoc. To sign with a certificate:
+`scripts/bundle.sh` builds a release binary and writes `build/Annote.app`. It signs with the one Apple Development identity in your keychain, and ad hoc when there is none. To pick one yourself, or to force ad hoc with `-`:
 
 ```
 SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
 ```
 
 Find your identity with `security find-identity -v -p codesigning`.
+
+Why this matters: an ad hoc signature is the hash of one build, so every rebuild is a different app to macOS and its Screen Recording entry goes stale. With a certificate the identity is the bundle id plus the certificate, which stays put (checked 2026-12-12: two different builds print the same `designated =>` line). `scripts/package.sh` signs ad hoc unless you set `SIGN_IDENTITY`, because a certificate's subject (email, user id, name) is readable by anyone who downloads the app.
 
 ## Install
 
@@ -62,7 +64,7 @@ scripts/release.sh "One line on what changed"    # pushes, then makes the GitHub
 
 `release.sh` needs the GitHub CLI signed in to github.com. The tag is `v` plus the version, and the update check compares it with the version inside the app.
 
-Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording and Accessibility again. Whether a free certificate avoids this is not verified.
+Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording again, and the old entry says off. In the app, the "Reset and allow" button (Settings, Screen Recording, or the island error) clears the app's own entry and asks again. **Unverified:** that a certificate-signed build keeps a real grant across a real rebuild. The identity is the same (measured), but no grant was made and kept.
 
 ## Checks
 

@@ -7,7 +7,7 @@ import AnnoteCore
 /// never cover or catch a click meant for a menu bar item.
 ///
 /// Rules:
-/// - `zone == nil` installs nothing. That is the case when autohide is off, the screen has a notch, or gestures are off.
+/// - `zone == nil` installs nothing. That is the case when autohide is off, the screen has a notch, or gestures are off (`AppModel.watchesReveal`).
 /// - Nothing reveals while a mouse button is held. A zone entered with a button held (dragging a window or file up to the menu bar)
 ///   stays spent until the pointer leaves, so letting go inside it does not reveal.
 /// - One entry reveals at most once. After a hide, the pointer has to leave the zone and come back.

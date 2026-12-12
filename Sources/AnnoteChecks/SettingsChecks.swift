@@ -861,11 +861,11 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         f.allow()
         ok("permissions: the first press asks macOS once", r.cap.requested == 1 && f.asked && r.model.screenAsked, "\(r.cap.requested)")
         ok("permissions: it does not open System Settings the first time", !QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.screenRecordingPane })
-        ok("permissions: the button now opens System Settings", f.screenOpensSettings)
-        // macOS does not prompt twice, so the next press opens the pane
+        ok("permissions: the button now says Reset and allow", f.screenOpensSettings)
+        // macOS does not prompt twice, and an entry left by an update would stay off, so a later press clears this app's own entry and asks again
         f.allow()
-        ok("permissions: a later press opens the Screen Recording pane", QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.screenRecordingPane })
-        ok("permissions: a later press does not ask again", r.cap.requested == 1, "\(r.cap.requested)")
+        ok("permissions: a later press resets this app's entry and asks again (owner, 2026-12-12)", r.cap.resets == 2 && r.cap.requested == 2, "\(r.cap.resets) \(r.cap.requested)")
+        ok("permissions: a later press does not open System Settings", !QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.screenRecordingPane })
         // still off: the timer keeps watching and the step stays
         r.sched.fire(FirstRunFlow.watchKey)
         ok("permissions: still off keeps the step and keeps watching", f.step == .allow && !f.finished && r.sched.pending[FirstRunFlow.watchKey] != nil)
@@ -919,7 +919,7 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         r.model.dismissError()
         r.model.hotkeyPressed(); await r.settle()
         ok("once: the second save with no grant does not ask again", r.cap.requested == 1 && r.model.view == .error(.screenOff), "\(r.cap.requested)")
-        ok("once: the error still offers System Settings", IslandError.screenOff.fix == Words.openSystemSettings)
+        ok("once: the error offers Reset and allow, which acts at every press", IslandError.screenOff.fix == Words.resetScreen)
         r.defaults.set("0.0.1", forKey: "screenAskedVersion")
         ok("once: a new version of the app may ask once more", !r.model.screenAsked)
         r.model.dismissError(); r.model.hotkeyPressed(); await r.settle()
@@ -1134,10 +1134,10 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
     // the shortcut notice window's words
     do {
         let causes = [HotkeyProblem.macOS("the next input source"), .macOS("Spotlight"), .taken, .failed(1), .needsModifier].map(Words.noticeCause)
-        ok("notice words: every string passes the banned-word list", ([Words.noticeTitle, Words.noticeFix, Words.noticeMacOSFix] + causes).allSatisfy { Words.everyString.contains($0) })
+        ok("notice words: every string passes the banned-word list", ([Words.noticeTitle, Words.noticeFix, Words.openKeyboardShortcuts] + causes).allSatisfy { Words.everyString.contains($0) })
         ok("notice words: the macOS cause names what macOS uses it for", Words.noticeCause(.macOS("the next input source")).contains("the next input source"))
-        let worst = [Words.noticeTitle, Words.noticeCause(.macOS("the next input source")), Words.noticeFix, Words.noticeMacOSFix, "Space", Words.openSettings, Words.close].reduce(0) { $0 + Words.count($1) }
+        let worst = [Words.noticeTitle, Words.noticeCause(.macOS("the next input source")), Words.noticeFix, Words.openKeyboardShortcuts, "Space", Words.openSettings, Words.close].reduce(0) { $0 + Words.count($1) }
         ok("notice words: inside 32", worst <= 32, "\(worst)")
-        ok("notice words: no em dash, middot, exclamation mark or symbol", ([Words.noticeTitle, Words.noticeFix, Words.noticeMacOSFix] + causes).allSatisfy { s in !["—", "·", "!", "✓", "●"].contains { s.contains($0) } })
+        ok("notice words: no em dash, middot, exclamation mark or symbol", ([Words.noticeTitle, Words.noticeFix, Words.openKeyboardShortcuts] + causes).allSatisfy { s in !["—", "·", "!", "✓", "●"].contains { s.contains($0) } })
     }
 }

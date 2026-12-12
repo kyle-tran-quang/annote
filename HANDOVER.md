@@ -13,7 +13,7 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Thing | State |
 |---|---|
 | App | Builds with SwiftPM (`swift build`). About 8,500 lines in `Sources/`. Menu bar app. Dock icon only while the Library window is open (Settings, Show in Dock) |
-| Checks | `scripts/check.sh`. 2321 pass, 0 fail (2026-12-12). Plain executable, because XCTest needs the Xcode license |
+| Checks | `scripts/check.sh`. 2473 pass, 0 fail (2026-12-12). `AnnoteChecks --only-tap` runs the double tap, pill and permission checks in a few seconds. Plain executable, because XCTest needs the Xcode license |
 | App bundle | `scripts/bundle.sh` writes `build/Annote.app`, signed ad hoc. The version is the `VERSION` file |
 | Packaging | `scripts/package.sh` writes `dist/Annote-<version>.dmg`, `.zip` and `.sha256`. `scripts/release.sh "note"` pushes and makes the GitHub release. Not notarized |
 | About and updates | Settings, About: version, developer (Kyle Tran, 2026), Check for updates. No license or source rows (owner, 2026-12-09); the MIT `LICENSE` file stays in the repo. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Update and Restart install a newer release from inside the app (`UpdateInstall.swift`, PRD 5.25, built 2026-12-12): size and SHA-256 against GitHub's digest, then bundle id, version, signature and quarantine, then a shell script swaps the app after it quits. Copies that cannot replace themselves keep Download. **Verified 2026-12-12:** the real endpoint answers 200 for v1.1.1 and the code's own result is right for older, equal and newer versions. The download, hash, unpack and verify steps ran against the real v1.2.0, and the swap script ran with real processes and a stand-in opener. **Unverified:** the Update and Restart buttons in a running app, the real relaunch after a swap, and the first real update (builds before this one have no button, so it needs a release newer than the one installed) |
@@ -22,7 +22,24 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Settings | A page of the Library window, not its own window. Includes Open at login. Eight rows get a small demo at the right (PRD 5.22, decided 2026-12-09, in progress: see `Sources/AnnoteApp/Settings/Demos/`) |
 | Looking at the UI | `AnnoteChecks --shots <folder>` draws the Library and Settings to PNG. `Annote --render-previews <folder>` draws the island. This shell cannot take screenshots |
 | Git | Remote `kyle-tran-quang/annote` on github.com |
-| Signing identities | 0. `xcode-select` points at Command Line Tools |
+| Signing identities | 1 (Apple Development, valid to 2027-12-08). `bundle.sh` uses it. `package.sh` stays ad hoc. `xcode-select` points at Xcode |
+
+## Changed 2026-12-12, latest (three owner bugs)
+
+Built and checked (2473 pass). **Not driven by a person.**
+
+1. **Pill stays with gestures off (notchless).** `hidesIdleIsland` no longer needs `notchGestures`, and `watchesReveal` (new) does. Gestures off hides the resting pill and stops watching the reveal strip. Two mutation runs broke it back and four checks went red.
+2. **Screen Recording after an update.** Cause, measured: an ad hoc signature is the hash of one build, so each build or update is a new identity and the old entry says off. Fixes: (a) `bundle.sh` signs with the Apple Development identity in the keychain (two builds with different contents print the same `designated =>` line); (b) "Reset and allow" (island error, Settings row, first-run retry) runs `tccutil reset ScreenCapture <own id>` then asks. `tccutil` needs no sudo for an app's own id (run on the trial id). **Release builds are still ad hoc** (see Decisions below).
+3. **Next input source.** Real conflict: macOS has `⌃⌥Space` on for the next input source (entry 61) and two keyboard sources are enabled (British, Vietnamese Telex). Fixes: a closed notice now stays closed across launches (`hotkeyNoticeClosed`, keyed by shortcut and problem); a modifier tapped twice is a shortcut (`DoubleTap.swift`, `ModifierTapWatcher.swift`, `SaveShortcutRegistrar`), recorded from Settings, Change.
+
+4. **Open the macOS page from a blocked shortcut (owner follow-up).** A button, "Keyboard Shortcuts", in the notice window and under the Save shortcut row, only when macOS holds the shortcut (`SystemSettingsPage` in `Hotkey.swift`, `SettingsLogic.openShortcutsPane`). The link is `x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts` (`?Spotlight` for Spotlight). The pane id and section names were read from `/System/Library/ExtensionKit/Extensions/KeyboardSettings.appex` on this Mac. **Unverified: that the link lands on the section.** `open` returned 0, but this shell has no window server session to see what opened, so System Settings was running with no window. If the section is refused the button opens the Keyboard pane. A render of the notice window caught the label cut off ("Open Keyboard Short..."), so it is now "Keyboard Shortcuts".
+
+**Unproven (needs your keyboard):** that a double tap fires with another app in front (it reads `CGEventSource.flagsState`, probed readable but not pressed); how 50 ms sampling feels; that `Reset and allow` makes macOS show the prompt straight after the reset; that a certificate-signed build keeps a real grant across a real rebuild (identity is equal, a grant was never made and kept). Your current `build/Annote.app` has an ad hoc grant, so the first run of the newly signed build asks once.
+
+**Decisions to confirm.**
+1. Releases stay ad hoc. Signing a release with your Apple Development certificate would put its email, a user id and a name in the download. It would fix the update problem for other people. Say so if you want it.
+2. A double tap needs no Control or Option and is not checked against macOS, because it ends at the second release and a key or click cancels it. macOS Dictation can be set to a double press (**unverified**).
+3. I did not add an input source workaround beyond the above. If you do not use the next input source shortcut, turn it off in System Settings, Keyboard, Keyboard Shortcuts, Input Sources, and `⌃⌥Space` is free.
 
 ## Changed 2026-12-12, later (item page column and picture editor, PRD 5.24)
 
@@ -46,7 +63,7 @@ Everything below is built and has checks, and none of it has been driven by a pe
 2. "Persistent" means errors stay and the card stays. The keyboard is handed back after about 8 seconds. The "Saved" status and the reminder still time out.
 3. A global Esc takes the key from other apps while a screenshot selection is up. If Esc has no route, a 60 second idle limit ends the selection.
 4. Only the stored-theme and suggestion code was removed. The local model stays for Ask.
-5. Autohide is on by default, so people with a notchless Mac see the pill vanish after upgrading. Notch gestures off keeps it drawn. It takes the last word of the Settings budget (80 of 80).
+5. Autohide is on by default, so people with a notchless Mac see the pill vanish after upgrading. **Changed 2026-12-12 (owner):** Notch gestures off now hides the pill too, and the reveal strip is not watched. It used to keep it drawn. The way back is the save shortcut, the hot corner or the menu bar icon. It takes the last word of the Settings budget (80 of 80).
 6. Library saves go through `AppModel.setNote`, so a Library edit no longer wipes a half-typed note in the island row.
 7. A screenshot taken after switching app takes its app and window from the window under the box, and drops the Figma link.
 

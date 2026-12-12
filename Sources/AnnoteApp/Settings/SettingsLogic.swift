@@ -55,6 +55,16 @@ enum SettingsLogic {
     /// ASSUMED, like the one above: the same deep link with another privacy anchor. Not run here.
     static func privacyPane(_ anchor: String) -> URL? { URL(string: "x-apple.systempreferences:com.apple.preference.security?\(anchor)") }
 
+    /// The page in System Settings where macOS turns this shortcut off, or nil when there is none (`SystemSettingsPage`).
+    static func shortcutsPane(for p: HotkeyProblem) -> URL? { SystemSettingsPage.link(for: p).flatMap(URL.init(string:)) }
+    /// Opens it. If the section link is refused, the Keyboard pane itself opens, so the button never does nothing. UNVERIFIED: that the
+    /// section lands where it should (see `SystemSettingsPage`). Goes through `QuietWindows`, so a check run opens nothing.
+    @MainActor static func openShortcutsPane(for p: HotkeyProblem, open: (URL) -> Bool = { NSWorkspace.shared.open($0) }) {
+        guard let url = shortcutsPane(for: p) else { return }
+        if QuietWindows.on { QuietWindows.open(url); return }
+        if !open(url), let f = URL(string: SystemSettingsPage.fallback) { _ = open(f) }
+    }
+
     /// ASSUMED: this deep link opens the Login Items pane on macOS 14 and later. Not run here.
     static let loginItemsPane = URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")
 
@@ -77,7 +87,12 @@ enum SettingsLogic {
     init(model: AppModel, recorder: HotkeyRecording) { self.model = model; self.recorder = recorder }
 
     /// A failed attempt wins over the saved shortcut's own problem (macOS or another app took it after it was set).
-    var message: String? { (attempt ?? model.hotkeyProblem)?.message }
+    var message: String? { problem?.message }
+    /// What the message is about. A failed attempt wins over the saved shortcut's own problem.
+    var problem: HotkeyProblem? { attempt ?? model.hotkeyProblem }
+    /// True when macOS holds the shortcut, so the message offers the page in System Settings where it is turned off.
+    var offersMacOSPage: Bool { problem.flatMap(SettingsLogic.shortcutsPane) != nil }
+    func openMacOSPage() { if let p = problem { SettingsLogic.openShortcutsPane(for: p) } }
     /// Only when the shortcut is not the default. Hidden while recording, so there is one thing to do at a time.
     var showsReset: Bool { model.hotkey != .default && !recording }
 
@@ -175,6 +190,9 @@ enum SettingsLogic {
     }
     /// UNVERIFIED: that the real `hasPermission` reports a grant made in System Settings without a relaunch.
     func refreshScreen() { screenAllowed = model.capture.hasPermission }
+    /// The Screen Recording row's button while access is off. Clears this app's own entry and asks again. A grant takes effect when the person
+    /// answers the prompt, and `refreshScreen` runs when Annote becomes active again.
+    func resetScreen() { model.resetScreenAccess(); refreshScreen() }
 
     // MARK: About and updates
 

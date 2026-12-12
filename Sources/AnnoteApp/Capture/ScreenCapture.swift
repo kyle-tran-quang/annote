@@ -37,6 +37,19 @@ extension CaptureDisplay {
     /// Shows the system prompt the first time. Afterwards macOS only points to System Settings. A grant may need a restart (unverified).
     public func requestPermission() { _ = CGRequestScreenCaptureAccess() }
 
+    /// `tccutil reset ScreenCapture <this app's id>`, then the system prompt. Checked 2026-12-12: the reset needs no sudo for an app's own id,
+    /// and it names only `Bundle.main`'s id with fixed arguments, so it cannot touch another app. A build with no bundle (swift run) has no id
+    /// and only asks. ASSUMED, not run on a real stale entry: that the prompt shows straight after the reset.
+    public func resetPermission() {
+        if let id = Bundle.main.bundleIdentifier {
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil"); p.arguments = ["reset", "ScreenCapture", id]
+            p.standardOutput = FileHandle.nullDevice; p.standardError = FileHandle.nullDevice
+            if (try? p.run()) != nil { p.waitUntilExit() }
+        }
+        requestPermission()
+    }
+
     public func select(_ req: SelectionRequest) async -> CaptureOutcome {
         guard hasPermission else { return .noPermission }
         guard !busy else { return .cancelled }      // a second hotkey press while one selection is up

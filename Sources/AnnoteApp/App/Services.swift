@@ -55,7 +55,11 @@ public extension Clipboard {
     func select(_ req: SelectionRequest) async -> CaptureOutcome
     var hasPermission: Bool { get }
     func requestPermission()
+    /// Clears this app's own Screen Recording entry, then asks again (owner, 2026-12-12: after an update the entry said off and the only fix was
+    /// to remove the app in System Settings and add it back). Only called when there is no grant, so nothing working is lost.
+    func resetPermission()
 }
+extension ScreenCapture { public func resetPermission() { requestPermission() } }
 @MainActor public protocol HotkeyRegistrar: AnyObject {
     /// Registers the new combination BEFORE releasing the old one, so a failed attempt never leaves the user without a shortcut.
     func register(_ h: Hotkey, handler: @escaping () -> Void) -> HotkeyProblem?

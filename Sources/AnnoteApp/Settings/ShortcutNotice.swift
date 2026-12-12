@@ -18,6 +18,8 @@ struct ShortcutNoticeView: View {
     let close: () -> Void
 
     var isMacOS: Bool { if case .macOS = problem { true } else { false } }
+    /// Opens where macOS turns the shortcut off. Only drawn when macOS holds it.
+    var openMacOS: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -26,13 +28,12 @@ struct ShortcutNoticeView: View {
                 Text(Words.noticeTitle).font(.headline).accessibilityAddTraits(.isHeader)
                 Text(Words.noticeCause(problem)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text(Words.noticeFix).fixedSize(horizontal: false, vertical: true)
-                if isMacOS { Text(Words.noticeMacOSFix).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
-            }
+            Text(Words.noticeFix).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             HStack {
-                Spacer()
+                // macOS holds it: the button that turns it off there comes first, and Pick another stays the default (Return).
+                if isMacOS { Button(Words.openKeyboardShortcuts, action: openMacOS).fixedSize() }
+                Spacer(minLength: 8)
                 Button(Words.close, action: close).keyboardShortcut(.cancelAction)
                 Button(Words.openSettings, action: openSettings).keyboardShortcut(.defaultAction)
             }
@@ -55,9 +56,11 @@ struct ShortcutNoticeView: View {
     /// Shows the window for `problem`, or updates it when it is already up.
     func show(_ problem: HotkeyProblem) {
         closing = false
-        let view = ShortcutNoticeView(caps: model.hotkey.caps, problem: problem,
+        var view = ShortcutNoticeView(caps: model.hotkey.caps, problem: problem,
                                       openSettings: { [weak self] in self?.openSettings(); self?.dismiss() },
                                       close: { [weak self] in self?.dismiss() })
+        // The window stays: the person goes to System Settings, turns it off, and comes back to this window or Settings.
+        view.openMacOS = { SettingsLogic.openShortcutsPane(for: problem) }
         if window == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: view))
             w.styleMask = [.titled, .closable]

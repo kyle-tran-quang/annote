@@ -54,9 +54,11 @@ public enum Words {
 
     // Errors (12 to 20 words, fixed words only)
     public static let captureFailed = "Annote could not take the screenshot. Try again, or check Screen Recording in System Settings."
-    public static let screenOff = "Screen recording is off. Allow Annote in System Settings, then save again."
+    public static let screenOff = "Screen recording is off, so Annote cannot save. Press the button to reset it and allow it again."
     public static let paused = "Saving is paused, so nothing was saved. Choose Resume from the Annote icon in the menu bar."
     public static let openSystemSettings = "Open System Settings", openSettings = "Open Settings"
+    /// The button for Screen Recording while it is off, in the island error and in Settings. Same length as the one it replaces there.
+    public static let resetScreen = "Reset and allow"
     public static let hotkeyLost = "Another app now uses your save shortcut. Choose a new one in Settings to keep saving."
     public static let dismiss = "Dismiss"
     public static func cornerTaken(_ corner: String, _ action: String) -> String { "\(corner) now runs \(action) in macOS. Annote's corner is off." }
@@ -70,7 +72,8 @@ public enum Words {
     /// It shows the key caps, then the title, what holds the shortcut, and what to do. It is not an error line, so it has its own budget.
     public static let noticeTitle = "Save shortcut is taken"
     public static let noticeFix = "Pick another shortcut in Settings."
-    public static let noticeMacOSFix = "Or turn it off in System Settings, Keyboard Shortcuts."
+    /// The button that opens the page in System Settings where macOS turns the shortcut off. It replaces a sentence that only said where to go.
+    public static let openKeyboardShortcuts = "Keyboard Shortcuts"
     public static func noticeCause(_ p: HotkeyProblem) -> String {
         switch p {
         case .macOS(let what): return "macOS uses it for \(what)."
@@ -111,7 +114,7 @@ public enum Words {
         ("feedbackFailed", feedbackFailed), ("feedbackBadEmail", feedbackBadEmail),
     ]
     public static var everyString: [String] {
-        budgets.flatMap { $0.strings } + errors.map { $0.1 } + [nothingYet, addNote, shipped, decided, noNotesYet, noNote, dragOrClick, saved, savedCopied, deleted, today, savedToPrefix, menuOpen, menuSettings, menuGesturesOff, menuGesturesOn, menuQuit, setShortcut, setCorner, setDisplay, setProject, setAccess, on, off, automatic, notch, island, rename, cornerTakenRow("Quick Note"), openSystemSettings, openSettings, dismiss, hotkeyRecording, hotkeyReset, hotkeyChange, copied] + settingsStrings + islandStrings + libraryStrings
+        budgets.flatMap { $0.strings } + errors.map { $0.1 } + [nothingYet, addNote, shipped, decided, noNotesYet, noNote, dragOrClick, saved, savedCopied, deleted, today, savedToPrefix, menuOpen, menuSettings, menuGesturesOff, menuGesturesOn, menuQuit, setShortcut, setCorner, setDisplay, setProject, setAccess, on, off, automatic, notch, island, rename, cornerTakenRow("Quick Note"), openSystemSettings, resetScreen, openSettings, dismiss, hotkeyRecording, hotkeyReset, hotkeyChange, copied] + settingsStrings + islandStrings + libraryStrings
     }
 
     // ===== SETTINGS BLOCK (settings implementer). Merge as one piece, plus the two hooks marked SETTINGS above. =====
@@ -217,11 +220,11 @@ public enum Words {
     static var settingsBudgets: [(state: String, strings: [String], max: Int)] {
         [("first-run window, welcome (owner, 2026-12-10: limit 70)", welcomeFixed, 70),
          // Worst case: both rows show the System Settings button. ASSUMED limit 24 (owner, 2026-12-12), two rows with a reason each.
-         ("first-run window, allow access (assumed 24)", [firstRunAllowTitle, setAccess, permScreenWhy, openSystemSettings, permVoice, permVoiceWhy, openSystemSettings, firstRunContinue], 24),
+         ("first-run window, allow access (assumed 24)", [firstRunAllowTitle, setAccess, permScreenWhy, resetScreen, permVoice, permVoiceWhy, openSystemSettings, firstRunContinue], 24),
          ("first-run window, try it", [firstRunTry, firstRunLine, "Space", firstRunSkip], 14),
          ("settings", [setShortcut, hotkeyChange, hotkeyReset, setCorner, off, "Top left", "Top right", "Bottom left", "Bottom right"]
                       + Array(repeating: cornerTakenRow("Put Display to Sleep"), count: 4) + [
-                       setDisplay, automatic, notch, island, off, setAutoHide, setAccess, off, openSystemSettings, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
+                       setDisplay, automatic, notch, island, off, setAutoHide, setAccess, off, resetScreen, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
                        reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow,
                        menuSettings, secSaving, secApp, secAccess, secConnections], 80),
          // The About card, counted apart from the rest of the page (ASSUMED limit 24, like the other cards' own budgets). Worst case: an update is available.
@@ -241,9 +244,9 @@ public enum Words {
          ("reminder, in the island (limit 20)", [reminderLine(240), "Space", reminderDo, dismiss], 20),
          ("first-run window, try it, shortcut taken", [firstRunTry, hotkeyLost, openSettings, firstRunSkip], 22),
          // The window that says the save shortcut cannot work and stays until closed (owner, 2026-12-12). ASSUMED limit 32, worst case macOS.
-         ("shortcut notice window (assumed 32)", [noticeTitle, noticeCause(.macOS("the next input source")), noticeFix, noticeMacOSFix, "Space", openSettings, close], 32)]
+         ("shortcut notice window (assumed 32)", [noticeTitle, noticeCause(.macOS("the next input source")), noticeFix, openKeyboardShortcuts, "Space", openSettings, close], 32)]
     }
-    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, aboutUpdate, aboutDownloading, aboutRestart, aboutRestarting, aboutReady("0.2"), aboutInstallFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunContinue, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllow, permScreenWhy, permVoice, permVoiceWhy, noticeTitle, noticeFix, noticeMacOSFix, noticeCause(.macOS("Spotlight")), noticeCause(.taken), noticeCause(.failed(1)), noticeCause(.needsModifier), firstRunLine, displayOffHint, setLogin, setDock, setAutoHide, autoHideHint, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
+    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, aboutUpdate, aboutDownloading, aboutRestart, aboutRestarting, aboutReady("0.2"), aboutInstallFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunContinue, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllow, permScreenWhy, permVoice, permVoiceWhy, noticeTitle, noticeFix, openKeyboardShortcuts, noticeCause(.macOS("Spotlight")), noticeCause(.taken), noticeCause(.failed(1)), noticeCause(.needsModifier), firstRunLine, displayOffHint, setLogin, setDock, setAutoHide, autoHideHint, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
     // ===== END SETTINGS BLOCK =====
 }
 

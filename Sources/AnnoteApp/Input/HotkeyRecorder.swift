@@ -14,6 +14,8 @@ import AnnoteCore
     private static weak var active: HotkeyRecorder?
 
     private var monitor: Any?
+    /// Sees a modifier tapped twice while recording (owner, 2026-12-12). It reads state, so it needs no permission. See `ModifierTapWatcher`.
+    private var taps: ModifierTapWatcher?
     private var resign: NSObjectProtocol?
     private var onKey: ((Hotkey) -> Void)?
     private var onCancel: (() -> Void)?
@@ -24,7 +26,7 @@ import AnnoteCore
     }
 
     /// `onKey` gets the combination as typed, even one that is not allowed. Whether it is allowed is `HotkeyRule`'s job.
-    /// A plain Esc calls `onCancel`. Both stop the recording.
+    /// A plain Esc calls `onCancel`. Both stop the recording. A modifier tapped twice is a shortcut too (`Hotkey.doubleTap`).
     public func start(onKey: @escaping (Hotkey) -> Void, onCancel: @escaping () -> Void) {
         stop()
         Self.active = self
@@ -43,12 +45,18 @@ import AnnoteCore
             }
             return nil
         }
+        let watcher = ModifierTapWatcher(target: nil) { [weak self] modifier in
+            if let h = Hotkey.doubleTap(modifier) { self?.finish(h) }
+        }
+        watcher.start()
+        taps = watcher
     }
 
     public func stop() {
         if let monitor { NSEvent.removeMonitor(monitor) }
         if let resign { NotificationCenter.default.removeObserver(resign) }
-        monitor = nil; resign = nil; onKey = nil; onCancel = nil
+        taps?.stop()
+        monitor = nil; resign = nil; taps = nil; onKey = nil; onCancel = nil
         if Self.active === self { Self.active = nil }
     }
 

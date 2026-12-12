@@ -96,15 +96,15 @@ enum FirstRun {
         go(to: screenGranted && (!voiceAvailable || voiceGranted) ? .tryIt : .allow)
     }
 
-    /// The Screen Recording row's button. The first press asks macOS, which shows its own prompt. Later presses open the Screen Recording
-    /// pane, because macOS does not prompt twice. UNVERIFIED on a real Mac.
+    /// The Screen Recording row's button. The first press asks macOS, which shows its own prompt. Later presses reset this app's own entry and
+    /// ask again, because macOS does not prompt twice and an entry left by an update would otherwise need removing by hand. UNVERIFIED on a real Mac.
     func allow() {
         guard step == .allow, !finished else { return }
         if model.capture.hasPermission { readGrants(); return }              // granted a moment ago: nothing to ask
-        if asked || model.screenAsked { if let url = SettingsLogic.screenRecordingPane { QuietWindows.open(url) } }
+        if asked || model.screenAsked { model.resetScreenAccess() }          // a stale entry is cleared, then asked again
         else { model.askScreenOnce(); asked = true }
     }
-    /// True when pressing the Screen Recording button would open System Settings and not ask.
+    /// True when the Screen Recording button has been pressed before, so it now says "Reset and allow" and not "Allow".
     var screenOpensSettings: Bool { asked || model.screenAsked }
 
     /// The voice row's button: Speech Recognition and Microphone together. Asks macOS for the ones not answered. When one was refused,
@@ -275,7 +275,7 @@ struct FirstRunView: View {
             Text(Words.firstRunAllowTitle).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
             VStack(alignment: .leading, spacing: 12) {
                 permissionRow(Words.setAccess, Words.permScreenWhy, granted: flow.screenGranted,
-                              opensSettings: flow.screenOpensSettings) { flow.allow() }
+                              opensSettings: flow.screenOpensSettings, retryLabel: Words.resetScreen) { flow.allow() }
                 if flow.voiceAvailable {
                     permissionRow(Words.permVoice, Words.permVoiceWhy, granted: flow.voiceGranted,
                                   opensSettings: flow.askedVoice || flow.voiceRefused) { Task { await flow.allowVoice() } }
@@ -290,7 +290,7 @@ struct FirstRunView: View {
     }
 
     /// A granted row shows its state by the word "On" in place of the button, the same word Settings uses for Screen Recording.
-    private func permissionRow(_ name: String, _ why: String, granted: Bool, opensSettings: Bool, press: @escaping () -> Void) -> some View {
+    private func permissionRow(_ name: String, _ why: String, granted: Bool, opensSettings: Bool, retryLabel: String = Words.openSystemSettings, press: @escaping () -> Void) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).fontWeight(.medium)
@@ -298,7 +298,7 @@ struct FirstRunView: View {
             }
             Spacer(minLength: 8)
             if granted { Text(Words.on).foregroundStyle(.secondary).accessibilityLabel("\(name), \(Words.on)") }
-            else { Button(opensSettings ? Words.openSystemSettings : Words.firstRunAllow, action: press).accessibilityLabel("\(name), \(opensSettings ? Words.openSystemSettings : Words.firstRunAllow)") }
+            else { Button(opensSettings ? retryLabel : Words.firstRunAllow, action: press).accessibilityLabel("\(name), \(opensSettings ? retryLabel : Words.firstRunAllow)") }
         }
     }
 

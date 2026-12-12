@@ -46,7 +46,7 @@ extension HotkeyRecorder: HotkeyRecording {}
             clipboard: PasteboardClipboard(),
             front: WorkspaceFrontApp(),
             capture: SystemScreenCapture(),
-            hotkeys: CarbonHotkeyRegistrar(),
+            hotkeys: SaveShortcutRegistrar(),
             systemShortcuts: SymbolicHotkeysReader(),
             corners: DockCornerReader(),
             scheduler: TimerScheduler(),

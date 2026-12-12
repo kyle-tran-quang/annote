@@ -97,9 +97,27 @@ plutil -insert NSSpeechRecognitionUsageDescription -string "$speech" "$plist"
 plutil -insert NSDownloadsFolderUsageDescription   -string "$downloads" "$plist"
 plutil -lint "$plist"
 
-identity="${SIGN_IDENTITY:--}"
+# Which identity signs. An ad hoc signature is the hash of one build, so every rebuild and every update looks like a different app to macOS,
+# and a Screen Recording grant made for the old one is left behind (owner, 2026-12-12). A certificate gives every build the same designated
+# requirement: the bundle id plus the certificate. Measured 2026-12-12: two builds with different contents, signed with the Apple Development
+# certificate, print the same `designated =>` line. So, in order:
+#   1. SIGN_IDENTITY, if set ("-" asks for ad hoc on purpose).
+#   2. The one Apple Development identity in the keychain, found with `security find-identity`. If there are several the script stops and
+#      asks which, because guessing would sign with the wrong one.
+#   3. Ad hoc, with a warning that grants will not survive.
+# scripts/package.sh sets SIGN_IDENTITY itself (see there), so a release never picks up your personal certificate by accident.
+pick_identity() {
+  local found count
+  found="$(security find-identity -v -p codesigning 2>/dev/null | grep -o '"Apple Development: [^"]*"' | tr -d '"' | sort -u || true)"
+  count="$(printf '%s' "$found" | grep -c . || true)"
+  if [ "$count" -eq 1 ]; then printf '%s' "$found"
+  elif [ "$count" -gt 1 ]; then echo "bundle.sh: $count Apple Development identities found. Set SIGN_IDENTITY to one of:" >&2; printf '  %s\n' "$found" >&2; exit 1
+  fi
+}
+identity="${SIGN_IDENTITY-$(pick_identity)}"
+identity="${identity:--}"
 if [ "$identity" = "-" ]; then
-  echo "Signing ad hoc. Grants may not survive a rebuild (see the header of this script)."
+  echo "Signing ad hoc. A Screen Recording grant will not survive this build (see the header of this script)."
 else
   echo "Signing with: $identity"
 fi

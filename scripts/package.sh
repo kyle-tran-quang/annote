@@ -20,6 +20,12 @@ app="build/$name.app"
 out="dist"
 base="$name-$version"
 
+# A release is signed ad hoc unless SIGN_IDENTITY is set on purpose. bundle.sh would otherwise pick up the Apple Development certificate in
+# your keychain for a local build, and that certificate's subject (an email, a user id and a name) would travel inside a file anyone can download.
+# Checked 2026-12-12 with `codesign -dvv`: the Authority line carries the email. An ad hoc release has no such line, but its identity is the hash
+# of that one build, so each update is a new app to macOS and its Screen Recording entry is left behind. The in-app "Reset and allow" button
+# clears that entry. A stable release identity needs a certificate you are happy to publish: set SIGN_IDENTITY for it.
+export SIGN_IDENTITY="${SIGN_IDENTITY--}"
 "$root/scripts/bundle.sh"
 
 built="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
