@@ -231,9 +231,17 @@ public enum PreviewRender {
             Scene(name: "14-confirm-copied") { r in
                 if let i = r.model.items.first { r.model.copy(i) }
             },
+            Scene(name: "16-confirm-saved") { r in
+                r.cap.outcome = .saved(Shot(png: mockScreenshot(), app: "Notes", window: "Untitled", size: "1280 x 800"))
+                r.model.hotkeyPressed(); await r.settle(); r.model.draft = "Because the grey read better"; r.model.closeCard(.save)
+            },
+            Scene(name: "17-card-image-copied") { r in
+                r.cap.outcome = .saved(Shot(png: mockScreenshot(), app: "Notes", window: "Untitled", size: "1280 x 800"))
+                r.model.hotkeyPressed(); await r.settle(); r.model.copyCardImage()
+            },
             Scene(name: "15-confirm-saved-copied") { r in
                 r.cap.outcome = .saved(Shot(png: mockScreenshot(), app: "Notes", window: "Untitled", size: "1280 x 800"))
-                r.model.hotkeyPressed(); await r.settle(); r.model.draft = "Because the grey read better"; r.model.copyFromCard()
+                r.model.hotkeyPressed(); await r.settle(); r.model.draft = "Because the grey read better"; r.model.saveAndCopyCard()
             },
         ]
     }
@@ -251,13 +259,6 @@ public enum PreviewRender {
                 try write(image(rig, style: style, mic: scene.mic), to: dir.appendingPathComponent(name))
                 written.append(name)
             }
-        }
-        // The hotkey-lost error needs a model that failed to register at launch.
-        for (tag, style) in [("notch", notchStyle), ("island", islandStyle)] {
-            let rig = Rig(refuseHotkey: .taken); defer { rig.cleanup() }
-            let name = "\(tag)-13b-error-hotkey-lost.png"
-            try write(image(rig, style: style), to: dir.appendingPathComponent(name))
-            written.append(name)
         }
         return written
     }

@@ -52,6 +52,9 @@ struct IslandRootView: View {
         // The spring ends HERE, on the box only. The fill frame below must not animate: it follows the window, and an animating fill
         // frame is centred in the window while it grows, so the top edge would rise as the bottom edge falls (measured on the real panel).
         .animation(env.reduceMotion ? nil : IslandMotion.spring, value: key(input.view))
+        // Autohide: a fade, not a resize. A zero height shape with a hairline can leave a line on screen.
+        .opacity(input.hidden ? 0 : 1)
+        .animation(env.reduceMotion ? nil : (input.hidden ? IslandMotion.fadeOut : IslandMotion.fadeIn), value: input.hidden)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.islandStyle, style)
         .preferredColorScheme(.dark)
@@ -82,9 +85,13 @@ struct IslandRootView: View {
         case .collapsed:
             // With notch gestures off the collapsed island is not a button: no click, no hint, no button role for VoiceOver.
             let gestures = model.notchGestures
-            CollapsedView(title: i.title, style: style).contentShape(Rectangle()).onTapGesture { if gestures { env.openFromClick() } }
-                .accessibilityElement(children: .ignore).accessibilityLabel(i.title)
-                .accessibilityHint(gestures ? Words.clickToOpen : "").accessibilityAddTraits(gestures ? .isButton : [])
+            if i.hidden {
+                Color.clear      // nothing to click, read or hit while it is hidden
+            } else {
+                CollapsedView(title: i.title, style: style).contentShape(Rectangle()).onTapGesture { if gestures { env.openFromClick() } }
+                    .accessibilityElement(children: .ignore).accessibilityLabel(i.title)
+                    .accessibilityHint(gestures ? Words.clickToOpen : "").accessibilityAddTraits(gestures ? .isButton : [])
+            }
         case .peek:
             PeekView(model: model, style: style, onNote: { env.openFromClick() }).contentShape(Rectangle()).onTapGesture { env.openFromClick() }
                 .accessibilityAddTraits(.isButton)

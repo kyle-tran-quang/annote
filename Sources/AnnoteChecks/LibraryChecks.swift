@@ -94,29 +94,9 @@ nonisolated(unsafe) var libraryReport: (String, Bool, String) -> Void = { _, _, 
     libCheck("search: empty or blank matches everything", LibraryGrouping.matches(s1, query: "") && LibraryGrouping.matches(s1, query: "   "))
     libCheck("search: filter keeps only matches", LibraryGrouping.filter([s1, s2, s3], query: "search").map(\.id) == [2])
 
-    // ---------- ThemeStore ----------
+    // ---------- temp folder for the checks below ----------
     let tmp = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("lib-checks-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: tmp) }
-    let ts = ThemeStore(root: tmp)
-    libCheck("themes: no file means no themes", ts.load(project: "harbor", existing: [1, 2, 3]).isEmpty)
-    try? ts.save([LibraryTheme(name: "Fewer steps", items: [101, 102, 103]), LibraryTheme(name: "Plain words", items: [102, 104]), LibraryTheme(name: "Empty")], project: "harbor")
-    libCheck("themes: file is where the format says", FileManager.default.fileExists(atPath: tmp.appendingPathComponent("harbor/themes.json").path))
-    let raw = (try? JSONSerialization.jsonObject(with: Data(contentsOf: ts.url("harbor")))) as? [String: Any]
-    libCheck("themes: version 1 and a themes array of name and items", raw?["version"] as? Int == 1 && (raw?["themes"] as? [[String: Any]])?.first?["name"] as? String == "Fewer steps" && ((raw?["themes"] as? [[String: Any]])?.first?["items"] as? [Int]) == [101, 102, 103], "\(String(describing: raw))")
-    let back = ts.load(project: "harbor", existing: [101, 102, 103, 104])
-    libCheck("themes: round trip, in order", back == [LibraryTheme(name: "Fewer steps", items: [101, 102, 103]), LibraryTheme(name: "Plain words", items: [102, 104]), LibraryTheme(name: "Empty")], "\(back)")
-    libCheck("themes: an item can be in several themes", back[0].items.contains(102) && back[1].items.contains(102))
-    let dropped = ts.load(project: "harbor", existing: [102, 104])
-    libCheck("themes: numbers whose item is gone are dropped", dropped[0].items == [102] && dropped[1].items == [102, 104] && dropped[2].items.isEmpty, "\(dropped)")
-    libCheck("themes: other projects do not see them", ts.load(project: "field", existing: [101, 102]).isEmpty)
-    try? "{ not json".write(to: ts.url("harbor"), atomically: true, encoding: .utf8)
-    libCheck("themes: a damaged file is no themes, not a crash", ts.load(project: "harbor", existing: [101]).isEmpty)
-    try? #"{"version":1,"themes":[{"name":"  ","items":[1]},{"items":[1]},{"name":"A","items":[1,"x",true,2.5,1,2,null]},{"name":"a","items":[3]},"junk",{"name":"B"}]}"#.write(to: ts.url("harbor"), atomically: true, encoding: .utf8)
-    let tol = ts.load(project: "harbor", existing: [1, 2, 3])
-    libCheck("themes: tolerant read skips a blank name, a missing name and junk; merges a repeated name; keeps numbers once", tol.map(\.name) == ["A", "B"] && tol[0].items == [1, 2, 3] && tol[1].items.isEmpty, "\(tol)")
-    try? ts.save([LibraryTheme(name: "Dup", items: [5, 5, 6])], project: "harbor")
-    libCheck("themes: saving repeats a number once", ts.load(project: "harbor", existing: [5, 6]).first?.items == [5, 6])
-    libCheck("themes: a save leaves only themes.json behind (atomic write)", ((try? FileManager.default.contentsOfDirectory(atPath: tmp.appendingPathComponent("harbor").path)) ?? []).sorted() == ["themes.json"])
 
     // ---------- Hand off: the folder, in a temp directory, with the real Vault ----------
     let root = tmp.appendingPathComponent("vault")
@@ -268,18 +248,16 @@ nonisolated(unsafe) var libraryReport: (String, Bool, String) -> Void = { _, _, 
     st.setStop(.bigPicture)
     libCheck("state: the stop does not change while the project is empty", st.stop == .closeUp)
     rig.model.libraryProject = hid; st.projectChanged()
-    st.createTheme("Fewer steps"); st.createTheme("Plain words")
+    // Themes are worked out from the items (owner, 2026-12-12). Nothing is stored, and nothing is made by hand.
     let hItems = rig.model.items.filter { $0.project == hid }
-    libCheck("state: New theme makes one, a blank or repeated name is refused", st.themes.map(\.name) == ["Fewer steps", "Plain words"] && !st.createTheme("  ") && !st.createTheme("fewer STEPS") && st.themes.count == 2)
-    st.toggle(item: hItems[0].id, in: "Fewer steps"); st.toggle(item: hItems[0].id, in: "Plain words"); st.toggle(item: hItems[1].id, in: "Fewer steps")
-    libCheck("state: an item can be in several themes", st.isIn(item: hItems[0].id, theme: "Fewer steps") && st.isIn(item: hItems[0].id, theme: "Plain words"))
-    st.toggle(item: hItems[1].id, in: "Fewer steps")
-    libCheck("state: toggling again takes it out", !st.isIn(item: hItems[1].id, theme: "Fewer steps"))
-    libCheck("state: rename keeps the items and refuses a taken name", st.renameTheme("Fewer steps", to: "Less steps") && !st.renameTheme("Less steps", to: "plain words") && st.themes[0].name == "Less steps" && st.themes[0].items == [hItems[0].id])
-    let st2 = LibraryState(model: rig.model); rig.model.libraryProject = hid; st2.projectChanged()
-    libCheck("state: themes are on disk and a new window reads them", st2.themes.map(\.name) == ["Less steps", "Plain words"] && st2.themes[0].items == [hItems[0].id])
-    rig.model.delete(hItems[0].id); st2.reloadThemes()
-    libCheck("state: a deleted item leaves its themes", st2.themes.allSatisfy { !$0.items.contains(hItems[0].id) } && st2.items(of: st2.themes[0]).isEmpty)
+    libCheck("state: themes come from the project's items, and every item is in at most one", st.themes.flatMap(\.items).count == Set(st.themes.flatMap(\.items)).count && Set(st.themes.flatMap(\.items)).isSubset(of: Set(hItems.map(\.id))))
+    libCheck("state: no theme API is needed to see them, and no themes.json is written", !FileManager.default.fileExists(atPath: rig.root.appendingPathComponent("\(hid)/themes.json").path))
+    let deletedID = hItems[0].id
+    rig.model.delete(deletedID)
+    libCheck("state: a deleted item leaves the themes at once", st.themes.allSatisfy { !$0.items.contains(deletedID) })
+    let fresh = LibraryState(model: rig.model); rig.model.libraryProject = hid; fresh.projectChanged()
+    libCheck("state: a new window works out the same themes", fresh.themes == st.themes)
+    libCheck("state: All projects has no themes", { rig.model.libraryProject = nil; fresh.projectChanged(); let none = fresh.themes.isEmpty; rig.model.libraryProject = hid; fresh.projectChanged(); return none }())
 
     // ---------- words ----------
     let strings = Words.libraryStrings
@@ -435,10 +413,10 @@ import SwiftUI
     // ---- the Add button ----
     let st3 = LibraryState(model: rig.model)
     rig.model.libraryProject = nil; st3.projectChanged()
-    libCheck("add: All projects adds a project", st3.add == .project && st3.addPlaceholder == Words.Library.newProject)
+    libCheck("add: All projects has no Add button, a new project is the grid's first tile (owner, 2026-12-12)", st3.add == nil && !st3.canAddImages && !st3.submitAdd("x"))
     let before = rig.model.projects.count
-    libCheck("add: an empty name is refused and nothing is made", !st3.submitAdd("   ") && rig.model.projects.count == before)
-    libCheck("add: a project name makes a project", st3.submitAdd("  Atlas  ") && rig.model.projects.count == before + 1 && rig.model.projects.contains { $0.name == "Atlas" })
+    libCheck("add: an empty project name is refused and nothing is made", !st3.createProject("   ") && rig.model.projects.count == before)
+    libCheck("add: a project name makes a project", st3.createProject("  Atlas  ") && rig.model.projects.count == before + 1 && rig.model.projects.contains { $0.name == "Atlas" })
     libCheck("add: the new project is shown in the Library", st3.projectID != nil && rig.model.name(of: st3.projectID!) == "Atlas")
     libCheck("add: inside a project it adds a Note", st3.add == .note && st3.addPlaceholder == Words.addNote)
     let atlas = st3.projectID!, n0 = rig.model.items.filter { $0.project == atlas }.count
@@ -450,7 +428,7 @@ import SwiftUI
     libCheck("add: setup, the active project is not the one in view", rig.model.activeProject == harbor && st3.projectID == atlas)
     libCheck("add: a note goes to the project in view, not the active one", st3.submitAdd("Kept the grey.") && rig.model.items.contains { $0.title == "Kept the grey." && $0.project == atlas } && !rig.model.items.contains { $0.title == "Kept the grey." && $0.project == harbor })
     st3.mode = .themes
-    libCheck("add: Themes has its own button, so Add is hidden there", st3.add == nil && !st3.submitAdd("x"))
+    libCheck("add: Themes has no Add", st3.add == nil && !st3.submitAdd("x"))
     st3.mode = .timeline
 
     // ---- New project in the sidebar (owner, 2026-12-09). It calls createProject directly, from any page and any project ----
@@ -477,7 +455,7 @@ import SwiftUI
         libCheck("heading: item title is unaffected by timeline rename", rig.model.items.first { $0.id == newest.id }?.title == oldItemTitle)
         let after = g.groups(inView(), by: .day, headings: side.timelineHeadings).first { $0.key == day.key }!
         libCheck("heading: the day now shows the new timeline name", after.heading == "Renamed day" && after.items.map(\.id) == day.items.map(\.id))
-        libCheck("heading: renaming item does not change timeline heading", side.commitRename(newest.id, "New Image Name") && rig.model.items.first { $0.id == newest.id }?.title == "New Image Name" && rig.model.timelineHeadings(of: h)[day.key] == "Renamed day")
+        libCheck("heading: renaming item does not change timeline heading", rig.model.rename(newest.id, to: "New Image Name") && rig.model.items.first { $0.id == newest.id }?.title == "New Image Name" && rig.model.timelineHeadings(of: h)[day.key] == "Renamed day")
         let fresh = Vault(root: rig.root); try? fresh.reload()
         libCheck("heading: the timeline heading is saved in project.json, so a fresh Vault shows it", fresh.timelineHeading(h, key: day.key) == "Renamed day")
         libCheck("heading: item title is saved in item file", fresh.item(newest.id)?.title == "New Image Name")

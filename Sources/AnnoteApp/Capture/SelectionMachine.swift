@@ -20,7 +20,7 @@ public struct SelectionMachine {
     /// The smallest side a dragged box may have. Smaller means the user did not mean it, and nothing is saved.
     public static let minimumSide: CGFloat = 4
 
-    private let displays: [CGRect]
+    private var displays: [CGRect]
     private var pointer: CGPoint?
     private var press: (start: CGPoint, window: WindowInfo?, confine: CGRect)?
     private var dragging = false
@@ -30,6 +30,13 @@ public struct SelectionMachine {
     }
 
     public var isPressed: Bool { press != nil }
+
+    /// The person left (another app, another Space) with a button down, or the displays changed under a drag. The press is dropped so
+    /// the 0.25 s refresh runs again and hover follows the new windows. Hover itself stays until the next refresh.
+    public mutating func cancelPress() { press = nil; dragging = false; dragRect = nil }
+
+    /// A display was added, removed or moved. Later drags are confined to the new set.
+    public mutating func setDisplays(_ d: [CGRect]) { displays = d }
 
     /// The 0.25 s timer: a fresh window list and the pointer as it is now. Ignored while a button is down, so the choice
     /// made at the press cannot change under the user's hand.

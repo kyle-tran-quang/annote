@@ -7,7 +7,10 @@ import Foundation
 //
 // Everything here is pure or takes a `transport`, so AnnoteChecks runs it with no network.
 // VERIFIED 2026-12-09: GET https://api.github.com/repos/<owner>/<repo>/releases/latest answers 404 while no release exists.
-// ASSUMED from GitHub's documented shape: a release has `tag_name` and `html_url`. Parsed defensively.
+// VERIFIED 2026-12-12: the same GET answers 200 for the published release v1.1.1, with `tag_name` "v1.1.1" and an `html_url`
+// on github.com. This file's own code, run over the real network, said "available" for 0, 1.0.1 and 1.1.0 and "up to date"
+// for 1.1.1, 1.1.2 and 1.2. Not verified: the Settings button in a running app, and unauthenticated rate limits (60 an hour per IP).
+// Parsed defensively.
 
 /// A dotted version such as "0.1", "1.2.3" or "v0.2". Anything after a "-" (a pre-release label) is ignored.
 public struct AppVersion: Comparable, Equatable, Sendable {

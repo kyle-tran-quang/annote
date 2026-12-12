@@ -7,12 +7,17 @@ import AnnoteCore
 /// menu bar. It sits below pop-up menus (101) and the screen saver (1000), which are not ours to cover. `nonactivatingPanel`
 /// has to be in the style mask at init: the window server reads it then. ASSUMED: it lets the panel take Esc while the
 /// user's app stays active. If it does not, the session activates Annote as a fallback and says so in `SelectionFacts`.
+///
+/// The selection has to survive the person switching app or desktop (owner, 2026-12-12), so the overlay is on every Space
+/// (`canJoinAllSpaces`), over full-screen apps (`fullScreenAuxiliary`) and left alone by Mission Control (`stationary`, as the
+/// island does). It is not `transient` (that ignores Mission Control) and not `moveToActiveSpace` (exclusive with `canJoinAllSpaces`).
+/// ASSUMED, not observed: these keep it on screen across a Space switch. `SelectionFacts.overlaysOnActiveSpace` records it.
 final class OverlayPanel: NSPanel {
     init(screen: NSScreen) {
         super.init(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         setFrame(screen.frame, display: false)
         level = .statusBar
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         // Fully clear pixels let mouse events fall through to the window below. A fill that is nearly clear but not clear
         // makes the overlay catch them. ASSUMED: alpha 0.01 is above the window server's threshold on this macOS.
         isOpaque = false; backgroundColor = NSColor(white: 0, alpha: SelectionArtwork.catchAlpha); hasShadow = false

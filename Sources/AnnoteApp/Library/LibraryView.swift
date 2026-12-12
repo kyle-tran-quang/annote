@@ -71,7 +71,6 @@ public struct LibraryView: View {
         }
         .searchable(text: Binding(get: { state.query }, set: { state.query = $0 }), placement: .toolbar, prompt: Words.Library.search)
         .frame(minWidth: 900, minHeight: 600)
-        .onAppear { state.reloadThemes() }
         .onPasteCommand(of: [.png, .tiff, .fileURL, .image]) { _ in Task { await state.pasteImageFromClipboard() } }
         // Searching from the Settings page goes back to the items, so the search field is never a dead control.
         .onChange(of: state.query) { _, q in if state.page == .settings, !q.isEmpty { state.leaveSettings() } }
@@ -119,7 +118,10 @@ public struct LibraryView: View {
             LibraryGlassGroup(spacing: 24) {
                 ZStack(alignment: .bottom) {
                     HStack(alignment: .bottom) {
-                        if showsZoom { LibraryZoomControl(stop: state.stop, enabled: state.zoomEnabled && state.mode == .timeline) { state.setStop($0) } }
+                        if showsZoom {
+                            let onCanvas = state.mode == .themes
+                            LibraryZoomControl(stop: onCanvas ? state.themeStop : state.stop, enabled: state.zoomPillEnabled, onCanvas: onCanvas) { onCanvas ? state.setThemeStop($0) : state.setStop($0) }
+                        }
                         Spacer(minLength: 0)
                         if let m = state.importMessage {
                             Text(m).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.trailing).lineLimit(2).frame(maxWidth: 280, alignment: .trailing)

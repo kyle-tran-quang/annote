@@ -134,21 +134,25 @@ struct KeyCapButton<Label: View>: View {
 /// A real button, drawn by SwiftUI so ImageRenderer can draw it too.
 struct IslandButtonStyle: ButtonStyle {
     var prominent = false
-    func makeBody(configuration: Configuration) -> some View { BoxLabel(configuration: configuration, prominent: prominent) }
+    /// Delete: red text on a faint red well, so the one button that removes something does not look like the others (owner, 2026-12-12).
+    var destructive = false
+    func makeBody(configuration: Configuration) -> some View { BoxLabel(configuration: configuration, prominent: prominent, destructive: destructive) }
     struct BoxLabel: View {
         let configuration: ButtonStyle.Configuration
         let prominent: Bool
+        let destructive: Bool
         @Environment(\.isEnabled) private var enabled
         @StateObject private var over = LibraryLocal(false)
         var body: some View {
             let hot = over.value && enabled
             configuration.label
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(prominent ? Color.black.opacity(0.88) : Ink.primary)
+                .foregroundStyle(destructive ? Ink.danger : (prominent ? Color.black.opacity(0.88) : Ink.primary))
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(prominent ? Color.white.opacity(configuration.isPressed ? 0.7 : (hot ? 1.0 : 0.92))
-                                    : (configuration.isPressed ? Ink.wellPressed : (hot ? Ink.wellHover : Ink.well))))
+                    .fill(destructive ? Ink.danger.opacity(configuration.isPressed ? 0.28 : (hot ? 0.22 : 0.14))
+                          : prominent ? Color.white.opacity(configuration.isPressed ? 0.7 : (hot ? 1.0 : 0.92))
+                                      : (configuration.isPressed ? Ink.wellPressed : (hot ? Ink.wellHover : Ink.well))))
                 .opacity(enabled ? 1 : 0.4)
                 .contentShape(Rectangle())
                 .onHover { over.value = $0 }

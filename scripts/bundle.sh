@@ -12,7 +12,7 @@
 #
 # Why a bundle: a SwiftPM executable has no Info.plist. Without one, macOS ends the process the first time the app asks
 # for the microphone or speech recognition, and there is no LSUIElement, so a Dock icon appears. The Info.plist written
-# here carries both usage strings (read from scripts/usage-strings.md) and LSUIElement.
+# here carries the usage strings (read from scripts/usage-strings.md) and LSUIElement.
 #
 # SIGNING. With no SIGN_IDENTITY the app is signed ad hoc (`codesign --sign -`). An ad hoc signature has no certificate,
 # and its code identity is the hash of this exact build. Every rebuild is therefore a different identity to macOS, so the
@@ -41,7 +41,7 @@ if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then echo "bundle.sh: VERSION must
 strings_file="scripts/usage-strings.md"
 app="build/${name_dir:-$name}.app"
 
-# The two usage strings come from one place, so the file and the bundle cannot disagree.
+# The usage strings come from one place, so the file and the bundle cannot disagree.
 usage() {
   local line
   line="$(grep -m1 "^$1: " "$strings_file" || true)"
@@ -50,6 +50,7 @@ usage() {
 }
 mic="$(usage NSMicrophoneUsageDescription)"
 speech="$(usage NSSpeechRecognitionUsageDescription)"
+downloads="$(usage NSDownloadsFolderUsageDescription)"
 
 echo "Building release"
 swift build -c release --product "$name"
@@ -93,6 +94,7 @@ plutil -insert NSPrincipalClass           -string "NSApplication" "$plist"
 plutil -insert NSHumanReadableCopyright   -string "Copyright (c) 2026 Kyle Tran. MIT License." "$plist"
 plutil -insert NSMicrophoneUsageDescription        -string "$mic" "$plist"
 plutil -insert NSSpeechRecognitionUsageDescription -string "$speech" "$plist"
+plutil -insert NSDownloadsFolderUsageDescription   -string "$downloads" "$plist"
 plutil -lint "$plist"
 
 identity="${SIGN_IDENTITY:--}"

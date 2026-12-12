@@ -21,7 +21,12 @@ public final class IslandController {
     /// The user clicked in the panel (or on the notch to open it). Only then may the panel take the keyboard. Reset when it closes.
     private var userClicked = false
     private var shrinkWork: DispatchWorkItem?
+    /// Autohide: takes the panel off screen once the fade has finished. Cancelled by the next apply.
+    private var hideWork: DispatchWorkItem?
+    /// Shows the hidden island when the pointer rests at the top middle. Owned here, so Services and Wiring do not change.
+    let reveal = RevealMonitor()
     private var globalClick: Any?
+    private var localClick: Any?
     private var localKeys: Any?
     private var observers: [NSObjectProtocol] = []
     private var started = false
@@ -53,6 +58,13 @@ public final class IslandController {
         env.fix = { [weak self] in self?.fix($0) }
         env.openLibrary = { [weak self] in self?.openLibraryFromPanel() }
         env.openItem = { [weak self] in self?.openItemFromPanel($0) }
+        reveal.revealed = { [weak model] in model?.islandRevealed ?? false }
+        reveal.onReveal = { [weak model] in model?.revealIsland() }
+        reveal.onHide = { [weak model] in model?.unrevealIsland() }
+        reveal.keepRect = { [weak self] in
+            guard let self, let s = self.screen else { return .null }
+            return RevealGeometry.keep(screen: s.frame, panel: self.panel.frame)
+        }
     }
 
     public func start() {
@@ -72,13 +84,19 @@ public final class IslandController {
         observers.append(nc.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.removeKeyMonitor() }
         })
+        // Another window of Annote's own taking the keyboard (the Library, from a click, the Dock or Command-`) is clicking away.
+        observers.append(nc.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { [weak self] n in
+            let w = n.object as? NSWindow
+            MainActor.assumeIsolated { self?.ownWindowTookKeyboard(w) }
+        })
         apply(animated: false)
-        panel.orderFrontRegardless()                  // never makeKey, never activate
+        if !model.islandHidden { panel.orderFrontRegardless() }      // never makeKey, never activate
         observe()
     }
 
     public func stop() {
         removeKeyMonitor(); removeGlobalClick()
+        reveal.zone = nil; hideWork?.cancel()
         observers.forEach { NotificationCenter.default.removeObserver($0); NSWorkspace.shared.notificationCenter.removeObserver($0) }
         observers = []; started = false
         panel.orderOut(nil)
@@ -90,6 +108,7 @@ public final class IslandController {
     private func observe() {
         withObservationTracking {
             _ = model.view; _ = model.cardHasKeyboard; _ = model.display
+            _ = model.hidesIdleIsland
             _ = IslandLayout.input(model)
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in self?.apply(animated: true); self?.observe() }
@@ -114,10 +133,30 @@ public final class IslandController {
         env.reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         env.micState = micState; env.onMic = onMic
 
+        // Autohide only applies on a screen with no notch. Written only when it changes: the observer fires on a touch, not a change,
+        // so a blind write here would re-run this forever (see Wiring.swift).
+        let notchless = screen.map { !style.screenHasNotch && $0.safeAreaInsets.top == 0 } ?? false
+        if model.islandOnNotchlessScreen != notchless { model.islandOnNotchlessScreen = notchless }
+        if let s = screen { reveal.zone = model.hidesIdleIsland ? RevealGeometry.zone(screen: s.frame) : nil } else { reveal.zone = nil }
+
         if model.view != .panel { userClicked = false }
+        // Showing comes first, so a card that opens while the island is hidden has a window to appear in.
+        hideWork?.cancel()
+        if !model.islandHidden, !panel.isVisible { panel.orderFrontRegardless() }
         place(style: style, animated: animated && !env.reduceMotion)
+        panel.ignoresMouseEvents = model.islandHidden       // a fading island must not catch a click meant for a menu bar item
         updateKeyboard()
         updateClickAway()
+        if model.islandHidden { scheduleOrderOut(after: env.reduceMotion || !animated ? 0 : IslandMotion.shrinkDelay) }
+    }
+
+    /// The window leaves the screen once the fade is over. Not done in `place`, which only resizes.
+    private func scheduleOrderOut(after delay: Double) {
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated { guard let self, self.model.islandHidden, !self.panel.isKeyWindow else { return }; self.panel.orderOut(nil) }
+        }
+        hideWork = work
+        if delay <= 0 { work.perform() } else { DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work) }
     }
 
     /// The window is made large enough for the new state at once, and the SwiftUI shape animates inside it. When the state gets
@@ -163,7 +202,7 @@ public final class IslandController {
             // Step 2, only if step 1 was not enough. The key window leaves the screen, so the window server picks the previous app's.
             // It is ordered back at once and is never key again (canBecomeKey is false now). Annote is never activated.
             panel.orderOut(nil)
-            panel.orderFrontRegardless()
+            if !model.islandHidden { panel.orderFrontRegardless() }
         }
     }
 
@@ -215,9 +254,9 @@ public final class IslandController {
         let composing = (panel.firstResponder as? NSTextView)?.hasMarkedText() ?? false
         switch KeyRouter.action(keyCode: keyCode, flags: flags, view: model.view, editing: model.editingID != nil, composing: composing) {
         case .skipCard: model.closeCard(.skip); return true
-        case .saveAndCopyCard: model.closeCard(.save, copy: true); return true
+        case .saveAndCopyCard: model.saveAndCopyCard(); return true
         case .closePanel: model.closePanel(keepText: false); return true
-        case .cancelEdit: model.editingID = nil; model.editDraft = ""; return true
+        case .cancelEdit: model.cancelEdit(); return true
         case .passThrough: return false
         }
     }
@@ -226,6 +265,10 @@ public final class IslandController {
 
     /// Clicking back into the user's app saves what is typed and closes (AGENTS.md). A global monitor sees mouse clicks that go to
     /// other apps. UNVERIFIED: that it needs no extra permission for mouse clicks. It exists only while the card or panel is open.
+    ///
+    /// Clicks that go to Annote's own windows are not seen by the global monitor. Two more layers cover them (see `ClickAwayRule`): a window
+    /// of Annote's becoming key, and a local mouse monitor for a click in a window that is already key (the Library, when the panel was opened
+    /// without the keyboard). A local monitor sees only Annote's own events and always hands the click on, so no click is swallowed.
     private func updateClickAway() {
         let open = model.view == .card || model.view == .panel
         if open, globalClick == nil {
@@ -233,10 +276,24 @@ public final class IslandController {
                 Task { @MainActor [weak self] in self?.clickedAway() }
             }
         } else if !open { removeGlobalClick() }
+        if open, localClick == nil {
+            localClick = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] event in
+                let w = event.window
+                MainActor.assumeIsolated { self?.ownWindowTookKeyboard(w) }
+                return event
+            }
+        }
     }
     private func removeGlobalClick() {
         if let m = globalClick { NSEvent.removeMonitor(m) }
         globalClick = nil
+        if let m = localClick { NSEvent.removeMonitor(m) }
+        localClick = nil
+    }
+    /// A window of Annote's own took the keyboard or was clicked. If it is not the island and is a real window, that is clicking away.
+    private func ownWindowTookKeyboard(_ w: NSWindow?) {
+        guard let w, ClickAwayRule.closes(view: model.view, isIsland: w === panel, isTitled: w.styleMask.contains(.titled)) else { return }
+        clickedAway()
     }
     private func clickedAway() {
         switch model.view {
@@ -253,7 +310,7 @@ public final class IslandController {
         case .screenOff:
             // The Screen Recording pane. UNVERIFIED that this URL still opens that pane on the newest macOS.
             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") { QuietWindows.open(url) }
-        case .hotkeyLost: openSettings()
+        case .folderMissing: openSettings()
         default: break
         }
     }

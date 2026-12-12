@@ -15,6 +15,14 @@ import AnnoteCore
         w.collectionBehavior.insert(.transient); w.collectionBehavior.insert(.ignoresCycle); w.collectionBehavior.insert(.stationary)
         w.orderBack(nil)
     }
+    /// The shared colour panel, set up by `setup` and brought forward. Quiet mode never shows it. True when it was shown.
+    @discardableResult
+    public static func showColorPanel(_ setup: (NSColorPanel) -> Void) -> Bool {
+        guard !on else { return false }
+        let p = NSColorPanel.shared
+        setup(p); p.makeKeyAndOrderFront(nil)
+        return true
+    }
     /// What `NSApp.activate` is for the app. Quiet mode never does it.
     public static func activateApp() { if !on { NSApp.activate(ignoringOtherApps: true) } }
     /// Hands the front back to the app the person was in. Quiet mode never touches the active app.
@@ -62,6 +70,8 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
     private var lastActive: String
     /// True from `show()` until the window closes. It stays true while the window is hidden for a screenshot or minimized.
     private var windowOpen = false
+    /// Left and Right on an open item. A LOCAL monitor sees only keys sent to Annote's own windows, so it can never touch a key meant for another app.
+    private var arrowMonitor: Any?
 
     init(model: AppModel, recorder: HotkeyRecording? = nil, login: LoginItem? = nil) {
         // Opens on the project the user is saving into (designs/01 section 2.7), not on the grid of all projects.
@@ -109,11 +119,47 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
     }
 
     /// The recorder swallows every key while it listens, so it must not outlive the window or the user's attention.
-    public func windowDidResignKey(_ notification: Notification) { state.commitAbout(); if state.page == .settings { state.settings.editor.cancel() } }
+    public func windowDidResignKey(_ notification: Notification) {
+        state.commitAbout(); state.flushNote()
+        if state.page == .settings { state.settings.editor.cancel() }
+    }
     public func windowDidBecomeKey(_ notification: Notification) { if state.page == .settings { state.settings.opened() } }
     public func windowWillClose(_ notification: Notification) {
         state.commitAbout(); state.leaveSettings(); state.commitProjectName(); state.windowClosed()
+        removeArrowMonitor()
         windowOpen = false; applyDock()
+    }
+
+    /// Installed when the window is shown and removed when it closes, so it does not depend on the order of become key and resign key.
+    /// Whether this window is key is asked when the key arrives (`handleArrow`), so a key meant for another window is never taken.
+    private func installArrowMonitor() {
+        guard arrowMonitor == nil else { return }
+        arrowMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let code = event.keyCode, flags = event.modifierFlags
+            let handled = MainActor.assumeIsolated { self?.handleArrow(keyCode: code, flags: flags) ?? false }
+            return handled ? nil : event
+        }
+    }
+    private func removeArrowMonitor() { if let m = arrowMonitor { NSEvent.removeMonitor(m) }; arrowMonitor = nil }
+    var arrowMonitorInstalled: Bool { arrowMonitor != nil }
+
+    /// True when the keyboard is in something the arrows move a caret through: the note box while it is open, or a text field that has
+    /// text in it. A field with nothing typed (the search field after a click) has no caret to move, and a leftover field editor that is
+    /// no longer on screen has none either, so neither one takes the arrows from the item page. Pure given the responder, so it is checked.
+    static func isTyping(responder: NSResponder?, noteOpen: Bool) -> Bool {
+        if noteOpen { return true }
+        guard let text = responder as? NSTextView, text.isEditable, text.window != nil, text.superview != nil else { return false }
+        return !text.string.isEmpty
+    }
+
+    /// `isKey` is for AnnoteChecks only, which never makes a window key (that would take the keyboard from the owner). The app passes nothing.
+    func handleArrow(keyCode: UInt16, flags: NSEvent.ModifierFlags, isKey: Bool? = nil) -> Bool {
+        // With the picture editor open the arrows belong to its sliders, not to the strip.
+        guard isKey ?? (window?.isKeyWindow == true), state.showsItemPage, state.editor == nil else { return false }
+        let typing = Self.isTyping(responder: window?.firstResponder, noteOpen: state.noteEditingID != nil)
+        guard let step = LibraryState.arrowStep(keyCode: keyCode, modifiers: flags, editing: typing) else { return false }
+        state.openNeighbour(step)
+        return true         // at either end too, so the arrow does not reach the sidebar
     }
 
     /// Handles Command-V / Edit -> Paste when the Library window is focused.
@@ -154,7 +200,7 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
             if state.model.projects.contains(where: { $0.id == lastActive }), state.model.libraryProject != lastActive { state.select(project: lastActive) }
         }
         state.loadAbout()
-        state.reloadThemes()
+        installArrowMonitor()
         windowOpen = true; applyDock()      // before the window comes forward, so the app is already a regular app when it does
         // A click on the Dock icon lands here (applicationShouldHandleReopen). ASSUMED: makeKeyAndOrderFront alone does not restore a minimized window.
         if !QuietWindows.on, window?.isMiniaturized == true { window?.deminiaturize(nil) }

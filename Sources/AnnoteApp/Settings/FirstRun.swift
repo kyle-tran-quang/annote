@@ -2,16 +2,24 @@ import AppKit
 import SwiftUI
 import AnnoteCore
 
-/// PRD 5.11: one small window. Name the first project, allow Screen Recording if it is off, then press the shortcut once. The allow step
-/// is the only permission asked here (owner, 2026-12-10), and only when the person presses Allow. The others are asked at first use.
+/// PRD 5.11: one small window. Welcome, then every permission in one step, then press the shortcut once (owner, 2026-12-12). There is no
+/// name step: the project is "My project" and is renamed in the Library. Each permission is asked only when the person presses its Allow.
 enum FirstRun {
     static let doneKey = "firstRunDone"
-    /// The step the person had reached. Kept so a quit (a Screen Recording grant can need one) resumes at step two, not at the name.
+    /// The step the person had reached. Kept so a quit (a Screen Recording grant can need one) resumes at that step, not at the welcome.
     static let stepKey = "firstRunStep"
+    /// `name` is the retired step. A step remembered by an older version still reads as `name`, and `stepAtLaunch` sends it to `allow`.
     enum Step: String { case welcome, name, allow, tryIt }
 
     /// The window's content size for a step. The welcome is large because it carries the video. The others are the small window they always were.
-    static func size(for step: Step) -> CGSize { step == .welcome ? CGSize(width: 560, height: 624) : CGSize(width: 380, height: 200) }
+    /// The permissions step is taller, for its two rows.
+    static func size(for step: Step) -> CGSize {
+        switch step {
+        case .welcome: CGSize(width: 560, height: 624)
+        case .allow: CGSize(width: 380, height: 260)
+        case .name, .tryIt: CGSize(width: 380, height: 200)
+        }
+    }
 
     /// Only when the vault has just been made: one project, still called "My project", nothing saved, and not done before.
     static func shouldShow(projectNames: [String], itemCount: Int, done: Bool) -> Bool {
@@ -28,11 +36,13 @@ enum FirstRun {
         if done { return nil }
         if saved == .allow || saved == .tryIt {
             guard itemCount == 0 else { return nil }
-            return granted ? .tryIt : .allow
+            // The permissions step stays until the person moves on, because it holds the voice row as well as Screen Recording.
+            return saved == .allow ? .allow : (granted ? .tryIt : .allow)
         }
         guard shouldShow(projectNames: projectNames, itemCount: itemCount, done: done) else { return nil }
-        // A quit at the name step comes back to the name step. The welcome (and its video) is shown once, not on every launch until a name is typed.
-        return saved == .name ? .name : .welcome
+        // A quit after the welcome comes back to the permissions step. The welcome (and its video) is shown once, not on every launch.
+        // `name` is from an older version, which had that step.
+        return (saved == .name) ? .allow : .welcome
     }
     /// Reads the step from preferences. Marks first run done when a remembered step found something already saved, so it is not asked again.
     @MainActor static func stepAtLaunch(_ model: AppModel) -> Step? {
@@ -45,8 +55,8 @@ enum FirstRun {
 }
 
 /// What first run does, with no window in it, so the checks can drive it against the fake services. The window only draws `step` and
-/// forwards the buttons. The last step ends on the first item whose card has closed with the item still saved. Undo does not end it
-/// (`AppModel.onCardClosed` is not called for Undo), and neither does a missing grant, a cancelled selection or a failed capture.
+/// forwards the buttons. The last step ends on the first item whose card has closed with the item still saved. Delete does not end it
+/// (`AppModel.onCardClosed` is not called for Delete), and neither does a missing grant, a cancelled selection or a failed capture.
 @MainActor @Observable final class FirstRunFlow {
     private(set) var step: FirstRun.Step {
         didSet { if step != oldValue { stepChanged(step) } }
@@ -54,50 +64,77 @@ enum FirstRun {
     private(set) var finished = false
     /// Called after every step change. The window controller resizes the window for the new step. Set by the window controller.
     @ObservationIgnored var stepChanged: (FirstRun.Step) -> Void = { _ in }
-    /// True once Allow has asked macOS. macOS asks only once, so the button then opens System Settings instead.
+    /// True once Screen Recording's Allow has asked macOS. macOS asks only once, so the button then opens System Settings instead.
     private(set) var asked = false
-    var name: String
+    /// True once the voice row's Allow has asked. The same rule.
+    private(set) var askedVoice = false
+    /// Re-read by the timer and after each press, so the rows follow what macOS says.
+    private(set) var voiceGranted = false
+    private(set) var voiceRefused = false
+    /// Screen Recording, read the same way, because the system call is not observable and the row has to redraw when it changes.
+    private(set) var screenGranted = false
     @ObservationIgnored let model: AppModel
     /// Closes the window. Set by the window controller.
     @ObservationIgnored var closeWindow: () -> Void = {}
 
-    init(model: AppModel, step: FirstRun.Step = .name) {
-        self.model = model; self.step = step; name = model.activeName
+    init(model: AppModel, step: FirstRun.Step = .welcome) {
+        self.model = model; self.step = step
+        readGrants()
         model.onCardClosed = { [weak self] id, _ in self?.cardClosed(id) }
         if step == .allow { watchPermission() }
     }
     /// The timer key for the permission check, so it can be cancelled and so the checks can fire it.
     static let watchKey = "firstRunPermission"
 
-    /// The welcome's button and Return. Goes to the name step and remembers it, so a quit from there does not play the video again.
+    /// The welcome's button and Return. Goes to the permissions step and remembers it, so a quit from there does not play the video again.
+    /// If something is already saved (the shortcut works from the first second), there is nothing to teach, so it ends here. If every
+    /// permission is already on, there is nothing to ask, so it goes straight to the try step.
     func begin() {
         guard step == .welcome, !finished else { return }
-        go(to: .name)
+        if !model.items.isEmpty { finish(payoff: false); return }
+        readGrants()
+        go(to: screenGranted && (!voiceAvailable || voiceGranted) ? .tryIt : .allow)
     }
 
-    /// The name step's button and Return. Renames the project, then goes to the allow step, or straight to the try step when Screen Recording is
-    /// already on. If something is already saved (the shortcut works from the first second), there is nothing to try, so it ends here.
-    func next() {
-        guard step == .name, !finished else { return }
-        applyName()
-        if !model.items.isEmpty { finish(payoff: false); return }
-        go(to: model.capture.hasPermission ? .tryIt : .allow)
-    }
-    /// The allow step's button. The first press asks macOS, which shows its own prompt. Later presses open the Screen Recording pane,
-    /// because macOS does not prompt twice. UNVERIFIED on a real Mac.
+    /// The Screen Recording row's button. The first press asks macOS, which shows its own prompt. Later presses open the Screen Recording
+    /// pane, because macOS does not prompt twice. UNVERIFIED on a real Mac.
     func allow() {
         guard step == .allow, !finished else { return }
-        if model.capture.hasPermission { permissionChanged(); return }       // granted a moment ago: nothing to ask
-        if asked { if let url = SettingsLogic.screenRecordingPane { QuietWindows.open(url) } }
-        else { model.capture.requestPermission(); asked = true }
+        if model.capture.hasPermission { readGrants(); return }              // granted a moment ago: nothing to ask
+        if asked || model.screenAsked { if let url = SettingsLogic.screenRecordingPane { QuietWindows.open(url) } }
+        else { model.askScreenOnce(); asked = true }
     }
-    /// Re-reads the grant. Called by the timer while the allow step is up. Moves on when it is granted, or ends when something was saved
-    /// in the meantime. UNVERIFIED: that the real `hasPermission` reports a grant without a relaunch. If it does not, the step is remembered,
-    /// and the launch after the grant opens at the try step.
+    /// True when pressing the Screen Recording button would open System Settings and not ask.
+    var screenOpensSettings: Bool { asked || model.screenAsked }
+
+    /// The voice row's button: Speech Recognition and Microphone together. Asks macOS for the ones not answered. When one was refused,
+    /// macOS will not ask again, so the press opens that pane.
+    func allowVoice() async {
+        guard step == .allow, !finished else { return }
+        readGrants()
+        if voiceGranted { return }
+        if voiceRefused || askedVoice { if let url = model.voiceAccess.refusedPane { QuietWindows.open(url) }; return }
+        askedVoice = true
+        await model.voiceAccess.request()
+        readGrants()
+    }
+    /// Whether the voice row is drawn at all: not in a build that has no usage strings, where asking would end the process.
+    var voiceAvailable: Bool { model.voiceAccess.isAvailable }
+    func readGrants() { screenGranted = model.capture.hasPermission; voiceGranted = model.voiceAccess.isGranted; voiceRefused = model.voiceAccess.isRefused }
+
+    /// The permissions step's button, and Return. Goes on to the try step. It never waits for a grant: a person can skip a permission, and
+    /// the save then says what is off. Ends here when something was saved in the meantime.
+    func next() {
+        guard step == .allow, !finished else { return }
+        if !model.items.isEmpty { finish(payoff: false); return }
+        go(to: .tryIt)
+    }
+    /// Re-reads the grants. Called by the timer while the permissions step is up, so the rows follow System Settings. It does not move the
+    /// step: the person does that with Continue. Ends when something was saved in the meantime without a card (the Library's Add).
     func permissionChanged() {
-        guard step == .allow, !finished, model.capture.hasPermission else { return }
-        // A card is open: the person is already saving. Go to the try step and let that card's closing end first run with the Timeline.
-        if model.items.isEmpty || model.view == .card { go(to: .tryIt) } else { finish(payoff: false) }
+        guard step == .allow, !finished else { return }
+        readGrants()
+        if !model.items.isEmpty && model.view != .card { finish(payoff: false) }
     }
     private func go(to next: FirstRun.Step) {
         step = next
@@ -112,27 +149,21 @@ enum FirstRun {
             if self.step == .allow, !self.finished { self.watchPermission() }
         }
     }
-    /// Skip and Esc, on the allow step and the try step. Saves nothing and invents nothing: the Timeline stays empty.
+    /// Skip and Esc, on the permissions step and the try step. Saves nothing and invents nothing: the Timeline stays empty.
     func skip() { finish(payoff: false) }
-    /// The close button. At step one it keeps the name that was typed, like Next, and ends first run for good.
+    /// The close button. Ends first run for good.
     func windowClosed() { finish(payoff: false) }
 
     private func cardClosed(_ id: Int) {
-        // The shortcut is live from the first second, so a save on the welcome or the name step is not the lesson. One that worked on the allow step counts.
-        guard step != .welcome, step != .name, !finished, model.items.contains(where: { $0.id == id }) else { return }
+        // The shortcut is live from the first second, so a save on the welcome is not the lesson. One on the permissions step or later counts.
+        guard step != .welcome, !finished, model.items.contains(where: { $0.id == id }) else { return }
         finish(payoff: true)
-    }
-
-    private func applyName() {
-        let t = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !t.isEmpty, t != model.activeName { model.renameActive(t) }       // an empty name changes nothing
     }
 
     /// Once. `payoff` opens the Timeline so the person sees their own note in the log. The panel does not take the keyboard.
     private func finish(payoff: Bool) {
         guard !finished else { return }
         finished = true
-        if step == .name { applyName() }
         model.onCardClosed = nil
         model.scheduler.cancel(Self.watchKey)
         model.defaults.set(true, forKey: FirstRun.doneKey)
@@ -159,12 +190,8 @@ struct FirstRunView: View {
     let model: AppModel
     @Bindable var flow: FirstRunFlow
     let openSettings: () -> Void
-    /// The folder row. Agreeing costs nothing: it shows the default and a Change button (PRD 5.15).
-    var folderText: String = ""
-    var change: () -> Void = {}
     /// Where the welcome looks for its video and poster. The app's own bundle, except in the shots tool, which has none.
     var mediaBundle: Bundle = .main
-    @FocusState private var focused: Bool
     @AccessibilityFocusState private var headingFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -176,8 +203,8 @@ struct FirstRunView: View {
         Group {
             switch flow.step {
             case .welcome: welcomeStep
-            case .name: nameStep
-            case .allow: allowStep
+            case .allow, .name: allowStep           // `name` is retired. `stepAtLaunch` never returns it, so this is only a safe default.
+            
             case .tryIt: tryStep
             }
         }
@@ -186,17 +213,15 @@ struct FirstRunView: View {
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .transition(.opacity)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: flow.step)
-        // ASSUMED: focusing the field from here selects its text, as it does when the user tabs into it. Not run here.
         .onAppear {
-            focused = true
             if reduceMotion { revealed = true } else { withAnimation(.easeOut(duration: 0.5)) { revealed = true } }
         }
         .onChange(of: flow.step) { _, new in
+            _ = new
             headingFocused = true                                          // VoiceOver follows the new heading
-            if new == .name { focused = true }                             // the field is new, so onAppear does not reach it
         }
-        // Esc on the welcome ends first run, like the close button. The other steps have their own Skip button.
-        .onExitCommand { if flow.step == .welcome { flow.skip() } }
+        // Esc on the welcome and the permissions step ends first run, like the close button. The try step has its own Skip button.
+        .onExitCommand { if flow.step == .welcome || flow.step == .allow { flow.skip() } }
     }
 
     /// One fade and a small rise, `beat` seconds after the one before. Nothing moves with Reduce Motion.
@@ -213,14 +238,19 @@ struct FirstRunView: View {
                 .font(.system(size: 24, weight: .semibold)).tracking(-0.3)
                 .accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
                 .modifier(reveal(0.12))
-            HStack(alignment: .top, spacing: 16) {
-                ForEach(Array(Words.welcomeUses.enumerated()), id: \.offset) { _, use in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(use.head).font(.callout.weight(.semibold))
-                        Text(use.line).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            // The three uses are examples (owner, 2026-12-12), so a person who does something else does not read them as the whole list.
+            VStack(alignment: .leading, spacing: 8) {
+                Text(Words.welcomeExamples).font(.caption.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(alignment: .top, spacing: 16) {
+                    ForEach(Array(Words.welcomeUses.enumerated()), id: \.offset) { _, use in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(use.head).font(.callout.weight(.semibold))
+                            Text(use.line).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                        .accessibilityElement(children: .combine)
                     }
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-                    .accessibilityElement(children: .combine)
                 }
             }
             .modifier(reveal(0.24))
@@ -239,37 +269,36 @@ struct FirstRunView: View {
         }
     }
 
-    private var nameStep: some View {
+    /// Every permission in one step (owner, 2026-12-12). Each row has its own button and one line of reason. Continue never waits for a grant.
+    private var allowStep: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Words.firstRunTitle).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
-            TextField(Words.setProject, text: $flow.name)
-                .textFieldStyle(.roundedBorder)
-                .focused($focused)
-                .onSubmit(flow.next)
-            HStack(spacing: 8) {
-                Text(Words.Library.saveFolder).foregroundStyle(.secondary)
-                Text(folderText).lineLimit(1).truncationMode(.middle)
-                Spacer(minLength: 0)
-                Button(Words.Library.change, action: change)
+            Text(Words.firstRunAllowTitle).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
+            VStack(alignment: .leading, spacing: 12) {
+                permissionRow(Words.setAccess, Words.permScreenWhy, granted: flow.screenGranted,
+                              opensSettings: flow.screenOpensSettings) { flow.allow() }
+                if flow.voiceAvailable {
+                    permissionRow(Words.permVoice, Words.permVoiceWhy, granted: flow.voiceGranted,
+                                  opensSettings: flow.askedVoice || flow.voiceRefused) { Task { await flow.allowVoice() } }
+                }
             }
             Spacer(minLength: 0)
             HStack {
                 Spacer()
-                Button(Words.firstRunNext, action: flow.next).keyboardShortcut(.defaultAction)
+                Button(Words.firstRunContinue, action: flow.next).keyboardShortcut(.defaultAction)
             }
         }
     }
 
-    private var allowStep: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(Words.firstRunAllowTitle).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
-            Text(Words.firstRunAllowLine).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            HStack {
-                Spacer()
-                Button(Words.firstRunSkip, action: flow.skip).keyboardShortcut(.cancelAction)
-                Button(flow.asked ? Words.openSystemSettings : Words.firstRunAllow, action: flow.allow).keyboardShortcut(.defaultAction)
+    /// A granted row shows its state by the word "On" in place of the button, the same word Settings uses for Screen Recording.
+    private func permissionRow(_ name: String, _ why: String, granted: Bool, opensSettings: Bool, press: @escaping () -> Void) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).fontWeight(.medium)
+                Text(why).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 8)
+            if granted { Text(Words.on).foregroundStyle(.secondary).accessibilityLabel("\(name), \(Words.on)") }
+            else { Button(opensSettings ? Words.openSystemSettings : Words.firstRunAllow, action: press).accessibilityLabel("\(name), \(opensSettings ? Words.openSystemSettings : Words.firstRunAllow)") }
         }
     }
 
@@ -300,25 +329,13 @@ struct FirstRunView: View {
     private let openSettings: () -> Void
     private var window: NSWindow?
     let flow: FirstRunFlow
-    /// "~/Annote", redrawn when the user changes it. First run has no items, so a change never needs the move question.
-    private var folderText: String
     /// Set before `show()`. Only the shots tool changes it.
     var mediaBundle: Bundle = .main
-    var pickFolder: () -> URL? = {
-        let p = NSOpenPanel()
-        p.canChooseDirectories = true; p.canChooseFiles = false; p.canCreateDirectories = true; p.allowsMultipleSelection = false
-        return QuietWindows.runModal(p) ? p.url : nil
-    }
-    private func changeFolder() {
-        guard let u = pickFolder(), model.changeSaveFolder(to: u, move: false) else { return }
-        folderText = model.saveFolderText
-        flow.name = model.activeName.isEmpty ? flow.name : (flow.name.isEmpty ? model.activeName : flow.name)
-        rebuild()
-    }
-    private func rebuild() { window?.contentViewController = nil; window = nil; show() }
+    /// Called once the window has closed, however it closed. The shortcut notice waits for this, because the try step says the same thing.
+    var onClosed: () -> Void = {}
 
-    init(model: AppModel, step: FirstRun.Step = .name, openSettings: @escaping () -> Void) {
-        self.model = model; self.openSettings = openSettings; folderText = model.saveFolderText
+    init(model: AppModel, step: FirstRun.Step = .welcome, openSettings: @escaping () -> Void) {
+        self.model = model; self.openSettings = openSettings
         flow = FirstRunFlow(model: model, step: step)
         super.init()
         flow.closeWindow = { [weak self] in self?.close() }
@@ -342,12 +359,12 @@ struct FirstRunView: View {
         w.setFrame(frame, display: true, animate: animate)
     }
 
-    var isVisible: Bool { window?.isVisible == true }
+    /// False once it is closing, so a notice waiting for this window can show from `onClosed`.
+    var isVisible: Bool { window?.isVisible == true && !closing }
 
     func show() {
         if window == nil {
-            let view = FirstRunView(model: model, flow: flow, openSettings: { [weak self] in self?.openSettings() },
-                                    folderText: folderText, change: { [weak self] in self?.changeFolder() }, mediaBundle: mediaBundle)
+            let view = FirstRunView(model: model, flow: flow, openSettings: { [weak self] in self?.openSettings() }, mediaBundle: mediaBundle)
             let host = NSHostingController(rootView: view)
             let w = NSWindow(contentViewController: host)
             w.styleMask = [.titled, .closable]
@@ -381,5 +398,6 @@ struct FirstRunView: View {
         closing = true
         flow.windowClosed()                 // calls close(), which returns at once now
         if !wasClosing { handFrontBack() }  // the close button: the window is going away already
+        onClosed()
     }
 }

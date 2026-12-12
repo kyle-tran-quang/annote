@@ -24,7 +24,10 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.model.draft = "Because the grey read better"; r.model.draftChanged()
         check("typing cancels the idle timer", r.sched.pending["idle"] == nil)
         r.model.closeCard(.save)
-        check("return keeps the note", r.model.items[0].note == "Because the grey read better" && r.model.view == .collapsed)
+        check("return keeps the note", r.model.items[0].note == "Because the grey read better" && r.model.view == .confirm(Words.saved), "\(r.model.view)")
+        check("saving says Saved, in one word", Words.count(Words.saved) == 1)
+        r.sched.fire("toast")
+        check("the Saved status clears itself", r.model.view == .collapsed)
     }
     // ---------- the screenshot waits for the area (PRD 5.3 point 4) ----------
     do {
@@ -50,6 +53,8 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.model.hotkeyPressed(); await r.settle()
         check("no permission: nothing saved, says why, asks once", r.model.items.isEmpty && r.model.view == .error(.screenOff) && r.cap.requested == 1 && r.cap.selects.isEmpty)
         check("the permission error offers the fix", IslandError.screenOff.fix == Words.openSystemSettings)
+        r.model.dismissError(); r.model.hotkeyPressed(); await r.settle()
+        check("a second save with no permission shows the error and does not ask again", r.model.view == .error(.screenOff) && r.cap.requested == 1, "\(r.cap.requested)")
         r.cap.hasPermission = true; r.model.dismissError()
         r.model.hotkeyPressed(); await r.settle()
         check("saving works once permission is back", r.model.items.count == 1)
@@ -59,7 +64,9 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.cap.outcome = .failed; r.model.hotkeyPressed(); await r.settle()
         check("a capture failure is reported, not swallowed", r.model.view == .error(.captureFailed) && r.model.items.isEmpty)
         r.sched.fire("error")
-        check("an error clears itself", r.model.view == .collapsed)
+        check("an error stays until it is dismissed (owner, 2026-12-12)", r.sched.pending["error"] == nil && r.model.view == .error(.captureFailed), "\(r.model.view)")
+        r.model.dismissError()
+        check("Dismiss clears it", r.model.view == .collapsed)
     }
     // ---------- Screenshot button (hover state and panel footer call hotkeyPressed) ----------
     do {
@@ -115,20 +122,27 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         let r = Rig(); defer { r.cleanup() }
         r.model.hotkeyPressed(); await r.settle(); r.model.draft = "typed"
         r.model.closeCard(.skip)
-        check("esc keeps the item and drops the text", r.model.items.count == 1 && r.model.items[0].note == "" && r.model.view == .collapsed)
+        check("esc keeps the item and drops the text, and says nothing", r.model.items.count == 1 && r.model.items[0].note == "" && r.model.view == .collapsed)
         check("an item with no note is listed as No note", r.model.digest.noNote.count == 1)
     }
     do {
         let r = Rig(); defer { r.cleanup() }
         r.model.hotkeyPressed(); await r.settle(); r.model.draft = "kept by the hotkey"
         r.model.hotkeyPressed(); await r.settle()
-        check("the hotkey again saves what is typed and closes", r.model.view == .collapsed && r.model.items.count == 1 && r.model.items[0].note == "kept by the hotkey")
+        check("the hotkey again saves what is typed and closes", r.model.view == .confirm(Words.saved) && r.model.items.count == 1 && r.model.items[0].note == "kept by the hotkey", "\(r.model.view)")
     }
     do {
         let r = Rig(); defer { r.cleanup() }
         r.model.hotkeyPressed(); await r.settle()
         r.sched.fire("idle")
-        check("an empty card hands the keyboard back by itself", r.model.view == .collapsed && r.model.items.count == 1)
+        check("an empty card hands the keyboard back by itself and stays (owner, 2026-12-12)", r.model.view == .card && !r.model.cardHasKeyboard && r.model.items.count == 1, "\(r.model.view)")
+        check("a keyboardless card arms no idle timer, even when the pointer leaves it", { r.model.pointerLeft(); return r.sched.pending["idle"] == nil }())
+        r.model.cardClicked()
+        check("clicking the note takes the keyboard again", r.model.cardHasKeyboard)
+        r.model.draft = "back"; r.model.draftChanged(); r.model.draft = ""; r.model.draftChanged()
+        check("emptying the note re-arms it", r.sched.pending["idle"]?.0 == NoteRules.idleSeconds)
+        r.sched.fire("idle"); r.model.closeCard(.save)
+        check("a card without the keyboard still closes on Save", r.model.view == .confirm(Words.saved) && r.model.items.count == 1)
     }
     do {
         let r = Rig(); defer { r.cleanup() }
@@ -146,8 +160,10 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
     do {
         let r = Rig(); defer { r.cleanup() }
         r.model.hotkeyPressed(); await r.settle(); r.model.draft = "oops"
-        r.model.undo()
-        check("undo deletes the item and its number is not reused", r.model.items.isEmpty && r.model.view == .confirm(Words.deleted))
+        r.model.deleteCardItem()
+        check("delete removes the item and its number is not reused", r.model.items.isEmpty && r.model.view == .confirm(Words.deleted))
+        check("the Library's Undo bar can bring it back", r.model.deletedItems.last?.item.id == 101)
+        check("delete is not a save: the card's close hook does not fire", r.model.cardItemID == nil)
         r.sched.fire("toast"); r.model.hotkeyPressed(); await r.settle()
         check("the next item is #102, not #101", r.model.items.first?.id == 102, "\(String(describing: r.model.items.first?.id))")
     }
@@ -208,8 +224,17 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         let r = Rig(); defer { r.cleanup() }
         r.sys.list = SystemShortcuts.parse(["61": ["enabled": true, "value": ["parameters": [32, 49, 786432], "type": "standard"]]])
         r.model.refreshSystem()
-        check("macOS taking the saved shortcut later is reported", r.model.view == .error(.hotkeyLost) && r.model.hotkeyProblem == .macOS("the next input source"))
-        check("it points to Settings", IslandError.hotkeyLost.fix == Words.openSettings)
+        check("macOS taking the saved shortcut later raises the notice window", r.model.hotkeyNotice == .macOS("the next input source") && r.model.hotkeyProblem == .macOS("the next input source"))
+        check("it puts nothing in the island and sets no timer", r.model.view == .collapsed && r.sched.pending["error"] == nil, "\(r.model.view)")
+        r.model.closeHotkeyNotice()
+        check("closing the notice clears it", r.model.hotkeyNotice == nil && r.model.hotkeyProblem != nil)
+        r.model.refreshSystem()
+        check("a closed notice is not raised again for the same problem", r.model.hotkeyNotice == nil)
+        r.sys.list = []; r.model.refreshSystem()
+        check("the problem going away clears it", r.model.hotkeyProblem == nil && r.model.hotkeyNotice == nil)
+        r.sys.list = SystemShortcuts.parse(["61": ["enabled": true, "value": ["parameters": [32, 49, 786432], "type": "standard"]]])
+        r.model.refreshSystem()
+        check("a problem that comes back is raised again", r.model.hotkeyNotice == .macOS("the next input source"))
     }
     do {
         let r = Rig(); defer { r.cleanup() }
@@ -217,7 +242,8 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         let r2 = Rig(root: r.root, suite: r.suite); _ = r2
         let m = AppModel(vault: Vault(root: r.root), clipboard: r.clip, front: r.front, capture: r.cap, hotkeys: r.keys, systemShortcuts: r.sys, corners: r.corners, scheduler: r.sched, defaults: r.defaults)
         m.start()
-        check("a shortcut that cannot register at launch is reported", m.view == .error(.hotkeyLost) && m.hotkeyProblem == .taken)
+        check("a shortcut that cannot register at launch raises the notice", m.hotkeyNotice == .taken && m.hotkeyProblem == .taken && m.view == .collapsed)
+        check("assigning a working shortcut clears the notice", m.hotkeyProblem != nil && { r.keys.refuse = nil; _ = m.assignHotkey(Hotkey(keyCode: 40, modifiers: Hotkey.control | Hotkey.option, key: "K")); return m.hotkeyNotice == nil && m.hotkeyProblem == nil }())
     }
     // ---------- projects (PRD 5.6) ----------
     do {
@@ -307,7 +333,7 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.model.openPanel(); check("display Off: the panel opens from a click", r.model.view == .panel); r.model.closePanel(keepText: false)
         r.model.hotkeyPressed(); await r.settle()
         check("display Off: the save shortcut saves and opens the note card", r.model.items.count == 1 && r.model.view == .card, "\(r.model.view)")
-        r.model.closeCard(.save)
+        r.model.closeCard(.save); r.sched.fire("toast")          // the "Saved" status ends first, then the island is collapsed
         r.model.setDisplay(.automatic); r.model.pointerEntered()
         check("display Off then Automatic: hover shows the peek again", r.model.view == .peek, "\(r.model.view)")
         r.model.setDisplay(.off)
@@ -340,6 +366,8 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         check("and the corner is still turned off", r.model.corner == nil)
         r.model.closeCard(.save)
         check("the typed note was saved", r.model.items.first?.note == "half a sentence")
+        check("the Saved status comes first", r.model.view == .confirm(Words.saved), "\(r.model.view)")
+        r.sched.fire("toast")
         check("the message then shows once the island is idle", r.model.view == .error(.cornerTaken(corner: .bl, action: "Mission Control")), "\(r.model.view)")
     }
     do {
@@ -349,9 +377,11 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         r.model.refreshSystem()
         check("a shortcut conflict does not close the panel", r.model.view == .panel && r.model.panelDraft == "typing in the panel")
         r.model.closePanel(keepText: true)
-        check("the panel note is kept and the message follows", r.model.items.count == 1 && r.model.view == .error(.hotkeyLost), "\(r.model.view)")
-        r.model.dismissError(); r.model.refreshSystem()
-        check("the same problem is not announced again on every refresh", r.model.view == .collapsed, "\(r.model.view)")
+        check("the notice is raised at once, because it is its own window", r.model.hotkeyNotice != nil)
+        r.model.closePanel(keepText: true)
+        check("the panel note is kept and the island shows no line for it", r.model.items.count == 1 && r.model.view == .collapsed, "\(r.model.view)")
+        r.model.closeHotkeyNotice(); r.model.refreshSystem()
+        check("the same problem is not announced again on every refresh", r.model.hotkeyNotice == nil, "\(String(describing: r.model.hotkeyNotice))")
     }
     // ---------- rebuild from disk ----------
     do {
@@ -445,9 +475,9 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
     }
     do {
         let (r, m, d) = await card(); defer { r.cleanup() }
-        m.toggle(); r.model.undo()
+        m.toggle(); r.model.deleteCardItem()
         for _ in 0..<20 { await Task.yield() }
-        check("the mic stops when the card is undone", d.state == .idle && d.stops >= 1)
+        check("the mic stops when the card is deleted", d.state == .idle && d.stops >= 1)
     }
     do {
         let (r, m, d) = await card(); defer { r.cleanup() }
@@ -460,6 +490,6 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         d.denyNext = true; m.toggle()
         check("a denied microphone shows the denied state and does not hold the card open", m.state == .denied && !r.model.holdIdle)
         r.sched.fire("idle")
-        check("so an empty card still hands the keyboard back", r.model.view == .collapsed)
+        check("so an empty card still hands the keyboard back", r.model.view == .card && !r.model.cardHasKeyboard)
     }
 }

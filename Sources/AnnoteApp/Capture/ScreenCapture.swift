@@ -28,8 +28,10 @@ extension CaptureDisplay {
     /// Why the last capture failed, as an error domain and code. Never a title or content.
     public private(set) var lastFailure: String?
     private var busy = false
+    /// Esc as a global key while a selection is up, so Esc still cancels after the person switched app or desktop.
+    private let escape: HotkeyRegistrar
 
-    public init() {}
+    public init(escape: HotkeyRegistrar? = nil) { self.escape = escape ?? CarbonHotkeyRegistrar() }
 
     public var hasPermission: Bool { CGPreflightScreenCaptureAccess() }
     /// Shows the system prompt the first time. Afterwards macOS only points to System Settings. A grant may need a restart (unverified).
@@ -42,7 +44,7 @@ extension CaptureDisplay {
         lastFailure = nil
 
         let own = ProcessInfo.processInfo.processIdentifier
-        guard let session = SelectionSession(ownPID: own, takesKeyboard: req.takesKeyboard) else { return .failed }
+        guard let session = SelectionSession(ownPID: own, takesKeyboard: req.takesKeyboard, escape: escape) else { return .failed }
         lastSession = session
         let choice = await session.run()
         defer { session.dispose() }
@@ -52,9 +54,18 @@ extension CaptureDisplay {
             case .nothing:
                 return .cancelled
             case .window(let w):
-                return .saved(try await shoot(window: w, ownPID: own, hide: session.overlayIDs))
+                var shot = try await shoot(window: w, ownPID: own, hide: session.overlayIDs)
+                shot.leftFrontApp = session.leftFrontApp
+                return .saved(shot)
             case .area(let r):
-                return .saved(try await shoot(area: r, request: req, ownPID: own, hide: session.overlayIDs))
+                var request = req
+                // The person went to another app or desktop first: the label from the hotkey would be wrong. Take it from the window under the box.
+                if session.leftFrontApp, let l = WindowSnap.label(at: r.center, in: WindowList.current(), excludingPID: own) {
+                    request.frontApp = l.app; request.frontWindow = l.window
+                }
+                var shot = try await shoot(area: r, request: request, ownPID: own, hide: session.overlayIDs)
+                shot.leftFrontApp = session.leftFrontApp
+                return .saved(shot)
             }
         } catch {
             let e = error as NSError

@@ -344,8 +344,17 @@ final class Gate: @unchecked Sendable {
         // Copy outline never reads the clipboard and writes text.
         rig.model.libraryProject = h; st2.projectChanged(); st2.arrange.copyOutline()
         libCheck("arrange state: Copy outline writes plain text", (rig.model.clipboard as! LibClipboard).text?.contains("Result") == true)
-        // Add and Screenshot are for the timeline: Arrange has neither (the zoom control is off too).
-        libCheck("arrange state: the Add control belongs to the timeline", { st2.mode = .arrange; return st2.add == nil && !st2.canFilterStarred }())
+        // Add is for the timeline and for Arrange (owner, 2026-12-12). Starred and the zoom control stay timeline only.
+        libCheck("arrange state: Add works in Arrange, Starred does not", { st2.mode = .arrange; return st2.add == .note && st2.canAddImages && st2.canPasteImage && st2.canScreenshot && !st2.canFilterStarred }())
+        // What is added in Arrange goes to the end of the story, so it is seen where it is being built and not under "Not placed".
+        do {
+            st2.mode = .arrange; st2.arrange.load()
+            let before = st2.arrange.shown.entries
+            let n = rig.model.items.count
+            libCheck("arrange state: a note added in Arrange is placed at the end of the story", st2.submitAdd("Cut the tour.") && rig.model.items.count == n + 1
+                     && { let new = rig.model.items.first { $0.title == "Cut the tour." }!.id; return st2.arrange.shown.entries == before + [.item(new)] && !st2.arrange.notPlaced.contains { $0.id == new } }())
+            libCheck("arrange state: the same note added in the timeline is not placed", { st2.mode = .timeline; let ok = st2.submitAdd("Kept the grey."); let id = rig.model.items.first { $0.title == "Kept the grey." }?.id; st2.mode = .arrange; return ok && id != nil && !st2.arrange.shown.contains(id!) }())
+        }
     }
 
     // =========================================================================================== Hand off, Story and stars (5.10, 5.13, 5.17)
@@ -497,195 +506,6 @@ final class Gate: @unchecked Sendable {
         libCheck("ask: Copy command puts one command on the clipboard", st.ask.prompt == .copyCommand && (rig.model.clipboard as! LibClipboard).text == "ollama pull qwen3.5:4b")
     }
 
-    // =========================================================================================== theme suggestions (5.9)
-    do {
-        let existing: Set<Int> = [101, 102, 103, 104, 105]
-        let answer = "Here you go:\n```json\n{\"themes\":[{\"name\":\"  Fewer   steps \",\"items\":[101,102,999]},{\"name\":\"Plain words\",\"items\":[102,103]},{\"name\":\"\",\"items\":[104]},{\"name\":\"Taken\",\"items\":[105]},{\"name\":\"Empty\",\"items\":[]}]}\n```"
-        let out = ThemeSuggest.parse(answer, existing: existing, placed: [103], takenNames: ["taken"])
-        libCheck("suggest: an answer wrapped in text is read", out.first?.name == "Fewer steps")
-        libCheck("suggest: an invented number is dropped", !out.flatMap(\.items).contains(999))
-        libCheck("suggest: an item the user already placed is never moved", !out.flatMap(\.items).contains(103))
-        libCheck("suggest: a number is used once, by the first theme", out.map(\.items) == [[101, 102]], "\(out.map(\.items))")
-        libCheck("suggest: an empty name, a taken name and an empty theme are dropped", out.count == 1)
-        libCheck("suggest: nonsense gives nothing", ThemeSuggest.parse("I cannot do that.", existing: existing, placed: [], takenNames: []).isEmpty && ThemeSuggest.parse("{\"themes\":5}", existing: existing, placed: [], takenNames: []).isEmpty && ThemeSuggest.parse("{bad", existing: existing, placed: [], takenNames: []).isEmpty)
-    }
-    do {
-        let rig = LibRig(); defer { rig.cleanup() }
-        let h = harbor(rig); rig.model.libraryProject = h
-        let items = rig.model.items.filter { $0.project == h }
-        let server = FakeModelServer()
-        let st = LibraryState(model: rig.model); st.projectChanged()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
-        await st.ask.refresh()
-        _ = st.createTheme("Mine", adding: items[0].id)
-        server.chat = FakeModelServer.answer("{\"themes\":[{\"name\":\"Plain words\",\"items\":[\(items[0].id),\(items[1].id),\(items[2].id)]},{\"name\":\"Mine\",\"items\":[\(items[3].id)]}]}")
-        await st.suggestThemes()
-        libCheck("suggest state: nothing is applied until accepted", st.themes.map(\.name) == ["Mine"] && st.themes[0].items == [items[0].id])
-        libCheck("suggest state: an item already in a theme is not offered, and a name already used is not offered", st.ask.suggestions.map(\.name) == ["Plain words"] && st.ask.suggestions[0].items == [items[1].id, items[2].id], "\(st.ask.suggestions)")
-        libCheck("suggest state: the model is not sent an item the user placed", !server.sent.last!.body.contains("#\(items[0].id) |"))
-        libCheck("suggest state: Accept makes an ordinary theme that the file does not mark", st.acceptSuggestion(st.ask.suggestions[0]) && st.themes.map(\.name) == ["Mine", "Plain words"] && st.ask.suggestions.isEmpty
-                 && !((try? String(contentsOf: rig.root.appendingPathComponent("\(h)/themes.json"), encoding: .utf8)) ?? "").lowercased().contains("suggest"))
-        server.chat = FakeModelServer.answer("{\"themes\":[{\"name\":\"Later\",\"items\":[\(items[3].id)]}]}")
-        await st.suggestThemes()
-        libCheck("suggest state: Drop removes one and applies nothing", { st.ask.dropSuggestion("Later"); return st.ask.suggestions.isEmpty && st.themes.count == 2 }())
-        libCheck("suggest state: a name taken meanwhile is refused", !st.acceptSuggestion(ThemeSuggestion(name: "mine", items: [items[3].id])))
-        server.chat = .failure(.unreachable)
-        await st.suggestThemes()
-        libCheck("suggest state: a failure shows nothing and applies nothing", st.ask.suggestions.isEmpty && st.ask.suggestionsEmpty && st.themes.count == 2)
-    }
-
-    // =========================================================================================== themes group by themselves (5.9)
-    do {
-        let rig = LibRig(); defer { rig.cleanup() }
-        let h = harbor(rig), f = fieldNotes(rig)
-        rig.model.libraryProject = h
-        let items = rig.model.items.filter { $0.project == h }
-        let others = rig.model.items.filter { $0.project == f }
-        let server = FakeModelServer()
-        let st = LibraryState(model: rig.model); st.projectChanged()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
-        func reply(_ names: [(String, [Int])]) -> Result<String, LocalModelError> {
-            let list = names.map { "{\"name\":\"\($0.0)\",\"items\":[\($0.1.map(String.init).joined(separator: ","))]}" }.joined(separator: ",")
-            return FakeModelServer.answer("{\"themes\":[\(list)]}")
-        }
-        func chats() -> Int { server.sent.filter { $0.path == "/api/chat" }.count }
-
-        // No model: opening Themes does nothing, and the hand made view stays as it was.
-        st.mode = .themes; st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: with no model checked yet nothing runs", chats() == 0 && !st.ask.suggesting && st.ask.suggestions.isEmpty)
-        await st.ask.refresh()
-        libCheck("themes auto: the model is ready", st.ask.isReady)
-
-        // Only in the Themes view.
-        st.mode = .timeline; st.themesOpened()
-        libCheck("themes auto: the Timeline never starts a run", chats() == 0 && !st.ask.suggesting)
-
-        // It starts by itself, shows as running at once, and applies nothing.
-        server.chat = reply([("Fewer steps", [items[0].id, items[1].id]), ("Plain words", [items[2].id, items[3].id])])
-        st.mode = .themes; st.themesOpened()
-        libCheck("themes auto: opening Themes starts a run and the state says so before the answer", st.ask.suggesting)
-        await st.ask.waitForThemes()
-        libCheck("themes auto: the proposals arrive and nothing is applied until accepted", !st.ask.suggesting && st.ask.suggestions.map(\.name) == ["Fewer steps", "Plain words"] && st.themes.isEmpty)
-        libCheck("themes auto: one run, not one per item", chats() == 1)
-
-        // Opening the view again, or switching away and back, does not run again for the same items.
-        st.themesOpened(); st.mode = .timeline; st.mode = .themes; st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: coming back to the same items does not run again", chats() == 1 && st.ask.suggestions.count == 2)
-
-        // Accepting and dropping must not start another run, or the rest would vanish.
-        libCheck("themes auto: Accept makes a theme and starts nothing", st.acceptSuggestion(st.ask.suggestions[0]) && st.themes.count == 1)
-        st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: after Accept the other proposal is still there and no run started", chats() == 1 && st.ask.suggestions.map(\.name) == ["Plain words"])
-        st.ask.dropSuggestion("Plain words"); st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: after Drop nothing runs either", chats() == 1 && st.ask.suggestions.isEmpty)
-
-        // The model is never sent an image, a link or a quote. Nor an item a person placed: the first run was before Accept, so it saw every
-        // item. The new note below makes the next run, and by then "Fewer steps" holds items[0] and items[1].
-        let first = server.sent.first { $0.path == "/api/chat" }!.body
-        libCheck("themes auto: no image path, link, quote or folder path is sent", !first.contains("images/") && !first.contains(".png") && !first.contains("figma.com") && !first.contains(rig.root.path))
-        libCheck("themes auto: before any theme the model is given the items", first.contains("#\(items[0].id) |") && first.contains("#\(items[1].id) |"))
-
-        // A new item with no theme is picked up the next time Themes opens.
-        _ = rig.model.addNote("Dropped the carousel after testing.", to: h)
-        st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: a new unplaced item makes the next opening run again", chats() == 2)
-        let second = server.sent.last { $0.path == "/api/chat" }!.body
-        libCheck("themes auto: items a person placed in a theme are not sent again", !second.contains("#\(items[0].id) |") && !second.contains("#\(items[1].id) |") && second.contains("Dropped the carousel"))
-        st.ask.dropSuggestion("Plain words")
-    }
-    do {  // too few items, a late answer, a cancelled run, a failure, the window closing
-        let rig = LibRig(); defer { rig.cleanup() }
-        let h = harbor(rig), f = fieldNotes(rig)
-        rig.model.libraryProject = h
-        let items = rig.model.items.filter { $0.project == h }
-        let server = FakeModelServer()
-        let st = LibraryState(model: rig.model); st.projectChanged()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
-        await st.ask.refresh()
-        func chats() -> Int { server.sent.filter { $0.path == "/api/chat" }.count }
-
-        // Almost everything is in a theme: too little to group.
-        let placedAll = items.dropLast(2)
-        _ = st.createTheme("Everything", adding: placedAll.first!.id)
-        for it in placedAll.dropFirst() { st.toggle(item: it.id, in: "Everything") }
-        st.mode = .themes; st.themesOpened(); await st.ask.waitForThemes()
-        libCheck("themes auto: fewer than three unplaced items do not run", chats() == 0 && !st.ask.suggesting)
-        // The button is the same call by hand. With only two unplaced items it still runs, because the user asked.
-        server.chat = FakeModelServer.answer("{\"themes\":[{\"name\":\"Last two\",\"items\":[\(items[items.count - 2].id),\(items[items.count - 1].id)]}]}")
-        await st.suggestThemes()
-        libCheck("themes auto: the button still works by hand when the automatic run would not start", chats() == 1 && st.ask.suggestions.map(\.name) == ["Last two"])
-
-        // A late answer for a project that was left is dropped.
-        let rig2 = LibRig(); defer { rig2.cleanup() }
-        let h2 = harbor(rig2), f2 = fieldNotes(rig2)
-        rig2.model.libraryProject = h2
-        let items2 = rig2.model.items.filter { $0.project == h2 }
-        let gate = Gate()
-        let slow = FakeModelServer()
-        let st2 = LibraryState(model: rig2.model); st2.projectChanged()
-        let inner = slow.transport()
-        st2.ask.client = LocalModel(transport: { path, body in if path == "/api/chat" { await gate.wait() }; return try await inner(path, body) })
-        st2.ask.runtimeInstalled = { true }
-        await st2.ask.refresh()
-        slow.chat = FakeModelServer.answer("{\"themes\":[{\"name\":\"Old project\",\"items\":[\(items2[0].id),\(items2[1].id)]}]}")
-        st2.mode = .themes; st2.themesOpened()
-        libCheck("themes auto: a held request shows as running", st2.ask.suggesting)
-        rig2.model.libraryProject = f2; st2.projectChanged()
-        libCheck("themes auto: leaving the project ends the run at once", !st2.ask.suggesting && st2.ask.suggestions.isEmpty)
-        gate.open(); await st2.ask.waitForThemes()
-        libCheck("themes auto: the late answer for the old project is dropped", st2.ask.suggestions.isEmpty && !st2.ask.suggesting)
-        libCheck("themes auto: a cancelled run is not a failure of the model", st2.ask.isReady && st2.ask.prompt == .none && !st2.ask.suggestionsEmpty)
-
-        // The view going away does not cancel a run that is going on.
-        rig2.model.libraryProject = h2; st2.projectChanged()
-        let gate2 = Gate(); let inner2 = slow.transport()
-        st2.ask.client = LocalModel(transport: { path, body in if path == "/api/chat" { await gate2.wait() }; return try await inner2(path, body) })
-        st2.mode = .themes; st2.themesOpened(); st2.mode = .timeline
-        libCheck("themes auto: switching to Timeline mid run keeps it going", st2.ask.suggesting)
-        gate2.open(); await st2.ask.waitForThemes()
-        libCheck("themes auto: and the proposals are there when Themes is opened again", st2.ask.suggestions.map(\.name) == ["Old project"] && st2.ask.isReady)
-
-        // A runtime that stops answering: a failure shows nothing and applies nothing, and does not retry by itself.
-        let rig3 = LibRig(); defer { rig3.cleanup() }
-        let h3 = harbor(rig3); rig3.model.libraryProject = h3
-        let bad = FakeModelServer(); bad.chat = .failure(.unreachable)
-        let st3 = LibraryState(model: rig3.model); st3.projectChanged()
-        st3.ask.client = LocalModel(transport: bad.transport()); st3.ask.runtimeInstalled = { true }
-        await st3.ask.refresh()
-        st3.mode = .themes; st3.themesOpened(); await st3.ask.waitForThemes()
-        libCheck("themes auto: a failure applies nothing, says so, and offers Try again", st3.ask.suggestions.isEmpty && st3.ask.suggestionsEmpty && st3.themes.isEmpty && st3.ask.prompt == .tryAgain && !st3.ask.suggesting)
-        let before = bad.sent.filter { $0.path == "/api/chat" }.count
-        st3.themesOpened(); await st3.ask.waitForThemes()
-        libCheck("themes auto: after a failure it waits for the button, not another run on every visit", bad.sent.filter { $0.path == "/api/chat" }.count == before)
-
-        // The window closing ends a run and forgets what was read.
-        let gate3 = Gate(); let inner3 = slow.transport()
-        st2.ask.client = LocalModel(transport: { path, body in if path == "/api/chat" { await gate3.wait() }; return try await inner3(path, body) })
-        st2.ask.runtimeInstalled = { true }; await st2.ask.refresh()
-        _ = st2.ask.suggestions
-        st2.windowClosed(); st2.mode = .themes
-        st2.themesOpened()
-        libCheck("themes auto: after the window closed a new opening runs again", st2.ask.suggesting)
-        st2.windowClosed(); gate3.open(); await st2.ask.waitForThemes()
-        libCheck("themes auto: closing the window ends the run and drops its answer", !st2.ask.suggesting && st2.ask.suggestions.isEmpty)
-        _ = f
-    }
-    do {  // a big project: only what fits is read, and the view says how many
-        let rig = LibRig(); defer { rig.cleanup() }
-        let h = harbor(rig); rig.model.libraryProject = h
-        for i in 0..<120 { _ = rig.model.addNote("Decision \(i): " + String(repeating: "reason and detail ", count: 12), to: h) }
-        let server = FakeModelServer()
-        let st = LibraryState(model: rig.model); st.projectChanged()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
-        await st.ask.refresh()
-        server.chat = FakeModelServer.answer("{\"themes\":[]}")
-        st.mode = .themes; st.themesOpened(); await st.ask.waitForThemes()
-        let r = st.ask.suggestionsRead
-        libCheck("themes auto: a large project says how many items the model read", r != nil && r!.used < r!.total && r!.total >= 120, "\(String(describing: r))")
-        libCheck("themes auto: what was sent stays inside the reading limit", (server.sent.last { $0.path == "/api/chat" }?.body.count ?? 0) < Ask.contextMax + 3000)
-        libCheck("themes auto: an answer with no themes says there is nothing to suggest", st.ask.suggestionsEmpty && st.ask.suggestions.isEmpty)
-    }
-
     // =========================================================================================== the Library's own state (5.16 to 5.18)
     do {
         let rig = LibRig(); defer { rig.cleanup() }
@@ -715,11 +535,13 @@ final class Gate: @unchecked Sendable {
         st.selectedID = nil
         st.toggleStar(mine[2].id)
         libCheck("card: Starred does not select the card", st.selectedID == nil)
-        st.beginRename(mine[2].id)
-        libCheck("card: Rename selects the card and asks for its title field, once", st.selectedID == mine[2].id && st.consumeRename(mine[2].id) && !st.consumeRename(mine[2].id))
-        st.beginRename(mine[2].id); st.cancelRename()
-        libCheck("card: Esc cancels a rename", st.renamingID == nil && rig.model.items.first { $0.id == mine[2].id }?.title == mine[2].title)
-        libCheck("card: Return saves a rename", st.commitRename(mine[2].id, "New name") && rig.model.items.first { $0.id == mine[2].id }?.title == "New name")
+        // The note is the item's name now (owner, 2026-12-12): the pencil opens the note title, and its title is data that does not change.
+        st.beginNote(mine[2].id)
+        libCheck("card: Rename selects the card and opens its note, with the stored note as the draft", st.selectedID == mine[2].id && st.noteEditingID == mine[2].id && st.noteDraft == rig.model.items.first { $0.id == mine[2].id }?.note)
+        st.noteDraft = "typed and dropped"; st.cancelNote()
+        libCheck("card: Esc cancels a note edit and keeps the stored note", st.noteEditingID == nil && st.noteDraft.isEmpty && rig.model.items.first { $0.id == mine[2].id }?.note == mine[2].note)
+        st.beginNote(mine[2].id); st.noteDraft = "New name"
+        libCheck("card: Return saves the note and not the title", st.commitNote() && rig.model.items.first { $0.id == mine[2].id }?.note == "New name" && rig.model.items.first { $0.id == mine[2].id }?.title == mine[2].title)
         libCheck("card: the Add menu is for one project's timeline", st.add == .note && st.canAddImages && st.canScreenshot)
         st.openNoteField()
         libCheck("card: Note opens a one-line field, and submitting adds a Note to the project in view", st.noteFieldOpen && st.submitAdd("A thought") && rig.model.items.contains { $0.project == h && $0.title == "A thought" })
@@ -765,7 +587,7 @@ final class Gate: @unchecked Sendable {
     // =========================================================================================== words (9, 5.16 to 5.18)
     do {
         typealias L = Words.Library
-        let must: [String] = [L.star, L.menuNote, L.menuImage, L.menuScreenshot, L.copyImage, L.copyImageAndNote, L.deleteProject, L.ask, L.arrange, L.story, L.saveFolder, L.suggestThemes]
+        let must: [String] = [L.star, L.menuNote, L.menuImage, L.menuScreenshot, L.copyImage, L.copyImageAndNote, L.deleteProject, L.ask, L.arrange, L.story, L.saveFolder, L.otherTheme, L.copyAsPrompt]
         libCheck("words: every new string is checked for banned words", must.allSatisfy { Words.everyString.contains($0) })
         for (name, text) in Words.errors where [L.deleteFailed, L.undoFailed, L.deleteProjectFailed, L.saveFolderMissing, L.moveFailed].contains(text) {
             libCheck("words: error \(name) is 12 to 20 words", (12...20).contains(Words.count(text)), "\(Words.count(text))")
@@ -773,6 +595,6 @@ final class Gate: @unchecked Sendable {
         libCheck("words: the Library list stays at 30 or fewer", { Words.libraryBudgets.first { $0.state.hasPrefix("library, a project with an item selected") }.map { $0.strings.reduce(0) { $0 + Words.count($1) } <= 30 } ?? false }())
         libCheck("words: nothing new uses an em dash, a middot or a symbol", Words.libraryV2Strings.allSatisfy { s in !Words.banned.contains { s.lowercased().contains($0) && $0.count == 1 } })
         libCheck("words: the delete alert names the count and the project", L.deleteProjectAsk("Harbor", 138) == "Delete Harbor and 138 items?")
-        libCheck("words: spoken-only names are never drawn words in the budgets", ![L.star, L.unstar, L.renameItem, L.addToProject, L.starredOnly].contains { n in Words.budgets.contains { $0.strings.contains(n) } })
+        libCheck("words: spoken-only names are never drawn words in the budgets", ![L.star, L.unstar, L.renameItem, L.editNote, L.addToProject, L.starredOnly].contains { n in Words.budgets.contains { $0.strings.contains(n) } })
     }
 }

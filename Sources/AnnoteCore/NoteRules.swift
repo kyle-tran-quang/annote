@@ -11,6 +11,10 @@ public enum NoteRules {
     public static let typingWindow = 2.0         // a corner trigger never takes the keyboard from someone who typed this recently
     public static let toastSeconds = 1.6
     public static let errorSeconds = 7.0
+    /// Autohide (owner, 2026-12-12): the pointer rests in the zone at the top middle this long before the hidden island shows,
+    /// and stays away from it this long before it hides again. Both are guesses to be felt on a real screen.
+    public static let revealDwell = 0.3
+    public static let revealHideDelay = 0.6
 
     /// Return, clicking away and the hotkey keep the text. Esc drops it. An empty note changes nothing.
     /// nil means "leave the note as it is".

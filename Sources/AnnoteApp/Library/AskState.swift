@@ -121,91 +121,11 @@ public final class AskState {
 
     /// A question still running when the Library closes is dropped. Nothing is kept.
     /// A project's folder was renamed, so the record of what was already read for it moves to the new name.
-    func renamed(from old: String, to new: String) { if let a = analyzed.removeValue(forKey: old) { analyzed[new] = a } }
-    public func close() { task?.cancel(); generation += 1; asking = false; turns = []; question = ""; clearSuggestions(); analyzed = [:] }   // `analyzed` lasts as long as the conversation: until the Library closes
+    public func close() { task?.cancel(); generation += 1; asking = false; turns = []; question = "" }
     public func waitForAnswer() async { await task?.value }
 
     private func add(_ kind: Turn.Kind, _ text: String, cited: [Int] = []) {
         turns.append(Turn(id: nextTurn, kind: kind, text: text, cited: cited)); nextTurn += 1
-    }
-
-    // MARK: theme suggestions (PRD 5.9)
-
-    public struct Read: Equatable { public let used: Int, total: Int }
-    public private(set) var suggestions: [ThemeSuggestion] = []
-    public private(set) var suggesting = false
-    /// Set when the last try gave nothing usable. Cleared by the next try.
-    public private(set) var suggestionsEmpty = false
-    /// How many items the model was given, set only when that was not all of them (a small model cannot read a whole project).
-    public private(set) var suggestionsRead: Read?
-    /// The run in flight. It belongs to Ask, not to the view, so leaving the Themes view does not cancel it and does not look like a failure.
-    private var themeTask: Task<Void, Never>?
-    /// Bumped when a run starts and when the project changes. An answer for an older number is dropped.
-    private var themeGeneration = 0
-    /// The items each project's last run was given. A run starts by itself only when an item outside this set has no theme yet,
-    /// so accepting or dropping a suggestion never starts another run.
-    private var analyzed: [String: Set<Int>] = [:]
-    /// Fewer unplaced items than this are not worth grouping. ASSUMED.
-    static let minToAnalyze = 3
-
-    private func unplaced(_ project: String, _ existing: [LibraryTheme]) -> [Item] {
-        let placed = Set(existing.flatMap(\.items))
-        return model.items.filter { $0.project == project && !placed.contains($0.id) }
-    }
-
-    /// Asks the model for themes for one project, and returns when it is done. Nothing is applied: the user accepts, renames or drops each one.
-    /// Items the user already put in a theme are not offered (a suggestion never moves an item the user placed).
-    public func suggestThemes(project: String, existing: [LibraryTheme]) async {
-        guard start(project: project, existing: existing) else { return }
-        await themeTask?.value
-    }
-
-    /// Themes opened (PRD 5.9, owner 2026-12-08: it should analyse by itself). Starts a run when a model is ready, there are enough items
-    /// no theme holds, and some of them were not in the last run. Returns at once. Never during a save: the Library calls it.
-    public func autoSuggestThemes(project: String, existing: [LibraryTheme]) {
-        guard isReady, !suggesting else { return }
-        let ids = Set(unplaced(project, existing).map(\.id))
-        guard ids.count >= Self.minToAnalyze, !ids.isSubset(of: analyzed[project] ?? []) else { return }
-        _ = start(project: project, existing: existing)
-    }
-
-    /// True when a run was started. The state changes before this returns, so a view sees "suggesting" at once.
-    @discardableResult
-    private func start(project: String, existing: [LibraryTheme]) -> Bool {
-        guard let m = activeModel, !suggesting else { return false }
-        suggestions = []; suggestionsEmpty = false; suggestionsRead = nil
-        let candidates = unplaced(project, existing)
-        guard !candidates.isEmpty else { suggestionsEmpty = true; return false }
-        suggesting = true
-        themeGeneration += 1; let mine = themeGeneration
-        let (used, total) = Ask.pick(candidates, question: "", about: "")
-        if used.count < total { suggestionsRead = Read(used: used.count, total: total) }
-        let user = ThemeSuggest.prompt(items: candidates)
-        let ids = Set(candidates.map(\.id)), names = existing.map(\.name), placed = Set(existing.flatMap(\.items))
-        themeTask = Task { [weak self] in
-            guard let self else { return }
-            do {
-                let a = try await client.chat(model: m.name, system: ThemeSuggest.system, user: user)
-                guard mine == themeGeneration else { return }
-                suggestions = ThemeSuggest.parse(a, existing: ids, placed: placed, takenNames: names)
-                suggestionsEmpty = suggestions.isEmpty
-                analyzed[project, default: []].formUnion(used.map(\.id))
-            } catch {
-                // A run the project change or the window closing cancelled is not a failure of the model.
-                guard mine == themeGeneration else { return }
-                state = .cannotReach; suggestionsEmpty = true
-            }
-            suggesting = false
-        }
-        return true
-    }
-
-    public func waitForThemes() async { await themeTask?.value }
-    public func dropSuggestion(_ name: String) { suggestions.removeAll { $0.name == name } }
-    /// A run still going is cancelled and its answer is dropped. Called when the project changes.
-    public func clearSuggestions() {
-        themeTask?.cancel(); themeGeneration += 1
-        suggesting = false; suggestions = []; suggestionsEmpty = false; suggestionsRead = nil
     }
 }
 
@@ -219,10 +139,40 @@ public final class ArrangeState {
     public private(set) var readOnly = false
     private var loadedFor: String?
 
+    /// What the last edit changed, for the list to draw (owner, 2026-12-12: the builder felt rough). `rows` are the rows that arrived or were
+    /// moved, lit for a moment. `scrollTo` is the row to bring into view, and is nil for an edit that sends a row out of the story, because
+    /// the person did not ask to be taken to the bottom of the list. `serial` changes on every edit, so the same row landing twice lights twice.
+    public struct Landing: Equatable, Sendable {
+        public let serial: Int
+        public let rows: Set<StoryRowID>
+        public let scrollTo: StoryRowID?
+        /// True when coming back from an item's page: the row is put in the middle of the list, with no slide, because the list was just
+        /// rebuilt at the top. An edit that lands a row scrolls only as far as needed.
+        public let centered: Bool
+    }
+    public private(set) var landing: Landing?
+    private var landingSerial = 0
+    /// The list calls this when it leaves the screen, so coming back never lights a row from the last visit.
+    public func clearLanding() { landing = nil }
+
+    /// The item whose page was open when it closed. Back returns to its row (owner, 2026-12-12: click an item to preview and edit it).
+    private var opened: Int?
+    func opening(_ id: Int) { opened = id }
+    /// Called when the list comes back on screen. If an item's page was open, lights its row and puts it in the middle of the list. It is used
+    /// once. It does nothing when the item has since left this project or been deleted.
+    public func showReturn() {
+        guard let id = opened else { return }
+        opened = nil
+        guard byID[id] != nil else { return }
+        landingSerial += 1
+        landing = Landing(serial: landingSerial, rows: [.item(id)], scrollTo: .item(id), centered: true)
+    }
+
     init(model: AppModel, project: @escaping () -> String?) { self.model = model; self.project = project }
     private var store: StoryStore { StoryStore(root: model.vault.root) }
 
     public func load() {
+        landing = nil                       // coming back to the list must not light a row from the last visit
         guard let p = project() else { story = Story(); loadedFor = nil; readOnly = false; return }
         loadedFor = p
         readOnly = store.isNewer(project: p)
@@ -241,28 +191,55 @@ public final class ArrangeState {
     /// Every edit starts from `shown`, the list the person is looking at, never from the raw story. The raw story still holds the numbers of
     /// deleted items (so Undo can put one back), and a position the view passes counts only what it draws. Starting from the raw story put
     /// a drop, Move up and Remove section on the wrong row after any delete. The stale numbers leave the file with the first edit.
+    ///
+    /// `lands` names the row that should light up besides the ones that are new, such as the row that was moved. `scrolls` is false for an
+    /// edit that sends a row out of the story.
     @discardableResult
-    private func commit(_ change: (inout Story) -> Void) -> Bool {
+    private func commit(_ change: (inout Story) -> Void, lands: (Story) -> StoryRowID? = { _ in nil }, scrolls: Bool = true) -> Bool {
         guard !readOnly, let p = project(), loadedFor == p else { return false }
-        var s = shown; change(&s)
+        var s = shown; let was = s.rowIDs; change(&s)
         s = s.present(Set(projectItems.map(\.id)))
         do { try store.save(s, project: p) } catch { model.tellLibrary(Words.saveFailed); return false }
         story = s
+        land(from: was, to: s, extra: lands(s), scrolls: scrolls)
         return true
     }
 
-    public func place(_ id: Int, at index: Int? = nil) { commit { $0.place(id, at: index) } }
+    /// Rows that were not there before are new, and they light up. Several can arrive at once (Add theme), and the first one is scrolled to.
+    private func land(from was: [StoryRowID], to s: Story, extra: StoryRowID?, scrolls: Bool) {
+        let now = s.rowIDs, before = Set(was)
+        let fresh = now.filter { !before.contains($0) }
+        var rows = Set(fresh)
+        if let extra { rows.insert(extra) }
+        let target = fresh.first ?? extra.flatMap { now.contains($0) ? $0 : nil }
+        landingSerial += 1
+        landing = rows.isEmpty ? nil : Landing(serial: landingSerial, rows: rows, scrollTo: scrolls ? target : nil, centered: false)
+    }
+
+    /// The identity of the row at a place in `s`, for an edit that knows where it put something.
+    private static func rowID(_ s: Story, at i: Int?) -> StoryRowID? {
+        guard let i else { return nil }
+        let ids = s.rowIDs
+        return ids.indices.contains(i) ? ids[i] : nil
+    }
+
+    public func place(_ id: Int, at index: Int? = nil) { commit({ $0.place(id, at: index) }, lands: { _ in .item(id) }) }
     public func remove(_ id: Int) {
         let row = shown.entries.firstIndex(of: .item(id))
-        guard commit({ $0.remove(id) }), let row else { return }
+        // The row lights up under "Not placed", where it went. The view does not scroll there.
+        guard commit({ $0.remove(id) }, lands: { _ in .item(id) }, scrolls: false), let row else { return }
         remember(.item(id: id, row: row))
     }
-    public func move(_ e: StoryEntry, by n: Int) { commit { $0.move(e, by: n) } }
+    public func move(_ e: StoryEntry, by n: Int) {
+        if case .item(let id) = e { commit({ $0.move(e, by: n) }, lands: { _ in .item(id) }) } else { commit { $0.move(e, by: n) } }
+    }
     /// Move up and Move down on a row. By the row's place in what is shown, not by what it says, so the last of two equal headings moves itself.
     /// A heading takes its items with it (UX review, 2026-12-09). An item moves one row.
     public func moveRow(at row: Int, by n: Int) {
         guard shown.entries.indices.contains(row) else { return }
-        if case .section = shown.entries[row] { commit { $0.moveGroup(at: row, by: n) }; return }
+        if case .section(let name) = shown.entries[row], case .section(_, let k) = shown.rowIDs[row] {
+            commit({ $0.moveGroup(at: row, by: n) }, lands: { _ in .section(name, k) }); return
+        }
         reorder(from: row, to: min(max(0, row + n), shown.entries.count - 1))
     }
     /// The heading's own X. Its items stay, now under the heading above (or loose at the top). Undo for 6 seconds, in the Library's one bar.
@@ -278,7 +255,7 @@ public final class ArrangeState {
         return commit { $0.renameSection(at: row, to: raw) }
     }
     /// The plus on a Not placed row, and Add under a heading: the item goes to the END of that section.
-    public func place(_ id: Int, underHeadingAt row: Int) { commit { $0.place(id, underHeadingAt: row) } }
+    public func place(_ id: Int, underHeadingAt row: Int) { commit({ $0.place(id, underHeadingAt: row) }, lands: { _ in .item(id) }) }
     /// The heading each Not placed row can be added under, in story order, for the plus's menu. Empty when the story has no headings.
     public var headings: [(row: Int, name: String)] {
         shown.entries.enumerated().compactMap { i, e in if case .section(let t) = e { (i, t) } else { nil } }
@@ -307,7 +284,7 @@ public final class ArrangeState {
         guard let r = removed else { return false }
         let ok: Bool
         switch r {
-        case .item(let id, let row): ok = commit { $0.place(id, at: row) }
+        case .item(let id, let row): ok = commit({ $0.place(id, at: row) }, lands: { _ in .item(id) })
         case .heading(_, let before): ok = commit { $0 = before }
         }
         if ok { removed = nil; model.scheduler.cancel("undo-story") }
@@ -322,10 +299,13 @@ public final class ArrangeState {
     /// Moves the entry at `from` so it lands at `to` in the shown story (a drag within the story, or from "Not placed" up).
     public func reorder(from: Int, to: Int) {
         guard shown.entries.indices.contains(from) else { return }
-        commit { s in
+        var landed: Int?
+        commit({ s in
             let e = s.entries.remove(at: from)
-            s.entries.insert(e, at: min(max(0, to), s.entries.count))
-        }
+            let i = min(max(0, to), s.entries.count)
+            s.entries.insert(e, at: i)
+            landed = i
+        }, lands: { Self.rowID($0, at: landed) })
     }
 
     /// What a drop does (PRD 5.13 point 3). `payload` is what the drag carried, `target` is where it landed. Returns false when nothing
@@ -363,11 +343,14 @@ public final class ArrangeState {
             if let h = target, let g = shown.group(at: h) { boundary = after ? g.upperBound : g.lowerBound }
             else { boundary = after ? (shown.entries.indices.first { if case .section = shown.entries[$0] { true } else { false } } ?? count) : 0 }
             if (own.lowerBound...own.upperBound).contains(boundary) { return true }       // dropped where it already is: a drop, but no change
-            commit { s in
+            var landed: Int?
+            commit({ s in
                 let moved = Array(s.entries[own]); s.entries.removeSubrange(own)
                 let at = boundary > own.lowerBound ? boundary - own.count : boundary
-                s.entries.insert(contentsOf: moved, at: min(max(0, at), s.entries.count))
-            }
+                let i = min(max(0, at), s.entries.count)
+                s.entries.insert(contentsOf: moved, at: i)
+                landed = i                                   // the heading is the first of the group
+            }, lands: { Self.rowID($0, at: landed) })
             return true
         case (.section, _):
             return false

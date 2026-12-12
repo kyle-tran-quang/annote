@@ -184,7 +184,7 @@ public final class Dictation: Dictating {
     static func hasInputDevice() -> Bool { AVCaptureDevice.default(for: .audio) != nil }
 
     /// Asks for Speech Recognition, then Microphone, only when macOS has not been asked yet. Returns why not, or nil.
-    private nonisolated static func authorize() async -> Problem? {
+    nonisolated static func authorize() async -> Problem? {
         var speech = SFSpeechRecognizer.authorizationStatus()
         if speech == .notDetermined {
             speech = await withCheckedContinuation { c in SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0) } }

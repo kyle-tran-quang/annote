@@ -14,6 +14,8 @@ import AnnoteCore
 struct LibraryZoomControl: View {
     let stop: ZoomStop
     let enabled: Bool
+    /// On the Themes canvas the stops are zoom levels, not a grouping by day, week or month, so only the stop's name is spoken.
+    var onCanvas = false
     let set: (ZoomStop) -> Void
     @FocusState private var focused: Bool
 
@@ -36,7 +38,7 @@ struct LibraryZoomControl: View {
         .labelsHidden()
         .focusable(false)           // the pill takes the keys below, so a focused Slider cannot step a second time (UNVERIFIED, see above)
         .accessibilityLabel(Words.Library.zoom)
-        .accessibilityValue(stop.spoken)
+        .accessibilityValue(onCanvas ? stop.name : stop.spoken)
         .frame(width: 150)
         .padding(.horizontal, 6).padding(.vertical, 3)
         .libraryGlass("zoom", radius: 11)

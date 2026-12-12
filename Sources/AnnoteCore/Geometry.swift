@@ -28,10 +28,34 @@ public enum WindowSnap {
     public static func topWindow(at p: CGPoint, in windows: [WindowInfo], excludingPID: Int32) -> WindowInfo? {
         windows.first { $0.pid != excludingPID && $0.layer == 0 && $0.alpha > 0.05 && $0.frame.width >= 40 && $0.frame.height >= 40 && $0.frame.contains(p) }
     }
+    /// The app and window title under the middle of a chosen area, for a selection the person carried to another app or desktop.
+    /// Nil when nothing choosable is there, and the caller keeps the label it had.
+    public static func label(at p: CGPoint, in windows: [WindowInfo], excludingPID: Int32) -> (app: String, window: String)? {
+        topWindow(at: p, in: windows, excludingPID: excludingPID).map { ($0.app, $0.title) }
+    }
     /// A press that moves is a drag. A press that does not move saves the outlined window.
     public static func isDrag(from a: CGPoint, to b: CGPoint, threshold: CGFloat = 4) -> Bool { hypot(a.x - b.x, a.y - b.y) >= threshold }
     public static func rect(from a: CGPoint, to b: CGPoint) -> CGRect { CGRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(a.x - b.x), height: abs(a.y - b.y)) }
     public static func sizeText(_ r: CGRect) -> String { "\(Int(r.width.rounded())) x \(Int(r.height.rounded()))" }
+}
+
+/// Autohide on a screen with no notch (owner, 2026-12-12): where the pointer has to rest to show the hidden island, and where it may
+/// wander before the island hides again. Cocoa coordinates (origin at the bottom left), like `CornerGeometry`.
+/// The zone is a thin strip flush with the top edge and narrower than the narrowest pill, so it cannot reach the menu bar items either
+/// side of the middle, and working in the menu bar never shows the island. A pointer pinned to the top edge is easy to hit, so 4 pt is enough.
+public enum RevealGeometry {
+    public static let zoneWidth: CGFloat = 80, zoneHeight: CGFloat = 4, margin: CGFloat = 8
+
+    /// The pointer can sit exactly on the top edge, which `CGRect.contains` excludes, so the strip reaches 1 pt past it.
+    public static func zone(screen: CGRect) -> CGRect {
+        CGRect(x: screen.midX - zoneWidth / 2, y: screen.maxY - zoneHeight, width: zoneWidth, height: zoneHeight + 1)
+    }
+
+    /// The live island, a margin around it, and the gap up to the top edge. Inside it the island stays. The zone is always inside it.
+    public static func keep(screen: CGRect, panel: CGRect) -> CGRect {
+        let bottom = panel.minY - margin
+        return CGRect(x: panel.minX - margin, y: bottom, width: panel.width + 2 * margin, height: screen.maxY + 1 - bottom)
+    }
 }
 
 public enum CornerGeometry {

@@ -101,6 +101,14 @@ final class IslandHostingView: NSHostingView<IslandRootView> {
     override func mouseExited(with event: NSEvent) { onExit() }
 }
 
+/// When a window of Annote's own taking the keyboard, or a click in one, counts as clicking away from the island (owner, 2026-12-12: with the
+/// island open, clicking the Library left it on screen and Esc did nothing). The click-away monitor is global, and a global monitor sees only
+/// events sent to other apps, never to Annote's own windows, so a click on the Library never reached it. Pure, so it can be checked.
+/// `isTitled` leaves out the island itself, the borderless capture overlays and pop-up menus, none of which are windows a person moved to.
+enum ClickAwayRule {
+    static func closes(view: IslandView, isIsland: Bool, isTitled: Bool) -> Bool { !isIsland && isTitled && (view == .card || view == .panel) }
+}
+
 /// What a key means to the island. Used only by a LOCAL key monitor that exists while the island has the keyboard
 /// (local monitors only see events sent to Annote's own windows, never keys meant for the user's app).
 /// Every key not listed here passes through untouched (AGENTS.md: never intercept anything else).

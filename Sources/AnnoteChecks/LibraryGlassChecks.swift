@@ -25,6 +25,7 @@ import AnnoteCore
 
     // ---- which branch the three floating controls draw ----
     // The window is the real LibraryWindowController, on a project with items, so the zoom pill, the Timeline and Themes switch and the Add button are all drawn.
+    var hoveringRoles: Set<String> = []
     func draw(forceFallback: Bool) -> [LibraryGlass.Branch: Int] {
         LibraryGlass.forceFallback = forceFallback; LibraryGlass.resetRecord()
         let rig = LibRig(); defer { rig.cleanup() }
@@ -34,6 +35,7 @@ import AnnoteCore
         let c = LibraryWindowController(model: rig.model)
         c.show(); c.window!.setContentSize(NSSize(width: 1180, height: 760)); libSpin(10)
         defer { c.window?.close(); UserDefaults.standard.removeObject(forKey: "NSWindow Frame AnnoteLibrary") }
+        hoveringRoles = LibraryGlass.hovering
         // How many of the floating controls drew each branch, from the record of role (zoom, mode, add) to branch.
         return LibraryGlass.drawn.values.reduce(into: [:]) { counts, b in counts[b, default: 0] += 1 }
     }
@@ -42,8 +44,29 @@ import AnnoteCore
     if #available(macOS 26.0, *) {
         let native = draw(forceFallback: false)
         libCheck("glass: on macOS 26 and later the three controls draw glass and nothing falls back", (native[.glass] ?? 0) >= 3 && (native[.fallback] ?? 0) == 0, "\(native)")
+        // The system's glass button style replaces the hover fill, so the Add button's glass branch carries its own hover (owner, 2026-12-12).
+        // A pointer cannot be moved over an offscreen window, so this proves the hover is attached, not how it looks.
+        libCheck("glass: the Add button's glass branch has a hover of its own", hoveringRoles.contains("add"), "\(hoveringRoles)")
     } else {
         print("      glass: this Mac is older than macOS 26, so the glass branch was NOT run")
+    }
+    // On All projects the plus is gone (owner, 2026-12-12): a new project is the grid's first tile. Same real window controller.
+    do {
+        LibraryGlass.forceFallback = true; LibraryGlass.resetRecord()
+        let rig = LibRig(); defer { rig.cleanup() }
+        UserDefaults.standard.removeObject(forKey: "NSWindow Frame AnnoteLibrary")
+        let c = LibraryWindowController(model: rig.model)
+        c.show(); c.window!.setContentSize(NSSize(width: 1180, height: 760)); libSpin(10)
+        defer { c.window?.close(); UserDefaults.standard.removeObject(forKey: "NSWindow Frame AnnoteLibrary") }
+        // show() opens on the active project, so the controls drew once there. Then the window moves to All projects and the record starts again.
+        libCheck("glass: inside a project the Add plus is drawn (so the All projects check below is not vacuous)", LibraryGlass.drawn["add"] != nil, "\(LibraryGlass.drawn)")
+        LibraryGlass.resetRecord()
+        c.state.select(project: nil); libSpin(10)
+        let leftover = LibraryGlass.drawn["add"] != nil
+        // A control that was on screen can draw once more while it is removed. Clear the record again: only a control that is still in the window draws again.
+        LibraryGlass.resetRecord(); libSpin(10)
+        print("      glass: Add drawn while leaving the project: \(leftover). Drawn again after settling: \(LibraryGlass.drawn["add"] != nil)")
+        libCheck("glass: on All projects the Add plus is not drawn, and neither are the zoom and the mode switch", LibraryGlass.drawn["add"] == nil && LibraryGlass.drawn["zoom"] == nil && LibraryGlass.drawn["mode"] == nil, "\(LibraryGlass.drawn)")
     }
     libCheck("glass: forcing the fallback is off unless ANNOTE_NO_GLASS=1", saved == (ProcessInfo.processInfo.environment["ANNOTE_NO_GLASS"] == "1"))
 

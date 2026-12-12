@@ -295,4 +295,92 @@ import AnnoteCore
         // The whole-list "leave the story" zone is gone: Not placed and the divider are the only ways out, and they are separate targets.
         libCheck("arrange 6t: an item dropped on a story row stays in the story", { st.arrange.drop(ArrangeDrag.itemPayload(m[3]), on: .storyRow(0, after: false)); return st.arrange.shown.contains(m[3]) }())
     }
+
+    // ---- 7. Motion (owner, 2026-12-12: the builder felt rough). Each row has a stable identity, and each edit says which rows landed. ----
+    do {   // Identities: an item keeps its own when it moves, and two headings that read the same do not share one.
+        let (rig, st, ids) = setup(3); defer { rig.cleanup() }
+        st.arrange.addSection("Same"); st.arrange.place(spare(rig, notIn: ids)); st.arrange.addSection("Same")
+        let before = st.arrange.shown.rowIDs
+        libCheck("arrange 7a: two headings with the same words have different identities", before.filter { if case .section = $0 { true } else { false } }.count == 2 && Set(before).count == before.count, "\(before)")
+        st.arrange.moveRow(at: 1, by: 1)                                                  // the second item moves down one
+        let after = st.arrange.shown.rowIDs
+        libCheck("arrange 7b: a row that moves keeps its identity, so the list can slide it", Set(before) == Set(after) && before != after, "\(after)")
+        let headingRow = st.arrange.shown.entries.firstIndex(of: .section("Same"))!
+        st.arrange.renameHeading(at: headingRow, to: "Renamed")
+        let renamed = st.arrange.shown.rowIDs
+        libCheck("arrange 7c: a renamed heading is a new identity, so the old line fades and the new one comes in", renamed.contains(.section("Renamed", 0)) && renamed.contains(.section("Same", 0)) && renamed.count == after.count, "\(renamed)")
+    }
+    do {   // What each edit says landed.
+        let (rig, st, ids) = setup(3); defer { rig.cleanup() }
+        let x = spare(rig, notIn: ids)
+        libCheck("arrange 7d: nothing has landed on a list that was only set up and read", { st.arrange.load(); return st.arrange.landing == nil }())
+        st.arrange.place(x)
+        libCheck("arrange 7e: a placed item lands, lit and scrolled to", st.arrange.landing?.rows == [.item(x)] && st.arrange.landing?.scrollTo == .item(x), "\(String(describing: st.arrange.landing))")
+        let s1 = st.arrange.landing?.serial ?? -1
+        st.arrange.moveRow(at: 3, by: -1)
+        libCheck("arrange 7f: a moved item lands again, with a new serial so the light runs again", st.arrange.landing?.rows == [.item(x)] && (st.arrange.landing?.serial ?? -1) > s1, "\(String(describing: st.arrange.landing))")
+        st.arrange.remove(x)
+        libCheck("arrange 7g: an item sent out of the story lights under Not placed and does not scroll", st.arrange.landing?.rows == [.item(x)] && st.arrange.landing?.scrollTo == nil, "\(String(describing: st.arrange.landing))")
+        _ = st.arrange.undoRemoved()
+        libCheck("arrange 7h: Undo lands the item where it was put back", st.arrange.landing?.rows == [.item(x)] && st.arrange.landing?.scrollTo == .item(x))
+        st.arrange.drop(ArrangeDrag.itemPayload(ids[0]), on: .storyRow(2, after: true))
+        libCheck("arrange 7i: a drop lands the dropped item", st.arrange.landing?.rows == [.item(ids[0])] && st.arrange.landing?.scrollTo == .item(ids[0]))
+        st.arrange.addSection("Result")
+        libCheck("arrange 7j: a new section lands and is scrolled to", st.arrange.landing?.rows == [.section("Result", 0)] && st.arrange.landing?.scrollTo == .section("Result", 0))
+        let at = st.arrange.shown.entries.firstIndex(of: .section("Result"))!
+        st.arrange.moveRow(at: at, by: -1)
+        libCheck("arrange 7k: a moved section lands by its own identity", st.arrange.landing?.rows == [.section("Result", 0)], "\(String(describing: st.arrange.landing))")
+        st.arrange.load()
+        libCheck("arrange 7l: coming back to the list lights nothing", st.arrange.landing == nil)
+        st.arrange.place(x); st.arrange.clearLanding()
+        libCheck("arrange 7m: leaving the list clears the light", st.arrange.landing == nil)
+    }
+    do {   // Several rows at once, and a refused edit.
+        let (rig, st, ids) = setup(0); defer { rig.cleanup() }
+        _ = ids
+        let theme = LibraryTheme(name: "Pricing", items: Array(rig.model.items.filter { $0.project == harborID(rig) }.prefix(3).map(\.id)))
+        st.arrange.addTheme(theme)
+        let l = st.arrange.landing
+        libCheck("arrange 7n: Add theme lights the section and every item it brought, and scrolls to the section", l?.rows.count == 4 && l?.scrollTo == .section("Pricing", 0), "\(String(describing: l))")
+        let serial = l?.serial
+        st.arrange.renameHeading(at: 0, to: "   ")
+        libCheck("arrange 7o: an edit that is refused lights nothing new", st.arrange.landing?.serial == serial)
+        // A story written by a newer build is shown and never changed. No edit lands.
+        try? "---\nversion: 99\ntitle: \"Story\"\n---\n".write(to: StoryStore(root: rig.root).url(harborID(rig)), atomically: true, encoding: .utf8)
+        st.arrange.load()
+        st.arrange.place(spare(rig, notIn: []))
+        libCheck("arrange 7p: a read only story lights nothing", st.arrange.readOnly && st.arrange.landing == nil)
+    }
+
+    // ---- 8. Opening an item from Arrange (owner, 2026-12-12: click an item to preview it and edit its content). ----
+    do {
+        let (rig, st, ids) = setup(4); defer { rig.cleanup() }
+        let x = spare(rig, notIn: ids)
+        st.open(item: ids[1])
+        libCheck("arrange 8a: a click on a row opens the item's page, as in the timeline", st.showsItemPage && st.selectedID == ids[1] && st.mode == .arrange)
+        // The note and title are the page's own. Editing there changes the item that the story points to.
+        st.beginNote(ids[1]); st.noteDraft = "Edited from the story"; st.commitNote()
+        libCheck("arrange 8b: a note changed on the page is the note the row shows", st.arrange.item(ids[1])?.note == "Edited from the story")
+        st.closeItem()
+        libCheck("arrange 8c: Back closes the page and the story is as it was", !st.showsItemPage && st.arrange.shown.itemIDs == ids)
+        st.arrange.showReturn()
+        libCheck("arrange 8d: coming back lights the row that was open, and puts it in the middle", st.arrange.landing?.rows == [.item(ids[1])] && st.arrange.landing?.scrollTo == .item(ids[1]) && st.arrange.landing?.centered == true, "\(String(describing: st.arrange.landing))")
+        st.arrange.showReturn()
+        libCheck("arrange 8e: the return is used once", st.arrange.landing?.rows == [.item(ids[1])] && st.arrange.landing?.centered == true)
+        let serial = st.arrange.landing?.serial
+        st.arrange.showReturn()
+        libCheck("arrange 8f: a second look at the list lights nothing new", st.arrange.landing?.serial == serial)
+        // Back goes to the item that is open when it is pressed, not the one that was clicked: the strip and the arrows move to others.
+        st.arrange.load(); st.open(item: ids[0]); st.open(item: ids[2]); st.closeItem(); st.arrange.load(); st.arrange.showReturn()
+        libCheck("arrange 8g: Back returns to the item that is open when it is pressed", st.arrange.landing?.rows == [.item(ids[2])], "\(String(describing: st.arrange.landing))")
+        // A row under Not placed opens too, and comes back to itself.
+        st.arrange.load(); st.open(item: x); st.closeItem(); st.arrange.load(); st.arrange.showReturn()
+        libCheck("arrange 8h: an item under Not placed opens and Back returns to it", st.arrange.landing?.rows == [.item(x)] && st.arrange.landing?.scrollTo == .item(x))
+        // An item deleted while its page was open has no row to return to.
+        st.arrange.load(); st.open(item: ids[3]); st.closeItem(); rig.model.delete(ids[3]); st.arrange.load(); st.arrange.showReturn()
+        libCheck("arrange 8i: an item deleted while its page was open lights nothing", st.arrange.landing == nil, "\(String(describing: st.arrange.landing))")
+        // The timeline is not touched: closing a page there remembers no row.
+        st.mode = .timeline; st.arrange.load(); st.open(item: ids[0]); st.closeItem(); st.mode = .arrange; st.arrange.load(); st.arrange.showReturn()
+        libCheck("arrange 8j: closing a page in the timeline leaves Arrange alone", st.arrange.landing == nil)
+    }
 }

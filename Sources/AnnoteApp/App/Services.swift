@@ -12,7 +12,7 @@ public struct SelectionRequest: Equatable, Sendable {
     /// The frontmost window when the hotkey was pressed. A drag takes app and window from here (PRD 5.3 point 5).
     public var frontApp: String, frontWindow: String
     /// False for a hot corner that fired within 2 s of the user typing (AGENTS.md: a pointer gesture must never swallow a sentence).
-    /// The selection still works with the pointer. It does not become the key window, so keys keep going to the user's app and Esc is not ours.
+    /// The selection still works with the pointer. It does not become the key window, so keys keep going to the user's app. Esc still cancels it (a global key while it is up).
     public var takesKeyboard: Bool
     public init(frontApp: String, frontWindow: String, takesKeyboard: Bool = true) { self.frontApp = frontApp; self.frontWindow = frontWindow; self.takesKeyboard = takesKeyboard }
 }
@@ -21,7 +21,12 @@ public struct Shot: Equatable, Sendable {
     public var png: Data
     public var app: String, window: String
     public var size: String               // "640 x 420"
-    public init(png: Data, app: String, window: String, size: String) { self.png = png; self.app = app; self.window = window; self.size = size }
+    /// True when the person switched app or desktop before choosing (the selection stays up for that). The app, window and any
+    /// Figma link read at the hotkey then describe what was in front when it began, not what is in the shot.
+    public var leftFrontApp: Bool
+    public init(png: Data, app: String, window: String, size: String, leftFrontApp: Bool = false) {
+        self.png = png; self.app = app; self.window = window; self.size = size; self.leftFrontApp = leftFrontApp
+    }
 }
 
 public enum CaptureOutcome: Equatable, Sendable {

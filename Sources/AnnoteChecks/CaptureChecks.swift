@@ -89,6 +89,39 @@ import AnnoteCore
         check("window with a zero side is nothing", CapturePlan.window(.zero, displays: [a]) == nil)
     }
     
+    // ---------- persistence across switches: pure parts ----------
+    do {
+        let own: Int32 = 99
+        let ws = [win(2, 10, 100, 100, 500, 400), win(3, 11, 0, 0, 1000, 800)]
+        var m = SelectionMachine(windows: ws, ownPID: own, displays: [CGRect(x: 0, y: 0, width: 1000, height: 800)])
+        m.move(to: CGPoint(x: 200, y: 200)); m.press(at: CGPoint(x: 200, y: 200)); m.drag(to: CGPoint(x: 300, y: 300))
+        check("a press is in progress before cancelPress", m.isPressed && m.dragRect != nil)
+        m.cancelPress()
+        check("cancelPress drops the press and the box", !m.isPressed && m.dragRect == nil)
+        m.refresh(windows: [win(5, 12, 0, 0, 1000, 800)], pointer: CGPoint(x: 200, y: 200))
+        check("after cancelPress hover follows the new window list again", m.hover?.id == 5, "\(String(describing: m.hover?.id))")
+        check("a release after cancelPress chooses nothing", m.release(at: CGPoint(x: 300, y: 300)) == .nothing)
+
+        var d = SelectionMachine(windows: [], ownPID: own, displays: [CGRect(x: 0, y: 0, width: 1000, height: 800)])
+        d.setDisplays([CGRect(x: 0, y: 0, width: 400, height: 300)])
+        d.press(at: CGPoint(x: 100, y: 100)); d.drag(to: CGPoint(x: 900, y: 700))
+        check("setDisplays confines a drag to the new displays", d.release(at: CGPoint(x: 900, y: 700)) == .area(CGRect(x: 100, y: 100, width: 300, height: 200)))
+
+        let there = [win(1, own, 0, 0, 2000, 2000), win(2, 10, 100, 100, 500, 400), win(3, 11, 0, 0, 1000, 800)]
+        let l = WindowSnap.label(at: CGPoint(x: 300, y: 300), in: there, excludingPID: own)
+        check("an area after leaving takes the app of the window under it, not Annote's", l?.app == "App10", "\(String(describing: l))")
+        check("no choosable window under the area gives no label, so the request's stays", WindowSnap.label(at: CGPoint(x: 5000, y: 5000), in: there, excludingPID: own) == nil)
+    }
+    do {
+        let screen = NSScreen.screens[0]
+        let p = OverlayPanel(screen: screen); defer { p.close() }
+        let b = p.collectionBehavior
+        check("selection overlay: joins every Space, sits over full-screen apps and stays put in Mission Control",
+              b.contains(.canJoinAllSpaces) && b.contains(.fullScreenAuxiliary) && b.contains(.stationary) && !b.contains(.transient) && !b.contains(.moveToActiveSpace))
+        check("selection overlay: above the menu bar, never activating, can take Esc, stays when Annote is inactive",
+              p.level == .statusBar && p.styleMask.contains(.nonactivatingPanel) && p.canBecomeKey && !p.hidesOnDeactivate)
+    }
+
     // ---------- WindowList.parse on a fixture ----------
     do {
         let raw: [[String: Any]] = [
@@ -103,4 +136,135 @@ import AnnoteCore
         check("parse defaults a missing layer and alpha", l[1].layer == 0 && l[1].alpha == 1 && l[1].frame.width == 50.5)
     }
     
+}
+
+
+// MARK: the lifecycle of one selection (owner, 2026-12-12: switching app or desktop must not cancel it, Esc does)
+
+/// The real `SelectionSession` with its overlays ordered in quietly (`QuietWindows`): no window shows, nothing takes the keyboard. The
+/// notifications are real ones, posted to this process only. What no check can say is whether macOS keeps a canJoinAllSpaces panel on
+/// screen across a real Space switch, and whether plain Esc registers on a real Mac. `SelectionFacts` records both when the owner runs it.
+@MainActor func selectionChecks(_ report: @escaping (String, Bool, String) -> Void) async {
+    func check(_ name: String, _ ok: @autoclosure () -> Bool, _ detail: @autoclosure () -> String = "") { report(name, ok(), detail()) }
+    let own = ProcessInfo.processInfo.processIdentifier
+    let esc = Hotkey(keyCode: 53, modifiers: 0, key: "Esc")
+    var now = Date(timeIntervalSince1970: 1_000_000)
+
+    final class Run {
+        let session: SelectionSession, keys: FakeHotkeys
+        var choice: SelectionChoice?
+        init(_ s: SelectionSession, _ k: FakeHotkeys) { session = s; keys = k }
+    }
+    /// Starts one selection and lets it show.
+    func start(refuseEsc: HotkeyProblem? = nil, takesKeyboard: Bool = true) async -> Run? {
+        let keys = FakeHotkeys(); keys.refuse = refuseEsc
+        guard let session = SelectionSession(ownPID: own, takesKeyboard: takesKeyboard, escape: keys, clock: { now }) else { return nil }
+        let run = Run(session, keys)
+        Task { @MainActor in run.choice = await session.run() }
+        for _ in 0..<20 { await Task.yield() }
+        return run
+    }
+    func settle() async { for _ in 0..<20 { await Task.yield() } }
+    func finishAndClose(_ r: Run) async { if r.choice == nil { r.session.keyDown(keyCode: 53) }; await settle(); r.session.dispose() }
+
+    guard let a = await start() else { check("selection: a session starts on this display", false, "no screen"); return }
+    check("selection: it is up, with an overlay per screen, and nothing ended it", a.choice == nil && a.session.facts.ended.isEmpty && a.session.panels.count == NSScreen.screens.count)
+    check("selection: Esc is registered for the selection", a.keys.registered == [esc] && a.keys.current == esc && a.session.facts.escapeHotkey == true, "\(a.keys.registered)")
+
+    // Esc
+    for k: UInt16 in [36, 49, 0, 12, 48, 123] { a.session.keyDown(keyCode: k) }
+    await settle()
+    check("selection: other keys are swallowed and do not end it", a.choice == nil && a.session.facts.ended.isEmpty)
+    // A button that went down before the person switched must not let a stray release end it.
+    a.session.mouseUp(CGPoint(x: -5000, y: -5000)); await settle()
+    check("selection: a release with no press in progress does not end it", a.choice == nil)
+
+    // Switching app
+    a.session.appActivated(pid: own)
+    check("selection: Annote's own activation is not a switch", a.session.facts.appSwitches == 0 && !a.session.leftFrontApp)
+    a.session.mouseDown(CGPoint(x: 100, y: 100)); a.session.mouseDragged(CGPoint(x: 200, y: 200))
+    let other = NSWorkspace.shared.runningApplications.first { $0.processIdentifier != own && $0.activationPolicy == .regular }
+    if let other {
+        NSWorkspace.shared.notificationCenter.post(name: NSWorkspace.didActivateApplicationNotification, object: NSWorkspace.shared,
+                                                   userInfo: [NSWorkspace.applicationUserInfoKey: other])
+    } else { a.session.appActivated(pid: own &+ 1) }
+    await settle()
+    check("selection: an app switch does not end it", a.choice == nil && a.session.facts.ended.isEmpty)
+    check("selection: the app switch is counted and the front app is marked as left", a.session.facts.appSwitches == 1 && a.session.leftFrontApp, "\(a.session.facts.appSwitches)")
+    a.session.mouseUp(CGPoint(x: 200, y: 200)); await settle()
+    check("selection: a drag in progress at the switch is dropped, so its release ends nothing", a.choice == nil)
+
+    // Switching desktop
+    NSWorkspace.shared.notificationCenter.post(name: NSWorkspace.activeSpaceDidChangeNotification, object: NSWorkspace.shared)
+    await settle()
+    check("selection: a Space switch does not end it and is counted", a.choice == nil && a.session.facts.spaceChanges == 1 && a.session.panels.count == NSScreen.screens.count)
+    check("selection: Esc stays registered after the switches", a.keys.current == esc)
+
+    // Displays
+    let ids = a.session.overlayIDs
+    NotificationCenter.default.post(name: NSApplication.didChangeScreenParametersNotification, object: NSApp)
+    await settle()
+    check("selection: a screens-changed post with the same screens does nothing", a.choice == nil && a.session.overlayIDs == ids && a.session.facts.ended.isEmpty)
+    a.session.rebuildOverlays(NSScreen.screens)
+    check("selection: a display change rebuilds the overlays and refreshes their ids", a.choice == nil && a.session.panels.count == NSScreen.screens.count
+          && a.session.overlayIDs == Set(a.session.panels.compactMap { UInt32(exactly: $0.panel.windowNumber) }) && a.session.overlayIDs != ids)
+
+    // Time
+    now = now.addingTimeInterval(600); a.session.tick(); await settle()
+    check("selection: ten minutes later it is still up when Esc has a route", a.choice == nil && a.session.facts.ended.isEmpty)
+
+    // Esc ends it, and gives the key back first
+    a.session.keyDown(keyCode: 53); await settle()
+    check("selection: Esc ends it with nothing", a.choice == .nothing && a.session.facts.ended == "esc", "\(String(describing: a.choice))")
+    check("selection: Esc is released the moment it ends", a.keys.current == nil)
+    a.session.dispose()
+
+    // The global Esc key is the one route after a switch
+    if let b = await start() {
+        b.session.appActivated(pid: own &+ 1)
+        b.keys.handler?(); await settle()
+        check("selection: the global Esc ends it after the person switched app", b.choice == .nothing && b.session.facts.ended == "esc" && b.keys.current == nil)
+        b.session.dispose()
+    }
+
+    // A click and a drag end it and release Esc
+    if let c = await start() {
+        c.session.mouseDown(CGPoint(x: -5000, y: -5000)); c.session.mouseUp(CGPoint(x: -5000, y: -5000)); await settle()
+        check("selection: a click on nothing ends it with nothing, and Esc is released", c.choice == .nothing && c.keys.current == nil && c.session.facts.ended == "click on nothing")
+        c.session.dispose()
+    }
+    if let d = await start() {
+        d.session.mouseDown(CGPoint(x: 100, y: 100)); d.session.mouseDragged(CGPoint(x: 300, y: 260)); d.session.mouseUp(CGPoint(x: 300, y: 260)); await settle()
+        check("selection: a drag ends it with the area, and Esc is released", d.choice == .area(CGRect(x: 100, y: 100, width: 200, height: 160)) && d.keys.current == nil, "\(String(describing: d.choice))")
+        d.session.dispose()
+    }
+
+    // The safety net: no Esc route at all
+    now = Date(timeIntervalSince1970: 2_000_000)
+    if let e = await start(refuseEsc: .taken) {
+        check("selection: a refused Esc key is recorded", e.session.facts.escapeHotkey == false && e.keys.current == nil)
+        now = now.addingTimeInterval(SelectionSession.idleLimit - 1); e.session.tick(); await settle()
+        check("selection: with no route for Esc it still waits the whole limit", e.choice == nil)
+        now = now.addingTimeInterval(5); e.session.tick(); await settle()
+        check("selection: with no route for Esc it ends by idle, as a safety net", e.choice == .nothing && e.session.facts.ended == "idle", "\(String(describing: e.choice))")
+        e.session.dispose()
+    }
+    // A press in progress holds the safety net off
+    if let f = await start(refuseEsc: .taken) {
+        f.session.mouseDown(CGPoint(x: 10, y: 10))
+        now = now.addingTimeInterval(SelectionSession.idleLimit * 5); f.session.tick(); await settle()
+        check("selection: a button held down is not idle", f.choice == nil)
+        await finishAndClose(f)
+    }
+    // The hot corner after typing: no keyboard, but Esc still cancels
+    if let g = await start(takesKeyboard: false) {
+        check("selection: after typing the overlay does not take the keyboard but Esc is still registered", g.keys.current == esc)
+        await finishAndClose(g)
+    }
+    if let h = await start() {
+        h.session.appActivated(pid: own &+ 1); h.session.spaceChanged()
+        let text = h.session.facts.report
+        check("selection: the facts report carries the switch counts and the Esc answer", text.contains("app switches 1, desktop changes 1") && text.contains("Esc registered as a global key yes"), text)
+        await finishAndClose(h)
+    }
 }

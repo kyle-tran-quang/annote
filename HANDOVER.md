@@ -1,6 +1,6 @@
 # Handover: Annote
 
-Written 2026-12-08. Read `AGENTS.md` first. It is the source of truth for the product rules. This file covers state, blockers and what to do next.
+Written 2026-12-08, updated 2026-12-12. Read `AGENTS.md` first. It is the source of truth for the product rules. This file covers state, blockers and what to do next.
 
 ## What this is
 
@@ -13,16 +13,44 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Thing | State |
 |---|---|
 | App | Builds with SwiftPM (`swift build`). About 8,500 lines in `Sources/`. Menu bar app. Dock icon only while the Library window is open (Settings, Show in Dock) |
-| Checks | `scripts/check.sh`. 1541 pass. Plain executable, because XCTest needs the Xcode license |
+| Checks | `scripts/check.sh`. 2321 pass, 0 fail (2026-12-12). Plain executable, because XCTest needs the Xcode license |
 | App bundle | `scripts/bundle.sh` writes `build/Annote.app`, signed ad hoc. The version is the `VERSION` file |
 | Packaging | `scripts/package.sh` writes `dist/Annote-<version>.dmg`, `.zip` and `.sha256`. `scripts/release.sh "note"` pushes and makes the GitHub release. Not notarized |
-| About and updates | Settings, About: version, developer (Kyle Tran, 2026), Check for updates. No license or source rows (owner, 2026-12-09); the MIT `LICENSE` file stays in the repo. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Opens the release page, never installs. **Unverified:** the answer for a real release, because none existed when it was built |
+| About and updates | Settings, About: version, developer (Kyle Tran, 2026), Check for updates. No license or source rows (owner, 2026-12-09); the MIT `LICENSE` file stays in the repo. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Opens the release page, never installs. **Verified 2026-12-12:** the real endpoint answers 200 for v1.1.1 and the code's own result is right for older, equal and newer versions. **Unverified:** the Settings button in a running app |
 | Island | Notch or pill. Hotkey saves, note card, panel (Timeline, Summary), "Open Annote" button in the panel |
 | Library window | Sidebar (folds away), All projects grid, project timeline with zoom, Themes, Hand off, Settings as a sidebar page |
-| Settings | A page of the Library window, not its own window. Includes Open at login. Seven rows get a small demo at the right (PRD 5.22, decided 2026-12-09, in progress: see `Sources/AnnoteApp/Settings/Demos/`) |
+| Settings | A page of the Library window, not its own window. Includes Open at login. Eight rows get a small demo at the right (PRD 5.22, decided 2026-12-09, in progress: see `Sources/AnnoteApp/Settings/Demos/`) |
 | Looking at the UI | `AnnoteChecks --shots <folder>` draws the Library and Settings to PNG. `Annote --render-previews <folder>` draws the island. This shell cannot take screenshots |
 | Git | Remote `kyle-tran-quang/annote` on github.com |
 | Signing identities | 0. `xcode-select` points at Command Line Tools |
+
+## Changed 2026-12-12, later (item page column and picture editor, PRD 5.24)
+
+Built and checked, not driven by a person. The item page's right column is minimal (note, grey-label rows Date, Item, Project, source, then bare icons), and the pencil opens a picture editor: eleven backdrops plus a colour tile, Padding, Corners, Shadow, Softness, Distance, Size, and Save to Downloads as a new PNG. `PictureStyle.swift` (core, pure), `PictureRenderer.swift` (one drawing path for preview and file), `PictureEditorState.swift`, `PictureEditorView.swift`. `AnnoteChecks --only-editor` runs just those 91 checks in a few seconds. **Unproven:** slider feel, the colour panel, how the backdrops look on real screenshots, the Downloads prompt, a very large render's time and memory. **Decisions to confirm:** no MP4, GIF, timeline or crop (video is out of scope); Save writes a new file and never edits the item; the look is kept between launches.
+
+## Changed 2026-12-12 (owner feedback, one pass)
+
+Everything below is built and has checks, and none of it has been driven by a person. PRD sections are in brackets.
+
+- **First run** (5.11): no name step (the default project "My project" exists), one Allow access step for Screen Recording and Dictation, example use cases are general, a closable shortcut notice window replaces the island line that vanished after 7 seconds. No video permission anywhere.
+- **Note card** (5.2): Save is the prominent button with a menu (Save and copy, Copy only), Delete is red, clicking the picture copies it and the card stays, a "Saved" status, errors stay until acted on, and the placeholder is "Add a note". The panel's rows have thumbnails and a Save button on the inline note.
+- **Screenshot selection** (5.3): it survives an app, desktop or display change, and Esc cancels it from anywhere (a global Esc hotkey while it is up, released the moment it ends).
+- **Click away** (5.2): a click in the Library or Settings closes the card or panel and saves what was typed.
+- **Notchless autohide** (5.22): on by default, shows on a 0.3 s rest at the top middle.
+- **Library item page** (5.8, 5.17, 5.19): the note is the title (a multi-line text box when clicked, Return for a new line, Command Return or Save to save, type 17 pt, owner follow-up 2026-12-12), the source is read only, "Copy as prompt for agents" is an accordion, no Edit button, no Copy image button (right-click the picture), Left and Right arrows move between notes. The hover pill is Star, Rename, Copy image, Move to, Delete.
+- **Themes** (5.9): grouped by fixed rules (`AnnoteCore/Themes.swift`), no model, not editable. Drawn as a free canvas. No lines at rest. Hovering an item lifts it and draws lines to the few items it shares the most words or source with (`AnnoteCore/ItemRelations.swift`), in any theme, and only closer than Big picture. Nothing fades. Lines by item kind were tried first and cut: they made no sense. layout and zoom math in `AnnoteCore/ThemeCanvas.swift` (pure, checked), state in `Library/ThemeCanvasModel.swift`, drawing in `LibraryThemesView.swift`. The zoom control drives it in Themes. Scroll and pinch come from a local event monitor in `LibraryThemesView.swift` and have never been fed a real event. `themes.json` files from the old version are orphaned and unread, and safe to delete. The local model stays for Ask only.
+- **All projects** (5.8): the plus is the first tile of the grid, and the bottom right Add is not drawn there.
+
+**Decisions to confirm.** Each was my reading of the feedback.
+1. No Skip on the permissions step.
+2. "Persistent" means errors stay and the card stays. The keyboard is handed back after about 8 seconds. The "Saved" status and the reminder still time out.
+3. A global Esc takes the key from other apps while a screenshot selection is up. If Esc has no route, a 60 second idle limit ends the selection.
+4. Only the stored-theme and suggestion code was removed. The local model stays for Ask.
+5. Autohide is on by default, so people with a notchless Mac see the pill vanish after upgrading. Notch gestures off keeps it drawn. It takes the last word of the Settings budget (80 of 80).
+6. Library saves go through `AppModel.setNote`, so a Library edit no longer wipes a half-typed note in the island row.
+7. A screenshot taken after switching app takes its app and window from the window under the box, and drops the Figma link.
+
+**Unproven, this pass.** The Themes canvas with a real trackpad (pinch, two-finger scroll, drag) and a drag that ends over a card. Real Speech and Microphone prompts from the first-run window. The notice window not taking focus. SwiftUI `Menu` (Save menu, project menu) and Esc in the non-activating panel. The click-away fix with real windows. Overlay persistence across a real Space switch and over full-screen apps. Plain Esc registering as a Carbon hotkey. The reveal strip and its timing on a real notchless display. Arrow keys, Return and click-away saves in a real Library window. Theme names on real notes. The New project tile, and the hover pill widths.
 
 ## Decided
 

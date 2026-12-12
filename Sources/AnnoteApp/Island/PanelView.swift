@@ -111,35 +111,52 @@ struct TimelineRow: View {
     private var meta: some View { Text("#\(item.id) \(what)").font(.system(size: 11)).foregroundStyle(Ink.muted).lineLimit(1) }
     private func submitEdit() { if let mic { mic.submitEdit() } else { model.submitEdit() } }
 
+    /// The picture on the left of every row (owner, 2026-12-12): the item's own picture, or for a Note, Text or Build the card face the Library
+    /// draws, so there is no new icon. 56 by 35 points, the Library's 16:10, decoded off the main thread by the Library's shared cache.
+    private var thumbnail: some View {
+        LibraryItemCard(item: item, vault: model.vault, maxPixel: 128)
+            .frame(width: Self.thumbWidth)
+            .accessibilityHidden(true)
+    }
+    static let thumbWidth: CGFloat = 56
+
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
             if editing {
+                thumbnail
                 VStack(alignment: .leading, spacing: 2) {
                     NoteField(text: $model.editDraft, placeholder: Words.addNote, wantsFocus: true, size: 13, onSubmit: { submitEdit() })
                     meta
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                // Beside Copy, not before the field, so the text column keeps its width and the row keeps its height while it is edited.
+                // Beside Save, not before the field, so the text column keeps its width and the row keeps its height while it is edited.
                 if let mic { MicButton(state: mic.state(for: .edit(item.id)), action: { mic.toggle(.edit(item.id)) }) }
+                // Without these the only way out was a key (owner, 2026-12-12: "doesn't have any save button after that, feels unsafe").
+                // Copy is hidden meanwhile: it would copy the old note.
+                Button(Words.cancel) { model.cancelEdit() }.buttonStyle(IslandTextButtonStyle())
+                Button(Words.Library.save) { submitEdit() }.buttonStyle(IslandButtonStyle(prominent: true)).disabled(!model.canSaveEdit)
             } else {
-                // The note and its number open the item in the Library. Add note and Copy beside it are their own buttons.
+                // The picture, the note and its number open the item in the Library. Add note and Copy beside them are their own buttons.
                 Button { openItem(item.id) } label: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        if item.hasNote {
-                            Text(item.note).font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.primary).lineLimit(2)
-                        } else {
-                            Text(Words.noNote).font(.system(size: 13)).foregroundStyle(Ink.muted)
+                    HStack(alignment: .top, spacing: 8) {
+                        thumbnail
+                        VStack(alignment: .leading, spacing: 2) {
+                            if item.hasNote {
+                                Text(item.note).font(.system(size: 13, weight: .semibold)).foregroundStyle(Ink.primary).lineLimit(2)
+                            } else {
+                                Text(Words.noNote).font(.system(size: 13)).foregroundStyle(Ink.muted)
+                            }
+                            meta
                         }
-                        meta
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(IslandRowStyle())
                 .accessibilityHint(Words.openItemHint)
+                if !item.hasNote { Button(Words.addNote) { model.startEdit(item.id) }.buttonStyle(IslandTextButtonStyle()) }
+                Button(Words.copy) { model.copy(item) }.buttonStyle(IslandButtonStyle())
             }
-            if !item.hasNote && !editing { Button(Words.addNote) { model.startEdit(item.id) }.buttonStyle(IslandTextButtonStyle()) }
-            Button(Words.copy) { model.copy(item) }.buttonStyle(IslandButtonStyle())
         }
         .padding(.vertical, 6)
         .overlay(alignment: .bottom) { Rectangle().fill(Ink.hairline).frame(height: 1) }

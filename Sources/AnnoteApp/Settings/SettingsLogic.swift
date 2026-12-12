@@ -44,10 +44,16 @@ enum SettingsLogic {
     /// The Display demo's "Automatic" follows the screen the island is on (the first one, as `IslandController` picks it). Same test as
     /// `IslandStyle.make`: a top safe area means a hardware notch. ASSUMED on this Mac's display, as AGENTS.md says of all notch geometry.
     static func screenHasNotch(safeTop: CGFloat) -> Bool { safeTop > 0 }
-    @MainActor static var thisScreenHasNotch: Bool { screenHasNotch(safeTop: NSScreen.screens.first?.safeAreaInsets.top ?? 0) }
+    /// Autohide only means something on a screen with no notch (owner, 2026-12-12), so the row is drawn only there.
+    static func showsAutoHide(screenHasNotch: Bool) -> Bool { !screenHasNotch }
+    /// Set only by AnnoteChecks, so a shot can draw the page as a Mac with no notch shows it. Always nil in the app.
+    @MainActor static var simulatedNotch: Bool?
+    @MainActor static var thisScreenHasNotch: Bool { simulatedNotch ?? screenHasNotch(safeTop: NSScreen.screens.first?.safeAreaInsets.top ?? 0) }
 
     /// ASSUMED: this deep link opens the Screen Recording pane on macOS 14 and later. Not run here.
     static let screenRecordingPane = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")
+    /// ASSUMED, like the one above: the same deep link with another privacy anchor. Not run here.
+    static func privacyPane(_ anchor: String) -> URL? { URL(string: "x-apple.systempreferences:com.apple.preference.security?\(anchor)") }
 
     /// ASSUMED: this deep link opens the Login Items pane on macOS 14 and later. Not run here.
     static let loginItemsPane = URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")

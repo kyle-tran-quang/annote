@@ -6,20 +6,20 @@ import AnnoteCore
 public enum IslandView: Equatable { case collapsed, peek, selecting, card, panel, error(IslandError), confirm(String), reminder(Int) }
 public enum PanelTab: String, Equatable { case timeline, summary }
 public enum IslandError: Equatable {
-    case screenOff, captureFailed, saveFailed, hotkeyLost, paused, folderMissing
+    case screenOff, captureFailed, saveFailed, deleteFailed, paused, folderMissing
     case cornerTaken(corner: Corner, action: String)
     public var text: String {
         switch self {
         case .screenOff: Words.screenOff
         case .captureFailed: Words.captureFailed
         case .saveFailed: Words.saveFailed
-        case .hotkeyLost: Words.hotkeyLost
+        case .deleteFailed: Words.Library.deleteFailed
         case .paused: Words.paused
         case .folderMissing: Words.Library.saveFolderMissing
         case .cornerTaken(let c, let a): Words.cornerTaken(c.title, a)
         }
     }
-    public var fix: String? { self == .screenOff ? Words.openSystemSettings : (self == .hotkeyLost || self == .folderMissing) ? Words.openSettings : nil }
+    public var fix: String? { self == .screenOff ? Words.openSystemSettings : self == .folderMissing ? Words.openSettings : nil }
 }
 
 /// Settings, Display. `off` is about hover only (owner, 2026-12-10): the island is drawn as Automatic draws it, and still opens for the save
@@ -35,7 +35,7 @@ public final class AppModel {
     let systemShortcuts: SystemShortcutReader, corners: CornerReader, scheduler: Scheduler
     let defaults: UserDefaults
     public var now: () -> Date = { Date() }
-    /// Called at the end of `closeCard` with the item's number and whether the comment was copied. Not called by Undo, which removes the item.
+    /// Called at the end of `closeCard` with the item's number and whether the comment was copied. Not called by Delete, which removes the item.
     /// First run listens here to know the person's first save is done (FirstRun.swift). Nothing else uses it.
     @ObservationIgnored public var onCardClosed: ((_ id: Int, _ copied: Bool) -> Void)?
 
@@ -44,13 +44,14 @@ public final class AppModel {
     public private(set) var cardItemID: Int?
     public var draft = ""
     public private(set) var cardHasKeyboard = false
-    public private(set) var cardCopied = false
+    /// A word that replaces the card's key hint for a moment: "Copied" after Copy only, "Image copied" after a click on the picture (owner,
+    /// 2026-12-12). Cleared by the timer, and whenever the card opens or closes.
+    public private(set) var cardStatus: String?
     public var tab: PanelTab = .timeline
     public var panelDraft = ""
     public var editingID: Int?
     public var editDraft = ""
     public var weekOffset = 0
-    public private(set) var pendingUndo: Int?        // item that Undo would delete, for 6 seconds
 
     // data
     public private(set) var projects: [Project] = []
@@ -61,6 +62,29 @@ public final class AppModel {
     // settings
     public private(set) var hotkey: Hotkey
     public private(set) var hotkeyProblem: HotkeyProblem?
+    /// The problem the shortcut notice window shows (owner, 2026-12-12: the island line vanished too fast). Set when the saved shortcut
+    /// cannot work. It stays until the person closes the window or the problem goes away. A closed notice is not raised again for the same problem.
+    public private(set) var hotkeyNotice: HotkeyProblem?
+    @ObservationIgnored private var hotkeyNoticeClosed: HotkeyProblem?
+    /// The person closed the notice window.
+    public func closeHotkeyNotice() { if let p = hotkeyNotice { hotkeyNoticeClosed = p }; hotkeyNotice = nil }
+    private func raiseHotkeyNotice(_ p: HotkeyProblem) { if hotkeyNoticeClosed != p { hotkeyNotice = p } }
+    private func clearHotkeyNotice() { hotkeyNotice = nil; hotkeyNoticeClosed = nil }
+
+    /// Screen Recording is asked once per version of the app (owner, 2026-12-12: it must not ask again and again). macOS lists an app in the
+    /// Screen Recording pane only after it has asked, and a rebuilt app with an ad hoc signature is a new entry, so a new version may ask
+    /// once more. Inside one version a save with no grant shows the island error, whose button opens System Settings. Returns true when
+    /// this call asked. ASSUMED, not run: that one ask per version is enough for macOS to list the app.
+    public var screenAsked: Bool { defaults.string(forKey: "screenAskedVersion") == Self.appVersion }
+    static var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev" }
+    @discardableResult func askScreenOnce() -> Bool {
+        guard !screenAsked else { return false }
+        defaults.set(Self.appVersion, forKey: "screenAskedVersion")
+        capture.requestPermission()
+        return true
+    }
+    /// Speech Recognition and Microphone, for the first-run permissions step. Replaceable so the checks never reach the real prompts.
+    @ObservationIgnored var voiceAccess: VoiceAccess = SystemVoiceAccess()
     public private(set) var corner: Corner?
     public private(set) var cornerStatuses: [CornerStatus] = []
     public private(set) var display: DisplayStyle
@@ -70,6 +94,21 @@ public final class AppModel {
     public private(set) var notchGestures: Bool
     /// Whether hovering the collapsed island opens the peek. Both the menu bar's Notch gestures and Display Off can turn it off.
     public var hoverOpensPeek: Bool { notchGestures && display != .off }
+    /// Autohide (owner, 2026-12-12): on a screen with no notch the resting island is not drawn. The pointer resting at the top middle
+    /// shows it, and it hides again when the pointer leaves. On by default, and only ever applies on a screen with no notch.
+    public private(set) var hideWhenIdle: Bool
+    /// Written only by the island's controller, which knows the screen. False until then, so a model with no island (the checks, first
+    /// run, a render) never hides anything.
+    public var islandOnNotchlessScreen = false
+    public private(set) var islandRevealed = false
+    /// Whether the reveal zone is watched at all. With the menu bar's Notch gestures off the island stays drawn: a hidden island that
+    /// cannot be hovered or clicked would be out of reach.
+    public var hidesIdleIsland: Bool { hideWhenIdle && islandOnNotchlessScreen && notchGestures }
+    /// Draw nothing. Every state but the resting one is on screen whatever this says, so a save, a reminder or an error never waits for a reveal.
+    public var islandHidden: Bool { view == .collapsed && hidesIdleIsland && !islandRevealed }
+    public func revealIsland() { guard hidesIdleIsland, view == .collapsed || view == .peek else { return }; islandRevealed = true }
+    public func unrevealIsland() { islandRevealed = false }
+    public func setHideWhenIdle(_ on: Bool) { hideWhenIdle = on; defaults.set(on, forKey: "hideIdleIsland"); islandRevealed = false }
     /// The reminder (Reminder.swift). Off until the user chooses an interval in Settings. Kept as minutes in preferences, 0 for off.
     public private(set) var reminder: Reminder
     @ObservationIgnored var reminderDismissedOn: Date?
@@ -91,6 +130,7 @@ public final class AppModel {
         display = DisplayStyle(rawValue: defaults.string(forKey: "display") ?? "") ?? .automatic
         paused = defaults.bool(forKey: "paused")
         notchGestures = defaults.object(forKey: "notchGestures") as? Bool ?? true
+        hideWhenIdle = defaults.object(forKey: "hideIdleIsland") as? Bool ?? true
         reminder = Reminder(minutes: defaults.integer(forKey: "reminderMinutes"), startHour: defaults.integer(forKey: "reminderStart"),
                             endHour: defaults.integer(forKey: "reminderEnd"), weekends: defaults.bool(forKey: "reminderWeekends"))
         dockIcon = defaults.object(forKey: "dockIcon") as? Bool ?? true
@@ -102,7 +142,7 @@ public final class AppModel {
         do {
             try vault.reload()
             if vault.projects.isEmpty { try vault.createProject("My project") }
-        } catch { view = .error(.saveFailed) }
+        } catch { islandRevealed = false; view = .error(.saveFailed) }
         refresh()
         activeProject = vault.projects.contains { $0.id == defaults.string(forKey: "active") } ? defaults.string(forKey: "active")! : (vault.projects.first?.id ?? "")
         if !paused { applyHotkey() }
@@ -184,6 +224,7 @@ public final class AppModel {
     public func setDockIcon(_ on: Bool) { dockIcon = on; defaults.set(on, forKey: "dockIcon") }
     public func setNotchGestures(_ on: Bool) {
         notchGestures = on; defaults.set(on, forKey: "notchGestures")
+        if !on { islandRevealed = false }
         if !on, view == .peek { view = .collapsed }
     }
     public func setPaused(_ p: Bool) {
@@ -246,8 +287,8 @@ public final class AppModel {
         }
         // The saved shortcut may have been taken by macOS since last time. Say so once per new problem, not on every refresh.
         if let p = HotkeyRule.validate(hotkey, system: systemList), case .macOS = p {
-            if hotkeyProblem != p { hotkeyProblem = p; tell(.hotkeyLost) }
-        } else if let old = hotkeyProblem, case .macOS = old { hotkeyProblem = nil }
+            if hotkeyProblem != p { hotkeyProblem = p; raiseHotkeyNotice(p) }
+        } else if let old = hotkeyProblem, case .macOS = old { hotkeyProblem = nil; clearHotkeyNotice() }
     }
 
     /// Returns the problem, or nil when the new shortcut is now live. A failed attempt keeps the old shortcut.
@@ -256,14 +297,14 @@ public final class AppModel {
         refreshSystemListOnly()
         if let p = HotkeyRule.validate(h, system: systemList) { return p }
         if let p = hotkeys.register(h, handler: { [weak self] in self?.hotkeyPressed() }) { return p }
-        hotkey = h; hotkeyProblem = nil
+        hotkey = h; hotkeyProblem = nil; clearHotkeyNotice()
         defaults.set(try? JSONEncoder().encode(h), forKey: "hotkey")
         return nil
     }
     public func resetHotkey() -> HotkeyProblem? { assignHotkey(.default) }
     private func refreshSystemListOnly() { systemList = systemShortcuts.read() }
     private func applyHotkey() {
-        if let p = hotkeys.register(hotkey, handler: { [weak self] in self?.hotkeyPressed() }) { hotkeyProblem = p; tell(.hotkeyLost) }
+        if let p = hotkeys.register(hotkey, handler: { [weak self] in self?.hotkeyPressed() }) { hotkeyProblem = p; raiseHotkeyNotice(p) }
     }
 
     public func setCorner(_ c: Corner?) {
@@ -283,24 +324,31 @@ public final class AppModel {
         if isBusy { waitingError = e } else { show(.error(e)) }
     }
 
+    /// An error stays until the person acts on it (owner, 2026-12-12: "island action needs to be persistent, remove the set interval"):
+    /// Dismiss, its fix button, or another island state taking its place. Only the two things with no button of their own are timed: the
+    /// "Saved" toast, which is a status and not an action, and the reminder, which is an unprompted nudge that must not nag.
     func show(_ v: IslandView) {
         scheduler.cancel("idle"); scheduler.cancel("toast"); scheduler.cancel("error")
         view = v
-        if !isBusy, let e = waitingError, v == .collapsed { waitingError = nil; view = .error(e); scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .error = self?.view { self?.view = .collapsed } }; return }
+        if v != .collapsed { islandRevealed = false }       // whatever shows now is on screen anyway, and afterwards the island hides again
+        if !isBusy, let e = waitingError, v == .collapsed { waitingError = nil; view = .error(e); return }
         switch v {
-        case .confirm: scheduler.after(NoteRules.toastSeconds, "toast") { [weak self] in if case .confirm = self?.view { self?.view = .collapsed } }
-        case .error: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .error = self?.view { self?.view = .collapsed } }
+        // Through show(), so an error that arrived while the toast was up still surfaces when it ends.
+        case .confirm: scheduler.after(NoteRules.toastSeconds, "toast") { [weak self] in if case .confirm = self?.view { self?.show(.collapsed) } }
         // The reminder goes away by itself, as in the wireframe. It is not lost: it asks again after one more interval.
         case .reminder: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .reminder = self?.view { self?.view = .collapsed; self?.reminderIsSample = false } }
         default: break
         }
     }
+    /// An empty card with the pointer away hands the keyboard back after a while (AGENTS.md). It no longer closes (owner, 2026-12-12: the
+    /// island needs to stay until the person acts on it). The card then says "Click the note to type." and is closed by Save, Delete, Esc
+    /// is not live without the keyboard, so any click away closes it too.
     func armIdle(_ s: Double = NoteRules.idleSeconds) {
         scheduler.cancel("idle")
-        guard view == .card else { return }
+        guard view == .card, cardHasKeyboard else { return }
         scheduler.after(s, "idle") { [weak self] in
-            guard let self, self.view == .card, !self.holdIdle, NoteRules.shouldIdleClose(draft: self.draft, pointerInside: self.pointerInside) else { return }
-            self.closeCard(.idle)
+            guard let self, self.view == .card, self.cardHasKeyboard, !self.holdIdle, NoteRules.shouldIdleClose(draft: self.draft, pointerInside: self.pointerInside) else { return }
+            self.cardHasKeyboard = false
         }
     }
     public var pointerInside = false
@@ -322,12 +370,12 @@ public final class AppModel {
         if view == .selecting || saving { return }
         if !vault.isAvailable { show(.error(.folderMissing)); return }
         saving = true
-        flushPanelNote(); pendingUndo = nil
+        flushPanelNote()
         let keyboard = !viaCorner || NoteRules.cornerTakesKeyboard(secondsSinceKey: secondsSinceKey())
         let req = SelectionRequest(frontApp: front.name, frontWindow: front.windowTitle, takesKeyboard: keyboard)
         // PRD 5.4: Frame only when Figma is in front AND the clipboard holds a Figma link with node-id. Read once, now.
         let link = front.bundleID == "com.figma.Desktop" ? clipboard.readString().flatMap(FigmaLink.parse) : nil
-        guard capture.hasPermission else { capture.requestPermission(); saving = false; show(.error(.screenOff)); return }
+        guard capture.hasPermission else { askScreenOnce(); saving = false; show(.error(.screenOff)); return }
         show(.selecting)
         Task { @MainActor in
             let outcome = await self.capture.select(req)
@@ -336,7 +384,8 @@ public final class AppModel {
             case .cancelled: self.show(.collapsed)
             case .noPermission: self.show(.error(.screenOff))
             case .failed: self.show(.error(.captureFailed))
-            case .saved(let shot): self.save(shot: shot, link: link, keyboard: keyboard)
+            // A Figma link read at the hotkey belongs to the Figma window then. If the person went elsewhere before choosing, it is not in the shot.
+            case .saved(let shot): self.save(shot: shot, link: shot.leftFrontApp ? nil : link, keyboard: keyboard)
             }
         }
     }
@@ -357,7 +406,7 @@ public final class AppModel {
     }
 
     func openCard(_ id: Int, keyboard: Bool) {
-        cardItemID = id; draft = ""; cardCopied = false; cardHasKeyboard = keyboard; pendingUndo = id
+        cardItemID = id; draft = ""; clearCardStatus(); cardHasKeyboard = keyboard
         show(.card); armIdle()
     }
 
@@ -365,25 +414,55 @@ public final class AppModel {
     public func cardClicked() { if view == .card { cardHasKeyboard = true; scheduler.cancel("idle") } }
     public func draftChanged() { if draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { armIdle() } else { scheduler.cancel("idle") } }
 
-    /// Return, clicking away, the hotkey, or the idle timer keep the text. Esc drops it. `copy` is ⌘Return or the Copy button.
-    public func closeCard(_ mode: CloseMode, copy: Bool = false) {
+    /// Return, the Save button, clicking away and the hotkey keep the text. Esc drops it. `copy` is ⌘Return or "Save and copy".
+    /// A close that is the person saving says "Saved" for a moment (owner, 2026-12-12: "saving needs a quick status"). Esc is a dismissal and
+    /// says nothing. `announce: false` is for the app closing the card on its way to something else (the panel, a move, a screenshot).
+    public func closeCard(_ mode: CloseMode, copy: Bool = false, announce: Bool = true) {
         guard view == .card, let id = cardItemID else { return }
         if let n = NoteRules.noteToStore(mode, draft: draft) { try? vault.setNote(id, n) }
         refresh()
         let it = items.first { $0.id == id }
         if copy, let it { clipboard.write(comment(it)) }
-        draft = ""; cardItemID = nil; cardHasKeyboard = false
-        show(copy ? .confirm(Words.savedCopied) : .collapsed)
+        draft = ""; cardItemID = nil; cardHasKeyboard = false; clearCardStatus()
+        if copy { show(.confirm(Words.savedCopied)) }
+        else if announce, mode == .save { show(.confirm(Words.saved)) }
+        else { show(.collapsed) }
         onCardClosed?(id, copy)
     }
 
-    /// Undo is a button, never ⌘Z (AGENTS.md). Removes what this card saved.
-    public func undo() {
+    /// Delete, in red on the card (owner, 2026-12-12: "Undo" read as unclear). Removes what this card saved, to the Trash, and the Library's
+    /// Undo bar can bring it back for 6 seconds. A button, never a key (AGENTS.md). A failed write keeps the card and says so.
+    public func deleteCardItem() {
         guard view == .card, let id = cardItemID else { return }
-        try? vault.trash(id); draft = ""; cardItemID = nil; pendingUndo = nil; cardHasKeyboard = false
-        refresh(); show(.confirm(Words.deleted))
+        guard delete(id) else { tell(.deleteFailed); return }
+        draft = ""; cardItemID = nil; cardHasKeyboard = false; clearCardStatus()
+        show(.confirm(Words.deleted))
     }
-    public func copyFromCard() { closeCard(.save, copy: true) }
+    public func saveAndCopyCard() { closeCard(.save, copy: true) }
+
+    /// "Copy only" in the Save menu. It copies the comment as it would read with the typed note, and keeps the card open and the item as it
+    /// is: nothing is saved, nothing closes, the keyboard and the draft stay. Saying so in the header for a moment is the only change.
+    public func copyCardOnly() {
+        guard view == .card, var it = cardItem else { return }
+        let t = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty { it.note = t }
+        clipboard.write(comment(it))
+        setCardStatus(Words.copied)
+    }
+    /// A click on the picture on the card. It puts the image on the clipboard and leaves the island open (owner, 2026-12-12). A write, never
+    /// a read. It does not take the keyboard. Nothing happens for an item with no picture.
+    @discardableResult
+    public func copyCardImage() -> Bool {
+        guard view == .card, let it = cardItem, copyImage(it, announce: false) else { return false }
+        setCardStatus(Words.imageCopied)
+        return true
+    }
+    private func setCardStatus(_ s: String) {
+        cardStatus = s
+        scheduler.after(NoteRules.toastSeconds, "cardStatus") { [weak self] in self?.cardStatus = nil }
+    }
+    private func clearCardStatus() { cardStatus = nil; scheduler.cancel("cardStatus") }
+
     /// The card's project menu. It moves this item and makes that project the one saves go to, so the choice is kept: the next hotkey save,
     /// the panel title and the Library all agree with what the user just picked. The same project again changes nothing.
     public func moveCardItem(to project: String) {
@@ -401,7 +480,7 @@ public final class AppModel {
     @discardableResult
     public func move(_ id: Int, to project: String) -> Bool {
         guard let it = items.first(where: { $0.id == id }), it.project != project, projects.contains(where: { $0.id == project }) else { return false }
-        if let c = cardItem, c.id == id { closeCard(.save) }
+        if let c = cardItem, c.id == id { closeCard(.save, announce: false) }
         do { try vault.move(id, to: project) } catch { tellLibrary(Words.Library.moveItemFailed); return false }
         refresh()
         return true
@@ -440,13 +519,14 @@ public final class AppModel {
     // MARK: panel
 
     public func openPanel(_ tab: PanelTab = .timeline) {
-        if view == .card { closeCard(.save) }
+        if view == .card { closeCard(.save, announce: false) }
         self.tab = tab; editingID = nil; weekOffset = 0; show(.panel)
     }
     /// The end of first run: the Timeline opens once, so the person sees their own note in the log. It never takes the keyboard (`KeyRule`:
     /// a panel is key only after a click). Does nothing when Notch gestures are off, or when the island is showing something else.
     public func showFirstSave() {
-        guard notchGestures, view == .collapsed else { return }
+        // A plain "Saved" toast does not count as busy: the Timeline replaces it. "Saved and copied" does, and still blocks it.
+        guard notchGestures, view == .collapsed || view == .confirm(Words.saved) else { return }
         openPanel(.timeline)
     }
     /// `keepText` is every way of leaving that is not "Close" or Esc: clicking away, opening the Library, a click on a row. Both fields keep
@@ -617,6 +697,20 @@ public final class AppModel {
 
     public func submitPanelNote() { flushPanelNote(); tab = .timeline; weekOffset = 0 }
     public func startEdit(_ id: Int) { editingID = id; editDraft = "" }
+    /// Esc and the row's Cancel button: drops the text and ends the edit.
+    public func cancelEdit() { editingID = nil; editDraft = "" }
+    /// The row's Save button is live once there is something to save.
+    public var canSaveEdit: Bool { !editDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    /// Writes a note from the Library (owner, 2026-12-12). Not through `editingID` and `editDraft`, which belong to the island panel's row, so a
+    /// Library save never wipes a note half typed there. Trimmed. Empty or unchanged writes nothing, so a note cannot be cleared this way.
+    /// Returns true when the stored note now equals the text. A write that fails says so on the island.
+    @discardableResult
+    public func setNote(_ id: Int, to raw: String) -> Bool {
+        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty, let it = items.first(where: { $0.id == id }) else { return false }
+        if it.note == t { return true }
+        do { try vault.setNote(id, t); refresh(); return true } catch { tell(.saveFailed); return false }
+    }
     public func submitEdit() { if let id = editingID, !editDraft.trimmingCharacters(in: .whitespaces).isEmpty { try? vault.setNote(id, editDraft); refresh() }; editingID = nil; editDraft = "" }
     // MARK: delete and Undo (PRD 5.17, 5.18)
 
@@ -650,13 +744,15 @@ public final class AppModel {
     public func dismissLibraryError() { scheduler.cancel("library-error"); libraryError = nil }
 
     /// Delete from the panel or Library. The item goes to the Trash. The number is never reused (PRD 7). Undo lasts 6 seconds.
-    public func delete(_ id: Int) {
-        guard let it = items.first(where: { $0.id == id }) else { return }
+    @discardableResult
+    public func delete(_ id: Int) -> Bool {
+        guard let it = items.first(where: { $0.id == id }) else { return false }
         let image = vault.imageURL(it).flatMap { try? Data(contentsOf: $0) }
-        do { try vault.trash(id) } catch { tellLibrary(Words.Library.deleteFailed); return }
+        do { try vault.trash(id) } catch { tellLibrary(Words.Library.deleteFailed); return false }
         deletedItems.append(DeletedItem(item: it, image: image)); projectIsNewest = false
         refresh()
         scheduler.after(6, "undo-delete") { [weak self] in self?.deletedItems = [] }
+        return true
     }
     /// Brings back the newest deleted item.
     @discardableResult
@@ -735,12 +831,12 @@ public final class AppModel {
     /// "Copy image" and "Copy image and note" (PRD 5.17). Only Frame and Image, only when the user clicks. Never reads the clipboard.
     /// False, and nothing written, when the picture is missing or when the note was asked for and there is none.
     @discardableResult
-    public func copyImage(_ i: Item, withNote: Bool = false) -> Bool {
+    public func copyImage(_ i: Item, withNote: Bool = false, announce: Bool = true) -> Bool {
         guard i.kind == .frame || i.kind == .image, let u = vault.imageURL(i), let png = try? Data(contentsOf: u) else { return false }
         var text: String?
         if withNote { guard let t = Comment.imageNote(i) else { return false }; text = t }
         clipboard.write(png: png, text: text)
-        show(.confirm(Words.copied))
+        if announce { show(.confirm(Words.copied)) }
         return true
     }
 
@@ -756,7 +852,7 @@ public final class AppModel {
         if paused { show(.error(.paused)); return nil }
         guard projects.contains(where: { $0.id == project }), !saving, view != .selecting else { return nil }
         if view == .card { closeCard(.save) }
-        guard capture.hasPermission else { capture.requestPermission(); show(.error(.screenOff)); return nil }
+        guard capture.hasPermission else { askScreenOnce(); show(.error(.screenOff)); return nil }
         saving = true
         hide()
         await afterHide()
@@ -804,7 +900,7 @@ extension AppModel {
         }
         vault.relocate(to: dest)
         defaults.set(dest.path, forKey: Vault.saveFolderKey)
-        do { try vault.reload() } catch { view = .error(.saveFailed) }
+        do { try vault.reload() } catch { islandRevealed = false; view = .error(.saveFailed) }
         refresh()
         // The folder may hold other projects (or none). Keep the active one if it is there, otherwise the first.
         if !projects.contains(where: { $0.id == activeProject }) {

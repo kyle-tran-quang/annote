@@ -40,8 +40,8 @@ struct LibraryAddMenu: View {
 }
 
 /// The Add button at the bottom right of the content (the reference's "+" on All projects).
-/// On All projects it makes a project, in a one-line field in place. Inside a project it opens the Add menu (`LibraryAddMenu`);
-/// choosing Note there opens the same one-line field and Return adds a Note item. Esc or a click on the plus again closes it.
+/// Only inside a project: it opens the Add menu (`LibraryAddMenu`); choosing Note there opens a one-line field and Return adds a Note item.
+/// Esc or a click on the plus again closes it. On All projects it is not drawn: a new project is the grid's first tile (owner, 2026-12-12).
 /// The plus is the system's glass button on macOS 26 and later. The field sits on the same floating surface as the zoom control
 /// (see `libraryGlass`). Before macOS 26 both draw as they did before glass.
 ///
@@ -71,7 +71,7 @@ struct LibraryAddButton: View {
                         .transition(.opacity)
                 }
                 plus
-                    .help(state.add == .project ? state.addPlaceholder : Words.Library.addToProject)
+                    .help(Words.Library.addToProject)
             }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: fieldOpen)
             // Moving to another project or to Themes closes the field, so a half-typed note never lands in the wrong place.
@@ -80,15 +80,13 @@ struct LibraryAddButton: View {
         }
     }
 
-    /// What the plus does. A menu only inside a project with the field closed. On All projects it opens the field for a new project.
+    /// What the plus does: the Add menu with the field closed, a close button while the note field is open.
     @ViewBuilder private var plus: some View {
         let glyph = Image(systemName: "plus").font(.system(size: LibraryBigAdd.glyph, weight: .regular))
-        if state.add == .note && !fieldOpen {
-            LibraryAddMenu(state: state, name: Words.Library.addToProject, big: true)
-        } else if state.add == nil {
+        if !fieldOpen {
             LibraryAddMenu(state: state, name: Words.Library.addToProject, big: true)
         } else {
-            // On All projects, and while the note field is open: the same big glass circle, as a plain button that opens or closes the field.
+            // While the note field is open: the same big glass circle, as a plain button that closes the field.
             Button { fieldOpen ? close() : show() } label: { glyph.rotationEffect(.degrees(fieldOpen ? 45 : 0)).contentShape(Circle()) }
                 .libraryBigGlassButton("add")
                 .accessibilityLabel(state.addPlaceholder)

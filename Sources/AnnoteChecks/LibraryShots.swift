@@ -43,7 +43,8 @@ import AnnoteCore
     return Bundle(path: dir.path)
 }
 
-/// The first-run window in its three looks: the name, the try-it step, and the try-it step when the shortcut could not be registered.
+/// The first-run window in its looks: the welcome, the permissions step (asking, then after Allow), the try-it step, the try-it step when the
+/// shortcut could not be registered, and the shortcut notice window.
 @MainActor func firstRunShots(into dir: URL) {
     try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     func scene(_ name: String, step: FirstRun.Step, shortcutTaken: Bool = false, asked: Bool = false) {
@@ -54,6 +55,7 @@ import AnnoteCore
         if shortcutTaken {
             rig.keys.refuse = .taken
             model = AppModel(vault: Vault(root: rig.root), clipboard: rig.clip, front: rig.front, capture: rig.cap, hotkeys: rig.keys, systemShortcuts: rig.sys, corners: rig.corners, scheduler: rig.sched, defaults: rig.defaults)
+            model.voiceAccess = rig.voice
             model.start()
         }
         let c = FirstRunWindowController(model: model, step: step, openSettings: {})
@@ -67,11 +69,17 @@ import AnnoteCore
     }
     // An offscreen window does not draw the video layer, so this shows the poster and the words. The video itself is not looked at here.
     scene("first-run-0-welcome", step: .welcome)
-    scene("first-run-1-name", step: .name)
-    scene("first-run-2a-allow", step: .allow)
-    scene("first-run-2b-allow-asked", step: .allow, asked: true)
+    scene("first-run-1a-allow", step: .allow)
+    scene("first-run-1b-allow-asked", step: .allow, asked: true)
     scene("first-run-2-try", step: .tryIt)
     scene("first-run-3-try-shortcut-taken", step: .tryIt, shortcutTaken: true)
+    // The shortcut notice: the macOS case, which has the longest text.
+    do {
+        let rig = Rig(); defer { rig.cleanup() }
+        let n = ShortcutNoticeController(model: rig.model, openSettings: {})
+        n.show(.macOS("the next input source"))
+        if let w = n.window { w.appearance = NSAppearance(named: .aqua); libSpin(6); shotWindow(w, to: dir.appendingPathComponent("shortcut-notice.png")); print("wrote shortcut-notice.png"); n.hide() }
+    }
 }
 
 @MainActor private func libraryScenes(into dir: URL, suffix: String) {
@@ -94,7 +102,21 @@ import AnnoteCore
     if let first = st.shownItems.first { st.selectedID = first.id }; snap("4-project-selected")
     // The item page (full window, carousel along the bottom, details on the right).
     if let item = st.shownItems.first(where: { $0.kind == .frame }) ?? st.shownItems.first {
-        st.open(item: item.id); snap("11-item-page"); st.closeItem()
+        st.open(item: item.id); snap("11-item-page")
+        // The note's text box, opened, with two lines in it.
+        st.beginNote(item.id); libSpin(8); st.noteDraft = (item.hasNote ? item.note : "Kept the old name") + "\nUntil the team agrees on the new one."; libSpin(8); snap("11b-item-page-note-open")
+        st.cancelNote(); st.closeItem()
+    }
+    // The picture editor (PRD 5.24): the quiet column's pencil opens it, and the page shows the picture on its backdrop.
+    if let item = st.shownItems.first(where: { $0.kind == .frame && $0.hasNote }) ?? st.shownItems.first(where: { $0.kind == .frame }) {
+        let saved = rig.model.defaults.data(forKey: PictureStyle.defaultsKey)
+        defer { if let saved { rig.model.defaults.set(saved, forKey: PictureStyle.defaultsKey) } else { rig.model.defaults.removeObject(forKey: PictureStyle.defaultsKey) } }
+        func settle() { for _ in 0..<40 { libSpin(1); if st.editor?.preview != nil { break } }; libSpin(6) }
+        st.open(item: item.id); st.beginEditing(item.id); settle(); snap("12-editor")
+        for (n, bg) in [("aurora", PictureBackground.Preset.aurora), ("sand", .sand), ("cobalt", .cobalt)] {
+            st.editor?.style.background = .preset(bg); st.editor?.style.padding = n == "sand" ? 55 : 40; st.editor?.style.size = n == "cobalt" ? .wide : .auto; settle(); snap("12-editor-\(n)")
+        }
+        st.endEditing(); st.closeItem()
     }
     // The inspector column is not drawn in an offscreen window, so the detail is hosted on its own to look at its buttons.
     if let item = st.shownItems.first(where: { $0.kind == .image }) ?? st.shownItems.first {
@@ -254,19 +276,46 @@ import AnnoteCore
         st.ask.close()
         alone.close()
     }
-    // Themes while the model groups the items (PRD 5.9), then the proposals. A held fake request keeps the loading picture up while it is drawn.
+    // Themes (PRD 5.9): worked out from the items, no model. The names are printed so a person can judge them (invented fixture data only).
     do {
         rig.model.libraryProject = harbor; st.projectChanged(); st.pane = .detail
-        let server = FakeModelServer(); let gate = Gate(); let inner = server.transport()
-        st.ask.client = LocalModel(transport: { path, body in if path == "/api/chat" { await gate.wait() }; return try await inner(path, body) })
-        st.ask.runtimeInstalled = { true }
-        Task { @MainActor in await st.ask.refresh() }; libSpin(6)
-        let ids = st.unplacedItems.map(\.id)
-        server.chat = FakeModelServer.answer("{\"themes\":[{\"name\":\"Cutting steps\",\"items\":[\(ids[0]),\(ids[1]),\(ids[2]),\(ids[3])]},{\"name\":\"Plain words\",\"items\":[\(ids[4]),\(ids[5]),\(ids[6])]}]}")
-        st.mode = .themes; st.themesOpened(); libSpin(8); snap("19-themes-loading")
-        libSpin(12); snap("20-themes-loading-later")
-        gate.open(); Task { @MainActor in await st.ask.waitForThemes() }; libSpin(10); snap("21-themes-proposals")
-        st.ask.clearSuggestions(); st.mode = .timeline; libSpin(4)
+        st.mode = .themes; libSpin(8); snap("19-themes")
+        print("themes on the fixture: \(st.themes.map { ($0.isOther ? "(other)" : $0.name) + " \($0.items.count)" })")
+        // The canvas in the reference's three looks: the whole project, close up on one theme, and the pointer on one item.
+        // Reduce Motion and quiet mode make the pill's stops jump, so a shot is taken after the jump and not mid-way.
+        let canvas = st.canvas
+        let bigScale = canvas.view.scale
+        if let c = canvas.layout.clusters.first, let first = c.cards.first {
+            st.setThemeStop(.closeUp); libSpin(4); snap("19a-themes-closeup")
+            // The view that shows the first item's theme centred, at the close-up scale, with the pointer on that item.
+            canvas.focus = .item(first.id); libSpin(4); snap("19b-themes-hover")
+            canvas.focus = .none
+            // The pointer on one item with the whole canvas in view: the lines reach across themes to the items of its kind.
+            // An Image item: Frames all sit in one theme on this fixture, so a Frame has nothing of its kind in another theme to reach.
+            let imageID = st.scopeItems.first { $0.kind == .image }?.id ?? first.id
+            // Small: the lines are allowed. Big picture: the same pointer draws none (owner, 2026-12-12), so the render proves the rule.
+            st.setThemeStop(.small); libSpin(4)
+            // The view centred on the hovered card, so the card and the lines to it are in the picture together.
+            if let hovered = canvas.layout.card(imageID) { canvas.animate(to: canvas.stopView(2, centre: hovered.center)) }
+            canvas.focus = .item(imageID); libSpin(4); snap("19f-themes-hover-small")
+            st.setThemeStop(.bigPicture); libSpin(4); canvas.focus = .item(imageID); libSpin(4); snap("19g-themes-hover-bigpicture"); canvas.focus = .none
+            st.setThemeStop(.medium); libSpin(4); snap("19d-themes-medium")
+            st.setThemeStop(.closeUp); libSpin(30); snap("19e-themes-closeup-settled")
+            st.setThemeStop(.small); libSpin(4); snap("19c-themes-small")
+        }
+        st.setThemeStop(.bigPicture); libSpin(4)
+        // What the hover lines would join, read from the data so a person can judge them (invented fixture data only).
+        let rel = canvas.relations(for: st.scopeItems)
+        let byItem = Dictionary(st.scopeItems.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        func label(_ id: Int) -> String { let it = byItem[id]!; return "#\(id) \(it.kind.rawValue) [\(canvas.layout.owner[id] ?? "-")] \"\(it.hasNote ? String(it.note.prefix(34)) : it.title)\"" }
+        var degrees: [Int] = []
+        for it in st.scopeItems.sorted(by: { $0.id < $1.id }) { degrees.append(rel.related(to: it.id).count) }
+        print("related: lines per item \(Dictionary(grouping: degrees, by: { $0 }).map { "\($0.key):\($0.value.count)" }.sorted().joined(separator: " "))")
+        for it in st.scopeItems.sorted(by: { $0.id < $1.id }).filter({ !rel.related(to: $0.id).isEmpty }).prefix(8) {
+            print("  \(label(it.id))"); for o in rel.related(to: it.id) { print("      -> \(label(o))   because: \(rel.why(it.id, o).joined(separator: ", "))") }
+        }
+        print("themes canvas: scale \(String(format: "%.3f", bigScale)), \(canvas.layout.clusters.count) clusters, bounds \(canvas.layout.bounds.integral)")
+        st.mode = .timeline; libSpin(4)
     }
     // Settings as a page of this window, opened the way the menu bar opens it.
     c.showSettings(); libSpin(10)
@@ -292,6 +341,14 @@ import AnnoteCore
         alone.appearance = NSAppearance(named: .aqua); alone.contentView = host; alone.isReleasedWhenClosed = false
         host.frame = NSRect(x: 0, y: 0, width: 900, height: 2300); libSpin(8)
         shotWindow(alone, to: dir.appendingPathComponent("7c-settings-alone\(suffix).png")); print("wrote 7c-settings-alone\(suffix).png")
+        // The Autohide row is drawn only on a screen with no notch, and this Mac has one, so the page is drawn once more as a notchless Mac shows it.
+        SettingsLogic.simulatedNotch = false; defer { SettingsLogic.simulatedNotch = nil }
+        let bare = NSHostingView(rootView: SettingsView(state: st.settings).frame(width: 900, height: 1500).background(Color(nsColor: .windowBackgroundColor)))
+        let bareWin = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 1500), styleMask: [.borderless], backing: .buffered, defer: false)
+        bareWin.appearance = NSAppearance(named: .aqua); bareWin.contentView = bare; bareWin.isReleasedWhenClosed = false
+        bare.frame = NSRect(x: 0, y: 0, width: 900, height: 1500); libSpin(8)
+        shotWindow(bareWin, to: dir.appendingPathComponent("7f-settings-autohide\(suffix).png")); print("wrote 7f-settings-autohide\(suffix).png")
+        SettingsLogic.simulatedNotch = nil
         st.settings.feedbackText = "The Settings page is long. Could Feedback sit higher?"; st.settings.feedbackEmail = "someone@example.com"; libSpin(6)
         shotWindow(alone, to: dir.appendingPathComponent("7d-settings-feedback-filled\(suffix).png")); print("wrote 7d-settings-feedback-filled\(suffix).png")
         st.settings.feedbackStatus = .failed; libSpin(6)

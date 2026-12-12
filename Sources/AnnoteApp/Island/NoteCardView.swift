@@ -45,9 +45,12 @@ struct NoteCardView: View {
         }
     }
 
-    /// One hint at a time. Without the keyboard there is no key to press, so the hint says how to get it.
+    /// One hint at a time. Without the keyboard there is no key to press, so the hint says how to get it. A status ("Copied", "Image copied")
+    /// takes the hint's place for a moment, so the card never has more words than its budget.
     @ViewBuilder private var hint: some View {
-        if !model.cardHasKeyboard {
+        if let status = model.cardStatus {
+            Text(status).font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.primary)
+        } else if !model.cardHasKeyboard {
             Text(Words.clickToType).font(.system(size: 12)).foregroundStyle(Ink.secondary)
         } else if typing {
             HStack(spacing: 6) { KeyCap(text: Words.hintTypingCap); Text(Words.hintTyping).font(.system(size: 12)).foregroundStyle(Ink.secondary) }
@@ -67,7 +70,7 @@ struct NoteCardView: View {
         if kind != .none, let item {
             Group {
                 switch kind {
-                case .image: CardImage(url: model.vault.imageURL(item))
+                case .image: CopyablePicture(url: model.vault.imageURL(item)) { model.copyCardImage() }
                 case .quote: PreviewText(text: "\u{201C}\(item.props.quote ?? "")\u{201D}")
                 case .files: PreviewText(text: (item.props.files ?? []).joined(separator: ", "))
                 case .none: EmptyView()
@@ -92,13 +95,84 @@ struct NoteCardView: View {
         }
     }
 
-    /// Real buttons, never shortcuts (AGENTS.md). Under the field so the field keeps the full width, as in the reference.
+    /// Real buttons, never shortcuts (AGENTS.md). Delete at the left, in red and away from Save. Save at the right, the one bright button
+    /// (owner, 2026-12-12: "the save button can be more prominent and at the bottom"). Return saves, Command-Return saves and copies, Esc skips:
+    /// those keys are the controller's and the field's, not these buttons'.
     private var actionRow: some View {
         HStack(spacing: 8) {
+            Button(Words.delete) { model.deleteCardItem() }.buttonStyle(IslandButtonStyle(destructive: true))
             Spacer(minLength: 0)
-            Button(Words.copy) { model.copyFromCard() }.buttonStyle(IslandButtonStyle())
-            Button(Words.undo) { model.undo() }.buttonStyle(IslandButtonStyle())
+            SaveSplit(save: { model.closeCard(.save) }, saveAndCopy: { model.saveAndCopyCard() }, copyOnly: { model.copyCardOnly() })
         }
+    }
+}
+
+/// Save, with a menu beside it for the one other thing a person might want: copy the comment too, or copy without saving yet. One bright
+/// pill, split by a hairline. The left part is Save. The right part is a chevron that opens "Save and copy" and "Copy only".
+/// ASSUMED, not run on a real display: that a SwiftUI Menu works inside the non-activating panel. The project menu in the header is the
+/// same pattern and is equally unproven. While it is open the key monitor may also see Esc (unverified).
+struct SaveSplit: View {
+    let save: () -> Void
+    let saveAndCopy: () -> Void
+    let copyOnly: () -> Void
+    @Environment(\.isRendering) private var rendering
+    @StateObject private var overSave = LibraryLocal(false)
+    @StateObject private var overMenu = LibraryLocal(false)
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Button(action: save) {
+                Text(Words.save).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.black.opacity(0.88))
+                    .padding(.leading, 14).padding(.trailing, 10).frame(height: IslandLayout.actionHeight)
+                    .background(Color.white.opacity(overSave.value ? 1.0 : 0.92))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).onHover { overSave.value = $0 }
+            Rectangle().fill(Color.black.opacity(0.18)).frame(width: 1, height: 16)
+            if rendering { chevron } else {
+                Menu {
+                    Button(Words.saveAndCopy, action: saveAndCopy)
+                    Button(Words.copyOnly, action: copyOnly)
+                } label: { chevron }
+                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            }
+        }
+        .background(Color.white.opacity(0.92))
+        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .accessibilityElement(children: .contain)
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(Color.black.opacity(0.7))
+            .frame(width: 26, height: IslandLayout.actionHeight)
+            .background(Color.white.opacity(overMenu.value ? 1.0 : 0.92))
+            .contentShape(Rectangle()).onHover { overMenu.value = $0 }
+            .accessibilityLabel(Words.saveOptions)
+    }
+}
+
+/// The saved picture as a button: a click puts the image on the clipboard and leaves the island open (owner, 2026-12-12). "Copy image" shows
+/// over it while the pointer is on it, which is also its spoken name.
+struct CopyablePicture: View {
+    let url: URL?
+    let copy: () -> Void
+    @StateObject private var over = LibraryLocal(false)
+    var body: some View {
+        Button(action: copy) {
+            CardImage(url: url)
+                .overlay(alignment: .bottomTrailing) {
+                    if over.value {
+                        Text(Words.copyImageLabel).font(.system(size: 11, weight: .medium)).foregroundStyle(Ink.primary)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Capsule().fill(Color.black.opacity(0.72)))
+                            .padding(6)
+                    }
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { over.value = $0 }
+        .accessibilityLabel(Words.copyImageLabel)
     }
 }
 

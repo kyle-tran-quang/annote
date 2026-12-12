@@ -24,6 +24,8 @@ struct LayoutInput: Equatable {
     var title: String               // the active project, for the collapsed pill
     var preview: CardPreview = .none
     var framed = false              // a Frame card carries one more line: the Figma file it is linked to
+    /// Autohide: the resting island is not drawn. The size is NOT affected, so the window is never zero-sized.
+    var hidden = false
 }
 
 /// One function gives the size of every state. The controller sizes the window with it and the root view sizes its content with it,
@@ -89,6 +91,7 @@ enum IslandLayout {
         var i = LayoutInput(view: m.view, title: m.activeName)
         i.preview = CardPreview(item)
         i.framed = item?.kind == .frame
+        i.hidden = m.islandHidden
         return i
     }
     @MainActor static func size(_ m: AppModel, _ style: IslandStyle) -> CGSize { size(input(m), style) }

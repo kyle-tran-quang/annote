@@ -3,7 +3,7 @@ import AnnoteCore
 
 /// Runs `body` on the main actor. Monitor callbacks arrive on the main thread, so this is normally a direct call.
 /// If one ever arrives elsewhere, the work is moved to the main queue instead of crashing.
-private func onMain(_ body: @escaping @MainActor () -> Void) {
+func onMain(_ body: @escaping @MainActor () -> Void) {
     if Thread.isMainThread { MainActor.assumeIsolated(body) }
     else { DispatchQueue.main.async { MainActor.assumeIsolated(body) } }
 }

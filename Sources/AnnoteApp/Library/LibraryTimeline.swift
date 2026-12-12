@@ -225,12 +225,20 @@ private struct TimelineCard: View {
             // Drag onto a project in the sidebar or on All projects to move it there. The menu does the same without dragging.
             .onDrag { LibraryItemDrag.provider(item.id) }
             .contextMenu {
+                // The same entries as the hover pill (owner, 2026-12-12), so the pointer is not the only way to reach one.
                 let others = state.model.projects.filter { $0.id != item.project }
+                Button(item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
+                Button(Words.Library.editNote) { state.beginNote(item.id) }
+                if LibraryCardActions.offersCopyImage(item, model: state.model) {
+                    Button(Words.Library.copyImage) { state.model.copyImage(item, announce: false) }
+                }
                 Menu(Words.Library.moveTo) { ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } } }.disabled(others.isEmpty)
+                Divider()
+                Button(Words.Library.delete, role: .destructive) { state.deleteItem(item.id) }
             }
             // Each hover action is also a VoiceOver action on the card (PRD 5.16), so the pointer is never the only way.
             .accessibilityAction(named: item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
-            .accessibilityAction(named: Words.Library.renameItem) { state.beginRename(item.id) }
+            .accessibilityAction(named: Words.Library.editNote) { state.beginNote(item.id) }
             .accessibilityAction(named: Words.Library.menuNote) { state.openNoteField() }
             .accessibilityAction(named: Words.Library.delete) { state.deleteItem(item.id) }
     }
@@ -269,28 +277,51 @@ private struct TimelineCard: View {
     }
 }
 
-/// The hover strip (PRD 5.16): four system icon buttons over the top right of the picture, in this order: Starred, Rename, Add, Delete.
-/// Each has a tooltip and a spoken name and no drawn word. Delete is last, away from Starred. Starred, Add and Delete act on their own
-/// card and do not select it. Rename is the one exception: it selects the card and puts the cursor in the title field in the detail.
+/// What a card offers on hover and on right-click (owner, 2026-12-12). The same entries in both, so neither is the only way. An image card
+/// is not a project card: it has no Add (that made a note, image or screenshot for the whole project, which is what the bottom right
+/// button does), and it gains the things that act on this one picture. Star, Rename (opens the note), Copy image, Move to, Delete.
+/// Copy image is only offered when the item has a picture on disk. Delete is last and red, away from Star.
+@MainActor enum LibraryCardActions {
+    /// The same rule the right-click menu on the open picture uses, so the two never disagree about when Copy image is there.
+    static func offersCopyImage(_ item: Item, model: AppModel) -> Bool { (item.kind == .frame || item.kind == .image) && model.hasImageFile(item) }
+}
+
+/// The hover pill (PRD 5.16): system icon buttons over the top right of the picture, in this order: Star, Rename, Copy image, Move to,
+/// Delete. Each has a tooltip and a spoken name and no drawn word. Star, Copy image, Move to and Delete act on their own card and do not
+/// select it. Rename is the one exception: it selects the card and puts the cursor in the note title in the detail.
 /// The same actions are in the detail and are VoiceOver actions on the card, so the pointer is never the only way.
 struct LibraryHoverStrip: View {
     let state: LibraryState
     let item: Item
 
     var body: some View {
+        let model = state.model
+        let others = model.projects.filter { $0.id != item.project }
         HStack(spacing: 2) {
             icon(item.starred ? "star.fill" : "star", item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
-            icon("pencil", Words.Library.renameItem) { state.beginRename(item.id) }
-            LibraryAddMenu(state: state, symbol: "plus", size: 24, name: Words.Library.addToProject, card: item.id)
-            icon("trash", Words.Library.delete) { state.deleteItem(item.id) }
+            icon("pencil", Words.Library.editNote) { state.beginNote(item.id) }
+            if LibraryCardActions.offersCopyImage(item, model: model) {
+                icon("photo.on.rectangle", Words.Library.copyImage) { model.copyImage(item, announce: false) }
+            }
+            Menu {
+                ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } }
+            } label: {
+                Image(systemName: "folder").font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle())
+            }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().disabled(others.isEmpty)
+            .hoverFill(radius: 12).help(Words.Library.moveTo).accessibilityLabel(Words.Library.moveTo)
+            icon("trash", Words.Library.delete, destructive: true) { state.deleteItem(item.id) }
         }
         .padding(2)
         .background(.regularMaterial, in: Capsule())
         .overlay(Capsule().strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
     }
 
-    private func icon(_ symbol: String, _ name: String, _ action: @escaping () -> Void) -> some View {
-        Button(action: action) { Image(systemName: symbol).font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle()) }
-            .buttonStyle(.hoverFill(radius: 12)).help(name).accessibilityLabel(name)
+    private func icon(_ symbol: String, _ name: String, destructive: Bool = false, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle())
+                .foregroundStyle(destructive ? Color.red : Color.primary)
+        }
+        .buttonStyle(.hoverFill(radius: 12)).help(name).accessibilityLabel(name)
     }
 }

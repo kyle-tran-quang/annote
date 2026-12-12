@@ -130,6 +130,18 @@ struct SettingsView: View {
         } demo: {
             DisplayDemo(style: model.display, screenHasNotch: SettingsLogic.thisScreenHasNotch, caps: model.hotkey.caps)
         }
+        if SettingsLogic.showsAutoHide(screenHasNotch: SettingsLogic.thisScreenHasNotch) {
+            SettingsDivider()
+            SettingsDemoGroup {
+                SettingsRow(Words.setAutoHide) {
+                    Toggle(Words.setAutoHide, isOn: Binding(get: { model.hideWhenIdle }, set: { model.setHideWhenIdle($0) }))
+                        .labelsHidden().toggleStyle(.switch)
+                        .accessibilityHint(model.hideWhenIdle ? Words.autoHideHint : "")
+                }
+            } demo: {
+                AutoHideDemo(isOn: model.hideWhenIdle)
+            }
+        }
         SettingsDivider()
         loginRows
         SettingsDivider()

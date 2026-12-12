@@ -22,8 +22,35 @@ enum LibraryGlass {
     /// Which branch each control drew last, by role ("zoom", "mode", "add"). Written while a view draws and read by AnnoteChecks: a check
     /// cannot see glass in a picture, so this is how it proves which branch ran, and that each control goes through this helper.
     private(set) static var drawn: [String: Branch] = [:]
-    static func resetRecord() { drawn = [:] }
+    /// The roles whose glass branch carries its own hover (`LibraryGlassHover`). The older look gets its hover from `hoverFill`, but
+    /// `buttonStyle(.glass)` replaces the button style, so without this a glass control has no hover at all.
+    private(set) static var hovering: Set<String> = []
+    static func resetRecord() { drawn = [:]; hovering = [] }
     fileprivate static func note(_ role: String, _ b: Branch) { drawn[role] = b }
+    fileprivate static func noteHover(_ role: String) { hovering.insert(role) }
+}
+
+/// Hover for a round glass button (owner, 2026-12-12: the Add button had none). The system's `.glass` button style takes the place of
+/// `hoverFill`, so the same tint as every other control (`HoverTint`) is laid over the circle, and the circle lifts a little so it also
+/// reads over the glass, which a 7 percent tint alone may not. Reduce Motion keeps the tint and drops the lift and the animation.
+/// UNVERIFIED how it looks on the real glass: an offscreen render does not draw glass, so only the tint and the lift can be seen there.
+struct LibraryGlassHover: ViewModifier {
+    let role: String
+    @StateObject private var over = LibraryLocal(false)
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    static let lift: CGFloat = 1.06
+
+    func body(content: Content) -> some View {
+        let _ = LibraryGlass.noteHover(role)
+        let on = enabled && over.value
+        content
+            .overlay { Circle().fill(Color.primary.opacity(on ? HoverTint.over : 0)).allowsHitTesting(false) }
+            .scaleEffect(on && !reduceMotion ? Self.lift : 1)
+            .onHover { over.value = $0 }
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: on)
+    }
 }
 
 /// A floating control surface. Glass is a capsule. The older look is a rounded rectangle of `radius`, as it always was.
@@ -91,6 +118,7 @@ struct LibraryBigGlassMenu<Items: View>: View {
                 Menu { items } label: { plus.frame(width: LibraryBigAdd.glassLabel, height: LibraryBigAdd.glassLabel).contentShape(Circle()) }
                     .menuStyle(.button).menuIndicator(.hidden)
                     .buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.extraLarge)
+                    .fixedSize().modifier(LibraryGlassHover(role: role))
             } else {
                 let _ = LibraryGlass.note(role, .fallback)
                 // `.borderlessButton` draws the label at its own small size and ignores a frame, so the circle is drawn on the label itself and the
@@ -117,6 +145,7 @@ struct LibraryBigGlassButtonStyle: ViewModifier {
             let _ = LibraryGlass.note(role, .glass)
             content.frame(width: LibraryBigAdd.glassLabel, height: LibraryBigAdd.glassLabel)
                 .buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.extraLarge)
+                .fixedSize().modifier(LibraryGlassHover(role: role))
         } else {
             let _ = LibraryGlass.note(role, .fallback)
             content.frame(width: LibraryBigAdd.size, height: LibraryBigAdd.size)

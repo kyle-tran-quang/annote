@@ -164,7 +164,7 @@ import AnnoteCore
     do {
         let (r, m, d, row) = await panel(); defer { r.cleanup() }
         r.model.startEdit(row); m.toggle(.edit(row)); d.text = "on the row"; await settle()
-        r.model.editingID = nil; r.model.editDraft = ""                  // Esc in the row's field
+        r.model.cancelEdit()                                             // Esc in the row's field, and the Cancel button
         await settle()
         check("panel mic: Esc in a row stops it", d.state == .idle)
         d.text = "after esc"; await settle(); m.changed()

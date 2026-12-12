@@ -48,6 +48,17 @@ if let i = CommandLine.arguments.firstIndex(of: "--shots-handoff"), CommandLine.
     MainActor.assumeIsolated { handoffShots(into: dir) }
     exit(0)
 }
+// `AnnoteChecks --only-editor` runs just the picture editor checks (a few seconds), for use between edits to that part.
+if CommandLine.arguments.contains("--only-editor") {
+    QuietWindows.on = true
+    MainActor.assumeIsolated {
+        libraryReport = { name, ok, detail in check(name, ok, detail) }
+        pictureEditorChecks()
+    }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
 let vaultRoot = URL(fileURLWithPath: "/tmp/annote-vault")
 let day = Date(timeIntervalSince1970: 1_796_000_000)
 
@@ -56,7 +67,7 @@ let day = Date(timeIntervalSince1970: 1_796_000_000)
 // `await` (layout lands on a different turn: 5 of 21 failed there, with the same code), so they run FIRST, synchronously, like the builder's own runner.
 MainActor.assumeIsolated {
     libraryReport = { name, ok, detail in check(name, ok, detail) }
-    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks(); panelOpenChecks()
+    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks(); panelOpenChecks(); itemDetailChecks(); themeGroupingChecks(); themeCanvasChecks(); pictureEditorChecks()
 }
 
 // ---------- Copy templates ----------
@@ -274,7 +285,10 @@ stage("hotkey"); await MainActor.run { hotkeyChecks { name, ok, detail in check(
 stage("mic"); await micChecks { name, ok, detail in check(name, ok, detail) }
 stage("library mic"); await libraryMicChecks { name, ok, detail in check(name, ok, detail) }
 stage("panel"); await panelChecks { name, ok, detail in check(name, ok, detail) }
+stage("card"); await cardChecks { name, ok, detail in check(name, ok, detail) }
 stage("capture"); await MainActor.run { captureChecks { name, ok, detail in check(name, ok, detail) } }
+stage("selection"); await selectionChecks { name, ok, detail in check(name, ok, detail) }
+stage("reveal"); await revealChecks { name, ok, detail in check(name, ok, detail) }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }
 stage("feedback"); await feedbackChecks { name, ok, detail in check(name, ok, detail) }

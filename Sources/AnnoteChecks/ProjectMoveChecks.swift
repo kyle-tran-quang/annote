@@ -46,13 +46,11 @@ import AnnoteCore
         st.open(item: note.id)
         libCheck("move: from All projects the page stays open on the same item", st.moveItem(note.id, to: f) && st.selectedID == note.id && st.showsItemPage)
 
-        // A themes file never keeps a number the project no longer holds.
+        // A moved item leaves the old project's themes at once, because they are worked out from what the project holds.
         rig.model.libraryProject = h; st.projectChanged()
         let other = rig.model.items.first { $0.project == h }!
-        st.createTheme("Keep", adding: other.id)
-        libCheck("move: setup, the theme holds the item", st.isIn(item: other.id, theme: "Keep"))
         st.moveItem(other.id, to: f)
-        libCheck("move: the old project's theme no longer lists a moved item", !st.isIn(item: other.id, theme: "Keep") && st.items(of: st.themes.first { $0.name == "Keep" }!).isEmpty)
+        libCheck("move: the old project's themes no longer list a moved item", st.themes.allSatisfy { !$0.items.contains(other.id) })
     }
 
     // ---- an item whose picture file is gone still moves, and a failed move leaves both halves where they were ----

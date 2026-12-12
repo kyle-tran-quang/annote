@@ -1,13 +1,16 @@
 import Foundation
 import CoreGraphics
 import AnnoteCore
-import AnnoteApp
+@testable import AnnoteApp
 
 @MainActor final class FakeClipboard: Clipboard {
     var text: String?; var image: Data?; var reads = 0, writes: [String] = []
+    /// What `write(png:text:)` was given, in order. The protocol's default does nothing, so without this a check could not see an image copy.
+    var pngs: [(png: Data, text: String?)] = []
     func readString() -> String? { reads += 1; return text }
     func readImage() -> Data? { image }
     func write(_ s: String) { text = s; writes.append(s) }
+    func write(png: Data, text: String?) { pngs.append((png, text)) }
 }
 @MainActor final class FakeFront: FrontApp { var bundleID: String? = "com.apple.Notes"; var name = "Notes"; var windowTitle = "Untitled" }
 @MainActor final class FakeCapture: ScreenCapture {
@@ -20,6 +23,12 @@ import AnnoteApp
     }
     func requestPermission() { requested += 1 }
     func release() { gate?.resume(); gate = nil }
+}
+/// Speech Recognition and Microphone as one thing, with no prompt. `request()` grants unless `refuse` is set.
+@MainActor final class FakeVoice: VoiceAccess {
+    var isAvailable = true, isGranted = false, isRefused = false, refuse = false, requests = 0
+    var refusedPane: URL? { SettingsLogic.privacyPane("Privacy_Microphone") }
+    func request() async { requests += 1; if refuse { isRefused = true } else { isGranted = true } }
 }
 @MainActor final class FakeHotkeys: HotkeyRegistrar {
     var registered: [Hotkey] = []; var current: Hotkey?; var refuse: HotkeyProblem?; var handler: (() -> Void)?
@@ -40,7 +49,7 @@ final class FakeScheduler: Scheduler {
 }
 
 @MainActor struct Rig {
-    let model: AppModel, clip = FakeClipboard(), front = FakeFront(), cap = FakeCapture(), keys = FakeHotkeys()
+    let model: AppModel, clip = FakeClipboard(), front = FakeFront(), cap = FakeCapture(), keys = FakeHotkeys(), voice = FakeVoice()
     let sys = FakeSystem(), corners = FakeCorners(), sched = FakeScheduler(), root: URL, defaults: UserDefaults, suite: String
     init(root: URL? = nil, suite: String? = nil) {
         let fresh = suite == nil
@@ -53,6 +62,7 @@ final class FakeScheduler: Scheduler {
         defaults = UserDefaults(suiteName: suite)!
         let v = Vault(root: self.root); v.trasher = Vault.removing
         model = AppModel(vault: v, clipboard: clip, front: front, capture: cap, hotkeys: keys, systemShortcuts: sys, corners: corners, scheduler: sched, defaults: defaults)
+        model.voiceAccess = voice
         model.start()
     }
     func cleanup() {

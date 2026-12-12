@@ -7,9 +7,16 @@ public enum Words {
     public static func savedTo(_ project: String) -> String { "Saved to \(project)" }
     public static let hintEmptyCap = "esc", hintEmpty = "to dismiss"
     public static let hintTypingCap = "return", hintTyping = "to save"
-    public static let placeholder = "Why this?"
+    public static let placeholder = "Add a note"
     public static let savedToPrefix = "Saved to"
     public static let copy = "Copy", undo = "Undo", copied = "Copied"
+    /// The note card's buttons (owner, 2026-12-12). "Copy" and "Undo" were unclear: Copy also saved and closed, and Undo removed the item.
+    /// Save keeps the note and closes. Delete removes the item. The Save menu is "Save and copy" (the same as Command-Return) and "Copy only"
+    /// (not "just copy": `banned` has "just"). `copy` and `undo` stay for the panel, the Library and the Ask pane.
+    public static let save = "Save", delete = "Delete", saveAndCopy = "Save and copy", copyOnly = "Copy only"
+    public static let imageCopied = "Image copied", copyImageLabel = "Copy image"
+    /// Spoken for VoiceOver only, never drawn: the Save button's chevron.
+    public static let saveOptions = "Save options"
     public static let saved = "Saved", savedCopied = "Saved and copied", deleted = "Deleted", today = "Today"
     public static let clickToType = "Click the note to type."
     public static let noNote = "No note"
@@ -59,6 +66,19 @@ public enum Words {
     public static func hotkeyMacOS(_ what: String) -> String { "macOS uses this shortcut for \(what). Pick another one." }
     public static let hotkeyTaken = "Another app already uses this shortcut. Press a different combination, or press Esc to cancel."
     public static let hotkeyFailed = "Annote could not register this shortcut. Press a different combination, or press Esc to cancel."
+    /// The window for a save shortcut that cannot work (owner, 2026-12-12: "a window that is persistent and closable that explains it").
+    /// It shows the key caps, then the title, what holds the shortcut, and what to do. It is not an error line, so it has its own budget.
+    public static let noticeTitle = "Save shortcut is taken"
+    public static let noticeFix = "Pick another shortcut in Settings."
+    public static let noticeMacOSFix = "Or turn it off in System Settings, Keyboard Shortcuts."
+    public static func noticeCause(_ p: HotkeyProblem) -> String {
+        switch p {
+        case .macOS(let what): return "macOS uses it for \(what)."
+        case .taken: return "Another app uses it."
+        case .failed: return "Annote could not register it."
+        case .needsModifier: return "It needs Control or Option."
+        }
+    }
     public static let hotkeyRecording = "Press the new shortcut"
     public static let hotkeyReset = "Use default", hotkeyChange = "Change"
 
@@ -70,9 +90,9 @@ public enum Words {
     /// State name, its fixed strings, and its budget. The longest `does` is used for the hover state.
     public static var budgets: [(state: String, strings: [String], max: Int)] {
         return [
-            ("note card, empty", [savedTo(""), hintEmptyCap, hintEmpty, placeholder, copy, undo], 16),
-            ("note card, typing", [savedTo(""), hintTypingCap, hintTyping, placeholder, copy, undo], 16),
-            ("note card, corner", [savedTo(""), clickToType, placeholder, copy, undo], 16),
+            ("note card, empty", [savedTo(""), hintEmptyCap, hintEmpty, placeholder, save, delete], 16),
+            ("note card, typing", [savedTo(""), hintTypingCap, hintTyping, placeholder, save, delete], 16),
+            ("note card, corner", [savedTo(""), clickToType, placeholder, save, delete], 16),
             ("hover", [clickToOpen, addNote, screenshot, "Space"], 22),
             ("collapsed", [], 4),
             ("confirmation", [savedCopied], 4),
@@ -87,7 +107,7 @@ public enum Words {
         ("loginApprove", loginApprove), ("loginFailed", loginFailed), ("imagesRefused", Library.imagesRefused),
         ("noImageOnClipboard", Library.noImageOnClipboard),
         ("deleteFailed", Library.deleteFailed), ("undoFailed", Library.undoFailed), ("deleteProjectFailed", Library.deleteProjectFailed), ("renameFailed", Library.renameFailed),
-        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("aboutCheckFailed", aboutCheckFailed),
+        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("pictureSaveFailed", Library.pictureSaveFailed), ("aboutCheckFailed", aboutCheckFailed),
         ("feedbackFailed", feedbackFailed), ("feedbackBadEmail", feedbackBadEmail),
     ]
     public static var everyString: [String] {
@@ -100,6 +120,10 @@ public enum Words {
     public static let setLogin = "Open at login"
     /// The Dock icon switch. The icon shows while the Library window is open, and never when this is off.
     public static let setDock = "Show in Dock"
+    /// One word on purpose: "Auto-hide" would count as two. The row is drawn only on a screen with no notch (owner, 2026-12-12).
+    public static let setAutoHide = "Autohide"
+    /// Spoken for VoiceOver only, never drawn: the demo is the picture. Read after the switch is turned on.
+    public static let autoHideHint = "The island hides until the pointer rests at the top middle of the screen."
     /// Agent setup (PRD 5.15, reading A). The row label and the pull-down's title. The menu lists agent names (`AgentSetup.entries`).
     public static let setAgent = "Figma MCP", copySetup = "Copy setup"
     /// The MCP guide (owner, 2026-12-09: "a guide to connect with the Figma MCP and other MCPs as well"). A sheet opened from the Settings row.
@@ -143,12 +167,16 @@ public enum Words {
     public static func reminderHour(_ h: Int) -> String { String(format: "%02d:00", h) }
     public static let loginApprove = "macOS needs your approval. Allow Annote under Login Items in System Settings."
     public static let loginFailed = "Annote could not change this. Open System Settings, then Login Items, and turn Annote on or off."
-    public static let firstRunTitle = "Name your project", firstRunNext = "Next"
+    // First run has no name step (owner, 2026-12-12): the project is "My project" and is renamed later in the Library.
+    public static let firstRunContinue = "Continue"
     /// Step two of first run: the window waits for the person's first save. Skip ends it without saving anything.
     public static let firstRunTry = "Try it now", firstRunSkip = "Skip"
-    /// The step between the two, shown only while Screen Recording is off. Allow asks macOS. macOS asks once, and afterwards only points to
-    /// System Settings, so the button then says `openSystemSettings`.
-    public static let firstRunAllowTitle = "Allow Screen Recording", firstRunAllowLine = "Annote needs it to save a screenshot.", firstRunAllow = "Allow"
+    /// The step after the welcome (owner, 2026-12-12: "complete all permission steps from the very beginning"). Each row's Allow asks macOS
+    /// once. After that, or when macOS said no, the button says `openSystemSettings`. Annote never asks again by itself.
+    public static let firstRunAllowTitle = "Allow access", firstRunAllow = "Allow"
+    /// One line of reason for each permission the permissions step asks for (AGENTS.md: ask with a one-line reason). The names are `setAccess`
+    /// (Screen Recording) and `permVoice`. Dictation asks for Speech Recognition and Microphone together, and runs on the Mac only.
+    public static let permScreenWhy = "Saves a screenshot.", permVoice = "Dictation", permVoiceWhy = "Speak a note. Stays on this Mac."
     /// Spoken for VoiceOver only, never drawn (AGENTS.md: no help text under a row, the Display demo is the picture). Read after Display Off is chosen.
     public static let displayOffHint = "Hovering the island shows nothing. The save shortcut and a click still open it."
     /// Spoken for VoiceOver only, never drawn: the key caps are symbols.
@@ -159,11 +187,13 @@ public enum Words {
     /// The welcome step of first run (owner, 2026-12-10): the landing page's video, three use cases and a line on privacy. It is the one
     /// state allowed more than the usual word budget (70, counted apart below), because it is shown once and carries the reasons to trust the app.
     public static let welcomeTitle = "Save the why behind your design"
+    /// The small label over the three uses (owner, 2026-12-12): they are examples, not the only way to use the app.
+    public static let welcomeExamples = "Example uses"
     /// Heading and line for each use case, in the order drawn.
     public static let welcomeUses: [(head: String, line: String)] = [
         ("Weekly updates", "Notes roll up into a Summary."),
-        ("Case studies", "Start from decisions you already wrote down."),
-        ("Coding agents", "Copy gives Claude Code or Cursor the context."),
+        ("Reviews and write-ups", "Start from decisions you already saved."),
+        ("Sharing context", "Copy a short comment to paste anywhere."),
     ]
     /// Every claim here is backed by the code: the only network calls are the update check (a button press), feedback (Send) and the local
     /// model at 127.0.0.1 (this Mac). Dictation refuses to run off the device. Checked 2026-12-10 against Update.swift, Feedback.swift,
@@ -173,20 +203,19 @@ public enum Words {
     public static let welcomeStart = "Get started"
     /// Spoken for VoiceOver only, never drawn: what the video shows. The same description the landing page gives.
     public static let welcomeVideoLabel = "Annote demo on a MacBook Pro. The notch opens, a screenshot of a Figma frame is saved with a one line note, it appears in the project timeline, then the Handoff sheet opens the folder in Claude Code with the prompt."
-    public static var welcomeFixed: [String] { [welcomeTitle] + welcomeUses.flatMap { [$0.head, $0.line] } + [welcomePrivateHead, welcomePrivate, welcomeStart] }
+    public static var welcomeFixed: [String] { [welcomeTitle, welcomeExamples] + welcomeUses.flatMap { [$0.head, $0.line] } + [welcomePrivateHead, welcomePrivate, welcomeStart] }
 
     /// First-run window, budget 14 (UX 4.2). The key cap "Space" counts. The project name is user text and does not.
     /// Settings, budget 80 (UX 4.8). Worst case: all four corners taken, each with the longest macOS action, Screen Recording off,
     /// "Use default" showing. The corner names are counted once, because a taken row is the corner name plus "{action} in macOS".
     static var settingsBudgets: [(state: String, strings: [String], max: Int)] {
         [("first-run window, welcome (owner, 2026-12-10: limit 70)", welcomeFixed, 70),
-         ("first-run window, name", [firstRunTitle, setProject, Library.saveFolder, Library.change, firstRunNext], 14),
-         ("first-run window, allow", [firstRunAllowTitle, firstRunAllowLine, firstRunAllow, firstRunSkip], 14),
-         ("first-run window, allow, asked", [firstRunAllowTitle, firstRunAllowLine, openSystemSettings, firstRunSkip], 14),
+         // Worst case: both rows show the System Settings button. ASSUMED limit 24 (owner, 2026-12-12), two rows with a reason each.
+         ("first-run window, allow access (assumed 24)", [firstRunAllowTitle, setAccess, permScreenWhy, openSystemSettings, permVoice, permVoiceWhy, openSystemSettings, firstRunContinue], 24),
          ("first-run window, try it", [firstRunTry, firstRunLine, "Space", firstRunSkip], 14),
          ("settings", [setShortcut, hotkeyChange, hotkeyReset, setCorner, off, "Top left", "Top right", "Bottom left", "Bottom right"]
                       + Array(repeating: cornerTakenRow("Put Display to Sleep"), count: 4) + [
-                       setDisplay, automatic, notch, island, off, setAccess, off, openSystemSettings, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
+                       setDisplay, automatic, notch, island, off, setAutoHide, setAccess, off, openSystemSettings, setProject, showInFinder, setLogin, setDock, setAgent, copySetup, setGuide, setReminder, off,
                        reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow,
                        menuSettings, secSaving, secApp, secAccess, secConnections], 80),
          // The About card, counted apart from the rest of the page (ASSUMED limit 24, like the other cards' own budgets). Worst case: an update is available.
@@ -200,9 +229,11 @@ public enum Words {
          ("settings, the MCP guide, another server (assumed 30)", [guideTitle, guideFigma, guideOther, guideName, guideAddress] + AgentSetup.Custom.agents + [guideStepCopy, guideStepPaste, "Terminal", close], 30),
          ("settings, the Reminder menu is open (limit 8)", [off] + Reminder.choices.map(reminderChoice), 8),
          ("reminder, in the island (limit 20)", [reminderLine(240), "Space", reminderDo, dismiss], 20),
-         ("first-run window, try it, shortcut taken", [firstRunTry, hotkeyLost, openSettings, firstRunSkip], 22)]
+         ("first-run window, try it, shortcut taken", [firstRunTry, hotkeyLost, openSettings, firstRunSkip], 22),
+         // The window that says the save shortcut cannot work and stays until closed (owner, 2026-12-12). ASSUMED limit 32, worst case macOS.
+         ("shortcut notice window (assumed 32)", [noticeTitle, noticeCause(.macOS("the next input source")), noticeFix, noticeMacOSFix, "Space", openSettings, close], 32)]
     }
-    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunTitle, firstRunNext, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllowLine, firstRunAllow, firstRunLine, displayOffHint, setLogin, setDock, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
+    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunContinue, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllow, permScreenWhy, permVoice, permVoiceWhy, noticeTitle, noticeFix, noticeMacOSFix, noticeCause(.macOS("Spotlight")), noticeCause(.taken), noticeCause(.failed(1)), noticeCause(.needsModifier), firstRunLine, displayOffHint, setLogin, setDock, setAutoHide, autoHideHint, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
     // ===== END SETTINGS BLOCK =====
 }
 
@@ -220,12 +251,20 @@ extension Words {
     public static let openItemHint = "Opens in Annote"
 
     /// `saves`, `doesFigma` and `doesImage` are no longer drawn. They are the Screenshot button's spoken hint, so they stay under the banned-word check.
-    public static var islandStrings: [String] { [linkedToPrefix, islandMicIdle, islandMicListening, islandMicDenied, openItemHint, screenshot, saves, doesFigma, doesImage] }
+    public static var islandStrings: [String] { [linkedToPrefix, islandMicIdle, islandMicListening, islandMicDenied, openItemHint, screenshot, saves, doesFigma, doesImage, save, delete, saveAndCopy, copyOnly, imageCopied, copyImageLabel, saveOptions] }
     /// The note card for a Frame is the longest one: its fixed words plus "Linked to".
     public static var islandBudgets: [(state: String, strings: [String], max: Int)] {
-        [("note card, Frame, corner", [savedTo(""), clickToType, placeholder, copy, undo, linkedToPrefix], 16),
-         ("note card, Frame, empty", [savedTo(""), hintEmptyCap, hintEmpty, placeholder, copy, undo, linkedToPrefix], 16),
-         ("note card, Frame, typing", [savedTo(""), hintTypingCap, hintTyping, placeholder, copy, undo, linkedToPrefix], 16),
+        [("note card, Frame, corner", [savedTo(""), clickToType, placeholder, save, delete, linkedToPrefix], 16),
+         ("note card, Frame, empty", [savedTo(""), hintEmptyCap, hintEmpty, placeholder, save, delete, linkedToPrefix], 16),
+         ("note card, Frame, typing", [savedTo(""), hintTypingCap, hintTyping, placeholder, save, delete, linkedToPrefix], 16),
+         // The picture shows "Copy image" under the pointer, and a status takes the hint's place, so neither adds to the hint.
+         ("note card, Frame, corner, picture hovered", [savedTo(""), clickToType, placeholder, save, delete, linkedToPrefix, copyImageLabel], 16),
+         ("note card, Frame, status", [savedTo(""), imageCopied, placeholder, save, delete, linkedToPrefix, copyImageLabel], 16),
+         // An open menu is counted apart from the card, like the other menus.
+         ("note card, the Save menu is open (assumed limit 8)", [saveAndCopy, copyOnly], 8),
+         // The confirmations are one word or phrase at a time, each its own state.
+         ("confirmation, Saved", [saved], 4), ("confirmation, Deleted", [deleted], 4), ("confirmation, Image copied", [imageCopied], 4),
+         ("panel row, editing (assumed 24)", [Library.save, cancel, addNote, "#101 Image: Screenshot of Slack"], 24),
          // The panel adds the esc key cap, the hotkey's own key name ("Space" by default) and the panel note placeholder.
          ("panel title, tabs, footer, with esc", [week + " 50", timeline, summary, olderWeek, newerWeek, screenshot, close, hintEmptyCap, "Space", addNote, menuOpen], 24)]
     }
@@ -256,7 +295,7 @@ extension Words {
         public static func dateRange(_ a: String, _ b: String) -> String { "\(a) to \(b)" }
         public static let noMatch = "Nothing matches your search."
         public static let savesWhatYouSee = "saves what you're looking at."
-        public static let selectAnItem = "Select an item.", save = "Save", cancel = "Cancel", libraryTitle = "Annote"
+        public static let selectAnItem = "Select an item.", save = "Save", libraryTitle = "Annote"
         public static func deletedNumber(_ id: Int) -> String { "Deleted #\(id)." }
         /// The Undo bar after Remove from story and after the X on a heading (UX review, 2026-12-09). 2 fixed words, plus Undo.
         public static func removedNumber(_ id: Int) -> String { "Removed #\(id)." }
@@ -264,11 +303,17 @@ extension Words {
         /// The plus on a Not placed row opens a menu of the headings. Menu entries are the user's own headings. The first fixed entry is below.
         public static let addToStoryEnd = "End of story"
         // Detail
-        public static let comment = "Comment", noImage = "No image", delete = "Delete", addToTheme = "Add to theme", editNote = "Edit note"
+        /// The accordion over the exact text Copy writes (owner, 2026-12-12). Replaces "Comment". Closed until opened.
+        public static let copyAsPrompt = "Copy as prompt for agents"
+        /// Spoken for VoiceOver only, never drawn: the accordion's state.
+        public static let expanded = "Expanded", collapsed = "Collapsed"
+        public static let noImage = "No image", delete = "Delete", editNote = "Edit note"
         public static let propFile = "File", propLink = "Link", propRepo = "Repo", propBranch = "Branch", propChanged = "Changed"
         public static let propSite = "Site", propQuote = "Quote", propProject = "Project", propApp = "App", propWindow = "Window", propSize = "Size"
         // Themes
-        public static let newTheme = "New theme", noThemes = "No themes yet.", themeName = "Theme name", nameTaken = "That name is taken."
+        public static let noThemes = "No themes yet.", nameTaken = "That name is taken."
+        /// The last Themes cluster, which holds what fits no theme (owner, 2026-12-12). Themes are worked out from the items, not made by hand.
+        public static let otherTheme = "Other"
         // Hand off sheet (PRD 5.10)
         public static let everything = "Everything", thisWeek = "This week", pointAgent = "Point AI agent to folder with this prompt"
         public static let showInFinder = "Show in Finder", copyPrompt = "Copy the prompt", inFolder = "In the folder"
@@ -303,6 +348,16 @@ extension Words {
         public static let deleteProjectFailed = "Annote could not delete this project. Check that the save folder can be written, then try again."
         public static let renameFailed = "Annote could not rename this project. Check that the save folder can be written, then try again."
 
+        // ---- The item page's facts and the picture editor (PRD 5.8, 5.24). Row labels, section names and buttons are drawn words. ----
+        public static let rowDate = "Date", rowItem = "Item"
+        /// Spoken and tooltip only: the pencil, and the colour tile that opens the system colour panel.
+        public static let editPicture = "Edit picture", customColor = "Custom color"
+        public static let editTitle = "Edit", background = "Background", pictureSection = "Picture", sizeSection = "Size"
+        public static let padding = "Padding", corners = "Corners", shadow = "Shadow", softness = "Softness", distance = "Distance"
+        public static let sizeAuto = "Auto", size169 = "16:9", size43 = "4:3", size11 = "1:1", sizeCustom = "Custom", sizeWidth = "Width", sizeHeight = "Height"
+        public static let resetToDefault = "Reset to default", saveToDownloads = "Save to Downloads", savedToDownloads = "Saved to Downloads"
+        public static let pictureSaveFailed = "Annote could not save the picture. Check that the Downloads folder can be written, then try again."
+
         // ---- Undo bar (PRD 5.17). "Deleted #112." and the project's name are data. ----
         public static func deletedProject(_ name: String) -> String { "Deleted \(name)." }
 
@@ -333,10 +388,6 @@ extension Words {
         public static let askIntro = "Ask in your own words, or try one of these."
         public static let askSuggestions = ["Where I decided the direction", "Feedback I got", "The final visuals"]
 
-        // ---- Themes, suggestions (PRD 5.9) ----
-        /// Shown while the model groups the project by itself, under the loading picture (PRD 5.9).
-        public static let findingThemes = "Finding themes"
-        public static let suggestThemes = "Suggest themes", accept = "Accept", drop = "Drop", noSuggestions = "No themes to suggest.", acceptAll = "Accept all"
 
         // ---- Arrange (PRD 5.13) ----
         public static let arrange = "Arrange", notPlaced = "Not placed", addSection = "Add section", sectionName = "Section name"
@@ -358,9 +409,9 @@ extension Words {
     public static var libraryStrings: [String] {
         typealias L = Library
         return [L.allProjects, L.projectsHeading, L.newProject, L.handOff, L.search, L.themes, L.sidebar, L.zoom, L.zoomIn, L.zoomOut, L.closeUp, L.medium, L.small, L.bigPicture,
-                L.byDay, L.byWeek, L.byMonth, L.savesWhatYouSee, L.selectAnItem, L.save, L.cancel, L.deletedNumber(112), L.propProject, L.itemCount(2), L.dateRange("Oct 1", "Dec 8"), L.noMatch, L.comment, L.noImage, L.delete, L.addToTheme,
+                L.byDay, L.byWeek, L.byMonth, L.savesWhatYouSee, L.selectAnItem, L.save, L.deletedNumber(112), L.propProject, L.itemCount(2), L.dateRange("Oct 1", "Dec 8"), L.noMatch, L.copyAsPrompt, L.expanded, L.collapsed, L.noImage, L.delete,
                 L.editNote, L.propFile, L.propLink, L.propRepo, L.propBranch, L.propChanged, L.propSite, L.propQuote, L.propApp, L.propWindow, L.propSize,
-                L.newTheme, L.noThemes, L.themeName, L.nameTaken, L.everything, L.thisWeek, L.pointAgent, L.showInFinder, L.copyPrompt, L.inFolder,
+                L.noThemes, L.otherTheme, L.nameTaken, L.everything, L.thisWeek, L.pointAgent, L.showInFinder, L.copyPrompt, L.inFolder,
                 L.folderLog, L.folderItems, L.folderImages, L.openFolderIn, L.open, L.addApp, L.remove, L.send, L.addAppFirst, L.alreadyListed, L.folderReady,
                 L.promptCopied, L.pasteThere, L.openedIn("Terminal"), L.renameFailed, L.appGone, L.about, L.addImages, L.add, L.imagesRefused] + libraryV2Strings
     }
@@ -373,11 +424,13 @@ extension Words {
                 L.withNote, L.showProjectFolder, L.deleteProject, L.itemsLabel, L.withNoteCount(3, of: 4), L.itemsSummary(4, "Oct 1", "Dec 8"), L.deleteProjectAsk("Harbor", 9),
                 L.savesWillGo("Studio"), L.onlyProject, L.ask, L.askPlaceholder, L.noLocalModel, L.setUp, L.startToAsk, L.start, L.noModelInstalled, L.copyCommand,
                 L.cannotReachModel, L.tryAgain, L.checkAgain, L.downloadStep, L.commandStep, L.askingModel(8, 20), L.wordMatchNote, L.thinking, L.noMatchingItems,
-                L.localModel, L.modelChoice, L.suggestThemes, L.accept, L.drop, L.noSuggestions, L.acceptAll, L.arrange, L.notPlaced, L.addSection, L.sectionName,
+                L.localModel, L.modelChoice, L.arrange, L.notPlaced, L.addSection, L.sectionName,
                 L.moveUp, L.moveDown, L.addToStory, L.removeFromStory, L.emptyStory, L.copyOutline, L.story, L.removeSection, L.addTheme, L.saveFolder, L.change,
                 L.moveFiles, L.leaveThem, L.saveFolderMissing, L.moveAsk, L.moveAskFolder("Documents"), L.useDefault, L.moveFailed, L.askHint, L.askIntro,
                 L.moveTo, L.back, L.otherItems, L.renameProject, L.thumbnail, L.chooseFromProject, L.chooseImage, L.useAutomatic, L.thumbnailFailed, L.moveItemFailed,
-                L.thumbnailRefused] + L.askSuggestions
+                L.thumbnailRefused, L.rowDate, L.rowItem, L.editPicture, L.customColor, L.editTitle, L.background, L.pictureSection, L.sizeSection, L.padding, L.corners, L.shadow,
+                L.softness, L.distance, L.sizeAuto, L.size169, L.size43, L.size11, L.sizeCustom, L.sizeWidth, L.sizeHeight, L.resetToDefault, L.saveToDownloads,
+                L.savedToDownloads, L.pictureSaveFailed] + PictureBackground.Preset.allCases.map(\.title) + L.askSuggestions
     }
 
     /// Visible at once. Both limits are ASSUMED (designs/01 section 4.7 gives 30 for the Library, PRD 5.10 gives 35 for the sheet).
@@ -386,13 +439,14 @@ extension Words {
         return [
             ("library, a project with an item selected (assumed 30)",
              [L.allProjects, L.projectsHeading, L.newProject, L.closeUp, L.bigPicture, L.search, timeline, L.themes, "items",
-              // The detail's actions (Copy, Add note, Edit note, Add to theme, Star, Rename, Delete) are icons with a tooltip, so they are not drawn words.
+              // The detail's actions (Copy, Edit note, Add to theme, Star, Delete) are icons with a tooltip, so they are not drawn words.
               // Hand off is a toolbar icon with a tooltip (owner, 2026-12-09), no longer a word in the sidebar, so it is not counted here.
-              noNote, L.comment, L.propRepo, L.propBranch, L.propChanged, menuSettings, L.arrange], 30),
+              // The note is the title (owner, 2026-12-12), so an item with no note reads "Add a note" and the field has Save.
+              placeholder, L.save, L.copyAsPrompt, L.propRepo, L.propBranch, L.propChanged, menuSettings, L.arrange], 30),
             ("library, empty project", [nothingYet, L.savesWhatYouSee], 10),
             // PRD 5.16, 5.17, 5.18. Tooltips, spoken names and open menus do not count toward the visible-at-once limit (assumed rule).
             ("library, the Add menu is open (PRD 5.16, limit 6)", [L.menuNote, L.menuImage, L.menuScreenshot, L.menuPasteScreenshot], 6),
-            ("library, the Copy pull-down is open (PRD 5.17, limit 8)", [copy, L.copyImage, L.copyImageAndNote], 8),
+            ("library, the picture's right-click menu is open (PRD 5.17, limit 8)", [L.copyImage, L.copyImageAndNote], 8),
             ("library, the Undo bar (PRD 5.17, limit 4)", [L.deletedNumber(112), undo], 4),
             ("library, the delete project alert (PRD 5.18, limit 12)", [L.deleteProjectAsk("Harbor", 9), cancel, L.delete, L.savesWillGo("Studio")], 12),
             // 47, up from an assumed 40 (owner, 2026-12-09): the owner's wording for the second Handoff row, "Point AI agent to folder with this
@@ -404,7 +458,7 @@ extension Words {
               // "In the folder" and the app list is one pop-up, so neither is counted beyond the words that show.
               L.everything, L.thisWeek, L.story, L.pointAgent, L.showInFinder, L.copyPrompt, L.inFolder, L.openFolderIn, L.open, L.addApp, L.remove], 47),
             ("library, Arrange (assumed 24)", [L.addSection, L.addTheme, L.copyOutline, L.notPlaced, L.emptyStory], 24),
-            ("library, Themes while the model groups the items (assumed 12)", [L.themes, L.findingThemes, L.askingModel(8, 20), L.newTheme, L.suggestThemes], 12),
+            ("library, Themes (assumed 12)", [L.themes, L.noThemes, L.otherTheme, L.itemCount(3)], 12),
             // The Ask pane (PRD 5.12), from the owner's picture. Every limit here is assumed. The suggestions show only when a model is ready,
             // so the no model state is the setup text and the card, never the suggestions as well.
             ("library, Ask pane, no model (assumed 30)", [L.ask, L.askPlaceholder, L.askHint, L.noLocalModel, L.setUp, L.checkAgain, L.wordMatchNote, L.commandStep], 30),

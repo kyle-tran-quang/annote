@@ -274,6 +274,20 @@ private func importSize(_ data: Data) -> (w: Int, h: Int)? {
         sched.pending["import"]?()
         libCheck("import state: the message clears by itself", st.importMessage == nil)
 
+        // Arrange takes Add too (owner, 2026-12-12). What is added there goes to the end of the story, so it is not left under "Not placed".
+        st.mode = .arrange; st.arrange.load()
+        let storyBefore = st.arrange.shown.entries
+        await st.addImages([importFixture(dir, "arr1.jpg"), importFixture(dir, "arr2.jpg")])
+        let arranged = rig.model.items.filter { $0.project == a }.sorted { $0.id > $1.id }.prefix(2).map(\.id).sorted()
+        libCheck("import state: images added in Arrange go to the end of the story, in order",
+                 st.arrange.shown.entries == storyBefore + arranged.map { .item($0) } && Set(st.arrange.notPlaced.map(\.id)).isDisjoint(with: arranged), "\(st.arrange.shown.entries)")
+        st.mode = .timeline
+        let inTimeline = rig.model.items.filter { $0.project == a }.map(\.id).max()!
+        await st.addImages([importFixture(dir, "tl1.jpg")])
+        let tlID = rig.model.items.filter { $0.project == a }.map(\.id).max()!
+        libCheck("import state: an image added in the timeline is not placed in the story", tlID > inTimeline && !st.arrange.shown.contains(tlID))
+        st.mode = .themes; st.mode = .timeline
+
         // Paste screenshot from clipboard
         let testPng = ImageImport.png(from: Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00, 0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82]))!
         rig.clip.image = testPng

@@ -12,6 +12,7 @@ import AnnoteCore
     private var showSettings: () -> Void = {}
     private var showItem: (Int) -> Void = { _ in }
     private var firstRun: FirstRunWindowController?
+    private var shortcutNotice: ShortcutNoticeController?
 
     /// UserDefaults key. Unset means the Library opens on launch (PRD 5.8). There is no control for it: the lead can set it with `defaults write`.
     static let libraryOnLaunchKey = "libraryOnLaunch"
@@ -55,16 +56,29 @@ import AnnoteCore
         Wiring.wireCorner(model, s.cornerMonitor)
         Wiring.refreshWhenNeeded(model)
 
+        shortcutNotice = ShortcutNoticeController(model: model, openSettings: open.settings)
+
         showIsland()
         if let step = FirstRun.stepAtLaunch(model) {
             // UX 2.2: on the very first launch only this window opens. The Library waits for the next launch.
             // A person who quit at step two comes back to step two.
             let f = FirstRunWindowController(model: model, step: step, openSettings: open.settings)
+            f.onClosed = { [weak self] in self?.syncShortcutNotice() }
             firstRun = f
             f.show()
         } else if defaults.object(forKey: Self.libraryOnLaunchKey) as? Bool ?? true {
             showLibrary()
         }
+
+        // The shortcut notice (owner, 2026-12-12). Wired last, so first run exists: it waits while that window is up, because the try step says
+        // the same thing, and shows from `onClosed`.
+        Wiring.follow({ model.hotkeyNotice }) { [weak self] _ in self?.syncShortcutNotice() }
+    }
+
+    /// Shows the shortcut notice when the model has one and first run is not up. Hides it when the problem has gone.
+    func syncShortcutNotice() {
+        guard let model, let notice = shortcutNotice else { return }
+        if let p = model.hotkeyNotice, firstRun?.isVisible != true { notice.show(p) } else if model.hotkeyNotice == nil { notice.hide() }
     }
 
     /// Reopening the running app (Spotlight, the Applications folder, a second launch) opens the Library or brings it forward.

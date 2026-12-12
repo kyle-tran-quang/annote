@@ -121,12 +121,10 @@ import AnnoteCore
         st.arrange.place(other.id)
         libCheck("arrange: an edit after a rename is saved, not refused", st.arrange.inStory(other.id) && (try? String(contentsOf: rig.root.appendingPathComponent("harbor-north/stories/story.md"), encoding: .utf8))?.contains("#\(other.id)") == true)
         libCheck("name field: shows the new name, not a folder name", st.nameDraft == "Harbor North")
-        // Themes live in the folder too.
-        st.createTheme("Keep", adding: it.id)
-        libCheck("themes: setup, the theme is saved", st.isIn(item: it.id, theme: "Keep"))
+        // Themes are worked out from the items, so a rename of the folder changes none of them.
+        let themesBefore = st.themes.map { $0.items }
         st.nameDraft = "Harbor East"; _ = st.commitProjectName()
-        st.reloadThemes()
-        libCheck("themes: a theme comes along with the folder", st.isIn(item: it.id, theme: "Keep") && FileManager.default.fileExists(atPath: rig.root.appendingPathComponent("harbor-east/themes.json").path))
+        libCheck("themes: a rename of the project changes no theme", st.themes.map { $0.items } == themesBefore)
     }
 
     // ---- Handoff is for the new folder ----

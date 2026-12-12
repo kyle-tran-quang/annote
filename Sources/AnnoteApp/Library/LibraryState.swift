@@ -10,9 +10,9 @@ public enum LibraryPage: Equatable, Sendable { case library, settings, project }
 /// What the trailing pane shows (PRD 5.12): one thing at a time. Selecting an item shows its detail. The Ask button brings the conversation back.
 public enum LibraryPane: Equatable, Sendable { case detail, ask }
 
-/// What the Add button (bottom right) makes. It follows where the user is: All projects makes a project, a project's timeline
-/// opens the Add menu (Note, Image, Screenshot, PRD 5.16). Themes has its own New theme button, so Add is not shown there.
-public enum LibraryAdd: Equatable, Sendable { case project, note }
+/// What the Add button (bottom right) makes. It is only a project's timeline, where it opens the Add menu (Note, Image, Screenshot, PRD 5.16).
+/// On All projects a new project is the first tile of the grid (owner, 2026-12-12), and Themes and Arrange have no Add.
+public enum LibraryAdd: Equatable, Sendable { case note }
 
 /// Remembers where the cards on screen are, so a zoom can keep the item the user was reading in view.
 /// A plain class on purpose: writing to it never redraws a view, and scrolling writes to it every frame.
@@ -41,15 +41,36 @@ public final class LibraryState {
     public let model: AppModel
     public private(set) var stop: ZoomStop
     public var mode: LibraryMode = .timeline
+    /// The Themes canvas (PRD 5.9) and the stop the zoom pill shows while it is up. Not the Timeline's stop and not remembered: the canvas
+    /// opens on the whole project, and pinching it must not change how the Timeline is zoomed.
+    @ObservationIgnored lazy var canvas: ThemeCanvasModel = {
+        let m = ThemeCanvasModel()
+        m.onStop = { [weak self] k in self?.themeStop = ZoomStop(rawValue: k + 1) ?? .bigPicture }
+        return m
+    }()
+    public private(set) var themeStop: ZoomStop = .bigPicture
     public var query = ""
-    public var selectedID: Int?
+    /// Whatever sets this away from the item being edited (another item, the page closing, a project switch, Settings, a delete) ends the editor, so it never comes back on its own.
+    public var selectedID: Int? { didSet { if let e = editor, e.itemID != selectedID { endEditing() } } }
     public var handoff: HandoffController?
     /// The sidebar is open or folded away. Remembered.
     public private(set) var sidebarVisible: Bool
     public private(set) var page: LibraryPage = .library
     /// What the Settings page reads and writes. Made once, so the hotkey recorder and the project name keep their state.
     @ObservationIgnored let settings: SettingsState
-    public private(set) var themes: [LibraryTheme] = []
+    /// The project's themes, worked out from its items every time they change (owner, 2026-12-12). Nothing is stored and nothing is asked
+    /// of a model. Cached by what the grouping reads, so a redraw does not group again.
+    public var themes: [LibraryTheme] {
+        guard projectID != nil else { return [] }
+        let items = scopeItems
+        // Exactly what `ThemeGrouper` reads. A star, a move to a picture's file or a new date changes no theme, so it does not regroup.
+        let key = ThemeGrouper.signature(of: items)
+        if let c = themeCache, c.key == key { return c.themes }
+        let t = ThemeGrouper.group(items)
+        themeCache = (key, t)
+        return t
+    }
+    @ObservationIgnored private var themeCache: (key: Int, themes: [LibraryTheme])?
     /// What is typed in the project's About field, and the project it was loaded for (PRD 5.14). A write always goes to `aboutProject`,
     /// never to the project in view: the model changes `libraryProject` first and `projectChanged()` runs after, so the two can differ.
     public var aboutDraft = ""
@@ -71,8 +92,14 @@ public final class LibraryState {
     }
     /// Items un-starred while the toggle is on stay in view until the toggle, project or zoom changes (PRD 5.17).
     public private(set) var starredKeep: Set<Int> = []
-    /// The card whose title is being renamed in the detail (PRD 5.16). Rename selects the card and puts the cursor in the title field.
-    public private(set) var renamingID: Int?
+    /// The item whose note is open for typing in the detail (owner, 2026-12-12: the note is the title, and the only input). Return, Save and
+    /// clicking away save it, Esc drops it. The draft lives here, not in the view, so leaving the item or the page can save what was typed.
+    public private(set) var noteEditingID: Int?
+    public var noteDraft = ""
+    /// The "Copy as prompt for agents" accordion. Closed when the window opens. It stays as it was while the person moves between items.
+    public var promptOpen = false
+    /// The picture editor, while it is open (PRD 5.24). It belongs to one item. Leaving the item, the page or the window ends it.
+    public private(set) var editor: PictureEditorState?
     /// The item whose Add one-line Note field is open, if the Add menu chose Note.
     public var noteFieldOpen = false
     /// The trailing pane (PRD 5.12).
@@ -100,7 +127,6 @@ public final class LibraryState {
     public var viewHeight: CGFloat { tracker.viewHeight }
 
     @ObservationIgnored let tracker = LibraryVisibleTracker()
-    @ObservationIgnored let themeStore: ThemeStore
     /// Dictation for the note editor. One for the window, so closing the window can stop it. Replaced by a fake in the checks.
     @ObservationIgnored var mic = LibraryMic()
 
@@ -109,7 +135,6 @@ public final class LibraryState {
         settings = SettingsState(model: model, recorder: recorder ?? NoRecorder(), login: login)
         stop = ZoomStop.stored(model.defaults.integer(forKey: Self.zoomKey))
         sidebarVisible = model.defaults.object(forKey: Self.sidebarKey) as? Bool ?? true
-        themeStore = ThemeStore(root: model.vault.root)
         loadAbout()
         // A project's id is its folder name, so a rename (which renames the folder) gives it a new id. What this state keeps by id follows.
         model.onProjectRenamed { [weak self] old, new in self?.projectRenamed(from: old, to: new) }
@@ -121,7 +146,6 @@ public final class LibraryState {
     private func projectRenamed(from old: String, to new: String) {
         if aboutProject == old { aboutProject = new }
         if projectID == new { arrange.load() }
-        ask.renamed(from: old, to: new)
         if let h = handoff, h.projectID == old {
             let scope = h.scope
             handoff = makeHandoff(); handoff?.scope = scope
@@ -170,7 +194,7 @@ public final class LibraryState {
     /// The Settings page. Re-reads macOS every time it comes up (corners, shortcuts, Screen Recording), as the old window did.
     public func showSettings() {
         guard page != .settings else { return }
-        commitAbout(); commitProjectName(); renamingID = nil
+        commitAbout(); commitProjectName(); settleNote()
         page = .settings; selectedID = nil; handoff = nil
         settings.opened()
     }
@@ -178,7 +202,8 @@ public final class LibraryState {
     public var canShowProjectSettings: Bool { projectID != nil && page != .settings }
     public func showProjectSettings() {
         guard canShowProjectSettings, page != .project else { return }
-        page = .project; selectedID = nil; renamingID = nil; pane = .detail
+        settleNote()
+        page = .project; selectedID = nil; pane = .detail
         handoff = makeHandoff()
         loadAbout(); nameDraft = projectID.map { model.name(of: $0) } ?? ""; nameMessage = nil; confirmingDelete = false
     }
@@ -200,11 +225,13 @@ public final class LibraryState {
     public func projectChanged() {
         commitAbout()
         clearImportMessage()
-        selectedID = nil; renamingID = nil; noteFieldOpen = false; pickingThumbnail = false
+        settleNote()
+        selectedID = nil; noteFieldOpen = false; pickingThumbnail = false
         focusNoteID = nil                         // a pending note field belongs to an item of the project just left
         starredOnly = false                       // resets on a project switch (PRD 5.17)
         if page == .project && projectID == nil { page = .library }
-        reloadThemes(); arrange.load(); ask.clearSuggestions()
+        arrange.load()
+        canvas.reset(); themeStop = .bigPicture
         if projectID == nil { mode = .timeline }
         loadAbout()
         nameDraft = projectID.map { model.name(of: $0) } ?? ""; nameMessage = nil; confirmingDelete = false
@@ -240,10 +267,19 @@ public final class LibraryState {
 
     // MARK: images (PRD 5.14)
 
-    /// Add images is for one project's timeline. It is off on All projects, in Themes, on Settings and while the Hand off sheet is up,
-    /// because the result would not be seen there. It does not depend on `add`, so removing the Note control leaves it in place.
-    public var canAddImages: Bool { projectID != nil && page == .library && mode == .timeline }
-    public var canPasteImage: Bool { projectID != nil && page == .library && mode == .timeline && !model.paused }
+    /// Add is for one project's Timeline and for Arrange (owner, 2026-12-12: the section builder needs it too, for convenience). It is off on
+    /// All projects, in Themes, on Settings and while the Hand off sheet is up, because the result would not be seen there.
+    private var modeTakesAdd: Bool { mode == .timeline || mode == .arrange }
+    /// It does not depend on `add`, so removing the Note control leaves it in place.
+    public var canAddImages: Bool { projectID != nil && page == .library && modeTakesAdd }
+    public var canPasteImage: Bool { projectID != nil && page == .library && modeTakesAdd && !model.paused }
+
+    /// In Arrange the person is building the story, so what they add goes to the end of it. Left alone it would land under "Not placed",
+    /// below the divider and out of sight. In the Timeline this does nothing.
+    private func placeInStory(_ ids: [Int]) {
+        guard mode == .arrange else { return }
+        for id in ids { arrange.place(id) }
+    }
 
     /// Pastes a screenshot or image from clipboard into the project timeline (or onto `card` if specified).
     @discardableResult
@@ -257,6 +293,7 @@ public final class LibraryState {
         }
         guard projectID == project else { return true }
         query = ""; starredOnly = false
+        if id == nil { placeInStory([itemID]) }            // a paste onto a card goes on that card and leaves the story alone
         selectedID = itemID; focusNoteID = itemID; pane = .detail
         if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
         return true
@@ -293,6 +330,7 @@ public final class LibraryState {
             model.scheduler.after(NoteRules.errorSeconds, "import") { [weak self] in self?.importMessage = nil }
         }
         if !addedIDs.isEmpty { query = "" }
+        placeInStory(addedIDs)
         if addedIDs.count == 1, let id = addedIDs.first {
             selectedID = id; focusNoteID = id
             if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
@@ -310,6 +348,7 @@ public final class LibraryState {
             model.scheduler.after(NoteRules.errorSeconds, "import") { [weak self] in self?.importMessage = nil }
         }
         if !r.added.isEmpty { query = "" }                  // a search must not hide what was just added
+        placeInStory(r.added)
         if urls.count == 1, r.added.count == 1, let id = r.added.first {
             selectedID = id; focusNoteID = id
             if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
@@ -356,7 +395,7 @@ public final class LibraryState {
     @ObservationIgnored var hideWindow: () -> Void = {}
     @ObservationIgnored var showWindow: () -> Void = {}
 
-    /// The Add menu's Screenshot entry. Off in All projects, on pages, in Themes and Arrange. Pause turns it off in the model.
+    /// The Add menu's Screenshot entry. Off in All projects and on pages. The menu itself is not drawn in Themes. Pause turns it off in the model.
     public var canScreenshot: Bool { projectID != nil && page == .library && !model.paused }
     /// Screen Recording, then hide the Library, select, show the Library again on every outcome. The new item's detail opens with its
     /// note field focused (PRD 5.16). Works on the project in view, which may not be the active one.
@@ -366,25 +405,26 @@ public final class LibraryState {
         let id = await model.libraryScreenshot(into: project, hide: hideWindow, restore: showWindow)
         guard let id, projectID == project else { return }
         query = ""; starredOnly = false
+        placeInStory([id])
         selectedID = id; focusNoteID = id; pane = .detail
         if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
     }
     /// The Add menu's Note entry opens a one-line field in place. Return adds a Note item.
     public func openNoteField() { guard add == .note else { return }; noteFieldOpen = true }
 
-    public var add: LibraryAdd? { projectID == nil ? .project : (mode == .timeline ? .note : nil) }
-    /// The words in the Add field. Both already exist elsewhere in the app, so the Library adds none.
-    public var addPlaceholder: String { add == .project ? Words.Library.newProject : Words.addNote }
+    public var add: LibraryAdd? { projectID != nil && modeTakesAdd ? .note : nil }
+    /// The words in the Add field. They already exist elsewhere in the app, so the Library adds none.
+    public var addPlaceholder: String { Words.addNote }
 
     /// Return in the Add field. False keeps the field open: the text was empty, or there is nowhere to add it.
     @discardableResult
     public func submitAdd(_ raw: String) -> Bool {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !t.isEmpty, let add else { return false }
-        switch add {
-        case .project: return createProject(t)
-        case .note: return projectID.map { model.addNote(t, to: $0) } ?? false
-        }
+        guard !t.isEmpty, add != nil, let project = projectID else { return false }
+        let known = Set(model.items.map(\.id))
+        guard model.addNote(t, to: project) else { return false }
+        placeInStory(model.items.filter { $0.project == project && !known.contains($0.id) }.map(\.id))
+        return true
     }
 
     /// Making a project makes it the active one (as in the sidebar before), and the Library then shows it.
@@ -405,12 +445,71 @@ public final class LibraryState {
 
     // MARK: one card (PRD 5.16, 5.17). Starred, Add and Delete act on their own card and do not select it.
 
-    /// Rename selects the card and puts the cursor in its title field in the detail. Return saves, Esc cancels, clicking away saves.
-    public func beginRename(_ id: Int) { guard model.items.contains(where: { $0.id == id }) else { return }; pane = .detail; selectedID = id; renamingID = id }
-    public func consumeRename(_ id: Int) -> Bool { guard renamingID == id else { return false }; renamingID = nil; return true }
-    public func cancelRename() { renamingID = nil }
+    /// The note is the item's name in the Library (owner, 2026-12-12). Editing it selects the card and opens the title field in the detail.
+    /// A first note starts empty. Return, Save and clicking away save it. Esc keeps what was stored. An empty note never replaces a stored one.
+    public func beginNote(_ id: Int) {
+        guard let it = model.items.first(where: { $0.id == id }) else { return }
+        if noteEditingID != id { settleNote() }
+        endEditing()        // the note and the picture editor never share the page's right column
+        pane = .detail; selectedID = id
+        noteEditingID = id; noteDraft = it.note
+    }
+    /// An image was just added by hand and has no note yet: the field opens empty.
+    func beginFreshNote(_ id: Int) { settleNote(); noteEditingID = id; noteDraft = "" }
+    /// Saves what was typed and closes the field. The microphone stops first, so the last words heard are in the draft.
+    /// True when the stored note now equals the typed text. An empty draft changes nothing.
     @discardableResult
-    public func commitRename(_ id: Int, _ text: String) -> Bool { renamingID = nil; return model.rename(id, to: text) }
+    public func commitNote() -> Bool {
+        guard let id = noteEditingID else { return false }
+        mic.stop()
+        let ok = model.setNote(id, to: noteDraft)
+        noteEditingID = nil; noteDraft = ""
+        return ok
+    }
+    /// Esc: drops what was typed, keeps the stored note.
+    public func cancelNote() { mic.stop(); noteEditingID = nil; noteDraft = "" }
+    /// The window lost the keyboard: what is typed is saved, and the field stays open (AGENTS.md: clicking away saves what is typed).
+    public func flushNote() {
+        guard let id = noteEditingID else { return }
+        mic.stop()
+        model.setNote(id, to: noteDraft)
+    }
+    /// Leaving the item (another item, the page closing, another project, Settings) saves a note still being typed.
+    func settleNote() { if noteEditingID != nil { commitNote() } }
+
+    // MARK: picture editor (PRD 5.24)
+
+    /// Frame and Image items that have a picture on disk. Text, Build and Note items have nothing to put on a backdrop.
+    public func canEditPicture(_ item: Item) -> Bool { (item.kind == .frame || item.kind == .image) && model.hasImageFile(item) }
+    /// Opens the editor for the open item. The note is saved first, so the two never share the right column.
+    @discardableResult
+    public func beginEditing(_ id: Int) -> Bool {
+        guard let it = model.items.first(where: { $0.id == id }), canEditPicture(it), let url = model.vault.imageURL(it) else { return false }
+        if editor?.itemID == id { return true }
+        settleNote()
+        editor?.stop()
+        editor = PictureEditorState(itemID: id, url: url, defaults: model.defaults)
+        return true
+    }
+    public func endEditing() { editor?.stop(); editor = nil }
+    /// Left and Right on an open item: the neighbour in the strip. Left is newer, Right is older. Nothing wraps, and nothing is found at an end.
+    public func neighbour(of id: Int, _ delta: Int) -> Int? {
+        guard let it = model.items.first(where: { $0.id == id }) else { return nil }
+        let strip = carousel(for: it)
+        guard let k = strip.firstIndex(where: { $0.id == id }) else { return nil }
+        let n = k + delta
+        return strip.indices.contains(n) ? strip[n].id : nil
+    }
+    @discardableResult
+    public func openNeighbour(_ delta: Int) -> Bool {
+        guard showsItemPage, let id = selectedID, let n = neighbour(of: id, delta) else { return false }
+        open(item: n); return true
+    }
+    /// Only a plain Left or Right moves. Anything with a modifier, any other key, and any key while a note is being typed (the arrows then move the caret) do not.
+    public static func arrowStep(keyCode: UInt16, modifiers: NSEvent.ModifierFlags, editing: Bool) -> Int? {
+        guard !editing, modifiers.intersection([.command, .option, .control, .shift]).isEmpty else { return nil }
+        switch keyCode { case 123: return -1; case 124: return 1; default: return nil }
+    }
 
     public var timelineHeadings: [String: String] {
         guard let p = projectID else { return [:] }
@@ -432,9 +531,9 @@ public final class LibraryState {
     }
     /// Delete from a card. The card's own button never opens the detail, and Undo restores without selecting.
     public func deleteItem(_ id: Int) {
+        if noteEditingID == id { cancelNote() }
         model.delete(id)
         if selectedID == id { selectedID = nil }
-        if renamingID == id { renamingID = nil }
     }
     /// The bar's Undo. A removal from the story is the newest thing the person did when one is pending, so it goes first.
     public func undo() { if arrange.removed != nil { arrange.undoRemoved() } else { model.undoLast() } }
@@ -445,9 +544,16 @@ public final class LibraryState {
     public var showsItemPage: Bool { page == .library && pane == .detail && selectedItem != nil }
     public func open(item id: Int) {
         guard model.items.contains(where: { $0.id == id }) else { return }
+        if noteEditingID != id { settleNote() }
         pane = .detail; selectedID = id
     }
-    public func closeItem() { selectedID = nil; renamingID = nil }
+    /// Closing the page from Arrange returns to the row of the item that is open now, which may not be the one that was clicked: the strip and
+    /// the arrows move to others. The page covers the whole list and hides the mode switch, so the mode cannot change while it is up.
+    public func closeItem() {
+        settleNote()
+        if mode == .arrange, let id = selectedID { arrange.opening(id) }
+        selectedID = nil
+    }
     /// The strip under an open item: everything saved in the same project, in timeline order.
     public func carousel(for item: Item) -> [Item] { model.items.filter { $0.project == item.project } }
 
@@ -455,12 +561,12 @@ public final class LibraryState {
     /// It does not change the active project. A project in view loses the item, so an open page for it closes. All projects keeps it.
     @discardableResult
     public func moveItem(_ id: Int, to project: String) -> Bool {
+        if noteEditingID == id { commitNote() }
         guard model.move(id, to: project) else { return false }
         if projectID != nil {
             if selectedID == id { selectedID = nil }
-            if renamingID == id { renamingID = nil }
         }
-        reloadThemes(); arrange.load()
+        arrange.load()
         return true
     }
 
@@ -534,6 +640,7 @@ public final class LibraryState {
     // MARK: Ask pane (PRD 5.12)
 
     public func openAsk() {
+        settleNote()
         pane = .ask; selectedID = nil
         Task { await ask.refresh() }
     }
@@ -544,38 +651,12 @@ public final class LibraryState {
     public func show(item id: Int) {
         guard model.items.contains(where: { $0.id == id }) else { return }
         leaveSettings(); leaveProjectSettings()
+        if noteEditingID != id { settleNote() }
         if let p = model.items.first(where: { $0.id == id })?.project, projectID != nil, projectID != p { select(project: p) }
         pane = .detail; selectedID = id
     }
     /// Reset when the window closes. The conversation is never kept.
-    public func windowClosed() { ask.close(); pane = .detail; mic.stop() }
-
-    // MARK: theme suggestions (PRD 5.9)
-
-    public func suggestThemes() async {
-        guard let p = projectID else { return }
-        await ask.suggestThemes(project: p, existing: themes)
-    }
-    /// The items no theme holds yet, newest first. What the model reads when it groups, and what the loading picture shows.
-    public var unplacedItems: [Item] {
-        let placed = Set(themes.flatMap(\.items))
-        return scopeItems.filter { !placed.contains($0.id) }.sorted { ($0.created, $0.id) > ($1.created, $1.id) }
-    }
-    /// The Themes view came up: analyse by itself when a model is ready (PRD 5.9). Returns at once, and the run goes on if the view goes away.
-    public func themesOpened() {
-        guard let p = projectID, mode == .themes, page == .library else { return }
-        ask.autoSuggestThemes(project: p, existing: themes)
-    }
-    /// An accepted theme is an ordinary theme. The file does not record who proposed it. A name that was taken meanwhile is refused.
-    @discardableResult
-    public func acceptSuggestion(_ s: ThemeSuggestion, as name: String? = nil) -> Bool {
-        let n = (name ?? s.name).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !n.isEmpty, !nameTaken(n), projectID != nil else { return false }
-        let placed = Set(themes.flatMap(\.items)), existing = Set(model.items.map(\.id))
-        themes.append(LibraryTheme(name: n, items: s.items.filter { !placed.contains($0) && existing.contains($0) }))
-        persist(); ask.dropSuggestion(s.name)
-        return true
-    }
+    public func windowClosed() { settleNote(); endEditing(); ask.close(); pane = .detail; mic.stop(); promptOpen = false }
 
     // MARK: zoom
 
@@ -599,38 +680,18 @@ public final class LibraryState {
     /// +1 is one stop toward Big picture, -1 one stop toward Close-up. A pinch and the arrow keys both come here.
     public func step(_ n: Int) { setStop(stop.moved(by: n)) }
 
-    // MARK: themes (PRD 5.9, hand made)
+    /// The zoom pill, in Themes. It zooms the canvas to the stop's scale and keeps what is in the middle of the view there.
+    public func setThemeStop(_ s: ZoomStop) {
+        guard s != themeStop else { return }
+        themeStop = s
+        canvas.stopChanged(s.rawValue - 1)
+    }
+    /// The pill works in the Timeline, and in Themes once there is a canvas to zoom. Not in Arrange.
+    public var zoomPillEnabled: Bool { zoomEnabled && (mode == .timeline || (mode == .themes && !themes.isEmpty)) }
 
-    public func reloadThemes() {
-        guard let p = projectID else { themes = []; return }
-        themes = themeStore.load(project: p, existing: Set(model.items.filter { $0.project == p }.map(\.id)))
-    }
-    private func persist() { if let p = projectID { try? themeStore.save(themes, project: p) } }
-    public func nameTaken(_ name: String, except: String? = nil) -> Bool {
-        themes.contains { $0.name.caseInsensitiveCompare(name) == .orderedSame && $0.name != except }
-    }
-    /// false when the name is empty or already used.
-    @discardableResult
-    public func createTheme(_ raw: String, adding id: Int? = nil) -> Bool {
-        let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty, !nameTaken(name), projectID != nil else { return false }
-        themes.append(LibraryTheme(name: name, items: id.map { [$0] } ?? []))
-        persist(); return true
-    }
-    @discardableResult
-    public func renameTheme(_ old: String, to raw: String) -> Bool {
-        let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty, !nameTaken(name, except: old), let k = themes.firstIndex(where: { $0.name == old }) else { return false }
-        themes[k].name = name; persist(); return true
-    }
-    /// An item can be in several themes. Toggling puts it in or takes it out.
-    public func toggle(item id: Int, in theme: String) {
-        guard let k = themes.firstIndex(where: { $0.name == theme }) else { return }
-        if let at = themes[k].items.firstIndex(of: id) { themes[k].items.remove(at: at) } else { themes[k].items.append(id) }
-        persist()
-    }
-    public func isIn(item id: Int, theme: String) -> Bool { themes.first { $0.name == theme }?.items.contains(id) ?? false }
-    /// The items of a theme that still exist in the project, in the order they were added.
+    // MARK: themes (PRD 5.9, worked out from the items)
+
+    /// The items of a theme that still exist in the project, newest first.
     public func items(of theme: LibraryTheme) -> [Item] {
         let byID = Dictionary(uniqueKeysWithValues: scopeItems.map { ($0.id, $0) })
         return theme.items.compactMap { byID[$0] }
