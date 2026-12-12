@@ -20,7 +20,7 @@ for f in "$base.dmg" "$base.zip" "$base.sha256"; do
   [ -f "dist/$f" ] || { echo "release.sh: dist/$f is missing. Run scripts/package.sh first." >&2; exit 1; }
 done
 if [ -n "$(git status --porcelain)" ]; then echo "release.sh: commit your changes first." >&2; exit 1; fi
-GH_HOST=github.com gh auth status >/dev/null 2>&1 || { echo "release.sh: run 'gh auth login --hostname github.com' first." >&2; exit 1; }
+gh auth status --hostname github.com >/dev/null 2>&1 || { echo "release.sh: run 'gh auth login --hostname github.com' first." >&2; exit 1; }
 
 git push origin HEAD
 GH_HOST=github.com gh release create "$tag" "dist/$base.dmg" "dist/$base.zip" "dist/$base.sha256" \
