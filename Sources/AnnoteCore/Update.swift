@@ -2,8 +2,8 @@ import Foundation
 
 // Update check. The only network call besides Figma (AGENTS.md "Non-negotiables"). It runs only when the person presses
 // "Check for updates" in Settings, never in the background, and sends nothing but a plain GET for the latest release.
-// It never installs anything: builds are not notarized, so replacing the app by itself would be blocked by macOS.
-// The person downloads the new build from the release page and drags it over the old one.
+// It installs nothing by itself. Installing is a second step the person starts with the Update button (UpdateInstall.swift). A copy that cannot
+// replace itself (run from a disk image, say) keeps the old way: the person downloads the new build from the release page and drags it over the old one.
 //
 // Everything here is pure or takes a `transport`, so AnnoteChecks runs it with no network.
 // VERIFIED 2026-12-09: GET https://api.github.com/repos/<owner>/<repo>/releases/latest answers 404 while no release exists.
@@ -37,7 +37,8 @@ public struct AppVersion: Comparable, Equatable, Sendable {
 
 public enum UpdateResult: Equatable, Sendable {
     case upToDate
-    case available(version: String, page: URL)
+    /// `package` is the zip the app can install by itself. Nil when the release has none it can check, so only the release page is offered.
+    case available(version: String, page: URL, package: UpdatePackage? = nil)
     case failed
 }
 
@@ -74,6 +75,6 @@ public enum UpdateCheck {
         let have = AppVersion(current) ?? AppVersion("0")!
         guard have < latest else { return .upToDate }
         let page = (obj["html_url"] as? String).flatMap(URL.init(string:)).flatMap { $0.scheme == "https" && $0.host == "github.com" ? $0 : nil } ?? releasesPage
-        return .available(version: latest.text, page: page)
+        return .available(version: latest.text, page: page, package: UpdateInstall.installable(release: obj, tag: tag, version: latest))
     }
 }

@@ -107,7 +107,7 @@ public enum Words {
         ("loginApprove", loginApprove), ("loginFailed", loginFailed), ("imagesRefused", Library.imagesRefused),
         ("noImageOnClipboard", Library.noImageOnClipboard),
         ("deleteFailed", Library.deleteFailed), ("undoFailed", Library.undoFailed), ("deleteProjectFailed", Library.deleteProjectFailed), ("renameFailed", Library.renameFailed),
-        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("pictureSaveFailed", Library.pictureSaveFailed), ("aboutCheckFailed", aboutCheckFailed),
+        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("pictureSaveFailed", Library.pictureSaveFailed), ("aboutCheckFailed", aboutCheckFailed), ("aboutInstallFailed", aboutInstallFailed),
         ("feedbackFailed", feedbackFailed), ("feedbackBadEmail", feedbackBadEmail),
     ]
     public static var everyString: [String] {
@@ -146,8 +146,14 @@ public enum Words {
     /// The update check runs only when the button is pressed. `aboutUpToDate` and `aboutChecking` replace the button's neighbour text.
     public static let aboutUpdates = "Updates", aboutCheck = "Check for updates", aboutChecking = "Checking", aboutUpToDate = "Up to date", aboutDownload = "Download"
     public static func aboutAvailable(_ version: String) -> String { "Version \(version) is available" }
+    /// Installing from inside the app (owner, 2026-12-12). Update fetches and checks the new app and replaces nothing. Restart is the second press that
+    /// swaps it in, so the app never quits while someone is typing. A copy that cannot replace itself keeps Download.
+    public static let aboutUpdate = "Update", aboutDownloading = "Downloading", aboutRestart = "Restart", aboutRestarting = "Restarting"
+    public static func aboutReady(_ version: String) -> String { "Version \(version) is ready" }
     /// An error, so 12 to 20 words: what is wrong and what to do.
     public static let aboutCheckFailed = "Annote could not check for updates. Check your connection, then try again."
+    /// An error, so 12 to 20 words. Shown with Update and Download, so the person can try again or take the old way.
+    public static let aboutInstallFailed = "Annote could not install the update. Download it instead, or try again."
     /// The Feedback card (owner, 2026-12-10): a message, an optional email for a reply, and Send. `feedbackSendHint` is the Send button's
     /// tooltip and spoken hint, never drawn: it is how a person learns the text leaves the Mac, without a sentence under a row (AGENTS.md "Language").
     public static let secFeedback = "Feedback", feedbackPlaceholder = "What should change?", feedbackEmailPlaceholder = "Email for a reply, optional"
@@ -199,7 +205,7 @@ public enum Words {
     /// model at 127.0.0.1 (this Mac). Dictation refuses to run off the device. Checked 2026-12-10 against Update.swift, Feedback.swift,
     /// LocalModel.swift and Dictation.swift. Change the code and this line together.
     public static let welcomePrivateHead = "Private"
-    public static let welcomePrivate = "Screenshots and notes are plain files on your Mac. No account, no cloud, no analytics. It goes online only for feedback you send and updates you check for."
+    public static let welcomePrivate = "Screenshots and notes are plain files on your Mac. No account, no cloud, no analytics. It goes online only for feedback you send and updates you ask for."
     public static let welcomeStart = "Get started"
     /// Spoken for VoiceOver only, never drawn: what the video shows. The same description the landing page gives.
     public static let welcomeVideoLabel = "Annote demo on a MacBook Pro. The notch opens, a screenshot of a Figma frame is saved with a one line note, it appears in the project timeline, then the Handoff sheet opens the folder in Claude Code with the prompt."
@@ -220,7 +226,11 @@ public enum Words {
                        menuSettings, secSaving, secApp, secAccess, secConnections], 80),
          // The About card, counted apart from the rest of the page (ASSUMED limit 24, like the other cards' own budgets). Worst case: an update is available.
          ("settings, About (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue,
-                       aboutUpdates, aboutAvailable("0.2"), aboutCheck, aboutDownload], 24),
+                       aboutUpdates, aboutAvailable("0.2"), aboutUpdate, aboutCheck, aboutDownload], 24),
+         // The Updates row in its other states. One of these is drawn at a time, beside the Check button, so each is counted with the row's fixed words.
+         ("settings, About, an update is downloading (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutDownloading, aboutCheck], 24),
+         ("settings, About, an update is ready (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutReady("0.2"), aboutRestart, aboutCheck], 24),
+         ("settings, About, an update is installing (assumed 24)", [secAbout, aboutVersion, "0.1", aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutRestarting, aboutCheck], 24),
          // The Feedback card, counted apart like About (ASSUMED limit 16). The tooltip and the two errors are not drawn at rest, so they are not here.
          ("settings, Feedback (assumed 16)", [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSent], 16),
          // ASSUMED limit, like the Add menu and the Copy pull-down: an open menu is counted apart from the steady page.
@@ -233,7 +243,7 @@ public enum Words {
          // The window that says the save shortcut cannot work and stays until closed (owner, 2026-12-12). ASSUMED limit 32, worst case macOS.
          ("shortcut notice window (assumed 32)", [noticeTitle, noticeCause(.macOS("the next input source")), noticeFix, noticeMacOSFix, "Space", openSettings, close], 32)]
     }
-    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunContinue, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllow, permScreenWhy, permVoice, permVoiceWhy, noticeTitle, noticeFix, noticeMacOSFix, noticeCause(.macOS("Spotlight")), noticeCause(.taken), noticeCause(.failed(1)), noticeCause(.needsModifier), firstRunLine, displayOffHint, setLogin, setDock, setAutoHide, autoHideHint, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
+    static var settingsStrings: [String] { [secFeedback, feedbackPlaceholder, feedbackEmailPlaceholder, feedbackSend, feedbackSending, feedbackSent, feedbackSendHint, secAbout, aboutVersion, aboutDeveloper, aboutDeveloperValue, aboutUpdates, aboutCheck, aboutChecking, aboutUpToDate, aboutDownload, aboutAvailable("0.2"), aboutCheckFailed, aboutUpdate, aboutDownloading, aboutRestart, aboutRestarting, aboutReady("0.2"), aboutInstallFailed, showInFinder, cancel, appName, welcomeVideoLabel, firstRunContinue, firstRunTry, firstRunSkip, firstRunAllowTitle, firstRunAllow, permScreenWhy, permVoice, permVoiceWhy, noticeTitle, noticeFix, noticeMacOSFix, noticeCause(.macOS("Spotlight")), noticeCause(.taken), noticeCause(.failed(1)), noticeCause(.needsModifier), firstRunLine, displayOffHint, setLogin, setDock, setAutoHide, autoHideHint, setAgent, copySetup, setGuide, secSaving, secApp, secAccess, secConnections, guideTitle, guideFigma, guideOther, guideStepCopy, guideStepPaste, guideStepSignIn, guideName, guideAddress, guideBadAddress, guideBadName, guideNoShape, guideCopied("Cursor"), setReminder, reminderDo, reminderFrom, reminderUntil, reminderWeekends, reminderSample, reminderShow] + Reminder.choices.map(reminderChoice) + [reminderHour(9), reminderHour(18)] + Array(spokenKeys.values) }
     // ===== END SETTINGS BLOCK =====
 }
 

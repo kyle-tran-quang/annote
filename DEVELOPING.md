@@ -49,7 +49,7 @@ The app is not notarized, because that needs a paid Apple Developer membership. 
 
 ## Updates
 
-Settings, About, Check for updates. It asks GitHub for the newest release, only when you press it. If there is one, Download opens the release page. Open the new dmg and drag Annote over the old copy. Annote does not update itself, because macOS blocks that for an app that is not notarized.
+Settings, About, Check for updates. It asks GitHub for the newest release, only when you press it. If there is one, Update downloads the release zip, checks its SHA-256 against the digest GitHub lists, checks the app inside, and Restart swaps it in (`UpdateInstall.swift`, PRD 5.25). A copy that cannot replace itself (run from the dmg, or in a folder it cannot write to) shows Download instead, which opens the release page: open the new dmg and drag Annote over the old copy. The release script must upload the zip as `Annote-<version>.zip`: the app looks for that name, and for a digest GitHub adds on upload. Without them the app falls back to Download.
 
 ## Package and release
 

@@ -51,11 +51,15 @@ Annote asks when it needs something. The first-run window asks for Screen Record
 
 Because Annote is not signed, macOS may ask for these again after you update it.
 
+## Updating
+
+In Settings, About, press Check for updates. If there is a newer version, press Update, then Restart. Annote downloads the new version from GitHub, checks it, and swaps it in. Nothing downloads until you press Update, and Annote never closes by itself. If Annote is running from the disk image, or from a folder it cannot write to, the button says Download instead and opens the release page. Versions from before this was added have no Update button, so the first one with it is installed by hand.
+
 ## Privacy
 
 - Everything is stored as plain files in `~/Annote` on your Mac. You can open, move or delete them.
 - There is no account, no cloud and no analytics.
-- Annote goes online only when you press a button in Settings. Check for updates sends a plain request to GitHub for the latest release and nothing else. Send, under Feedback, posts the message you typed, and the email if you gave one, to a form that reaches the developer through Formspree. It sends nothing else.
+- Annote goes online only when you press a button in Settings. Check for updates sends a plain request to GitHub for the latest release and nothing else. Update, if you press it, downloads that release from GitHub. Send, under Feedback, posts the message you typed, and the email if you gave one, to a form that reaches the developer through Formspree. It sends nothing else.
 - Annote reads your clipboard only when you press the hotkey. It never watches it.
 - Screenshots and notes are never written to logs.
 

@@ -43,6 +43,12 @@ if let i = CommandLine.arguments.firstIndex(of: "--shots"), CommandLine.argument
     MainActor.assumeIsolated { libraryShots(into: dir) }
     exit(0)
 }
+if let i = CommandLine.arguments.firstIndex(of: "--shots-update"), CommandLine.arguments.indices.contains(i + 1) {
+    let dir = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath, isDirectory: true)
+    MainActor.assumeIsolated { updateShots(into: dir) }
+    reachedSummary = true
+    exit(0)
+}
 if let i = CommandLine.arguments.firstIndex(of: "--shots-handoff"), CommandLine.arguments.indices.contains(i + 1) {
     let dir = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath, isDirectory: true)
     MainActor.assumeIsolated { handoffShots(into: dir) }
@@ -55,6 +61,15 @@ if CommandLine.arguments.contains("--only-editor") {
         libraryReport = { name, ok, detail in check(name, ok, detail) }
         pictureEditorChecks()
     }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
+// `AnnoteChecks --only-update` runs just the update checks (a few seconds), for use between edits to that part.
+if CommandLine.arguments.contains("--only-update") {
+    QuietWindows.on = true
+    await updateChecks { name, ok, detail in check(name, ok, detail) }
+    await updateInstallChecks { name, ok, detail in check(name, ok, detail) }
     print("\n\(passed) passed, \(failed) failed")
     reachedSummary = true
     exit(failed == 0 ? 0 : 1)
@@ -291,6 +306,7 @@ stage("selection"); await selectionChecks { name, ok, detail in check(name, ok, 
 stage("reveal"); await revealChecks { name, ok, detail in check(name, ok, detail) }
 stage("settings"); await settingsChecks { name, ok, detail in check(name, ok, detail) }
 stage("about and updates"); await updateChecks { name, ok, detail in check(name, ok, detail) }
+stage("update install"); await updateInstallChecks { name, ok, detail in check(name, ok, detail) }
 stage("feedback"); await feedbackChecks { name, ok, detail in check(name, ok, detail) }
 stage("save folder flow"); await MainActor.run { }; await saveFolderFlowChecks { name, ok, detail in check(name, ok, detail) }
 stage("reminder"); await MainActor.run { reminderChecks { name, ok, detail in check(name, ok, detail) } }

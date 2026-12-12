@@ -15,6 +15,43 @@ import AnnoteCore
     if let png = rep.representation(using: .png, properties: [:]) { try? png.write(to: url) }
 }
 
+/// `AnnoteChecks --shots-update <folder>` draws the Settings page once for each state of the Updates row, offscreen, and crops each picture to
+/// the bottom of the page where About is. It runs no checks and shows nothing on screen. ASSUMED: like every offscreen shot, close but not exact.
+@MainActor func updateShots(into dir: URL) {
+    _ = NSApplication.shared; NSApp.setActivationPolicy(.accessory)
+    QuietWindows.on = true
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let rig = Rig(); defer { rig.cleanup() }
+    let st = SettingsState(model: rig.model, recorder: FakeRecorder())
+    let page = URL(string: "https://github.com/kyle-tran-quang/annote/releases/tag/v1.3.0")!
+    let pkg = UpdatePackage(url: URL(string: "https://github.com/kyle-tran-quang/annote/releases/download/v1.3.0/Annote-1.3.0.zip")!, bytes: 6_000_000, sha256: String(repeating: "ab", count: 32))
+    let home = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("annote-shot-\(UUID().uuidString)/Annote.app")
+    try? FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: home.deletingLastPathComponent()) }
+    st.currentVersion = "1.2.0"
+    st.updateEnv = UpdateEnvironment(fetch: { _, _ in }, appURL: home, bundleID: "com.annote.app", pid: 1, workRoot: home.deletingLastPathComponent(), quit: {}, startSwap: { _, _, _, _, _, _ in })
+    func draw(_ name: String, dark: Bool = false) {
+        let host = NSHostingView(rootView: SettingsView(state: st).frame(width: 900, height: 2300).background(Color(nsColor: .windowBackgroundColor)))
+        let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 2300), styleMask: [.borderless], backing: .buffered, defer: false)
+        w.appearance = NSAppearance(named: dark ? .darkAqua : .aqua); w.contentView = host; w.isReleasedWhenClosed = false
+        host.frame = NSRect(x: 0, y: 0, width: 900, height: 2300); libSpin(6)
+        guard let frame = w.contentView?.superview else { return }
+        frame.layoutSubtreeIfNeeded()
+        guard let rep = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) else { return }
+        frame.cacheDisplay(in: frame.bounds, to: rep)
+        // The page is drawn from the top, so About is the last card. Find it by scanning up from the bottom for the first non-background row.
+        if let png = rep.representation(using: .png, properties: [:]) { try? png.write(to: dir.appendingPathComponent("\(name).png")); print("wrote \(name).png") }
+    }
+    st.update = .upToDate; draw("u1-up-to-date")
+    st.update = .available(version: "1.3.0", page: page, package: pkg); draw("u2-available-update")
+    st.update = .available(version: "1.3.0", page: page, package: pkg); st.updateStage = .preparing; draw("u3-downloading")
+    st.updateStage = .ready(version: "1.3.0"); draw("u4-ready")
+    st.updateStage = .restarting; draw("u5-restarting")
+    st.updateStage = .failed; draw("u6-failed")
+    st.updateStage = .idle; st.updateEnv.appURL = URL(fileURLWithPath: "/Volumes/Annote 1.2.0/Annote.app"); draw("u7-download-only")
+    st.updateEnv.appURL = home; st.updateStage = .ready(version: "1.3.0"); draw("u8-ready-dark", dark: true)
+}
+
 /// One run writes every scene twice: with the system's Liquid Glass on the three floating controls (`1-project-closeup.png`), and with
 /// the older look forced (`1-project-closeup-fallback.png`, see `LibraryGlass`). An offscreen render does not draw glass, so the first
 /// set shows those controls without their surface. The second set is what they draw on macOS 14 to 25 (as closely as this Mac can).

@@ -243,17 +243,33 @@ struct SettingsView: View {
         SettingsDivider()
         SettingsRow(Words.aboutUpdates) {
             HStack(spacing: 12) {
-                switch state.update {
-                case .upToDate: Text(Words.aboutUpToDate).foregroundStyle(.secondary)
-                case .available(let v, let page):
-                    Text(Words.aboutAvailable(v)).foregroundStyle(.secondary)
-                    Button(Words.aboutDownload) { QuietWindows.open(page) }.buttonStyle(.bordered)
-                case .failed, nil: if state.checkingUpdate { Text(Words.aboutChecking).foregroundStyle(.secondary) }
-                }
-                Button(Words.aboutCheck) { Task { await state.checkForUpdates() } }.buttonStyle(.bordered).disabled(state.checkingUpdate)
+                updateStatus
+                Button(Words.aboutCheck) { Task { await state.checkForUpdates() } }.buttonStyle(.bordered).disabled(state.checkingUpdate || state.updateBusy)
             }
         }
         if state.update == .failed { SettingsMessage(Words.aboutCheckFailed) }
+        if state.updateStage == .failed { SettingsMessage(Words.aboutInstallFailed) }
+    }
+
+    /// What sits left of the Check button. Update and Restart are two presses on purpose: the app never quits by itself (AGENTS.md). A copy that
+    /// cannot replace itself (run from a disk image, say) has no Update button and keeps Download, the way it worked before.
+    @ViewBuilder private var updateStatus: some View {
+        switch state.updateStage {
+        case .preparing: Text(Words.aboutDownloading).foregroundStyle(.secondary)
+        case .ready(let v):
+            Text(Words.aboutReady(v)).foregroundStyle(.secondary)
+            Button(Words.aboutRestart) { Task { await state.restartToUpdate() } }.buttonStyle(.borderedProminent)
+        case .restarting: Text(Words.aboutRestarting).foregroundStyle(.secondary)
+        case .idle, .failed:
+            switch state.update {
+            case .upToDate: Text(Words.aboutUpToDate).foregroundStyle(.secondary)
+            case .available(let v, let page, _):
+                Text(Words.aboutAvailable(v)).foregroundStyle(.secondary)
+                if state.canInstallUpdate { Button(Words.aboutUpdate) { Task { await state.installUpdate() } }.buttonStyle(.borderedProminent) }
+                if !state.canInstallUpdate || state.updateStage == .failed { Button(Words.aboutDownload) { QuietWindows.open(page) }.buttonStyle(.bordered) }
+            case .failed, nil: if state.checkingUpdate { Text(Words.aboutChecking).foregroundStyle(.secondary) }
+            }
+        }
     }
 }
 

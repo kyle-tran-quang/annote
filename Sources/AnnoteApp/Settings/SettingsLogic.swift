@@ -185,10 +185,59 @@ enum SettingsLogic {
     var checkingUpdate = false
     @ObservationIgnored var updateTransport: UpdateTransport = UpdateCheck.githubTransport()
     func checkForUpdates() async {
-        guard !checkingUpdate else { return }
-        checkingUpdate = true; update = nil
+        guard !checkingUpdate, !updateBusy else { return }
+        checkingUpdate = true; update = nil; updateStage = .idle
         update = await UpdateCheck.check(current: currentVersion, transport: updateTransport)
         checkingUpdate = false
+    }
+
+    // MARK: Installing an update (owner, 2026-12-12)
+
+    /// Where the install has got to. Starts only when the person presses Update, and the app quits only when they press Restart.
+    var updateStage: UpdateStage = .idle
+    @ObservationIgnored var updateEnv: UpdateEnvironment = .live()
+    /// The folder the unpacked app waits in until Restart. Removed by the swap script, or here when the install is dropped.
+    @ObservationIgnored private var staged: (app: URL, work: URL, version: String)?
+    /// True while the zip is downloading or the app is leaving: the Check button and a second Update press do nothing.
+    var updateBusy: Bool { updateStage == .preparing || updateStage == .restarting }
+    /// The Update button is offered only for a release the app can check, and only from a copy that is allowed to replace itself.
+    /// Anything else keeps the Download button (the release page), which is how every update worked before.
+    var canInstallUpdate: Bool {
+        guard case .available(_, _, .some) = update, let app = updateEnv.appURL else { return false }
+        return UpdateInstall.canReplace(app: app, bundleID: updateEnv.bundleID)
+    }
+    /// Fetches, checks and unpacks the new app. Replaces nothing and quits nothing.
+    func installUpdate() async {
+        guard !updateBusy, canInstallUpdate, case .available(let version, _, let pkg?) = update else { return }
+        updateStage = .preparing
+        dropStaged()
+        let work = updateEnv.workRoot.appendingPathComponent("annote-update-\(UUID().uuidString)", isDirectory: true)
+        do {
+            let app = try await UpdateInstall.prepare(pkg, version: version, current: currentVersion, workDir: work, fetch: updateEnv.fetch)
+            staged = (app, work, version)
+            updateStage = .ready(version: version)
+        } catch {
+            updateStage = .failed
+        }
+    }
+    /// Swaps the new app in and quits. Typed notes are kept first, the same as clicking away. A step that fails leaves this app running.
+    func restartToUpdate() async {
+        guard case .ready = updateStage, let s = staged, let app = updateEnv.appURL, canInstallUpdate else { return }
+        updateStage = .restarting
+        model.closeForUpdate()
+        do {
+            try await updateEnv.startSwap(s.app, s.work, app, s.version, currentVersion, updateEnv.pid)
+        } catch {
+            try? FileManager.default.removeItem(at: s.work); staged = nil
+            updateStage = .failed
+            return
+        }
+        staged = nil
+        updateEnv.quit()
+    }
+    private func dropStaged() {
+        if let s = staged { try? FileManager.default.removeItem(at: s.work) }
+        staged = nil
     }
 
     // MARK: Feedback

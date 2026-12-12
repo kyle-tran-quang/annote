@@ -440,6 +440,16 @@ public final class AppModel {
     }
     public func saveAndCopyCard() { closeCard(.save, copy: true) }
 
+    /// Before the app quits to install an update (owner, 2026-12-12). Whatever is typed in the island is kept, as for a click away: the card
+    /// saves its note, the panel keeps both of its fields. Nothing is asked and nothing is lost. Idle states have nothing to keep.
+    public func closeForUpdate() {
+        switch view {
+        case .card: closeCard(.save, announce: false)
+        case .panel: closePanel(keepText: true)
+        default: break
+        }
+    }
+
     /// "Copy only" in the Save menu. It copies the comment as it would read with the typed note, and keeps the card open and the item as it
     /// is: nothing is saved, nothing closes, the keyboard and the draft stay. Saying so in the header for a moment is the only change.
     public func copyCardOnly() {
