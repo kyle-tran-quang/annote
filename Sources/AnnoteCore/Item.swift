@@ -41,11 +41,15 @@ public struct Item: Equatable, Identifiable, Sendable {
     public var fileName: String            // file name inside items/. Derived, not stored.
     /// PRD 5.17. Only for finding the item again. Written to the file only when true (that file is version 2). Feeds nothing else.
     public var starred: Bool
+    /// The picture as the person styled it in the picture editor (PRD 5.24), as a path inside the project folder:
+    /// `images/<id>-edit-<8 hex>.png`. `image` stays the picture as it was saved and is never changed, so the editor always starts from the
+    /// original and "Use original picture" can put it back. nil when the picture was never styled. A file that carries this is version 3.
+    public var edited: String?
 
     public init(id: Int, kind: Kind, title: String, created: Date, note: String = "", props: Props = Props(),
-                image: String? = nil, project: String = "", fileName: String = "", starred: Bool = false) {
+                image: String? = nil, project: String = "", fileName: String = "", starred: Bool = false, edited: String? = nil) {
         self.id = id; self.kind = kind; self.title = title; self.created = created; self.note = note
-        self.props = props; self.image = image; self.project = project; self.fileName = fileName; self.starred = starred
+        self.props = props; self.image = image; self.project = project; self.fileName = fileName; self.starred = starred; self.edited = edited
     }
 
     public var hasNote: Bool { !note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }

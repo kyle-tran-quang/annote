@@ -88,7 +88,7 @@ struct LibraryThemesView: View {
     @ViewBuilder private func tiny(_ item: Item, width w: CGFloat) -> some View {
         let shape = RoundedRectangle(cornerRadius: 2, style: .continuous)
         Group {
-            if item.kind == .frame || item.kind == .image { LibraryItemImage(url: state.model.vault.imageURL(item), maxPixel: 128) }
+            if item.kind == .frame || item.kind == .image { LibraryItemImage(url: state.model.vault.shownImageURL(item), maxPixel: 128) }
             else { Color(nsColor: .controlBackgroundColor) }
         }
         .clipShape(shape).overlay(shape.strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))

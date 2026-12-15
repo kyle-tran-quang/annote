@@ -7,9 +7,13 @@ public enum ItemFile {
     /// What an item without a star says. A starred item is version 2 (PRD 7). Unstarring writes it back as version 1.
     public static let version = 1
     public static let starredVersion = 2
+    /// An item whose picture was styled in the editor carries `edited` (PRD 5.24, 7). It is version 3 whether or not it is starred. Removing the
+    /// edit writes it back as 2 or 1. A build that does not know `edited` skips a version 3 file instead of rewriting it, so it can never drop the key
+    /// and leave the styled picture behind with nothing pointing at it.
+    public static let editedVersion = 3
     /// The highest version this build reads. A file above it is skipped and never rewritten.
-    public static let newest = 2
-    public static func version(of i: Item) -> Int { i.starred ? starredVersion : version }
+    public static let newest = 3
+    public static func version(of i: Item) -> Int { i.edited != nil ? editedVersion : (i.starred ? starredVersion : version) }
 
     private static func js(_ s: String) -> String {
         let d = try! JSONSerialization.data(withJSONObject: s, options: [.fragmentsAllowed, .withoutEscapingSlashes])
@@ -25,6 +29,7 @@ public enum ItemFile {
         var lines = ["---", "version: \(version(of: i))", "id: \(i.id)", "kind: \(js(i.kind.rawValue))",
                      "title: \(js(i.title))", "created: \(js(stamp(i.created)))", "note: \(js(i.note))", "props: \(props)"]
         if let img = i.image { lines.append("image: \(js(img))") }
+        if let e = i.edited { lines.append("edited: \(js(e))") }
         if i.starred { lines.append("starred: true") }
         lines += ["---", ""]
         return lines.joined(separator: "\n")
@@ -49,7 +54,9 @@ public enum ItemFile {
            let p = try? JSONDecoder().decode(Props.self, from: d) { props = p }
         // A version 1 file reads as not starred, even if a stray `starred` key is in it (PRD 7).
         let starred = v >= ItemFile.starredVersion && (f["starred"] as? Bool) == true
+        // Likewise `edited` is read only from a version 3 file, and only if it is the shape this build writes, so a hand edit cannot point outside the project.
+        let edited = v >= ItemFile.editedVersion ? (f["edited"] as? String).flatMap { Vault.isEditPath($0) ? $0 : nil } : nil
         return Item(id: id, kind: kind, title: f["title"] as? String ?? "", created: created, note: f["note"] as? String ?? "",
-                    props: props, image: f["image"] as? String, project: project, fileName: fileName, starred: starred)
+                    props: props, image: f["image"] as? String, project: project, fileName: fileName, starred: starred, edited: edited)
     }
 }

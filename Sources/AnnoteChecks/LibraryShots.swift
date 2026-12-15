@@ -52,6 +52,53 @@ import AnnoteCore
     st.updateEnv.appURL = home; st.updateStage = .ready(version: "1.3.0"); draw("u8-ready-dark", dark: true)
 }
 
+/// `AnnoteChecks --shots-backdrops <folder>` writes one picture per backdrop (a screenshot-like picture on it, with the default sliders) and
+/// a contact sheet of all of them. It is the only way to judge how the backdrops LOOK: the checks hold their numbers, not their taste.
+/// Same renderer as the editor and the saved file. Shows nothing on screen.
+@MainActor func backdropShots(into dir: URL) {
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    // A believable screenshot: a pale app window with a toolbar, a sidebar and a few lines. Never a real one.
+    func screenshot(w: Int, h: Int, dark: Bool) -> CGImage {
+        let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: PictureRenderer.colorSpace, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        func fill(_ gray: CGFloat, _ r: CGRect) { ctx.setFillColor(CGColor(gray: gray, alpha: 1)); ctx.fill(r) }
+        let bg: CGFloat = dark ? 0.13 : 0.985, side: CGFloat = dark ? 0.10 : 0.94, bar: CGFloat = dark ? 0.17 : 0.96, ink: CGFloat = dark ? 0.78 : 0.18, soft: CGFloat = dark ? 0.30 : 0.86
+        fill(bg, CGRect(x: 0, y: 0, width: w, height: h))
+        fill(side, CGRect(x: 0, y: 0, width: w / 5, height: h))
+        fill(bar, CGRect(x: 0, y: h - 44, width: w, height: 44))
+        for (i, c) in [CGColor(red: 1, green: 0.37, blue: 0.34, alpha: 1), CGColor(red: 1, green: 0.74, blue: 0.18, alpha: 1), CGColor(red: 0.16, green: 0.79, blue: 0.25, alpha: 1)].enumerated() {
+            ctx.setFillColor(c); ctx.fillEllipse(in: CGRect(x: 16 + i * 22, y: h - 30, width: 12, height: 12))
+        }
+        for (i, wd) in [0.5, 0.36, 0.44, 0.3].enumerated() { fill(i == 0 ? ink : soft, CGRect(x: w / 5 + 36, y: h - 110 - i * 44, width: Int(Double(w) * wd * 0.8), height: i == 0 ? 16 : 10)) }
+        fill(soft, CGRect(x: w / 5 + 36, y: 40, width: Int(Double(w) * 0.5), height: h / 3))
+        for i in 0..<5 { fill(soft, CGRect(x: 18, y: h - 90 - i * 30, width: w / 5 - 36, height: 9)) }
+        return ctx.makeImage()!
+    }
+    let size = CGSize(width: 960, height: 600)
+    var tiles: [(String, CGImage)] = []
+    for preset in PictureBackground.Preset.allCases {
+        var style = PictureStyle(); style.background = .preset(preset); style.size = .wide
+        let dark = !preset.backdrop.isLight
+        // A light screenshot on a dark backdrop is the common case, and the hardest to make look right, so both are drawn on every backdrop.
+        for (tag, d) in [("light", false), ("dark", true)] where !(dark && d) || tag == "dark" {
+            guard let img = PictureRenderer.render(source: screenshot(w: 960, h: 600, dark: d), trueSize: size, style: style, scale: 0.5) else { continue }
+            tiles.append(("\(preset.rawValue)-\(tag)", img))
+            if let png = PictureRenderer.png(img) { try? png.write(to: dir.appendingPathComponent("backdrop-\(preset.rawValue)-\(tag).png")) }
+        }
+    }
+    // The contact sheet: four columns, in the order the grid shows them.
+    let cols = 4, cw = tiles.map { $0.1.width }.max() ?? 1, ch = tiles.map { $0.1.height }.max() ?? 1, gap = 14
+    let rows = (tiles.count + cols - 1) / cols
+    let sw = cols * cw + (cols + 1) * gap, sh = rows * ch + (rows + 1) * gap
+    if let ctx = CGContext(data: nil, width: sw, height: sh, bitsPerComponent: 8, bytesPerRow: 0, space: PictureRenderer.colorSpace, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+        ctx.setFillColor(CGColor(gray: 1, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: sw, height: sh))
+        for (i, t) in tiles.enumerated() {
+            let c = i % cols, r = i / cols
+            ctx.draw(t.1, in: CGRect(x: gap + c * (cw + gap), y: sh - (gap + (r + 1) * ch + r * gap), width: t.1.width, height: t.1.height))
+        }
+        if let img = ctx.makeImage(), let png = PictureRenderer.png(img) { try? png.write(to: dir.appendingPathComponent("backdrops-sheet.png")); print("wrote backdrops-sheet.png (\(tiles.map(\.0).joined(separator: ", ")))") }
+    }
+}
+
 /// One run writes every scene twice: with the system's Liquid Glass on the three floating controls (`1-project-closeup.png`), and with
 /// the older look forced (`1-project-closeup-fallback.png`, see `LibraryGlass`). An offscreen render does not draw glass, so the first
 /// set shows those controls without their surface. The second set is what they draw on macOS 14 to 25 (as closely as this Mac can).
@@ -150,8 +197,24 @@ import AnnoteCore
         defer { if let saved { rig.model.defaults.set(saved, forKey: PictureStyle.defaultsKey) } else { rig.model.defaults.removeObject(forKey: PictureStyle.defaultsKey) } }
         func settle() { for _ in 0..<40 { libSpin(1); if st.editor?.preview != nil { break } }; libSpin(6) }
         st.open(item: item.id); st.beginEditing(item.id); settle(); snap("12-editor")
-        for (n, bg) in [("aurora", PictureBackground.Preset.aurora), ("sand", .sand), ("cobalt", .cobalt)] {
-            st.editor?.style.background = .preset(bg); st.editor?.style.padding = n == "sand" ? 55 : 40; st.editor?.style.size = n == "cobalt" ? .wide : .auto; settle(); snap("12-editor-\(n)")
+        for (n, bg) in [("fog", PictureBackground.Preset.fog), ("sand", .sand), ("midnight", .midnight)] {
+            st.editor?.style.background = .preset(bg); st.editor?.style.padding = n == "sand" ? 55 : 40; st.editor?.style.size = n == "midnight" ? .wide : .auto; settle(); snap("12-editor-\(n)")
+        }
+        // The Save pill, at the size it has in the column. A Menu is not drawn offscreen, so this hosts the column in render mode.
+        if let ed = st.editor {
+            let host = NSHostingView(rootView: PictureEditorPanel(state: st, editor: ed).environment(\.isRendering, true).frame(width: 380, height: 980).background(Color(nsColor: .windowBackgroundColor)))
+            let ew = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 380, height: 980), styleMask: [.titled], backing: .buffered, defer: false)
+            ew.appearance = NSAppearance(named: .aqua); ew.contentView = host
+            host.frame = NSRect(x: 0, y: 0, width: 380, height: 980); libSpin(8)
+            shotWindow(ew, to: dir.appendingPathComponent("12-editor-column\(suffix).png")); print("wrote 12-editor-column\(suffix).png")
+            // The real path to the second state: a Save into the note sets hasEdit, which adds the Use original icon beside the pill.
+            ed.putInNote = { _, _ in true }
+            var done = false
+            Task { @MainActor in _ = await ed.saveToNote(); done = true }
+            for _ in 0..<200 where !done { libSpin(1) }
+            libSpin(4)
+            shotWindow(ew, to: dir.appendingPathComponent("12-editor-column-original\(suffix).png")); print("wrote 12-editor-column-original\(suffix).png")
+            ew.close()
         }
         st.endEditing(); st.closeItem()
     }

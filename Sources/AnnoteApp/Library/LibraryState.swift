@@ -488,10 +488,37 @@ public final class LibraryState {
         if editor?.itemID == id { return true }
         settleNote()
         editor?.stop()
-        editor = PictureEditorState(itemID: id, url: url, defaults: model.defaults)
+        // The editor starts from the picture as it was saved (`imageURL`), never from a styled one, so styling twice never stacks backdrops.
+        let ed = PictureEditorState(itemID: id, url: url, defaults: model.defaults,
+                                    library: BackgroundLibrary(folder: BackgroundLibrary.folder(in: model.vault.root)), hasEdit: it.edited != nil)
+        ed.putInNote = { [weak model] id, png in model?.setEditedPicture(id, png: png) ?? false }
+        editor = ed
         return true
     }
     public func endEditing() { editor?.stop(); editor = nil }
+
+    /// **Save** in the editor: the styled picture goes into the note and the editor closes, so the page shows it. On a failure the editor stays
+    /// open and says so in its footer. True when the note now shows the styled picture.
+    @discardableResult
+    public func saveEditedPicture() async -> Bool {
+        guard let e = editor, await e.saveToNote() else { return false }
+        // The thumbnail cache is keyed by file and each save is a new file, so nothing stale can show. Nothing to clear.
+        // The drawing takes a moment. If the person left meanwhile, or opened another item's editor, that one is not ours to close.
+        if editor === e { endEditing() }
+        return true
+    }
+    /// "Use original picture": the note shows the picture as it was saved again.
+    @discardableResult
+    public func useOriginalPicture() -> Bool { editor?.useOriginal() ?? false }
+
+    /// The system's file panel for a background. A closure so AnnoteChecks can answer it. Never opens a panel in checks (QuietWindows).
+    @ObservationIgnored var pickBackground: () -> URL? = { LibraryState.runImagePicker(multiple: false).first }
+    /// The tile that adds a background: opens the file panel, then adds and chooses the picture.
+    @discardableResult
+    public func addBackgroundFromFile() async -> Bool {
+        guard let e = editor, let url = pickBackground() else { return false }
+        return await e.addBackground(from: url)
+    }
     /// Left and Right on an open item: the neighbour in the strip. Left is newer, Right is older. Nothing wraps, and nothing is found at an end.
     public func neighbour(of id: Int, _ delta: Int) -> Int? {
         guard let it = model.items.first(where: { $0.id == id }) else { return nil }

@@ -93,7 +93,7 @@ struct LibraryItemCard: View {
     @ViewBuilder private func content(width w: CGFloat) -> some View {
         switch item.kind {
         case .frame, .image:
-            LibraryItemImage(url: vault.imageURL(item), maxPixel: maxPixel)
+            LibraryItemImage(url: vault.shownImageURL(item), maxPixel: maxPixel)
         case .text:
             let q = item.props.quote ?? item.title
             Text(q).font(font(w, 6.4)).foregroundStyle(.primary).lineSpacing(w * 0.01)

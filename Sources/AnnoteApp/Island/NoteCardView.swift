@@ -70,7 +70,7 @@ struct NoteCardView: View {
         if kind != .none, let item {
             Group {
                 switch kind {
-                case .image: CopyablePicture(url: model.vault.imageURL(item)) { model.copyCardImage() }
+                case .image: CopyablePicture(url: model.vault.shownImageURL(item)) { model.copyCardImage() }
                 case .quote: PreviewText(text: "\u{201C}\(item.props.quote ?? "")\u{201D}")
                 case .files: PreviewText(text: (item.props.files ?? []).joined(separator: ", "))
                 case .none: EmptyView()

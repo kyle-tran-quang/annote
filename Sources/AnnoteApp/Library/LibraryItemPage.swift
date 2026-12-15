@@ -3,7 +3,8 @@ import AnnoteCore
 
 /// One item, filling the content area (the owner's reference): the picture large on the left with a strip of the project's other items
 /// under it, the title, note, properties and actions on the right. Back is an icon at the top left. It closes the page and returns to
-/// the timeline where it was. Esc is also wired to Back (`onExitCommand`). UNVERIFIED: whether it fires here depends on which view has focus.
+/// the timeline where it was. Back is the only button in the window's toolbar while a page is open (owner, 2026-12-15), drawn in
+/// `LibraryView`. Esc is also wired to Back (`onExitCommand`). UNVERIFIED: whether it fires here depends on which view has focus.
 /// The right column is the same view the side pane used, so the note, rename, Copy, star, move and delete all behave as before.
 /// Left and Right move to the next and previous item in the strip (owner, 2026-12-12). They are caught by a local key monitor in
 /// `LibraryWindowController` while this page is up, not by SwiftUI's `onKeyPress`: nothing here can show that a SwiftUI view under a
@@ -13,7 +14,7 @@ struct LibraryItemPage: View {
     let state: LibraryState
     let item: Item
     private var model: AppModel { state.model }
-    private var imageURL: URL? { model.vault.imageURL(item).flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil } }
+    private var imageURL: URL? { model.vault.shownImageURL(item).flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil } }
     private var hasPicture: Bool { item.image != nil || item.kind == .frame }
 
     private var editor: PictureEditorState? { state.editor.flatMap { $0.itemID == item.id ? $0 : nil } }
@@ -21,22 +22,18 @@ struct LibraryItemPage: View {
     var body: some View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
-                HStack {
-                    if let editor {
-                        // Editing: the page is the picture, and the close icon at the right is the way out (the owner's reference).
+                if let editor {
+                    // Editing: the page is the picture, and the close icon at the right is the way out (the owner's reference).
+                    HStack {
                         Spacer()
                         Button { state.endEditing() } label: { Image(systemName: "xmark").font(.system(size: 13, weight: .medium)).frame(width: 28, height: 28) }
                             .buttonStyle(.hoverLink).help(Words.close).accessibilityLabel(Words.close).disabled(editor.phase == .saving)
-                    } else {
-                        Button { state.closeItem() } label: { Image(systemName: "chevron.left").frame(width: 22, height: 18) }
-                            .buttonStyle(.bordered).help(Words.Library.back).accessibilityLabel(Words.Library.back)
-                        Spacer()
                     }
-                }
-                .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 10)
-                if let editor { EditedPreview(editor: editor).padding(.horizontal, 24).padding(.bottom, 24) }
-                else {
-                    preview.padding(.horizontal, 24).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 10)
+                    EditedPreview(editor: editor).padding(.horizontal, 24).padding(.bottom, 24)
+                } else {
+                    // Back is in the window's toolbar (LibraryView), so the picture starts at the top.
+                    preview.padding(.horizontal, 24).padding(.top, 14).frame(maxWidth: .infinity, maxHeight: .infinity)
                     LibraryCarousel(state: state, item: item)
                 }
             }

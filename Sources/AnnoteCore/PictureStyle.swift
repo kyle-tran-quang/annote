@@ -11,6 +11,39 @@ public struct RGB: Equatable, Sendable, Codable {
     public init(hex: UInt32) { self.init(Double((hex >> 16) & 0xFF) / 255, Double((hex >> 8) & 0xFF) / 255, Double(hex & 0xFF) / 255) }
     /// Rec. 709 luma, 0 (black) to 1 (white). Only used to pick a hairline that shows on this colour.
     public var luma: Double { 0.2126 * r + 0.7152 * g + 0.0722 * b }
+
+    /// A colour from OKLCH: perceptual lightness (0 to 1), chroma (0 is grey, about 0.04 is a tint, above 0.15 is vivid) and hue in degrees.
+    /// The backdrops are written in these numbers because they say what a colour looks like. Hex does not: two hexes of the same chroma
+    /// look equally loud, and two of different chroma do not. Maths is Bjorn Ottosson's OKLab. A value outside sRGB is clipped per channel,
+    /// which no backdrop here reaches (a check holds their chroma down).
+    public init(L: Double, C: Double, H: Double) {
+        let h = H * .pi / 180, a = C * cos(h), b = C * sin(h)
+        let l_ = L + 0.3963377774 * a + 0.2158037573 * b
+        let m_ = L - 0.1055613458 * a - 0.0638541728 * b
+        let s_ = L - 0.0894841775 * a - 1.2914855480 * b
+        let l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_
+        func encode(_ c: Double) -> Double {
+            let x = min(max(c, 0), 1)
+            return x <= 0.0031308 ? 12.92 * x : 1.055 * pow(x, 1 / 2.4) - 0.055
+        }
+        self.init(encode(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+                  encode(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+                  encode(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s))
+    }
+
+    /// The same colour as OKLCH. Hue means nothing when chroma is near 0.
+    public var oklch: (L: Double, C: Double, H: Double) {
+        func linear(_ c: Double) -> Double { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        let r = linear(self.r), g = linear(self.g), b = linear(self.b)
+        let l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+        let m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+        let s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+        let a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+        let bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+        var hue = atan2(bb, a) * 180 / .pi
+        if hue < 0 { hue += 360 }
+        return (0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, (a * a + bb * bb).squareRoot(), hue)
+    }
 }
 
 /// One backdrop: a linear gradient with up to a few soft glows over it. The glows are what make a flat gradient read as a surface.
@@ -29,45 +62,106 @@ public struct Backdrop: Equatable, Sendable {
     public var from: CGPoint, to: CGPoint
     public var stops: [Stop]
     public var glows: [Glow]
-    public init(from: CGPoint, to: CGPoint, stops: [Stop], glows: [Glow] = []) { self.from = from; self.to = to; self.stops = stops; self.glows = glows }
+    /// Film grain laid over the gradient, as a strength from 0 (none) to 1. A smooth gradient in 8 bits shows steps, most of all a dark one,
+    /// and grain hides them and gives the surface some tooth. A flat colour has none, so it stays exactly the colour that was chosen.
+    public var grain: Double
+    /// The colour the picture's shadow is drawn in. Black on every backdrop makes a tinted one look dirty. A dark shade of the backdrop's own hue
+    /// looks like the same light falling on the same surface.
+    public var shadow: RGB
+    public init(from: CGPoint, to: CGPoint, stops: [Stop], glows: [Glow] = [], grain: Double = 0, shadow: RGB = RGB(0, 0, 0)) {
+        self.from = from; self.to = to; self.stops = stops; self.glows = glows; self.grain = grain; self.shadow = shadow
+    }
 
     /// True for a pale backdrop. A dark hairline shows on it, and a light one on a dark backdrop.
     public var isLight: Bool { stops.isEmpty ? true : stops.map(\.color.luma).reduce(0, +) / Double(stops.count) > 0.6 }
+
+    /// `steps` stops from `a` to `b`, mixed in OKLCH (the hue takes the short way round) and eased, so the gradient leaves and arrives
+    /// gently. A straight line between two stops shows its two ends as faint bands. This does not. A grey end has no hue, so it takes the other's.
+    public static func ramp(_ a: RGB, _ b: RGB, steps: Int = 7) -> [Stop] {
+        let x = a.oklch, y = b.oklch
+        let hx = x.C < 0.002 ? y.H : x.H, hy = y.C < 0.002 ? x.H : y.H
+        var dh = hy - hx
+        if dh > 180 { dh -= 360 } else if dh < -180 { dh += 360 }
+        return (0..<max(steps, 2)).map { i in
+            let t = Double(i) / Double(max(steps, 2) - 1), e = t * t * (3 - 2 * t)
+            let hue = (hx + dh * e + 360).truncatingRemainder(dividingBy: 360)
+            return Stop(RGB(L: x.L + (y.L - x.L) * e, C: x.C + (y.C - x.C) * e, H: hue), at: t)
+        }
+    }
 }
 
 public enum PictureBackground: Equatable, Sendable, Codable {
     case preset(Preset)
     case color(RGB)
+    /// A picture the person added (PRD 5.24). `name` is the file's name in the backgrounds folder (`BackgroundLibrary`), never a path.
+    case image(String)
 
-    /// The swatches, in the order they are drawn. A twelfth tile (the colour well) follows them.
+    /// The swatches, in the order they are drawn. The colour well and the added pictures follow them.
+    ///
+    /// Written in OKLCH, because it says what a colour looks like. The set is held to one rule, checked: no stop and no glow goes past
+    /// chroma 0.075. The earlier set had blues and pinks at 0.15 to 0.23 and looked like every other gradient on the web. These are
+    /// tinted neutrals: one hue family each (a glow may drift 30 degrees from its gradient, never across the wheel), light from above, a
+    /// little grain, and a shadow in a dark shade of the backdrop's own hue.
     public enum Preset: String, CaseIterable, Sendable, Codable {
-        case mist, paper, blush, sand, slate, dusk, cobalt, aurora, ember, ink, black
+        case mist, paper, sand, clay, sage, fog, graphite, midnight, forest, umber, black
+
+        /// Presets from earlier builds, and the one that stands in for each, so a look stored before keeps its sliders.
+        static let retired: [String: Preset] = ["blush": .clay, "slate": .graphite, "dusk": .fog, "cobalt": .midnight, "aurora": .midnight, "ember": .umber, "ink": .graphite]
+
+        public init(from decoder: Decoder) throws {
+            let raw = try decoder.singleValueContainer().decode(String.self)
+            self = Preset(rawValue: raw) ?? Preset.retired[raw] ?? .mist
+        }
 
         /// Spoken only (VoiceOver and the tooltip). A swatch draws no word.
         public var title: String {
             switch self {
-            case .mist: return "Mist"; case .paper: return "Paper"; case .blush: return "Blush"; case .sand: return "Sand"
-            case .slate: return "Slate"; case .dusk: return "Dusk"; case .cobalt: return "Cobalt"; case .aurora: return "Aurora"
-            case .ember: return "Ember"; case .ink: return "Ink"; case .black: return "Black"
+            case .mist: return "Mist"; case .paper: return "Paper"; case .sand: return "Sand"; case .clay: return "Clay"
+            case .sage: return "Sage"; case .fog: return "Fog"; case .graphite: return "Graphite"; case .midnight: return "Midnight"
+            case .forest: return "Forest"; case .umber: return "Umber"; case .black: return "Black"
             }
         }
 
         public var backdrop: Backdrop {
             let down = (CGPoint(x: 0.5, y: 0), CGPoint(x: 0.5, y: 1)), diagonal = (CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 1))
-            func s(_ hex: UInt32, _ at: Double) -> Backdrop.Stop { .init(RGB(hex: hex), at: at) }
-            func g(_ x: Double, _ y: Double, _ r: Double, _ hex: UInt32, _ a: Double) -> Backdrop.Glow { .init(x: x, y: y, radius: r, color: RGB(hex: hex), alpha: a) }
+            func c(_ L: Double, _ C: Double, _ H: Double) -> RGB { RGB(L: L, C: C, H: H) }
+            func g(_ x: Double, _ y: Double, _ r: Double, _ color: RGB, _ a: Double) -> Backdrop.Glow { .init(x: x, y: y, radius: r, color: color, alpha: a) }
+            func ramp(_ a: RGB, _ b: RGB) -> [Backdrop.Stop] { Backdrop.ramp(a, b) }
             switch self {
-            case .mist:    return Backdrop(from: down.0, to: down.1, stops: [s(0xF5F6F8, 0), s(0xE1E4E9, 1)], glows: [g(0.2, 0.1, 0.7, 0xFFFFFF, 0.8)])
-            case .paper:   return Backdrop(from: down.0, to: down.1, stops: [s(0xFFFFFF, 0), s(0xEDEDEB, 1)])
-            case .blush:   return Backdrop(from: diagonal.0, to: diagonal.1, stops: [s(0xF8E9E6, 0), s(0xE9DCEC, 1)], glows: [g(0.15, 0.1, 0.6, 0xFFD3C2, 0.6)])
-            case .sand:    return Backdrop(from: down.0, to: down.1, stops: [s(0xF1E9DC, 0), s(0xD8C7AD, 1)], glows: [g(0.85, 0.1, 0.6, 0xFFF4DE, 0.7)])
-            case .slate:   return Backdrop(from: down.0, to: down.1, stops: [s(0x232B38, 0), s(0x3E4B5F, 1)], glows: [g(0.2, 0.0, 0.7, 0x7B8DA8, 0.25)])
-            case .dusk:    return Backdrop(from: diagonal.0, to: diagonal.1, stops: [s(0x2A3347, 0), s(0x9AA4B8, 1)], glows: [g(0.9, 0.9, 0.6, 0xD6DCE8, 0.35)])
-            case .cobalt:  return Backdrop(from: down.0, to: down.1, stops: [s(0x081B4B, 0), s(0x2A5BE6, 1)], glows: [g(0.5, 1.0, 0.8, 0x6FA0FF, 0.45)])
-            case .aurora:  return Backdrop(from: diagonal.0, to: diagonal.1, stops: [s(0x160F38, 0), s(0x4B34A3, 1)], glows: [g(0.85, 0.15, 0.55, 0xFF7AC6, 0.45), g(0.1, 0.95, 0.6, 0x4DD9E8, 0.30)])
-            case .ember:   return Backdrop(from: diagonal.0, to: diagonal.1, stops: [s(0x1E1612, 0), s(0x6B4A32, 1)], glows: [g(0.9, 0.2, 0.5, 0x3F6BFF, 0.35), g(0.1, 0.9, 0.5, 0xFFB470, 0.30)])
-            case .ink:     return Backdrop(from: diagonal.0, to: diagonal.1, stops: [s(0x0B0B0C, 0), s(0x1D1D21, 1)], glows: [g(0.15, 0.1, 0.8, 0xFFFFFF, 0.10)])
-            case .black:   return Backdrop(from: down.0, to: down.1, stops: [s(0x0A0A0A, 0), s(0x0A0A0A, 1)])
+            // Light. Pale ground, one soft light from a top corner.
+            case .mist:
+                return Backdrop(from: down.0, to: down.1, stops: ramp(c(0.975, 0.003, 262), c(0.915, 0.008, 258)),
+                                glows: [g(0.2, 0.05, 0.85, c(1, 0, 90), 0.85)], grain: 0.30, shadow: c(0.20, 0.012, 262))
+            case .paper:
+                return Backdrop(from: down.0, to: down.1, stops: ramp(c(1, 0, 90), c(0.955, 0.004, 85)), grain: 0.25, shadow: c(0.20, 0.004, 85))
+            case .sand:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.955, 0.014, 84), c(0.865, 0.032, 74)),
+                                glows: [g(0.85, 0.05, 0.8, c(0.985, 0.012, 90), 0.75)], grain: 0.40, shadow: c(0.22, 0.035, 70))
+            // Mid tones. Dusty, never bright: a light screenshot sits on these like a print on a coloured wall.
+            case .clay:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.875, 0.030, 55), c(0.735, 0.052, 42)),
+                                glows: [g(0.15, 0.05, 0.85, c(0.94, 0.035, 72), 0.60)], grain: 0.45, shadow: c(0.22, 0.050, 40))
+            case .sage:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.905, 0.016, 148), c(0.765, 0.034, 156)),
+                                glows: [g(0.15, 0.05, 0.85, c(0.96, 0.022, 120), 0.60)], grain: 0.45, shadow: c(0.22, 0.040, 155))
+            case .fog:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.915, 0.014, 235), c(0.745, 0.038, 250)),
+                                glows: [g(0.85, 0.05, 0.85, c(0.975, 0.012, 215), 0.65)], grain: 0.45, shadow: c(0.22, 0.045, 255))
+            // Dark. Lifted charcoal, not black, with the light just catching the top. Chroma stays under 0.05.
+            case .graphite:
+                return Backdrop(from: down.0, to: down.1, stops: ramp(c(0.31, 0.010, 262), c(0.205, 0.008, 270)),
+                                glows: [g(0.2, 0.0, 0.8, c(0.62, 0.020, 255), 0.22)], grain: 0.55, shadow: c(0.06, 0.010, 265))
+            case .midnight:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.30, 0.045, 262), c(0.185, 0.032, 268)),
+                                glows: [g(0.85, 0.05, 0.85, c(0.58, 0.060, 250), 0.22)], grain: 0.55, shadow: c(0.06, 0.030, 265))
+            case .forest:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.30, 0.036, 160), c(0.185, 0.022, 168)),
+                                glows: [g(0.15, 0.05, 0.85, c(0.58, 0.050, 145), 0.20)], grain: 0.55, shadow: c(0.06, 0.022, 165))
+            case .umber:
+                return Backdrop(from: diagonal.0, to: diagonal.1, stops: ramp(c(0.30, 0.030, 58), c(0.19, 0.020, 50)),
+                                glows: [g(0.85, 0.05, 0.85, c(0.62, 0.055, 68), 0.20)], grain: 0.55, shadow: c(0.06, 0.020, 50))
+            case .black:
+                return Backdrop(from: down.0, to: down.1, stops: [.init(c(0.14, 0, 90), at: 0), .init(c(0.14, 0, 90), at: 1)])
             }
         }
     }
@@ -76,6 +170,8 @@ public enum PictureBackground: Equatable, Sendable, Codable {
         switch self {
         case .preset(let p): return p.backdrop
         case .color(let c): return Backdrop(from: CGPoint(x: 0.5, y: 0), to: CGPoint(x: 0.5, y: 1), stops: [.init(c, at: 0), .init(c, at: 1)])
+        // The picture itself is drawn by the renderer from the file. This is what stands in when the file cannot be read: a plain pale ground.
+        case .image: return Backdrop(from: CGPoint(x: 0.5, y: 0), to: CGPoint(x: 0.5, y: 1), stops: [.init(RGB(L: 0.93, C: 0, H: 90), at: 0), .init(RGB(L: 0.93, C: 0, H: 90), at: 1)])
         }
     }
 }
@@ -120,6 +216,8 @@ public struct PictureStyle: Equatable, Sendable, Codable {
         s.padding = c(padding); s.corners = c(corners); s.shadow = c(shadow); s.softness = c(softness); s.distance = c(distance)
         s.customWidth = min(max(customWidth, Self.customRange.lowerBound), Self.customRange.upperBound)
         s.customHeight = min(max(customHeight, Self.customRange.lowerBound), Self.customRange.upperBound)
+        // A name that is not one this app makes could be a path. A hand edited default never reaches outside the backgrounds folder.
+        if case .image(let name) = s.background, !BackgroundLibrary.isValid(name) { s.background = PictureStyle().background }
         return s
     }
 

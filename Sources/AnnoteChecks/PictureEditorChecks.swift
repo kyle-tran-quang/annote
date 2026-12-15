@@ -68,7 +68,7 @@ import AnnoteCore
         libCheck("backdrops: every preset has a name for VoiceOver and the tooltip", all.allSatisfy { !$0.title.isEmpty } && Set(all.map(\.title)).count == all.count)
         libCheck("backdrops: every preset has at least two stops, in order, inside 0 to 1", all.allSatisfy { p in let s = p.backdrop.stops; return s.count >= 2 && s.map(\.at) == s.map(\.at).sorted() && s.allSatisfy { (0...1).contains($0.at) } })
         libCheck("backdrops: no two presets are the same", all.allSatisfy { a in all.filter { $0.backdrop == a.backdrop }.count == 1 })
-        libCheck("backdrops: light and dark are told apart (Paper is light, Black is dark)", PictureBackground.Preset.paper.backdrop.isLight && !PictureBackground.Preset.black.backdrop.isLight && !PictureBackground.Preset.cobalt.backdrop.isLight)
+        libCheck("backdrops: light and dark are told apart (Paper is light, Black is dark)", PictureBackground.Preset.paper.backdrop.isLight && !PictureBackground.Preset.black.backdrop.isLight && !PictureBackground.Preset.midnight.backdrop.isLight)
         libCheck("backdrops: every preset draws a swatch", all.allSatisfy { PictureRenderer.swatch($0.backdrop, width: 40, height: 28) != nil })
         libCheck("backdrops: a chosen colour is a flat fill of that colour", { if case .color(let c) = PictureBackground.color(RGB(0.2, 0.4, 0.6)) { let b = PictureBackground.color(c).backdrop; return b.stops.allSatisfy { $0.color == RGB(0.2, 0.4, 0.6) } && b.glows.isEmpty }; return false }())
         libCheck("backdrops: the swatch is the same picture the file gets (Black reads black at the corner)", { guard let s = PictureRenderer.swatch(PictureBackground.Preset.black.backdrop, width: 40, height: 28) else { return false }; let p = pixel(s, 1, 1); return p.r < 20 && p.g < 20 && p.b < 20 }())
@@ -117,10 +117,11 @@ import AnnoteCore
         }
 
         // gradient: a preset's top and bottom differ
-        var g = PictureStyle(); g.background = .preset(.cobalt); g.padding = 100
+        var g = PictureStyle(); g.background = .preset(.midnight); g.padding = 100
         if let r = PictureRenderer.render(source: src, trueSize: size, style: g) {
-            let top = pixel(r, 2, 2), bot = pixel(r, 2, r.height - 3)
-            libCheck("render: Cobalt is darker at the top than at the bottom", top.b < bot.b - 20 || top.r + top.g + top.b < bot.r + bot.g + bot.b - 30, "top \(top) bottom \(bot)")
+            // Midnight runs from the top left, where the light is, to the bottom right.
+            let top = pixel(r, 2, 2), bot = pixel(r, r.width - 3, r.height - 3)
+            libCheck("render: Midnight is lighter at the top left than at the bottom right", top.r + top.g + top.b > bot.r + bot.g + bot.b + 30, "top \(top) bottom \(bot)")
         }
 
         // preview = a smaller render of the same drawing
@@ -142,7 +143,7 @@ import AnnoteCore
         let suite = "annote-lib-\(UUID().uuidString)"; let d = UserDefaults(suiteName: suite)!
         defer { d.removePersistentDomain(forName: suite) }
         libCheck("keep: nothing stored is the default", PictureStyle.stored(in: d) == PictureStyle())
-        var s = PictureStyle(); s.background = .preset(.aurora); s.padding = 12; s.size = .wide; s.store(in: d)
+        var s = PictureStyle(); s.background = .preset(.fog); s.padding = 12; s.size = .wide; s.store(in: d)
         libCheck("keep: a stored look comes back as it was", PictureStyle.stored(in: d) == s)
         var c = PictureStyle(); c.background = .color(RGB(0.1, 0.2, 0.3)); c.customWidth = 800; c.store(in: d)
         libCheck("keep: a chosen colour and a typed size come back", PictureStyle.stored(in: d) == c)
@@ -193,7 +194,7 @@ import AnnoteCore
         // it never changes the item
         let before = rig.model.items.first { $0.id == pic.id }!
         let bytes = try? Data(contentsOf: rig.model.vault.imageURL(before)!)
-        ed.style.background = .preset(.ink)
+        ed.style.background = .preset(.graphite)
         libCheck("editor: editing changes neither the item nor its picture", rig.model.items.first { $0.id == pic.id } == before && (try? Data(contentsOf: rig.model.vault.imageURL(before)!)) == bytes)
 
         // leaving ends it

@@ -2,20 +2,23 @@ import SwiftUI
 import AppKit
 import AnnoteCore
 
-/// The picture editor's right column (PRD 5.24): Background, Picture and Size, then Reset to default and one black Save button. The look
-/// is the owner's reference, in native controls. The words are the reference's own, plus "Edit" as the title. UNVERIFIED in a real window:
-/// slider drag feel, the colour panel, and how the swatches sit on the system's own dark and light.
+/// The picture editor's right column (PRD 5.24): Background, Picture and Size, then Reset to default and two buttons: a black **Save**, which
+/// puts the styled picture in the note, and **Save to Downloads**, which writes a file and leaves the note alone. The look is the owner's
+/// reference, in native controls. UNVERIFIED in a real window: slider drag feel, the colour panel, how the swatches sit on the system's own
+/// dark and light, and the hover cross and right-click menu on an added background.
 struct PictureEditorPanel: View {
     let state: LibraryState
     let editor: PictureEditorState
     private var isCustom: Bool { editor.style.size == .custom }
+    /// An offscreen render cannot draw a SwiftUI Menu, so a plain chevron stands in for it there (as in the note card's Save). The app uses the Menu.
+    @Environment(\.isRendering) private var rendering
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Text(Words.Library.editTitle).font(.system(size: 20, weight: .semibold))
-                    section(Words.Library.background) { BackgroundGrid(editor: editor) }
+                    section(Words.Library.background) { VStack(alignment: .leading, spacing: 8) { BackgroundGrid(state: state, editor: editor); if editor.addFailed { Text(Words.Library.backgroundRefused).font(.system(size: 12)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true) } } }
                     section(Words.Library.pictureSection) { sliders }
                     section(Words.Library.sizeSection) { sizes }
                 }
@@ -103,22 +106,99 @@ struct PictureEditorPanel: View {
                 Spacer(minLength: 8)
                 Text(editor.outputSize.map(PictureExport.readout) ?? "").font(.system(size: 13)).foregroundStyle(.secondary).monospacedDigit()
             }
-            saveButton
-            if editor.phase == .failed { Text(Words.Library.pictureSaveFailed).font(.system(size: 12)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true) }
+            HStack(spacing: 8) {
+                saveButton
+                moreButton
+                if editor.hasEdit { originalButton }
+            }
+            // The menu closes when a choice is made, so the file being written is told here for the two seconds the state lasts.
+            if editor.isSaved { Text(Words.Library.savedToDownloads).font(.system(size: 12)).foregroundStyle(.secondary).transition(.opacity) }
+            if let failure = editor.failureText { Text(failure).font(.system(size: 12)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.horizontal, 24).padding(.top, 10).padding(.bottom, 18)
     }
 
+    /// The height of Save and of the buttons beside it, so the row reads as one line of equal buttons.
+    private static let rowHeight: CGFloat = 46
+    private static let corner: CGFloat = 14
+
+    /// **Save**: the picture goes into the note and the editor closes. A big black rounded button. The whole shape is the click target.
     private var saveButton: some View {
-        Button { Task { await editor.save() } } label: {
-            Text(editor.isSaved ? Words.Library.savedToDownloads : Words.Library.saveToDownloads)
-                .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 42)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.black.opacity(editor.canSave ? 1 : 0.4)))
-                .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        Button { Task { await state.saveEditedPicture() } } label: {
+            Text(Words.Library.save)
+                .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+                .frame(maxWidth: .infinity).frame(height: Self.rowHeight)
+                .background(RoundedRectangle(cornerRadius: Self.corner, style: .continuous).fill(Color.black.opacity(editor.canSave ? 1 : 0.4)))
+                .contentShape(RoundedRectangle(cornerRadius: Self.corner, style: .continuous))
         }
         .buttonStyle(.hoverDim).disabled(!editor.canSave)
         .keyboardShortcut(.return, modifiers: .command)
+        .accessibilityHint(Words.Library.saveInNoteHint)
     }
+
+    /// The menu beside Save (owner, 2026-12-15: Save to Downloads "can be a dropdown option from save", then "too small and hard to hit ...
+    /// a hover state ... a big rounded button"). Its own black rounded button, as tall as Save and 56 wide, and the whole shape is the target.
+    ///
+    /// Why it is built this way: a `Menu` with `.borderlessButton` draws its label at the glyph's own small size and ignores the frame, which is
+    /// what made the first chevron hard to hit. The `.button` menu style keeps the label's frame and hit area (the Library's Add button is
+    /// built the same way, see `LibraryBigGlassMenu`), and the shape is drawn on the label itself. A Menu has no pressed state of its own that
+    /// shows on a black fill, so `LiftOnHover` lightens it while the pointer is over it.
+    /// UNVERIFIED in a real window: the hit area and the hover. An offscreen render has no pointer and cannot draw a Menu.
+    private var moreButton: some View {
+        Group {
+            if rendering { moreLabel } else {
+                Menu {
+                    Button(Words.Library.saveToDownloads) { Task { await editor.save() } }
+                        .disabled(!editor.canSave)
+                } label: { moreLabel }
+                .menuStyle(.button).menuIndicator(.hidden).buttonStyle(.plain).fixedSize()
+                .modifier(LiftOnHover(enabled: editor.canSave))
+            }
+        }
+        .disabled(!editor.canSave)
+        .help(Words.saveOptions)
+    }
+
+    private var moreLabel: some View {
+        Image(systemName: "chevron.down").font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+            .frame(width: Self.moreWidth, height: Self.rowHeight)
+            .background(RoundedRectangle(cornerRadius: Self.corner, style: .continuous).fill(Color.black.opacity(editor.canSave ? 1 : 0.4)))
+            .contentShape(RoundedRectangle(cornerRadius: Self.corner, style: .continuous))
+            .accessibilityLabel(Words.saveOptions)
+    }
+    /// The chevron button's width. Wide enough to hit without aiming.
+    static let moreWidth: CGFloat = 56
+    /// For a check that measures the drawn row.
+    static var rowHeightForChecks: CGFloat { rowHeight }
+
+    /// Only while the note shows a styled picture. Puts the picture as it was saved back, and the editor stays open. An icon with a tooltip
+    /// and a spoken name, so it draws no word and the editor stays within its 24 (PRD 5.24).
+    private var originalButton: some View {
+        Button { state.useOriginalPicture() } label: {
+            Image(systemName: "arrow.uturn.backward").font(.system(size: 13, weight: .medium)).frame(width: Self.moreWidth, height: Self.rowHeight)
+                .background(RoundedRectangle(cornerRadius: Self.corner, style: .continuous).fill(Color.primary.opacity(0.07)))
+                .contentShape(RoundedRectangle(cornerRadius: Self.corner, style: .continuous))
+        }
+        .buttonStyle(.hoverDim).disabled(editor.phase == .saving)
+        .help(Words.Library.useOriginal).accessibilityLabel(Words.Library.useOriginal)
+    }
+}
+
+/// Lightens its view while the pointer is over it, and a little more while the mouse is down on it. For a solid button that a `ButtonStyle`
+/// cannot reach, such as a `Menu` (the same look as `HoverDimButtonStyle`: 0.82 over it, 0.65 pressed).
+struct LiftOnHover: ViewModifier {
+    var enabled = true
+    @StateObject private var over = LibraryLocal(false)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(enabled && over.value ? LiftOnHover.hoverOpacity : 1)
+            .onHover { over.value = $0 }
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: over.value)
+    }
+    /// The same strength as the Save button beside it.
+    static let hoverOpacity = 0.82
 }
 
 /// A slider in the reference's shape: the name on a soft track at the left, a thin handle, the number at the right. Drag anywhere on the
@@ -156,8 +236,11 @@ struct PictureSlider: View {
     }
 }
 
-/// The swatches: the presets, then one tile that opens the system colour panel. Four to a row, like the reference.
+/// The swatches: the presets, then one tile that opens the system colour panel, then one that adds a picture, then the pictures already
+/// added. Four to a row, like the reference. An added picture shows a small cross when the pointer is over it and has a right-click menu with
+/// Remove, so the pictures can be tidied without a settings page.
 struct BackgroundGrid: View {
+    let state: LibraryState
     let editor: PictureEditorState
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
 
@@ -167,15 +250,83 @@ struct BackgroundGrid: View {
                 let on = editor.style.background == .preset(p)
                 Button { editor.style.background = .preset(p) } label: {
                     SwatchTile(on: on) {
-                        if let cg = PictureRenderer.swatch(p.backdrop, width: 120, height: 80) { Image(decorative: cg, scale: 2).resizable().aspectRatio(contentMode: .fill) } else { Color.gray }
+                        if let cg = SwatchCache.image(p) { Image(decorative: cg, scale: 2).resizable().aspectRatio(contentMode: .fill) } else { Color.gray }
                     }
                 }
                 .buttonStyle(.plain).help(p.title).accessibilityLabel(p.title).accessibilityAddTraits(on ? .isSelected : [])
             }
             CustomColorTile(editor: editor)
+            if editor.canAddBackground { AddBackgroundTile(state: state) }
+            ForEach(editor.added, id: \.self) { name in AddedBackgroundTile(editor: editor, name: name) }
         }
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.primary.opacity(0.045)))
+    }
+}
+
+/// The preset swatches are drawn once. They depend on nothing the person changes, and the grid's body runs on every slider tick, so
+/// drawing them there repeated the same eleven pictures many times a second.
+@MainActor enum SwatchCache {
+    private static var made: [PictureBackground.Preset: CGImage] = [:]
+    static func image(_ p: PictureBackground.Preset) -> CGImage? {
+        if let c = made[p] { return c }
+        guard let cg = PictureRenderer.swatch(p.backdrop, width: 120, height: 80) else { return nil }
+        made[p] = cg
+        return cg
+    }
+}
+
+/// A picture the person added. Click to use it. The pointer over it shows a small cross, and the right-click menu has Remove. Both go to the
+/// Trash, never past it. Gone files are not listed, so a tile never shows an empty box.
+private struct AddedBackgroundTile: View {
+    let editor: PictureEditorState
+    let name: String
+    @StateObject private var over = LibraryLocal(false)
+    @StateObject private var picture = LibraryLocal<CGImage?>(nil)
+    private var on: Bool { editor.style.background == .image(name) }
+
+    var body: some View {
+        Button { editor.style.background = .image(name) } label: {
+            SwatchTile(on: on) {
+                if let cg = picture.value { Image(decorative: cg, scale: 2).resizable().aspectRatio(contentMode: .fill) } else { Color.primary.opacity(0.08) }
+            }
+        }
+        .buttonStyle(.plain)
+        .overlay(alignment: .topTrailing) {
+            if over.value {
+                Button { editor.removeBackground(name) } label: {
+                    Image(systemName: "xmark").font(.system(size: 8, weight: .bold)).foregroundStyle(.white)
+                        .frame(width: 16, height: 16).background(Circle().fill(Color.black.opacity(0.62)))
+                        .padding(5).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).help(Words.Library.removeBackground).accessibilityLabel(Words.Library.removeBackground)
+                .transition(.opacity)
+            }
+        }
+        .onHover { over.value = $0 }
+        .contextMenu { Button(Words.Library.removeBackground, role: .destructive) { editor.removeBackground(name) } }
+        .help(Words.Library.yourBackground).accessibilityLabel(Words.Library.yourBackground).accessibilityAddTraits(on ? .isSelected : [])
+        .task(id: name) {
+            guard let u = editor.backgroundURL(name) else { picture.value = nil; return }
+            picture.value = await Task.detached(priority: .utility) { LibraryThumbnailCache.decode(u, maxPixel: BackgroundLibrary.tilePixels) }.value
+        }
+    }
+}
+
+/// The tile that adds a picture: a dashed box with a plus, like the grid's own New project tile. It opens the system's file panel.
+private struct AddBackgroundTile: View {
+    let state: LibraryState
+    var body: some View {
+        Button { Task { await state.addBackgroundFromFile() } } label: {
+            SwatchTile(on: false) {
+                ZStack {
+                    Color.primary.opacity(0.04)
+                    Image(systemName: "plus").font(.system(size: 14, weight: .regular)).foregroundStyle(.secondary)
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color(nsColor: .separatorColor), style: StrokeStyle(lineWidth: 1, dash: [4, 3])).padding(2).allowsHitTesting(false))
+        }
+        .buttonStyle(.plain).help(Words.Library.addBackground).accessibilityLabel(Words.Library.addBackground)
     }
 }
 

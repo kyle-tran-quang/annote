@@ -518,7 +518,7 @@ public final class AppModel {
     /// What stands for a project in the Library: the picture the user chose, else the newest item that has one. nil gives the letter tile.
     public func thumbnailURL(of project: String) -> URL? {
         if let p = projects.first(where: { $0.id == project }), let u = vault.coverURL(p) { return u }
-        return items.first { $0.project == project && $0.image != nil }.flatMap { vault.imageURL($0) }
+        return items.first { $0.project == project && $0.image != nil }.flatMap { vault.shownImageURL($0) }
     }
     /// True when the user chose the picture. False means automatic.
     public func hasChosenThumbnail(_ project: String) -> Bool { projects.first { $0.id == project }.map { vault.coverURL($0) != nil } ?? false }
@@ -742,7 +742,7 @@ public final class AppModel {
     // MARK: delete and Undo (PRD 5.17, 5.18)
 
     /// What Undo needs to put an item back: the item as it was (note and star included) and its picture.
-    public struct DeletedItem: Equatable { public var item: Item; var image: Data? }
+    public struct DeletedItem: Equatable { public var item: Item; var image: Data?; var edited: Data? = nil }
     /// A project folder that is in the Trash. `trashed` is where it went, so Undo can move it back.
     public struct DeletedProject: Equatable { public var id: String; public var name: String; public var count: Int; var trashed: URL }
     /// What the one Undo bar says (PRD 5.17). The number or the project name is data, not a fixed word.
@@ -775,8 +775,9 @@ public final class AppModel {
     public func delete(_ id: Int) -> Bool {
         guard let it = items.first(where: { $0.id == id }) else { return false }
         let image = vault.imageURL(it).flatMap { try? Data(contentsOf: $0) }
+        let edited = it.edited.flatMap { e in Vault.isEditPath(e) ? try? Data(contentsOf: vault.root.appendingPathComponent(it.project).appendingPathComponent(e)) : nil }
         do { try vault.trash(id) } catch { tellLibrary(Words.Library.deleteFailed); return false }
-        deletedItems.append(DeletedItem(item: it, image: image)); projectIsNewest = false
+        deletedItems.append(DeletedItem(item: it, image: image, edited: edited)); projectIsNewest = false
         refresh()
         scheduler.after(6, "undo-delete") { [weak self] in self?.deletedItems = [] }
         return true
@@ -785,7 +786,7 @@ public final class AppModel {
     @discardableResult
     public func undoDelete() -> Int? {
         guard let d = deletedItems.last else { return nil }
-        do { try vault.restore(d.item, from: d.item.project, imageData: d.image) } catch { tellLibrary(Words.Library.undoFailed); return nil }
+        do { try vault.restore(d.item, from: d.item.project, imageData: d.image, editedData: d.edited) } catch { tellLibrary(Words.Library.undoFailed); return nil }
         deletedItems.removeLast()
         if deletedItems.isEmpty { scheduler.cancel("undo-delete") }
         refresh()
@@ -842,6 +843,16 @@ public final class AppModel {
         return d.id
     }
 
+    // MARK: the picture in the note (PRD 5.24)
+
+    /// Puts a styled picture into the note, or with nil takes it out so the saved picture shows again. The saved picture is never changed.
+    /// True when the item now shows what was asked. False for an item that is gone or has no picture. It throws nothing and tells nothing:
+    /// the picture editor says so in its own footer, so a failed write is never told twice.
+    @discardableResult
+    public func setEditedPicture(_ id: Int, png: Data?) -> Bool {
+        do { let ok = try vault.setEdited(id, png: png); if ok { refresh() }; return ok } catch { return false }
+    }
+
     // MARK: rename, star, copy image (PRD 5.16, 5.17)
 
     /// Changes the item's title. An empty title keeps the old one. Copy, the Summary and Hand off's log never read it (PRD 5.16).
@@ -859,7 +870,7 @@ public final class AppModel {
     /// False, and nothing written, when the picture is missing or when the note was asked for and there is none.
     @discardableResult
     public func copyImage(_ i: Item, withNote: Bool = false, announce: Bool = true) -> Bool {
-        guard i.kind == .frame || i.kind == .image, let u = vault.imageURL(i), let png = try? Data(contentsOf: u) else { return false }
+        guard i.kind == .frame || i.kind == .image, let u = vault.shownImageURL(i), let png = try? Data(contentsOf: u) else { return false }
         var text: String?
         if withNote { guard let t = Comment.imageNote(i) else { return false }; text = t }
         clipboard.write(png: png, text: text)

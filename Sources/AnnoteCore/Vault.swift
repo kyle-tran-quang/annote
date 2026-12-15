@@ -49,11 +49,12 @@ public final class Vault {
     /// Points the vault at another folder and forgets what was loaded. The caller reloads.
     public func relocate(to url: URL) { root = url; projects = []; items = [] }
 
-    /// The names a move would take: every project folder and `vault.json`. Nothing else in the folder is touched.
+    /// The names a move would take: every project folder, `vault.json` and the folder of added backgrounds (PRD 5.24), so a look that uses
+    /// one still finds it in the new place. Nothing else in the folder is touched.
     public func movableEntries() -> [URL] {
         var out: [URL] = []
         for u in (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? [] {
-            if u.lastPathComponent == "vault.json" || fm.fileExists(atPath: u.appendingPathComponent("project.json").path) { out.append(u) }
+            if u.lastPathComponent == "vault.json" || u.lastPathComponent == BackgroundLibrary.folderName || fm.fileExists(atPath: u.appendingPathComponent("project.json").path) { out.append(u) }
         }
         return out
     }
@@ -193,8 +194,13 @@ public final class Vault {
     }
 
     /// The chosen thumbnail's file, or nil when none was chosen, the path is not one of the two shapes, or the file is gone.
+    /// A chosen item picture is that item's picture as shown (PRD 5.24): the styled one when the person styled it, so the cover, the
+    /// picker and the item's own page never disagree. The path in project.json stays `images/<id>.png`, so styling again, or going back
+    /// to the original, needs no write there.
     public func coverURL(_ p: Project) -> URL? {
         guard let c = p.cover, Vault.isCoverPath(c) else { return nil }
+        if c.hasPrefix("images/"), let it = items.first(where: { $0.project == p.id && $0.image == c }),
+           let shown = shownImageURL(it), fm.fileExists(atPath: shown.path) { return shown }
         let u = dir(p.id).appendingPathComponent(c)
         return fm.fileExists(atPath: u.path) ? u : nil
     }
@@ -343,6 +349,53 @@ public final class Vault {
         return true
     }
 
+    /// The one shape of name an edited picture has: `images/<id>-edit-<8 lower case hex>.png`. Anything else is not read, so a hand edited
+    /// item file can never point outside the project folder (the same rule as `isCoverPath`).
+    public static func isEditPath(_ s: String) -> Bool {
+        guard s.hasPrefix("images/"), s.hasSuffix(".png") else { return false }
+        let name = s.dropFirst("images/".count).dropLast(4)
+        let parts = name.components(separatedBy: "-edit-")
+        guard parts.count == 2, !parts[0].isEmpty, parts[0].allSatisfy(\.isNumber), parts[1].count == 8 else { return false }
+        return parts[1].allSatisfy { $0.isASCII && ($0.isNumber || ("a"..."f").contains($0)) }
+    }
+
+    /// The picture as the person styled it (PRD 5.24). The saved picture is not touched: the styled one is a second file beside it, with a
+    /// new name each time, so a thumbnail cached for the last one is never shown for this one. The file the item pointed at before goes to
+    /// the Trash. The picture is written first and removed again if the item file cannot be written, so the item never points at a missing file.
+    /// nil clears it: the item shows its own picture again and the styled file goes to the Trash.
+    /// False, and nothing changed, for an unknown item or one with no picture of its own. Item files that carry an edit are version 3.
+    @discardableResult
+    public func setEdited(_ id: Int, png: Data?) throws -> Bool {
+        guard let k = items.firstIndex(where: { $0.id == id }), items[k].image != nil else { return false }
+        var it = items[k]
+        let old = it.edited
+        var newFile: URL?
+        if let png {
+            let rel = "images/\(id)-edit-" + UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(8).lowercased() + ".png"
+            let file = dir(it.project).appendingPathComponent(rel)
+            try fm.createDirectory(at: imagesDir(it.project), withIntermediateDirectories: true)
+            try png.write(to: file, options: .atomic)
+            newFile = file; it.edited = rel
+        } else {
+            guard old != nil else { return true }
+            it.edited = nil
+        }
+        do { try write(it) } catch { if let f = newFile { try? fm.removeItem(at: f) }; throw error }
+        items[k] = it
+        if let old, old != it.edited { _ = try? trasher(dir(it.project).appendingPathComponent(old)) }
+        return true
+    }
+
+    /// The picture to show for an item: the styled one when there is one, otherwise the saved one. The editor, Copy's image line, Hand off
+    /// and Undo's copy of the picture use `imageURL`, which is always the saved picture.
+    public func shownImageURL(_ i: Item) -> URL? {
+        if let e = i.edited, Self.isEditPath(e) {
+            let u = dir(i.project).appendingPathComponent(e)
+            if fm.fileExists(atPath: u.path) { return u }
+        }
+        return imageURL(i)
+    }
+
     /// The longest title a rename keeps (PRD 5.16, assumed).
     public static let titleMax = 80
 
@@ -378,21 +431,25 @@ public final class Vault {
         try fm.createDirectory(at: imagesDir(project), withIntermediateDirectories: true)
         // The picture goes first and the item file second. If the second move fails the first is put back, so an item is never split from
         // its picture. An item whose picture file is already gone still moves (the Library shows "No image" for it).
-        var movedImage: (from: URL, to: URL)?
-        if let img = it.image {
+        var movedImages: [(from: URL, to: URL)] = []
+        func undoImages() { for m in movedImages.reversed() { try? fm.moveItem(at: m.to, to: m.from) } }
+        for img in [it.image, it.edited].compactMap({ $0 }) {
             let a = dir(from).appendingPathComponent(img), b = dir(project).appendingPathComponent(img)
-            if fm.fileExists(atPath: a.path) { try fm.moveItem(at: a, to: b); movedImage = (a, b) }
+            if fm.fileExists(atPath: a.path) {
+                do { try fm.moveItem(at: a, to: b); movedImages.append((a, b)) } catch { undoImages(); throw error }
+            }
         }
         do { try fm.moveItem(at: itemsDir(from).appendingPathComponent(it.fileName), to: itemsDir(project).appendingPathComponent(it.fileName)) }
-        catch { if let m = movedImage { try? fm.moveItem(at: m.to, to: m.from) }; throw error }
+        catch { undoImages(); throw error }
         it.project = project
         items[k] = it
     }
 
     /// Puts a just-deleted item back from memory (the Trash copy stays in the Trash). The image is lost to Undo unless `imageData` is given.
-    public func restore(_ i: Item, from project: String, imageData: Data? = nil) throws {
+    public func restore(_ i: Item, from project: String, imageData: Data? = nil, editedData: Data? = nil) throws {
         try fm.createDirectory(at: itemsDir(project), withIntermediateDirectories: true)
         if let img = i.image, let d = imageData { try d.write(to: dir(project).appendingPathComponent(img), options: .atomic) }
+        if let e = i.edited, let d = editedData { try d.write(to: dir(project).appendingPathComponent(e), options: .atomic) }
         try write(i)
         items.append(i); items.sort { ($0.created, $0.id) > ($1.created, $1.id) }
     }
@@ -402,6 +459,7 @@ public final class Vault {
         guard let it = item(id) else { return }
         _ = try trasher(itemsDir(it.project).appendingPathComponent(it.fileName))
         if let img = it.image { _ = try? trasher(dir(it.project).appendingPathComponent(img)) }
+        if let e = it.edited { _ = try? trasher(dir(it.project).appendingPathComponent(e)) }
         items.removeAll { $0.id == id }
     }
 }

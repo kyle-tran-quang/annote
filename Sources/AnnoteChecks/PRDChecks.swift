@@ -72,7 +72,9 @@ final class Gate: @unchecked Sendable {
         // A version 1 file with a stray starred key reads as not starred (PRD 7).
         let stray = ItemFile.encode(it).replacingOccurrences(of: "---\n\n", with: "starred: true\n---\n\n")
         libCheck("star: a version 1 file reads as not starred even with a stray key", ItemFile.decode(stray, project: "p", fileName: "f")?.starred == false)
-        libCheck("star: a version above this build is skipped, never half read", ItemFile.decode(ItemFile.encode(it).replacingOccurrences(of: "version: 1", with: "version: 3"), project: "p", fileName: "f") == nil)
+        // "Above this build" is written from `newest`, so it stays true when the format moves on (version 3 carries `edited`, PRD 5.24).
+        libCheck("star: a version above this build is skipped, never half read", ItemFile.decode(ItemFile.encode(it).replacingOccurrences(of: "version: 1", with: "version: \(ItemFile.newest + 1)"), project: "p", fileName: "f") == nil)
+        libCheck("star: a version this build writes still reads", ItemFile.decode(ItemFile.encode(it).replacingOccurrences(of: "version: 1", with: "version: \(ItemFile.newest)"), project: "p", fileName: "f") != nil)
         // The star feeds nothing else (Copy, Summary).
         let before = rig.model.comment(it); rig.model.setStarred(it.id, true)
         libCheck("star: Copy ignores it", rig.model.comment(rig.model.items.first { $0.id == it.id }!) == before)

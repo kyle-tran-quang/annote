@@ -26,7 +26,7 @@ struct LibraryItemDetailBody: View {
     var fullPage = false
     @StateObject private var copied = LibraryLocal(false)
     private var model: AppModel { state.model }
-    private var imageURL: URL? { model.vault.imageURL(item).flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil } }
+    private var imageURL: URL? { model.vault.shownImageURL(item).flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil } }
     private var wantsImage: Bool { item.image != nil || item.kind == .frame }
 
     var body: some View {
@@ -65,7 +65,8 @@ struct LibraryItemDetailBody: View {
     }
 
     /// The source, read only: where the item came from. The note above is the only thing here that can be typed into.
-    private var rows: [(String, String)] {
+    /// Not private, so a check can read what is drawn without parsing pixels.
+    var rows: [(String, String)] {
         let p = item.props
         func r(_ l: String, _ v: String?) -> [(String, String)] { v.flatMap { $0.isEmpty ? nil : $0 }.map { [(l, $0)] } ?? [] }
         // The facts first, in the same two columns as the source: when it was saved, then the number and kind (owner, 2026-12-12: minimal).
@@ -77,20 +78,29 @@ struct LibraryItemDetailBody: View {
         case .frame: out += r(Words.Library.propFile, p.file) + r(Words.Library.propLink, p.link)
         case .text: out += r(Words.Library.propSite, p.site) + r(Words.Library.propQuote, p.quote)
         case .build: out += r(Words.Library.propRepo, p.repo) + r(Words.Library.propBranch, p.branch) + r(Words.Library.propChanged, p.files?.joined(separator: "\n"))
-        case .image: out += r(Words.Library.propApp, p.app) + r(Words.Library.propWindow, p.window) + r(Words.Library.propSize, p.size) + r(Words.Library.propFile, p.dropped)
+        // App and Size are not drawn (owner, 2026-12-15): the window says which app, and the picture shows its own size. Copy still has both.
+        case .image: out += r(Words.Library.propWindow, p.window) + r(Words.Library.propFile, p.dropped)
         case .note: break
         }
         if state.projectID == nil || fullPage { out.insert((Words.Library.propProject, model.name(of: item.project)), at: 2) }
         return out
     }
 
+    /// The facts are reference, not content (owner, 2026-12-15: they "can be smaller" and must not compete with the note). The label and the
+    /// value are the same size, 13 pt on the page and 12 pt in the side pane, in regular weight, so the note above them (17 pt, semibold)
+    /// is the one loud thing. The label is a step quieter than the value. A long window title wraps to three lines and is cut in the middle.
+    static func factSize(fullPage: Bool) -> CGFloat { fullPage ? 13 : 12 }
+
     @ViewBuilder private var properties: some View {
         if !rows.isEmpty {
-            VStack(alignment: .leading, spacing: fullPage ? 14 : 8) {
+            let size = Self.factSize(fullPage: fullPage)
+            VStack(alignment: .leading, spacing: fullPage ? 10 : 8) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(row.0).font(.system(size: fullPage ? 13 : 12)).foregroundStyle(.tertiary).frame(width: fullPage ? 76 : 64, alignment: .leading)
-                        Text(row.1).font(.system(size: fullPage ? 15 : 12)).textSelection(.enabled).lineLimit(row.0 == Words.Library.propLink ? 1 : 6).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(row.0).font(.system(size: size)).foregroundStyle(.tertiary).frame(width: 64, alignment: .leading)
+                        Text(row.1).font(.system(size: size)).textSelection(.enabled)
+                            .lineLimit(row.0 == Words.Library.propLink ? 1 : (row.0 == Words.Library.propWindow ? 3 : 6)).truncationMode(.middle)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }

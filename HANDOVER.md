@@ -13,7 +13,7 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Thing | State |
 |---|---|
 | App | Builds with SwiftPM (`swift build`). About 8,500 lines in `Sources/`. Menu bar app. Dock icon only while the Library window is open (Settings, Show in Dock) |
-| Checks | `scripts/check.sh`. 2473 pass, 0 fail (2026-12-12). `AnnoteChecks --only-tap` runs the double tap, pill and permission checks in a few seconds. Plain executable, because XCTest needs the Xcode license |
+| Checks | `scripts/check.sh`. 2688 pass, 0 fail (2026-12-15). `AnnoteChecks --only-tap` runs the double tap, pill and permission checks in a few seconds. `--only-editor` runs the picture editor, backdrop and item page checks (303). `--time-editor` prints how long the editor's drawing takes (release build). Plain executable, because XCTest needs the Xcode license |
 | App bundle | `scripts/bundle.sh` writes `build/Annote.app`, signed ad hoc. The version is the `VERSION` file |
 | Packaging | `scripts/package.sh` writes `dist/Annote-<version>.dmg`, `.zip` and `.sha256`. `scripts/release.sh "note"` pushes and makes the GitHub release. Not notarized |
 | About and updates | Settings, About: version, developer (Kyle Tran, 2026), Check for updates. No license or source rows (owner, 2026-12-09); the MIT `LICENSE` file stays in the repo. Reads `api.github.com/repos/kyle-tran-quang/annote/releases/latest` on a button press only. Update and Restart install a newer release from inside the app (`UpdateInstall.swift`, PRD 5.25, built 2026-12-12): size and SHA-256 against GitHub's digest, then bundle id, version, signature and quarantine, then a shell script swaps the app after it quits. Copies that cannot replace themselves keep Download. **Verified 2026-12-12:** the real endpoint answers 200 for v1.1.1 and the code's own result is right for older, equal and newer versions. The download, hash, unpack and verify steps ran against the real v1.2.0, and the swap script ran with real processes and a stand-in opener. **Unverified:** the Update and Restart buttons in a running app, the real relaunch after a swap, and the first real update (builds before this one have no button, so it needs a release newer than the one installed) |
@@ -23,6 +23,31 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Looking at the UI | `AnnoteChecks --shots <folder>` draws the Library and Settings to PNG. `Annote --render-previews <folder>` draws the island. This shell cannot take screenshots |
 | Git | Remote `kyle-tran-quang/annote` on github.com |
 | Signing identities | 1 (Apple Development, valid to 2027-12-08). `bundle.sh` uses it. `package.sh` stays ad hoc. `xcode-select` points at Xcode |
+
+## Changed 2026-12-15 (picture editor second pass, quiet facts column)
+
+From one owner message with a screenshot of the item page. Built and checked. **Not driven by a person.** PRD 5.24 and 7 have the detail.
+
+1. **Facts column.** Label and value are one size (13 pt page, 12 pt side pane) under the 17 pt note. App and Size are no longer rows. Window stays (up to three lines). Copy still carries both.
+2. **Two saves.** Black **Save** puts the styled picture in the note and closes the editor. **Save to Downloads** is unchanged. The saved picture is never overwritten: the styled one is `images/<id>-edit-<hex>.png`, named by a new item key `edited`, and an item file that carries it is **version 3** (same idea as `starred` and version 2). A small icon, Use original picture, takes it back out.
+3. **Custom backgrounds.** A dashed plus tile adds an image (copied, converted to PNG, long side held to 3000 px). Added ones show after it. Hover cross or right-click Remove sends one to the Trash. Files are in `<save folder>/Custom backgrounds/`.
+4. **Palette.** Old set (Blush, Slate, Dusk, Cobalt, Aurora, Ember, Ink) replaced by eleven muted tinted surfaces (Mist, Paper, Sand, Clay, Sage, Fog, Graphite, Midnight, Forest, Umber, Black), no stop above OKLCH chroma 0.075, with grain and a shadow tinted from the backdrop's own hue. Old names in a kept look map to the nearest new one.
+5. **Found and fixed on the way** (each has a check that fails without the fix, shown by breaking the code on purpose): a project's chosen thumbnail would have drawn the original while the picker drew the styled picture (now both draw the styled one); a failed Save would have blamed the Downloads folder (it has its own message now); a late Save could close a different editor opened in the meantime; one old check hard-coded "version 3 is above this build" and is now written from `ItemFile.newest`; one Copy image check asserted only that the call returned true (now it compares the clipboard bytes).
+
+**Follow-up the same day (owner: Save buttons differ in size, make Save to Downloads a dropdown, editor is laggy).**
+- Save is a black button and the chevron beside it is its own black rounded button (56 x 46 pt, hover lightens it, as Save does). Save to Downloads is in its menu, and "Saved to Downloads" shows under the buttons for two seconds. The first chevron was an 11 pt target because a `Menu` in `.borderlessButton` style ignores its label's frame. **Unproven, needs your mouse:** that the whole new shape takes the click, the hover, and the real menu (an offscreen render cannot draw a `Menu`, so the shots use a stand-in chevron, as the note card does).
+- **Lag, measured before fixed.** Cause was not slow drawing: a 1.5 s drag put 0 pictures on screen, because a finished picture was dropped if a newer value had arrived. Now 76, and drafts (half size, about 9 ms) are drawn while a drag is going. Details and numbers are in PRD 5.24 under Speed. **Not changed:** the shadow, about 17 of the 38 ms of a sharp picture. **Unproven:** how it feels in the real window.
+
+**What was NOT done.** I was asked to look at premium gradients online, in mockup and showcase tools. **I could not**: web search is blocked in this environment, and a fallback hit a captcha. The palette is derived from two datasets I could fetch (uiGradients: 382 gradients, median stop chroma 0.126, 56 gradients at or under 0.085; Radix tinted neutrals, under 0.02) and judged by eye on rendered images (`AnnoteChecks --shots-backdrops <folder>` draws every backdrop on a light and a dark screenshot). It is not copied from what any mockup tool ships. If a stop looks wrong to you, it is one line in `PictureStyle.swift`.
+
+**Unproven (needs a person):** the hover cross and right-click Remove on an added tile, the file panel behind the plus tile, the editor closing after Save in the real window, how the grain and the tinted shadow look on real screenshots at 1:1, dark mode, the Downloads prompt.
+
+**Decisions to confirm.**
+1. Copy's `Image:` line and Hand off use the **saved** picture, not the styled one, so an agent reads what was captured, not a presentation. Everything a person looks at shows the styled one.
+2. Save closes the editor. Use original picture is an icon (a tooltip and a spoken name, no word), to stay inside the editor's 24 words.
+3. Item file version 3: a build from before this skips such a file and never rewrites it (so it cannot drop the key), which means an old build does not list an item that was styled. Updating brings it back.
+4. Custom backgrounds are one folder for all projects, in the save folder, and move with it.
+5. The old preset names map to the nearest new one instead of the default.
 
 ## Changed 2026-12-12, latest (three owner bugs)
 

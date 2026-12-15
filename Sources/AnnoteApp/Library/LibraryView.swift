@@ -50,23 +50,34 @@ public struct LibraryView: View {
         // check that builds its own window) and needs a person to try it, so it was not made.
         .toolbar(removing: .sidebarToggle)
         .toolbar {
-            // PRD 5.17: one Starred toggle, Timeline only, off when the Library opens. Spoken "Starred only", not drawn as words.
-            ToolbarItem(placement: .primaryAction) {
-                Toggle(isOn: Binding(get: { state.starredOnly }, set: { state.starredOnly = $0 })) { Image(systemName: state.starredOnly ? "star.fill" : "star") }
-                    .toggleStyle(.button).disabled(!state.canFilterStarred)
-                    .help(Words.Library.starredOnly).accessibilityLabel(Words.Library.starredOnly)
-            }
-            // PRD 5.18: opened from a toolbar icon once a project is selected. It does not make the project active.
-            ToolbarItem(placement: .primaryAction) {
-                Button { state.page == .project ? state.leaveProjectSettings() : state.showProjectSettings() } label: { Image(systemName: "slider.horizontal.3") }
-                    .disabled(!state.canShowProjectSettings && state.page != .project)
-                    .help(Words.Library.projectSettings).accessibilityLabel(Words.Library.projectSettings)
-            }
-            // PRD 5.12: Ask at the trailing edge. It opens the trailing pane.
-            ToolbarItem(placement: .primaryAction) {
-                Button { if state.pane == .ask { state.pane = .detail } else { state.openAsk() } } label: { Image(systemName: "sparkles") }
-                    .disabled(state.page != .library)
-                    .help(Words.Library.ask).accessibilityLabel(Words.Library.ask)
+            if state.showsItemPage {
+                // Inside an item the cluster is only Back (owner, 2026-12-15). The system draws a toolbar button in glass by itself on
+                // macOS 26 and later. While the picture editor is up the toolbar is empty: its close icon at the top right is the way out.
+                if state.editor == nil {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { state.closeItem() } label: { Image(systemName: "chevron.left") }
+                            .help(Words.Library.back).accessibilityLabel(Words.Library.back)
+                    }
+                }
+            } else {
+                // PRD 5.17: one Starred toggle, Timeline only, off when the Library opens. Spoken "Starred only", not drawn as words.
+                ToolbarItem(placement: .primaryAction) {
+                    Toggle(isOn: Binding(get: { state.starredOnly }, set: { state.starredOnly = $0 })) { Image(systemName: state.starredOnly ? "star.fill" : "star") }
+                        .toggleStyle(.button).disabled(!state.canFilterStarred)
+                        .help(Words.Library.starredOnly).accessibilityLabel(Words.Library.starredOnly)
+                }
+                // PRD 5.18: opened from a toolbar icon once a project is selected. It does not make the project active.
+                ToolbarItem(placement: .primaryAction) {
+                    Button { state.page == .project ? state.leaveProjectSettings() : state.showProjectSettings() } label: { Image(systemName: "slider.horizontal.3") }
+                        .disabled(!state.canShowProjectSettings && state.page != .project)
+                        .help(Words.Library.projectSettings).accessibilityLabel(Words.Library.projectSettings)
+                }
+                // PRD 5.12: Ask at the trailing edge. It opens the trailing pane.
+                ToolbarItem(placement: .primaryAction) {
+                    Button { if state.pane == .ask { state.pane = .detail } else { state.openAsk() } } label: { Image(systemName: "sparkles") }
+                        .disabled(state.page != .library)
+                        .help(Words.Library.ask).accessibilityLabel(Words.Library.ask)
+                }
             }
         }
         .searchable(text: Binding(get: { state.query }, set: { state.query = $0 }), placement: .toolbar, prompt: Words.Library.search)

@@ -110,7 +110,7 @@ public enum Words {
         ("loginApprove", loginApprove), ("loginFailed", loginFailed), ("imagesRefused", Library.imagesRefused),
         ("noImageOnClipboard", Library.noImageOnClipboard),
         ("deleteFailed", Library.deleteFailed), ("undoFailed", Library.undoFailed), ("deleteProjectFailed", Library.deleteProjectFailed), ("renameFailed", Library.renameFailed),
-        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("pictureSaveFailed", Library.pictureSaveFailed), ("aboutCheckFailed", aboutCheckFailed), ("aboutInstallFailed", aboutInstallFailed),
+        ("saveFolderMissing", Library.saveFolderMissing), ("moveFailed", Library.moveFailed), ("pictureSaveFailed", Library.pictureSaveFailed), ("pictureNoteFailed", Library.pictureNoteFailed), ("backgroundRefused", Library.backgroundRefused), ("aboutCheckFailed", aboutCheckFailed), ("aboutInstallFailed", aboutInstallFailed),
         ("feedbackFailed", feedbackFailed), ("feedbackBadEmail", feedbackBadEmail),
     ]
     public static var everyString: [String] {
@@ -322,7 +322,7 @@ extension Words {
         public static let expanded = "Expanded", collapsed = "Collapsed"
         public static let noImage = "No image", delete = "Delete", editNote = "Edit note"
         public static let propFile = "File", propLink = "Link", propRepo = "Repo", propBranch = "Branch", propChanged = "Changed"
-        public static let propSite = "Site", propQuote = "Quote", propProject = "Project", propApp = "App", propWindow = "Window", propSize = "Size"
+        public static let propSite = "Site", propQuote = "Quote", propProject = "Project", propWindow = "Window"
         // Themes
         public static let noThemes = "No themes yet.", nameTaken = "That name is taken."
         /// The last Themes cluster, which holds what fits no theme (owner, 2026-12-12). Themes are worked out from the items, not made by hand.
@@ -370,6 +370,14 @@ extension Words {
         public static let sizeAuto = "Auto", size169 = "16:9", size43 = "4:3", size11 = "1:1", sizeCustom = "Custom", sizeWidth = "Width", sizeHeight = "Height"
         public static let resetToDefault = "Reset to default", saveToDownloads = "Save to Downloads", savedToDownloads = "Saved to Downloads"
         public static let pictureSaveFailed = "Annote could not save the picture. Check that the Downloads folder can be written, then try again."
+        /// Save, in the editor, puts the picture in the note, which lives in the save folder, so its failure names that folder (not Downloads).
+        public static let pictureNoteFailed = "Annote could not put the picture in the note. Check that the save folder can be written, then try again."
+        /// Save in the editor puts the picture in the note (owner, 2026-12-15). "Use original picture" shows only while the note has a styled one.
+        public static let useOriginal = "Use original picture"
+        /// Spoken and tooltip only: what Save does, the plus tile, the cross on an added picture, and the added picture's own name.
+        public static let saveInNoteHint = "Puts the picture in the note", addBackground = "Add a picture", removeBackground = "Remove", yourBackground = "Your picture"
+        /// An error: 12 to 20 words, and what to do.
+        public static let backgroundRefused = "Annote could not use that file. Choose an image file, and check that the save folder can be written."
 
         // ---- Undo bar (PRD 5.17). "Deleted #112." and the project's name are data. ----
         public static func deletedProject(_ name: String) -> String { "Deleted \(name)." }
@@ -423,7 +431,7 @@ extension Words {
         typealias L = Library
         return [L.allProjects, L.projectsHeading, L.newProject, L.handOff, L.search, L.themes, L.sidebar, L.zoom, L.zoomIn, L.zoomOut, L.closeUp, L.medium, L.small, L.bigPicture,
                 L.byDay, L.byWeek, L.byMonth, L.savesWhatYouSee, L.selectAnItem, L.save, L.deletedNumber(112), L.propProject, L.itemCount(2), L.dateRange("Oct 1", "Dec 8"), L.noMatch, L.copyAsPrompt, L.expanded, L.collapsed, L.noImage, L.delete,
-                L.editNote, L.propFile, L.propLink, L.propRepo, L.propBranch, L.propChanged, L.propSite, L.propQuote, L.propApp, L.propWindow, L.propSize,
+                L.editNote, L.propFile, L.propLink, L.propRepo, L.propBranch, L.propChanged, L.propSite, L.propQuote, L.propWindow,
                 L.noThemes, L.otherTheme, L.nameTaken, L.everything, L.thisWeek, L.pointAgent, L.showInFinder, L.copyPrompt, L.inFolder,
                 L.folderLog, L.folderItems, L.folderImages, L.openFolderIn, L.open, L.addApp, L.remove, L.send, L.addAppFirst, L.alreadyListed, L.folderReady,
                 L.promptCopied, L.pasteThere, L.openedIn("Terminal"), L.renameFailed, L.appGone, L.about, L.addImages, L.add, L.imagesRefused] + libraryV2Strings
@@ -443,7 +451,8 @@ extension Words {
                 L.moveTo, L.back, L.otherItems, L.renameProject, L.thumbnail, L.chooseFromProject, L.chooseImage, L.useAutomatic, L.thumbnailFailed, L.moveItemFailed,
                 L.thumbnailRefused, L.rowDate, L.rowItem, L.editPicture, L.customColor, L.editTitle, L.background, L.pictureSection, L.sizeSection, L.padding, L.corners, L.shadow,
                 L.softness, L.distance, L.sizeAuto, L.size169, L.size43, L.size11, L.sizeCustom, L.sizeWidth, L.sizeHeight, L.resetToDefault, L.saveToDownloads,
-                L.savedToDownloads, L.pictureSaveFailed] + PictureBackground.Preset.allCases.map(\.title) + L.askSuggestions
+                L.savedToDownloads, L.pictureSaveFailed, L.pictureNoteFailed, L.useOriginal, L.saveInNoteHint, L.addBackground, L.removeBackground, L.yourBackground,
+                L.backgroundRefused] + PictureBackground.Preset.allCases.map(\.title) + L.askSuggestions
     }
 
     /// Visible at once. Both limits are ASSUMED (designs/01 section 4.7 gives 30 for the Library, PRD 5.10 gives 35 for the sheet).

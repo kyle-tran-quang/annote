@@ -125,7 +125,8 @@ public struct HandoffBuilder {
                 // A star is for finding an item again. It never reaches the folder (PRD 5.17): the file is written from the item with
                 // the star removed, so no `starred` key and no version 2 leaves the vault. HANDOFF.md never mentions stars either.
                 if fm.fileExists(atPath: src.path) {
-                    var plain = it; plain.starred = false
+                    // The styled picture is not copied either (the original is), so the copy must not point at it.
+                    var plain = it; plain.starred = false; plain.edited = nil
                     try ItemFile.encode(plain).write(to: tmp.appendingPathComponent("items").appendingPathComponent(it.fileName), atomically: true, encoding: .utf8)
                 }
                 if let img = it.image {
