@@ -1,0 +1,370 @@
+{
+  "cases" : [
+    {
+      "expected" : "#101 First: Cut the tour\n#102 Second\n\nMid\n#103 Image: Untitled note\n#104 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word wo...\n\nEnd\n#105 Same time: a",
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-01T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 101,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Cut the tour",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "First"
+          },
+          {
+            "created" : "2026-12-01T09:05:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Second"
+          },
+          {
+            "created" : "2026-12-01T09:10:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 103,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "Untitled note",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : ""
+          },
+          {
+            "created" : "2026-12-01T09:15:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 105,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "a",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "b",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time too"
+          }
+        ],
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "Mid"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 104
+            },
+            {
+              "item" : 999
+            },
+            {
+              "section" : "End"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "outline"
+    },
+    {
+      "expected" : "",
+      "input" : {
+        "items" : [
+
+        ],
+        "story" : {
+          "entries" : [
+
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "outline of nothing"
+    },
+    {
+      "expected" : "Top\n#101 First: Cut the tour",
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-01T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 101,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Cut the tour",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "First"
+          },
+          {
+            "created" : "2026-12-01T09:05:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Second"
+          },
+          {
+            "created" : "2026-12-01T09:10:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 103,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "Untitled note",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : ""
+          },
+          {
+            "created" : "2026-12-01T09:15:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 105,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "a",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "b",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time too"
+          }
+        ],
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Top"
+            },
+            {
+              "item" : 101
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "outline starting with a section"
+    },
+    {
+      "expected" : [
+        106,
+        105,
+        103,
+        102
+      ],
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-01T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 101,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Cut the tour",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "First"
+          },
+          {
+            "created" : "2026-12-01T09:05:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Second"
+          },
+          {
+            "created" : "2026-12-01T09:10:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 103,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "Untitled note",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : ""
+          },
+          {
+            "created" : "2026-12-01T09:15:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 105,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "a",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time"
+          },
+          {
+            "created" : "2026-12-01T09:20:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "b",
+            "project" : "p",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same time too"
+          }
+        ],
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "not placed"
+    }
+  ],
+  "note" : "Copy outline: each section, then `#number title: note` per item. Items that are gone are skipped. An item with no title shows its kind. Titles are cut at 80 and notes at 280. `notPlaced` is newest first, ties by number descending."
+}

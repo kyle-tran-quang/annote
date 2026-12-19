@@ -98,7 +98,10 @@ Each sub-task is independent and reviewable on its own. Do them in order. Wait f
   - Include edge cases the Mac checks already cover (empty note, over-long note and quote, dropped file, version downgrade on unstar).
   - Commit the fixtures. Document how to regenerate them.
 - **Relevant context**: `Sources/AnnoteChecks/PRDChecks.swift`, `ModelChecks.swift`, `ThemeChecks.swift`, `ThemeCanvasChecks.swift`, `DoubleTapChecks.swift`, `ImageImportChecks.swift`, `Sources/AnnoteCore/*`.
-- **Status**: [ ] pending
+- **Status**: [x] done (2026-12-19), awaiting owner sign-off.
+- **What was built**: `AnnoteChecks --fixtures <folder>` (`Sources/AnnoteChecks/Fixture*.swift`) and `scripts/fixtures.sh`. It writes 105 files and 1,413 cases to `core/fixtures/`. Two runs give the same bytes, and `scripts/fixtures.sh --check` proves it. The generator calls real `AnnoteCore` code and does not copy answers from the existing checks, so Swift is the reference. `scripts/check.sh`: 3731 passed, 0 failed.
+- **Where it differs from the todo**: the fixtures are one folder per area (`core/fixtures/<area>/<topic>.json`), not `<name>/input.*` and `expected.*` pairs, because most areas have dozens of small cases. Byte-exact text (item files, summaries) is also written as `.md` files. Format, tolerances and the unverified cases are in `core/fixtures/README.md`.
+- **Not covered**: image work, anything that talks to the OS, the Ask pane, and view state. `core/fixtures/README.md` says why.
 
 ### 3. Rust core: data and rules
 

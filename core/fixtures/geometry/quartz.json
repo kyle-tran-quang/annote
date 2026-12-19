@@ -1,0 +1,99 @@
+{
+  "fromCocoa" : [
+    {
+      "expected" : {
+        "x" : 10,
+        "y" : 880
+      },
+      "input" : {
+        "p" : {
+          "x" : 10,
+          "y" : 20
+        },
+        "primaryHeight" : 900
+      },
+      "name" : "(10.0, 20.0)"
+    },
+    {
+      "expected" : {
+        "x" : 0,
+        "y" : 900
+      },
+      "input" : {
+        "p" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "primaryHeight" : 900
+      },
+      "name" : "(0.0, 0.0)"
+    },
+    {
+      "expected" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "input" : {
+        "p" : {
+          "x" : 0,
+          "y" : 900
+        },
+        "primaryHeight" : 900
+      },
+      "name" : "(0.0, 900.0)"
+    },
+    {
+      "expected" : {
+        "x" : -5,
+        "y" : -100
+      },
+      "input" : {
+        "p" : {
+          "x" : -5,
+          "y" : 1000
+        },
+        "primaryHeight" : 900
+      },
+      "name" : "(-5.0, 1000.0)"
+    }
+  ],
+  "note" : "Cocoa and Quartz coordinates. macOS only. Windows already has a top-left origin.",
+  "toCocoa" : [
+    {
+      "expected" : {
+        "h" : 50,
+        "w" : 100,
+        "x" : 10,
+        "y" : 830
+      },
+      "input" : {
+        "primaryHeight" : 900,
+        "rect" : {
+          "h" : 50,
+          "w" : 100,
+          "x" : 10,
+          "y" : 20
+        }
+      },
+      "name" : "(10.0, 20.0, 100.0, 50.0)"
+    },
+    {
+      "expected" : {
+        "h" : 900,
+        "w" : 1440,
+        "x" : 0,
+        "y" : 0
+      },
+      "input" : {
+        "primaryHeight" : 900,
+        "rect" : {
+          "h" : 900,
+          "w" : 1440,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "(0.0, 0.0, 1440.0, 900.0)"
+    }
+  ]
+}

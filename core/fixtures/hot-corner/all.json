@@ -1,0 +1,36 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        {
+          "corner" : "tl",
+          "isFree" : false,
+          "macAction" : "Mission Control"
+        },
+        {
+          "corner" : "tr",
+          "isFree" : true,
+          "macAction" : null
+        },
+        {
+          "corner" : "bl",
+          "isFree" : true,
+          "macAction" : null
+        },
+        {
+          "corner" : "br",
+          "isFree" : false,
+          "macAction" : "Quick Note"
+        }
+      ],
+      "input" : {
+        "values" : {
+          "bl" : 0,
+          "br" : 14,
+          "tl" : 2
+        }
+      },
+      "name" : "tl 2, br 14, bl 0, tr unset"
+    }
+  ]
+}

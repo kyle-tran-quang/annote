@@ -1,0 +1,68 @@
+{
+  "cases" : [
+    {
+      "expected" : "Hello world",
+      "input" : {
+        "text" : "  Hello   world  "
+      },
+      "name" : "  Hello   world  "
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "   "
+      },
+      "name" : "   "
+    },
+    {
+      "expected" : "a b c",
+      "input" : {
+        "text" : "a\nb\tc"
+      },
+      "name" : "a\nb\tc"
+    },
+    {
+      "expected" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "input" : {
+        "text" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "name" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "expected" : "word word word word word word word word word word word word word word word word",
+      "input" : {
+        "text" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+      },
+      "name" : "word word word word word word "
+    },
+    {
+      "expected" : "é́",
+      "input" : {
+        "text" : "é́"
+      },
+      "name" : "é́"
+    },
+    {
+      "expected" : "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "input" : {
+        "text" : "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      },
+      "name" : "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+    },
+    {
+      "expected" : "ends with space after cut yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "input" : {
+        "text" : "ends with space after cut yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      },
+      "name" : "ends with space after cut yyyy"
+    }
+  ],
+  "note" : "Title rename. null means keep the old title. At most 80 characters, then trailing spaces trimmed."
+}

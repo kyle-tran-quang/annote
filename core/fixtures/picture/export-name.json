@@ -1,0 +1,57 @@
+{
+  "cases" : [
+    {
+      "expected" : "Annote 112.png",
+      "input" : {
+        "id" : 112,
+        "taken" : [
+
+        ]
+      },
+      "name" : "none taken"
+    },
+    {
+      "expected" : "Annote 112 2.png",
+      "input" : {
+        "id" : 112,
+        "taken" : [
+          "Annote 112.png"
+        ]
+      },
+      "name" : "first taken"
+    },
+    {
+      "expected" : "Annote 112 3.png",
+      "input" : {
+        "id" : 112,
+        "taken" : [
+          "Annote 112 2.png",
+          "Annote 112.png"
+        ]
+      },
+      "name" : "first two taken"
+    },
+    {
+      "expected" : "Annote 112.png",
+      "input" : {
+        "id" : 112,
+        "taken" : [
+          "Annote 112 2.png"
+        ]
+      },
+      "name" : "only second taken"
+    },
+    {
+      "expected" : "Annote 112 1000.png",
+      "input" : {
+        "id" : 112,
+        "taken" : [
+          "Annote 112.png",
+          "Annote 112 2.png to Annote 112 2000.png"
+        ]
+      },
+      "name" : "999 taken"
+    }
+  ],
+  "note" : "'Annote 112.png', then 'Annote 112 2.png', 'Annote 112 3.png'. The tries stop at the first free name, or at number 1000, which is returned even if taken."
+}

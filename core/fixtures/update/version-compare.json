@@ -1,0 +1,125 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "equal" : true,
+        "greater" : false,
+        "less" : false
+      },
+      "input" : {
+        "a" : "1.0",
+        "b" : "1.0.0"
+      },
+      "name" : "1.0 vs 1.0.0"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : true,
+        "less" : false
+      },
+      "input" : {
+        "a" : "1.0.1",
+        "b" : "1.0.0"
+      },
+      "name" : "1.0.1 vs 1.0.0"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : false,
+        "less" : true
+      },
+      "input" : {
+        "a" : "1.0.0",
+        "b" : "1.0.1"
+      },
+      "name" : "1.0.0 vs 1.0.1"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : false,
+        "less" : true
+      },
+      "input" : {
+        "a" : "1.9",
+        "b" : "1.10"
+      },
+      "name" : "1.9 vs 1.10"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : true,
+        "less" : false
+      },
+      "input" : {
+        "a" : "2",
+        "b" : "1.99.99"
+      },
+      "name" : "2 vs 1.99.99"
+    },
+    {
+      "expected" : {
+        "equal" : true,
+        "greater" : false,
+        "less" : false
+      },
+      "input" : {
+        "a" : "1.2.3",
+        "b" : "1.2.3-beta"
+      },
+      "name" : "1.2.3 vs 1.2.3-beta"
+    },
+    {
+      "expected" : {
+        "equal" : true,
+        "greater" : false,
+        "less" : false
+      },
+      "input" : {
+        "a" : "0",
+        "b" : "0.0.0.0"
+      },
+      "name" : "0 vs 0.0.0.0"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : true,
+        "less" : false
+      },
+      "input" : {
+        "a" : "1.2.3.4",
+        "b" : "1.2.3"
+      },
+      "name" : "1.2.3.4 vs 1.2.3"
+    },
+    {
+      "expected" : {
+        "equal" : true,
+        "greater" : false,
+        "less" : false
+      },
+      "input" : {
+        "a" : "v1.3.0",
+        "b" : "1.3.0"
+      },
+      "name" : "v1.3.0 vs 1.3.0"
+    },
+    {
+      "expected" : {
+        "equal" : false,
+        "greater" : false,
+        "less" : true
+      },
+      "input" : {
+        "a" : "1.3.9",
+        "b" : "1.4.0"
+      },
+      "name" : "1.3.9 vs 1.4.0"
+    }
+  ],
+  "note" : "Missing parts count as 0."
+}

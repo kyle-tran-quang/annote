@@ -1,0 +1,78 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "doubleTap" : false,
+        "key" : "Space",
+        "keyCode" : 49,
+        "modifiers" : 6144
+      },
+      "input" : {
+        "json" : "{\"keyCode\":49,\"modifiers\":6144,\"key\":\"Space\",\"doubleTap\":false}"
+      },
+      "name" : "current"
+    },
+    {
+      "expected" : {
+        "doubleTap" : false,
+        "key" : "Space",
+        "keyCode" : 49,
+        "modifiers" : 6144
+      },
+      "input" : {
+        "json" : "{\"keyCode\":49,\"modifiers\":6144,\"key\":\"Space\"}"
+      },
+      "name" : "old, no doubleTap"
+    },
+    {
+      "expected" : {
+        "doubleTap" : true,
+        "key" : "⌘",
+        "keyCode" : 0,
+        "modifiers" : 256
+      },
+      "input" : {
+        "json" : "{\"keyCode\":0,\"modifiers\":256,\"key\":\"⌘\",\"doubleTap\":true}"
+      },
+      "name" : "double tap"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "json" : "{\"keyCode\":49,\"modifiers\":6144}"
+      },
+      "name" : "missing key name"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "json" : "{\"keyCode\":\"49\",\"modifiers\":6144,\"key\":\"Space\"}"
+      },
+      "name" : "wrong type"
+    },
+    {
+      "expected" : {
+        "doubleTap" : false,
+        "key" : "Space",
+        "keyCode" : 49,
+        "modifiers" : 6144
+      },
+      "input" : {
+        "json" : "{\"keyCode\":49,\"modifiers\":6144,\"key\":\"Space\",\"x\":1}"
+      },
+      "name" : "extra field ignored"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "json" : "nope"
+      },
+      "name" : "not json"
+    }
+  ],
+  "encoded" : [
+    "{\"doubleTap\":false,\"key\":\"Space\",\"keyCode\":49,\"modifiers\":6144}",
+    "{\"doubleTap\":true,\"key\":\"⌘\",\"keyCode\":0,\"modifiers\":256}"
+  ],
+  "note" : "A saved shortcut read back. null means unreadable: the default is used. `encoded` is what Swift writes (sorted keys)."
+}

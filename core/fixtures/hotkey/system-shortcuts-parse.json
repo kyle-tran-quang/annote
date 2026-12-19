@@ -1,0 +1,132 @@
+{
+  "expected" : [
+    {
+      "flags" : 1179648,
+      "id" : 28,
+      "keyCode" : 21,
+      "name" : "screenshots"
+    },
+    {
+      "flags" : 1048576,
+      "id" : 30,
+      "keyCode" : 20,
+      "name" : "screenshots"
+    },
+    {
+      "flags" : 262144,
+      "id" : 32,
+      "keyCode" : 126,
+      "name" : "Mission Control"
+    },
+    {
+      "flags" : 393216,
+      "id" : 61,
+      "keyCode" : 49,
+      "name" : "the next input source"
+    },
+    {
+      "flags" : 1048576,
+      "id" : 64,
+      "keyCode" : 49,
+      "name" : "Spotlight"
+    },
+    {
+      "flags" : 1048576,
+      "id" : 999,
+      "keyCode" : 12,
+      "name" : "another macOS action"
+    }
+  ],
+  "input" : {
+    "28" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          52,
+          21,
+          1179648
+        ]
+      }
+    },
+    "29" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          1
+        ]
+      }
+    },
+    "30" : {
+      "enabled" : 1,
+      "value" : {
+        "parameters" : [
+          65535,
+          20,
+          1048576
+        ]
+      }
+    },
+    "32" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          65535,
+          126,
+          8650752
+        ]
+      }
+    },
+    "60" : {
+      "enabled" : false,
+      "value" : {
+        "parameters" : [
+          32,
+          49,
+          262144
+        ]
+      }
+    },
+    "61" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          65535,
+          49,
+          393216
+        ]
+      }
+    },
+    "64" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          32,
+          49,
+          1048576
+        ],
+        "type" : "standard"
+      }
+    },
+    "999" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          65535,
+          12,
+          1048576
+        ]
+      }
+    },
+    "x" : {
+      "enabled" : true,
+      "value" : {
+        "parameters" : [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "note" : "macOS only. A symbolic hotkeys plist in, the shortcuts that are on out."
+}

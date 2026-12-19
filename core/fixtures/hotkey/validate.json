@@ -1,0 +1,1111 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "⌥",
+          "Space"
+        ],
+        "display" : "⌃⌥Space",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Space",
+          "keyCode" : 49,
+          "modifiers" : 6144
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "default control option space"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌘",
+          "Space"
+        ],
+        "display" : "⌘Space",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Space",
+          "keyCode" : 49,
+          "modifiers" : 256
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd space"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "Space"
+        ],
+        "display" : "⌃Space",
+        "key" : "macOS:the previous input source",
+        "message" : "macOS uses this shortcut for the previous input source. Pick another one.",
+        "problem" : "macOS(\"the previous input source\")",
+        "settingsLink" : "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts"
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Space",
+          "keyCode" : 49,
+          "modifiers" : 4096
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "control space"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⇧",
+          "K"
+        ],
+        "display" : "⇧K",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "K",
+          "keyCode" : 40,
+          "modifiers" : 512
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "shift only k"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "K"
+        ],
+        "display" : "K",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "K",
+          "keyCode" : 40,
+          "modifiers" : 0
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "no modifier"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌘",
+          "K"
+        ],
+        "display" : "⌘K",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "K",
+          "keyCode" : 40,
+          "modifiers" : 256
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd k"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⇧",
+          "⌘",
+          "K"
+        ],
+        "display" : "⇧⌘K",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "K",
+          "keyCode" : 40,
+          "modifiers" : 768
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd shift k"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌥",
+          "K"
+        ],
+        "display" : "⌥K",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "K",
+          "keyCode" : 40,
+          "modifiers" : 2048
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "option k"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "F5"
+        ],
+        "display" : "F5",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "F5",
+          "keyCode" : 96,
+          "modifiers" : 0
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "f5 alone"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "F13"
+        ],
+        "display" : "F13",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "F13",
+          "keyCode" : 105,
+          "modifiers" : 0
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "f13 alone"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌘",
+          "F1"
+        ],
+        "display" : "⌘F1",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "F1",
+          "keyCode" : 122,
+          "modifiers" : 256
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd f1"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "Up"
+        ],
+        "display" : "⌃Up",
+        "key" : "macOS:Mission Control",
+        "message" : "macOS uses this shortcut for Mission Control. Pick another one.",
+        "problem" : "macOS(\"Mission Control\")",
+        "settingsLink" : "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts"
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Up",
+          "keyCode" : 126,
+          "modifiers" : 4096
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "control up conflicts with mission control"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "⌥",
+          "Up"
+        ],
+        "display" : "⌃⌥Up",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Up",
+          "keyCode" : 126,
+          "modifiers" : 6144
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "control up with option is free"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⇧",
+          "⌘",
+          "4"
+        ],
+        "display" : "⇧⌘4",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "4",
+          "keyCode" : 20,
+          "modifiers" : 768
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd shift 4 conflicts with screenshots"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌥",
+          "⇧",
+          "⌘",
+          "4"
+        ],
+        "display" : "⌥⇧⌘4",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "4",
+          "keyCode" : 20,
+          "modifiers" : 2816
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "cmd shift 4 with option is free"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌘",
+          "⌘"
+        ],
+        "display" : "⌘⌘",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "⌘",
+          "keyCode" : 0,
+          "modifiers" : 256
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap command"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌥",
+          "⌥"
+        ],
+        "display" : "⌥⌥",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "⌥",
+          "keyCode" : 0,
+          "modifiers" : 2048
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap option"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⇧",
+          "⇧"
+        ],
+        "display" : "⇧⇧",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "⇧",
+          "keyCode" : 0,
+          "modifiers" : 512
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap shift"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "⌃"
+        ],
+        "display" : "⌃⌃",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "⌃",
+          "keyCode" : 0,
+          "modifiers" : 4096
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap control"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "?",
+          "?"
+        ],
+        "display" : "??",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "?",
+          "keyCode" : 0,
+          "modifiers" : 8192
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap of a non modifier"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "?",
+          "?"
+        ],
+        "display" : "??",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : true,
+          "key" : "?",
+          "keyCode" : 0,
+          "modifiers" : 768
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "double tap with two modifiers"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "Return"
+        ],
+        "display" : "Return",
+        "key" : "needsModifier",
+        "message" : "Add Control or Option to the shortcut. Plain keys would block typing in other apps.",
+        "problem" : "needsModifier",
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Return",
+          "keyCode" : 36,
+          "modifiers" : 0
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "enter alone"
+    },
+    {
+      "expected" : {
+        "caps" : [
+          "⌃",
+          "Return"
+        ],
+        "display" : "⌃Return",
+        "key" : null,
+        "message" : null,
+        "problem" : null,
+        "settingsLink" : null
+      },
+      "input" : {
+        "hotkey" : {
+          "doubleTap" : false,
+          "key" : "Return",
+          "keyCode" : 36,
+          "modifiers" : 4096
+        },
+        "system" : [
+          {
+            "flags" : 1048576,
+            "id" : 64,
+            "keyCode" : 49,
+            "name" : "Spotlight"
+          },
+          {
+            "flags" : 262144,
+            "id" : 60,
+            "keyCode" : 49,
+            "name" : "the previous input source"
+          },
+          {
+            "flags" : 262144,
+            "id" : 32,
+            "keyCode" : 126,
+            "name" : "Mission Control"
+          },
+          {
+            "flags" : 1179648,
+            "id" : 28,
+            "keyCode" : 20,
+            "name" : "screenshots"
+          }
+        ]
+      },
+      "name" : "control enter"
+    }
+  ],
+  "note" : "Hotkey and the list of shortcuts the OS holds in, the problem out. Modifier bits are Carbon's (cmd 0x100, shift 0x200, option 0x800, control 0x1000). The Rust model keeps the same bits so a stored shortcut loads on both. `settingsLink` is macOS only and is not ported."
+}

@@ -1,0 +1,2761 @@
+{
+  "editedNote" : "setEdited writes `images/<id>-edit-<8 lower hex>.png` with random hex. Only its shape and the item's version are compared.",
+  "finalFiles" : {
+    "harbor-3/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"version\" : 1\n}",
+    "harbor/images/101.png" : "<11 bytes>",
+    "harbor/items/20261213-080000-104-quote.md" : "---\nversion: 1\nid: 104\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n",
+    "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 2\nid: 101\nkind: \"Image\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {\"dropped\":\"From client.png\"}\nimage: \"images/101.png\"\nstarred: true\n---\n",
+    "harbor/items/20261214-235959-105-awkward-title-with-chars-and-a-very-long.md" : "---\nversion: 1\nid: 105\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T23:59:59Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261215-000000-106-claude-session.md" : "---\nversion: 1\nid: 106\nkind: \"Build\"\ntitle: \"Claude session\"\ncreated: \"2026-12-15T00:00:00Z\"\nnote: \"\"\nprops: {\"branch\":\"main\",\"files\":[\"a.swift\"],\"repo\":\"annote\"}\n---\n",
+    "harbor/items/20261216-100000-107-after-the-trash.md" : "---\nversion: 1\nid: 107\nkind: \"Note\"\ntitle: \"After the trash\"\ncreated: \"2026-12-16T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261218-100000-109-number-after-the-deleted-project.md" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Number after the deleted project\"\ncreated: \"2026-12-18T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261219-100000-110-after-vault-json-was-lost.md" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"After vault.json was lost\"\ncreated: \"2026-12-19T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261219-110000-111-counter-behind-the-disk.md" : "---\nversion: 1\nid: 111\nkind: \"Note\"\ntitle: \"Counter behind the disk\"\ncreated: \"2026-12-19T11:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261219-120000-900-counter-ahead-of-the-disk.md" : "---\nversion: 1\nid: 900\nkind: \"Note\"\ntitle: \"Counter ahead of the disk\"\ncreated: \"2026-12-19T12:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261219-130000-901-counter-unreadable.md" : "---\nversion: 1\nid: 901\nkind: \"Note\"\ntitle: \"Counter unreadable\"\ncreated: \"2026-12-19T13:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/20261220-100000-5000-from-the-future.md" : "---\nversion: 4\nid: 5000\nkind: \"Note\"\ntitle: \"From the future\"\ncreated: \"2026-12-20T10:00:00Z\"\nnote: \"x\"\nprops: {}\nmood: \"new\"\n---\n",
+    "harbor/items/20261220-110000-902-after-the-future-file.md" : "---\nversion: 1\nid: 902\nkind: \"Note\"\ntitle: \"After the future file\"\ncreated: \"2026-12-20T11:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "harbor/items/broken.md" : "garbage",
+    "harbor/items/readme.txt" : "<11 bytes>",
+    "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-15\" : \"Next\"\n  },\n  \"version\" : 1\n}",
+    "not-a-project/items/orphan.md" : "---\nversion: 1\nid: 6000\nkind: \"Note\"\ntitle: \"Orphan\"\ncreated: \"2026-12-20T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+    "notes-2/items/20261213-080000-103-quote.md" : "---\nversion: 1\nid: 103\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n",
+    "notes-2/project.json" : "{\n  \"name\" : \"NOTES 2\",\n  \"version\" : 1\n}",
+    "notes/images/102.png" : "<11 bytes>",
+    "notes/items/20261214-093100-102-screenshot-of-safari.md" : "---\nversion: 1\nid: 102\nkind: \"Image\"\ntitle: \"Screenshot of Safari\"\ncreated: \"2026-12-14T09:31:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\",\"window\":\"Docs\"}\nimage: \"images/102.png\"\n---\n",
+    "notes/project.json" : "{\n  \"name\" : \"Notes\",\n  \"version\" : 1\n}",
+    "vault.json" : "{\"nextID\":903,\"version\":1}"
+  },
+  "note" : "A vault built by a script of operations. Replay `steps` in order on an empty folder, with each step's `created` as the clock, and compare the result and `filesChanged` after every step (the item files are byte for byte). Steps marked skipSnapshot are not byte-compared (random hex in a name, or files written outside the app). The trash is a plain delete here. Project order uses a case-insensitive compare: names here are ASCII.",
+  "steps" : [
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+
+      ],
+      "op" : {
+        "do" : "createProject",
+        "name" : "Harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        }
+      ],
+      "result" : "harbor"
+    },
+    {
+      "filesChanged" : {
+        "harbor-2/project.json" : "{\n  \"name\" : \"Harbor!\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+
+      ],
+      "op" : {
+        "do" : "createProject",
+        "name" : "Harbor!"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        }
+      ],
+      "result" : "harbor-2"
+    },
+    {
+      "filesChanged" : {
+        "harbor-3/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+
+      ],
+      "op" : {
+        "do" : "createProject",
+        "name" : "Harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        }
+      ],
+      "result" : "harbor-3"
+    },
+    {
+      "filesChanged" : {
+        "notes/project.json" : "{\n  \"name\" : \"Notes\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+
+      ],
+      "op" : {
+        "do" : "createProject",
+        "name" : "Notes"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "notes"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 1\nid: 101\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":102,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "Three steps",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Cut the tour"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261214-093005-101-cut-the-tour.md",
+        "id" : 101,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "harbor/images/102.png" : "<11 bytes>",
+        "harbor/items/20261214-093100-102-screenshot-of-safari.md" : "---\nversion: 1\nid: 102\nkind: \"Image\"\ntitle: \"Screenshot of Safari\"\ncreated: \"2026-12-14T09:31:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\",\"window\":\"Docs\"}\nimage: \"images/102.png\"\n---\n",
+        "vault.json" : "{\"nextID\":103,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        102,
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-14T09:31:00Z",
+        "do" : "add",
+        "image" : true,
+        "kind" : "Image",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+          "app" : "Safari",
+          "size" : "10 x 10",
+          "window" : "Docs"
+        },
+        "title" : "Screenshot of Safari"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261214-093100-102-screenshot-of-safari.md",
+        "id" : 102,
+        "imagePath" : "images/102.png"
+      }
+    },
+    {
+      "filesChanged" : {
+        "harbor-2/items/20261213-080000-103-quote.md" : "---\nversion: 1\nid: 103\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n",
+        "vault.json" : "{\"nextID\":104,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-13T08:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Text",
+        "note" : "",
+        "project" : "harbor-2",
+        "props" : {
+          "quote" : "Hello",
+          "site" : "example.com"
+        },
+        "title" : "Quote"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261213-080000-103-quote.md",
+        "id" : 103,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "notes/images/104.png" : "<11 bytes>",
+        "notes/items/20261214-093005-104-figma-frame.md" : "---\nversion: 1\nid: 104\nkind: \"Frame\"\ntitle: \"Figma frame\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"file\":\"M\",\"link\":\"https://www.figma.com/design/AbCdEf1234567/M?node-id=1-3\"}\nimage: \"images/104.png\"\n---\n",
+        "vault.json" : "{\"nextID\":105,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "do" : "add",
+        "image" : true,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "notes",
+        "props" : {
+          "file" : "M",
+          "link" : "https://www.figma.com/design/AbCdEf1234567/M?node-id=1-3"
+        },
+        "title" : "Figma frame"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261214-093005-104-figma-frame.md",
+        "id" : 104,
+        "imagePath" : "images/104.png"
+      }
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-235959-105-awkward-title-with-chars-and-a-very-long.md" : "---\nversion: 1\nid: 105\nkind: \"Note\"\ntitle: \"Awkward/Title: with *chars* and a very long tail zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"\ncreated: \"2026-12-14T23:59:59Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":106,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-14T23:59:59Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Awkward/Title: with *chars* and a very long tail zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261214-235959-105-awkward-title-with-chars-and-a-very-long.md",
+        "id" : 105,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261215-000000-106-claude-session.md" : "---\nversion: 1\nid: 106\nkind: \"Build\"\ntitle: \"Claude session\"\ncreated: \"2026-12-15T00:00:00Z\"\nnote: \"\"\nprops: {\"branch\":\"main\",\"files\":[\"a.swift\"],\"repo\":\"annote\"}\n---\n",
+        "vault.json" : "{\"nextID\":107,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "created" : "2026-12-15T00:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Build",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+          "branch" : "main",
+          "files" : [
+            "a.swift"
+          ],
+          "repo" : "annote"
+        },
+        "title" : "Claude session"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261215-000000-106-claude-session.md",
+        "id" : 106,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 1\nid: 101\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {}\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setNote",
+        "id" : 101,
+        "note" : "  Three steps, not seven.  "
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 2\nid: 101\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {}\nstarred: true\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setStarred",
+        "id" : 101,
+        "on" : true
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 1\nid: 101\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {}\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setStarred",
+        "id" : 101,
+        "on" : false
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 2\nid: 101\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {}\nstarred: true\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setStarred",
+        "id" : 101,
+        "on" : true
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261214-235959-105-awkward-title-with-chars-and-a-very-long.md" : "---\nversion: 1\nid: 105\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T23:59:59Z\"\nnote: \"\"\nprops: {}\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTitle",
+        "id" : 105,
+        "text" : "  Cut   the\ntour  "
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : true
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTitle",
+        "id" : 105,
+        "text" : "Cut the tour"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : false
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTitle",
+        "id" : 105,
+        "text" : "   "
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : false
+    },
+    {
+      "filesChanged" : {
+        "harbor/images/101.png" : "<11 bytes>",
+        "harbor/items/20261214-093005-101-cut-the-tour.md" : "---\nversion: 2\nid: 101\nkind: \"Image\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {\"dropped\":\"From client.png\"}\nimage: \"images/101.png\"\nstarred: true\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "attachImage",
+        "dropped" : "From client.png",
+        "id" : 101
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : true
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "attachImage",
+        "dropped" : "Again.png",
+        "id" : 101
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : false
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "attachImage",
+        "dropped" : "x.png",
+        "id" : 102
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : false
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setEdited",
+        "id" : 102
+      },
+      "projects" : [
+
+      ],
+      "result" : {
+        "ok" : true,
+        "pathIsEditShape" : true,
+        "versionAfter" : 3,
+        "versionBefore" : 1
+      },
+      "skipSnapshot" : true
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "clearEdited",
+        "id" : 102
+      },
+      "projects" : [
+
+      ],
+      "result" : {
+        "editedAfter" : null,
+        "ok" : true,
+        "versionAfter" : 1
+      },
+      "skipSnapshot" : true
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setEdited",
+        "id" : 103
+      },
+      "projects" : [
+
+      ],
+      "result" : false,
+      "skipSnapshot" : true
+    },
+    {
+      "filesChanged" : {
+        "notes/images/102.png" : "<11 bytes>",
+        "notes/items/20261214-093100-102-screenshot-of-safari.md" : "---\nversion: 1\nid: 102\nkind: \"Image\"\ntitle: \"Screenshot of Safari\"\ncreated: \"2026-12-14T09:31:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\",\"window\":\"Docs\"}\nimage: \"images/102.png\"\n---\n"
+      },
+      "filesRemoved" : [
+        "harbor/images/102.png",
+        "harbor/items/20261214-093100-102-screenshot-of-safari.md"
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "move",
+        "id" : 102,
+        "to" : "notes"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "move",
+        "id" : 102,
+        "to" : "notes"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "move",
+        "id" : 102,
+        "to" : "nope"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"about\" : \"A tool for designers.\\n\\nSecond paragraph.\",\n  \"name\" : \"Harbor\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setAbout",
+        "project" : "harbor",
+        "text" : "  A tool for designers.\n\nSecond paragraph.  "
+      },
+      "projects" : [
+        {
+          "about" : "A tool for designers.\n\nSecond paragraph.",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setAbout",
+        "project" : "harbor",
+        "text" : "   "
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-14\" : \"Launch week\"\n  },\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTimelineHeading",
+        "heading" : "  Launch week  ",
+        "key" : "2026-12-14",
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-14\" : \"Launch week\",\n    \"2026-12-15\" : \"Next\"\n  },\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTimelineHeading",
+        "heading" : "Next",
+        "key" : "2026-12-15",
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-15\" : \"Next\"\n  },\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setTimelineHeading",
+        "heading" : "",
+        "key" : "2026-12-14",
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"cover\" : \"images\\/102.png\",\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-15\" : \"Next\"\n  },\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setCover",
+        "path" : "images/102.png",
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : "images/102.png",
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/project.json" : "{\n  \"name\" : \"Harbor\",\n  \"timelineHeadings\" : {\n    \"2026-12-15\" : \"Next\"\n  },\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        104,
+        103,
+        102,
+        101
+      ],
+      "op" : {
+        "do" : "setCover",
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-2",
+          "name" : "Harbor!"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor-two/items/20261213-080000-103-quote.md" : "---\nversion: 1\nid: 103\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n",
+        "harbor-two/project.json" : "{\n  \"name\" : \"Harbor Two\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+        "harbor-2/items/20261213-080000-103-quote.md",
+        "harbor-2/project.json"
+      ],
+      "items" : [
+        106,
+        105,
+        102,
+        104,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "renameProject",
+        "id" : "harbor-2",
+        "name" : "Harbor Two"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-two",
+          "name" : "Harbor Two"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "harbor-two"
+    },
+    {
+      "filesChanged" : {
+        "notes-2/items/20261213-080000-103-quote.md" : "---\nversion: 1\nid: 103\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n",
+        "notes-2/project.json" : "{\n  \"name\" : \"Notes\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+        "harbor-two/items/20261213-080000-103-quote.md",
+        "harbor-two/project.json"
+      ],
+      "items" : [
+        106,
+        105,
+        102,
+        104,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "renameProject",
+        "id" : "harbor-two",
+        "name" : "Notes"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        }
+      ],
+      "result" : "notes-2"
+    },
+    {
+      "filesChanged" : {
+        "notes-2/project.json" : "{\n  \"name\" : \"NOTES 2\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        102,
+        104,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "renameProject",
+        "id" : "notes-2",
+        "name" : "NOTES 2"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "notes-2"
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        106,
+        105,
+        102,
+        104,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "renameProject",
+        "id" : "notes-2",
+        "name" : "   "
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "notes-2"
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+        "notes/images/104.png",
+        "notes/items/20261214-093005-104-figma-frame.md"
+      ],
+      "items" : [
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "trash",
+        "id" : 104
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261216-100000-107-after-the-trash.md" : "---\nversion: 1\nid: 107\nkind: \"Note\"\ntitle: \"After the trash\"\ncreated: \"2026-12-16T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":108,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-16T10:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "After the trash"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261216-100000-107-after-the-trash.md",
+        "id" : 107,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "doomed/project.json" : "{\n  \"name\" : \"Doomed\",\n  \"version\" : 1\n}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "createProject",
+        "name" : "Doomed"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "doomed",
+          "name" : "Doomed"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "doomed"
+    },
+    {
+      "filesChanged" : {
+        "doomed/items/20261217-100000-108-highest-number.md" : "---\nversion: 1\nid: 108\nkind: \"Note\"\ntitle: \"Highest number\"\ncreated: \"2026-12-17T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":109,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        108,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-17T10:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "doomed",
+        "props" : {
+
+        },
+        "title" : "Highest number"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "doomed",
+          "name" : "Doomed"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261217-100000-108-highest-number.md",
+        "id" : 108,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+        "doomed/items/20261217-100000-108-highest-number.md",
+        "doomed/project.json"
+      ],
+      "items" : [
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "deleteProject",
+        "id" : "doomed"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261218-100000-109-number-after-the-deleted-project.md" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Number after the deleted project\"\ncreated: \"2026-12-18T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":110,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-18T10:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Number after the deleted project"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261218-100000-109-number-after-the-deleted-project.md",
+        "id" : 109,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+        "vault.json"
+      ],
+      "items" : [
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "deleteFile",
+        "path" : "vault.json"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261219-100000-110-after-vault-json-was-lost.md" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"After vault.json was lost\"\ncreated: \"2026-12-19T10:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":111,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-19T10:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "After vault.json was lost"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261219-100000-110-after-vault-json-was-lost.md",
+        "id" : 110,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "vault.json" : "{\"nextID\":5,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "writeFile",
+        "path" : "vault.json",
+        "text" : "{\"nextID\":5,\"version\":1}"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261219-110000-111-counter-behind-the-disk.md" : "---\nversion: 1\nid: 111\nkind: \"Note\"\ntitle: \"Counter behind the disk\"\ncreated: \"2026-12-19T11:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":112,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-19T11:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Counter behind the disk"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261219-110000-111-counter-behind-the-disk.md",
+        "id" : 111,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "vault.json" : "{\"nextID\":900,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "writeFile",
+        "path" : "vault.json",
+        "text" : "{\"nextID\":900,\"version\":1}"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261219-120000-900-counter-ahead-of-the-disk.md" : "---\nversion: 1\nid: 900\nkind: \"Note\"\ntitle: \"Counter ahead of the disk\"\ncreated: \"2026-12-19T12:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":901,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-19T12:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Counter ahead of the disk"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261219-120000-900-counter-ahead-of-the-disk.md",
+        "id" : 900,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+        "vault.json" : "not json"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "writeFile",
+        "path" : "vault.json",
+        "text" : "not json"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261219-130000-901-counter-unreadable.md" : "---\nversion: 1\nid: 901\nkind: \"Note\"\ntitle: \"Counter unreadable\"\ncreated: \"2026-12-19T13:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":902,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        901,
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-19T13:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "Counter unreadable"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261219-130000-901-counter-unreadable.md",
+        "id" : 901,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        901,
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "writeFiles",
+        "files" : {
+          "harbor/items/20261220-100000-5000-from-the-future.md" : "---\nversion: 4\nid: 5000\nkind: \"Note\"\ntitle: \"From the future\"\ncreated: \"2026-12-20T10:00:00Z\"\nnote: \"x\"\nprops: {}\nmood: \"new\"\n---\n",
+          "harbor/items/broken.md" : "garbage",
+          "harbor/items/readme.txt" : "not an item",
+          "not-a-project/items/orphan.md" : "(a valid version 1 item in a folder with no project.json)"
+        },
+        "then" : "reload"
+      },
+      "projects" : [
+        "harbor",
+        "harbor-3",
+        "notes",
+        "notes-2"
+      ],
+      "result" : "ok",
+      "skipSnapshot" : true
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261220-110000-902-after-the-future-file.md" : "---\nversion: 1\nid: 902\nkind: \"Note\"\ntitle: \"After the future file\"\ncreated: \"2026-12-20T11:00:00Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "vault.json" : "{\"nextID\":903,\"version\":1}"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        902,
+        901,
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "created" : "2026-12-20T11:00:00Z",
+        "do" : "add",
+        "image" : false,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "harbor",
+        "props" : {
+
+        },
+        "title" : "After the future file"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : {
+        "fileName" : "20261220-110000-902-after-the-future-file.md",
+        "id" : 902,
+        "imagePath" : null
+      }
+    },
+    {
+      "filesChanged" : {
+
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        902,
+        901,
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        103
+      ],
+      "op" : {
+        "do" : "check",
+        "what" : "the version 4 file is untouched"
+      },
+      "projects" : [
+
+      ],
+      "result" : true,
+      "skipSnapshot" : true
+    },
+    {
+      "filesChanged" : {
+        "harbor/items/20261213-080000-104-quote.md" : "---\nversion: 1\nid: 104\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-13T08:00:00Z\"\nnote: \"\"\nprops: {\"quote\":\"Hello\",\"site\":\"example.com\"}\n---\n"
+      },
+      "filesRemoved" : [
+
+      ],
+      "items" : [
+        902,
+        901,
+        900,
+        111,
+        110,
+        109,
+        107,
+        106,
+        105,
+        102,
+        101,
+        104,
+        103
+      ],
+      "op" : {
+        "do" : "restore",
+        "item" : {
+          "created" : "2026-12-13T08:00:00Z",
+          "edited" : null,
+          "fileName" : "20261213-080000-104-quote.md",
+          "id" : 104,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "Hello",
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "Quote"
+        },
+        "project" : "harbor"
+      },
+      "projects" : [
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "harbor-3",
+          "name" : "Harbor"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes",
+          "name" : "Notes"
+        },
+        {
+          "about" : "",
+          "cover" : null,
+          "id" : "notes-2",
+          "name" : "NOTES 2"
+        }
+      ],
+      "result" : "ok"
+    }
+  ]
+}

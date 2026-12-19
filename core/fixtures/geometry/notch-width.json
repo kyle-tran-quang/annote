@@ -1,0 +1,58 @@
+{
+  "cases" : [
+    {
+      "expected" : 312,
+      "input" : {
+        "left" : 600,
+        "right" : 600,
+        "screenWidth" : 1512
+      },
+      "name" : "1512.0,600.0,600.0"
+    },
+    {
+      "expected" : 1512,
+      "input" : {
+        "left" : 0,
+        "right" : 0,
+        "screenWidth" : 1512
+      },
+      "name" : "1512.0,0.0,0.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "left" : 600,
+        "right" : 600,
+        "screenWidth" : 1000
+      },
+      "name" : "1000.0,600.0,600.0"
+    },
+    {
+      "expected" : 440,
+      "input" : {
+        "left" : 500,
+        "right" : 500,
+        "screenWidth" : 1440
+      },
+      "name" : "1440.0,500.0,500.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "left" : 700,
+        "right" : 800,
+        "screenWidth" : 1440
+      },
+      "name" : "1440.0,700.0,800.0"
+    },
+    {
+      "expected" : 1445,
+      "input" : {
+        "left" : -10,
+        "right" : 5,
+        "screenWidth" : 1440
+      },
+      "name" : "1440.0,-10.0,5.0"
+    }
+  ]
+}

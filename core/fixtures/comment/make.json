@@ -1,0 +1,1408 @@
+{
+  "caps" : {
+    "field" : 60,
+    "file" : 40,
+    "files" : 4,
+    "frameLine" : "Read this frame with the Figma MCP.",
+    "note" : 280,
+    "quote" : 140,
+    "worstCase" : 640
+  },
+  "cases" : [
+    {
+      "expected" : {
+        "comment" : "#112 Note: Cut the tour to three steps.",
+        "imageNote" : "#112 Note: Cut the tour to three steps.",
+        "length" : 39
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 112,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Cut the tour to three steps.",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-simple"
+    },
+    {
+      "expected" : {
+        "comment" : "#113 Note: ",
+        "imageNote" : null,
+        "length" : 11
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 113,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-empty"
+    },
+    {
+      "expected" : {
+        "comment" : "#114 Note: ",
+        "imageNote" : null,
+        "length" : 11
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 114,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "   \n\t  ",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-whitespace-only"
+    },
+    {
+      "expected" : {
+        "comment" : "#115 Note: First line. Second line. Third.",
+        "imageNote" : "#115 Note: First line. Second line. Third.",
+        "length" : 42
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 115,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "First line.\n\nSecond   line.\t Third.",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-multiline-collapsed"
+    },
+    {
+      "expected" : {
+        "comment" : "#116 Note: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "imageNote" : "#116 Note: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 116,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-exactly-280"
+    },
+    {
+      "expected" : {
+        "comment" : "#117 Note: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+        "imageNote" : "#117 Note: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 117,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-281-cut"
+    },
+    {
+      "expected" : {
+        "comment" : "#118 Note: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word wo...",
+        "imageNote" : "#118 Note: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word wo...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 118,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-400-cut-at-word"
+    },
+    {
+      "expected" : {
+        "comment" : "#119 Note: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+        "imageNote" : "#119 Note: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 119,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-one-400-char-word"
+    },
+    {
+      "expected" : {
+        "comment" : "#120 Note: ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab a...",
+        "imageNote" : "#120 Note: ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab a...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 120,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-cut-leaves-trailing-space-trimmed"
+    },
+    {
+      "expected" : {
+        "comment" : "#121 Note: 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀...",
+        "imageNote" : "#121 Note: 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 121,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-emoji-300"
+    },
+    {
+      "expected" : {
+        "comment" : "#122 Note: 👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧...",
+        "imageNote" : "#122 Note: 👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 122,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-family-emoji-300"
+    },
+    {
+      "expected" : {
+        "comment" : "#123 Note: ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé...",
+        "imageNote" : "#123 Note: ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 123,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-combining-300"
+    },
+    {
+      "expected" : {
+        "comment" : "#124 Note: 🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸...",
+        "imageNote" : "#124 Note: 🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 124,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸🇺🇸",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-flags-300"
+    },
+    {
+      "expected" : {
+        "comment" : "#125 Note: 日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日...",
+        "imageNote" : "#125 Note: 日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日...",
+        "length" : 291
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 125,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本日本",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-cjk-400"
+    },
+    {
+      "expected" : {
+        "comment" : "#126 Note: a b c d​e",
+        "imageNote" : "#126 Note: a b c d​e",
+        "length" : 20
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 126,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "a b c　d​e",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "note-nbsp-and-unicode-spaces"
+    },
+    {
+      "expected" : {
+        "comment" : "#130 Figma frame in Mock up\nLink: https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3\nImage: /vault/harbor/images/130.png\nNote: Why this layout\nRead this frame with the Figma MCP.",
+        "imageNote" : "#130 Note: Why this layout",
+        "length" : 190
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 130,
+          "image" : "images/130.png",
+          "kind" : "Frame",
+          "note" : "Why this layout",
+          "project" : "harbor",
+          "props" : {
+            "file" : "Mock up",
+            "link" : "https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "frame-full"
+    },
+    {
+      "expected" : {
+        "comment" : "#131 Figma frame in Mock up\nLink: https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3\nImage: /vault/harbor/images/131.png\nRead this frame with the Figma MCP.",
+        "imageNote" : null,
+        "length" : 168
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 131,
+          "image" : "images/131.png",
+          "kind" : "Frame",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "file" : "Mock up",
+            "link" : "https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "frame-no-note"
+    },
+    {
+      "expected" : {
+        "comment" : "#132 Figma frame\nRead this frame with the Figma MCP.",
+        "imageNote" : null,
+        "length" : 52
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 132,
+          "image" : null,
+          "kind" : "Frame",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "frame-no-file-no-link"
+    },
+    {
+      "expected" : {
+        "comment" : "#133 Figma frame in F\nLink: L\nNote: n\nRead this frame with the Figma MCP.",
+        "imageNote" : "#133 Note: n",
+        "length" : 73
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 133,
+          "image" : null,
+          "kind" : "Frame",
+          "note" : "n",
+          "project" : "harbor",
+          "props" : {
+            "file" : "F",
+            "link" : "L"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "frame-no-image"
+    },
+    {
+      "expected" : {
+        "comment" : "#134 Figma frame in Name Name Name Name Name Name Name Name Name Name Name Na...\nRead this frame with the Figma MCP.",
+        "imageNote" : null,
+        "length" : 116
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 134,
+          "image" : null,
+          "kind" : "Frame",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "file" : "Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name Name "
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "frame-long-file-name"
+    },
+    {
+      "expected" : {
+        "comment" : "#140 Text from example.com\nQuote: \"A quote\"\nNote: Matches our tone",
+        "imageNote" : "#140 Note: Matches our tone",
+        "length" : 66
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 140,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "Matches our tone",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "A quote",
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-full"
+    },
+    {
+      "expected" : {
+        "comment" : "#141 Text from a web page\nQuote: \"A quote\"",
+        "imageNote" : null,
+        "length" : 42
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 141,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "A quote"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-no-site"
+    },
+    {
+      "expected" : {
+        "comment" : "#142 Text from example.com\nNote: n",
+        "imageNote" : "#142 Note: n",
+        "length" : 34
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 142,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "n",
+          "project" : "harbor",
+          "props" : {
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-no-quote"
+    },
+    {
+      "expected" : {
+        "comment" : "#143 Text from s\nQuote: \"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"",
+        "imageNote" : null,
+        "length" : 166
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 143,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "site" : "s"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-quote-exactly-140"
+    },
+    {
+      "expected" : {
+        "comment" : "#144 Text from s\nQuote: \"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\"",
+        "imageNote" : null,
+        "length" : 166
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 144,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "site" : "s"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-quote-141-cut"
+    },
+    {
+      "expected" : {
+        "comment" : "#145 Text from s\nQuote: \"He said \"stop\" then left.\"",
+        "imageNote" : null,
+        "length" : 51
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 145,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "He said \"stop\"\nthen left.",
+            "site" : "s"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-quote-with-quotes-and-newlines"
+    },
+    {
+      "expected" : {
+        "comment" : "#146 Text from s\nQuote: \"q\"",
+        "imageNote" : null,
+        "length" : 27
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 146,
+          "image" : "images/146.png",
+          "kind" : "Text",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "q",
+            "site" : "s"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "text-has-no-image-line"
+    },
+    {
+      "expected" : {
+        "comment" : "#150 Claude session in annote on main\nChanged: a.swift, b.swift\nNote: Shipped the fix",
+        "imageNote" : "#150 Note: Shipped the fix",
+        "length" : 85
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 150,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "Shipped the fix",
+          "project" : "harbor",
+          "props" : {
+            "branch" : "main",
+            "files" : [
+              "a.swift",
+              "b.swift"
+            ],
+            "repo" : "annote"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-full"
+    },
+    {
+      "expected" : {
+        "comment" : "#151 Claude session",
+        "imageNote" : null,
+        "length" : 19
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 151,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-no-repo-no-branch"
+    },
+    {
+      "expected" : {
+        "comment" : "#152 Claude session on feature/x",
+        "imageNote" : null,
+        "length" : 32
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 152,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "branch" : "feature/x"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-branch-only"
+    },
+    {
+      "expected" : {
+        "comment" : "#153 Claude session in annote",
+        "imageNote" : null,
+        "length" : 29
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 153,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "repo" : "annote"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-repo-only"
+    },
+    {
+      "expected" : {
+        "comment" : "#154 Claude session in r\nChanged: 1, 2, 3, 4",
+        "imageNote" : null,
+        "length" : 44
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 154,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "files" : [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "repo" : "r"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-4-files"
+    },
+    {
+      "expected" : {
+        "comment" : "#155 Claude session in r\nChanged: 1, 2, 3, 4 and 1 more",
+        "imageNote" : null,
+        "length" : 55
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 155,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "files" : [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "repo" : "r"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-5-files-and-1-more"
+    },
+    {
+      "expected" : {
+        "comment" : "#156 Claude session in r\nChanged: f1.swift, f2.swift, f3.swift, f4.swift and 8 more",
+        "imageNote" : null,
+        "length" : 83
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 156,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "files" : [
+              "f1.swift",
+              "f2.swift",
+              "f3.swift",
+              "f4.swift",
+              "f5.swift",
+              "f6.swift",
+              "f7.swift",
+              "f8.swift",
+              "f9.swift",
+              "f10.swift",
+              "f11.swift",
+              "f12.swift"
+            ],
+            "repo" : "r"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-12-files"
+    },
+    {
+      "expected" : {
+        "comment" : "#157 Claude session in r",
+        "imageNote" : null,
+        "length" : 24
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 157,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "files" : [
+
+            ],
+            "repo" : "r"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-empty-files"
+    },
+    {
+      "expected" : {
+        "comment" : "#158 Claude session in r\nChanged: fffffffffffffffffffffffffffffffffffff...",
+        "imageNote" : null,
+        "length" : 74
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 158,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "files" : [
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.swift"
+            ],
+            "repo" : "r"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "build-long-file-names-cut-at-40"
+    },
+    {
+      "expected" : {
+        "comment" : "#160 Screenshot of Safari, window \"Docs - Home\" (1,586 x 1,026)\nImage: /vault/harbor/images/160.png\nNote: Header too tall",
+        "imageNote" : "#160 Note: Header too tall",
+        "length" : 121
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 160,
+          "image" : "images/160.png",
+          "kind" : "Image",
+          "note" : "Header too tall",
+          "project" : "harbor",
+          "props" : {
+            "app" : "Safari",
+            "size" : "1,586 x 1,026",
+            "window" : "Docs - Home"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-screenshot-full"
+    },
+    {
+      "expected" : {
+        "comment" : "#161 Screenshot of an app (10 x 10)\nImage: /vault/harbor/images/161.png",
+        "imageNote" : null,
+        "length" : 71
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 161,
+          "image" : "images/161.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "size" : "10 x 10"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-no-app"
+    },
+    {
+      "expected" : {
+        "comment" : "#162 Screenshot of Safari\nImage: /vault/harbor/images/162.png",
+        "imageNote" : null,
+        "length" : 61
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 162,
+          "image" : "images/162.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "Safari",
+            "window" : ""
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-empty-window-skipped"
+    },
+    {
+      "expected" : {
+        "comment" : "#163 Screenshot of Safari, window \"W\"\nImage: /vault/harbor/images/163.png",
+        "imageNote" : null,
+        "length" : 73
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 163,
+          "image" : "images/163.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "Safari",
+            "window" : "W"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-no-size"
+    },
+    {
+      "expected" : {
+        "comment" : "#164 Screenshot of Safari",
+        "imageNote" : null,
+        "length" : 25
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 164,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "Safari"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-no-image-path"
+    },
+    {
+      "expected" : {
+        "comment" : "#165 Image file \"Mock up v2.png\"\nImage: /vault/harbor/images/165.png\nNote: From the client",
+        "imageNote" : "#165 Note: From the client",
+        "length" : 90
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 165,
+          "image" : "images/165.png",
+          "kind" : "Image",
+          "note" : "From the client",
+          "project" : "harbor",
+          "props" : {
+            "dropped" : "Mock up v2.png"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-dropped"
+    },
+    {
+      "expected" : {
+        "comment" : "#166 Image file \"a.png\"\nImage: /vault/harbor/images/166.png",
+        "imageNote" : null,
+        "length" : 59
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 166,
+          "image" : "images/166.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "Safari",
+            "dropped" : "a.png"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-dropped-wins-over-app"
+    },
+    {
+      "expected" : {
+        "comment" : "#167 Image file \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...\"\nImage: /vault/harbor/images/167.png",
+        "imageNote" : null,
+        "length" : 114
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 167,
+          "image" : "images/167.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "dropped" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.png"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-dropped-long-name"
+    },
+    {
+      "expected" : {
+        "comment" : "#168 Screenshot of A\nImage: /vault/my-project-2/images/168.png",
+        "imageNote" : null,
+        "length" : 62
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 168,
+          "image" : "images/168.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "my-project-2",
+          "props" : {
+            "app" : "A"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-project-with-dash"
+    },
+    {
+      "expected" : {
+        "comment" : "#169 Screenshot of A, window \"He said \"hi\"\"\nImage: /vault/harbor/images/169.png",
+        "imageNote" : null,
+        "length" : 79
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 169,
+          "image" : "images/169.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "A",
+            "window" : "He said \"hi\""
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-quote-in-window"
+    },
+    {
+      "expected" : {
+        "comment" : "#1234567 Screenshot of A\nImage: /vault/harbor/images/1234567.png",
+        "imageNote" : null,
+        "length" : 64
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 1234567,
+          "image" : "images/1234567.png",
+          "kind" : "Image",
+          "note" : "",
+          "project" : "harbor",
+          "props" : {
+            "app" : "A"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "image-large-id"
+    },
+    {
+      "expected" : {
+        "comment" : "#199 Figma frame in fffffffffffffffffffffffffffffffffffffffffffffffffffffffff...\nLink: https://www.figma.com/design/AbCdEf1234567890/ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss?node-id=123-456\nImage: /vault/harbor/images/199.png\nNote: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...\nRead this frame with the Figma MCP.",
+        "imageNote" : "#199 Note: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "length" : 708
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 199,
+          "image" : "images/199.png",
+          "kind" : "Frame",
+          "note" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "project" : "harbor",
+          "props" : {
+            "file" : "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "link" : "https://www.figma.com/design/AbCdEf1234567890/ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss?node-id=123-456"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "worst-frame"
+    },
+    {
+      "expected" : {
+        "comment" : "#198 Claude session in rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr... on bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...\nChanged: fffffffffffffffffffffffffffffffffffff..., fffffffffffffffffffffffffffffffffffff..., fffffffffffffffffffffffffffffffffffff..., fffffffffffffffffffffffffffffffffffff... and 5 more\nNote: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "imageNote" : "#198 Note: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "length" : 621
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 198,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "project" : "harbor",
+          "props" : {
+            "branch" : "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "files" : [
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            ],
+            "repo" : "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "worst-build"
+    },
+    {
+      "expected" : {
+        "comment" : "#197 Screenshot of aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..., window \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...\" (12,345 x 12,345)\nImage: /vault/harbor/images/197.png\nNote: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "imageNote" : "#197 Note: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "length" : 491
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 197,
+          "image" : "images/197.png",
+          "kind" : "Image",
+          "note" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "project" : "harbor",
+          "props" : {
+            "app" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "size" : "12,345 x 12,345",
+            "window" : "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "worst-image"
+    },
+    {
+      "expected" : {
+        "comment" : "#196 Text from sssssssssssssssssssssssssssssssssssssssssssssssssssssssss...\nQuote: \"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq...\"\nNote: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "imageNote" : "#196 Note: nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...",
+        "length" : 512
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-14T09:30:05Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 196,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "project" : "harbor",
+          "props" : {
+            "quote" : "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "site" : "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          },
+          "starred" : false,
+          "title" : "T"
+        },
+        "vault" : "/vault"
+      },
+      "name" : "worst-text"
+    }
+  ],
+  "note" : "Copy comment per case. `vault` is the Annote folder as a POSIX path. Lengths are in Swift Characters (grapheme clusters), not bytes or scalars: the Rust port must count the same. The Rust port must join the image path with '/', whatever the OS."
+}

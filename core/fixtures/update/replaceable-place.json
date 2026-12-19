@@ -1,0 +1,68 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "/Applications/Annote.app"
+      },
+      "name" : "/Applications/Annote.app"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "/Users/x/Applications/Annote.app"
+      },
+      "name" : "/Users/x/Applications/Annote.app"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "/Volumes/Annote/Annote.app"
+      },
+      "name" : "/Volumes/Annote/Annote.app"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "/private/var/folders/x/AppTranslocation/ABC/d/Annote.app"
+      },
+      "name" : "/private/var/folders/x/AppTranslocation/ABC/d/Annote.app"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "/Applications/Annote"
+      },
+      "name" : "/Applications/Annote"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "/Applications/Annote.app/"
+      },
+      "name" : "/Applications/Annote.app/"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "/tmp/Annote.app"
+      },
+      "name" : "/tmp/Annote.app"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "/Volumes/Macintosh HD/Applications/Annote.app"
+      },
+      "name" : "/Volumes/Macintosh HD/Applications/Annote.app"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : ""
+      },
+      "name" : "(empty)"
+    }
+  ],
+  "note" : "macOS only: where the app may replace itself. The Windows shell has its own rule."
+}

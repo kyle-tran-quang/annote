@@ -1,0 +1,907 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : null
+      },
+      "name" : "tl value=unset"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : null
+      },
+      "name" : "tr value=unset"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : null
+      },
+      "name" : "bl value=unset"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : null
+      },
+      "name" : "br value=unset"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 0
+      },
+      "name" : "tl value=0"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 0
+      },
+      "name" : "tr value=0"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 0
+      },
+      "name" : "bl value=0"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 0
+      },
+      "name" : "br value=0"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 1
+      },
+      "name" : "tl value=1"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 1
+      },
+      "name" : "tr value=1"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 1
+      },
+      "name" : "bl value=1"
+    },
+    {
+      "expected" : {
+        "isFree" : true,
+        "macAction" : null
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 1
+      },
+      "name" : "br value=1"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Mission Control"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 2
+      },
+      "name" : "tl value=2"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Mission Control"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 2
+      },
+      "name" : "tr value=2"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Mission Control"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 2
+      },
+      "name" : "bl value=2"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Mission Control"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 2
+      },
+      "name" : "br value=2"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Application Windows"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 3
+      },
+      "name" : "tl value=3"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Application Windows"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 3
+      },
+      "name" : "tr value=3"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Application Windows"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 3
+      },
+      "name" : "bl value=3"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Application Windows"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 3
+      },
+      "name" : "br value=3"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Desktop"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 4
+      },
+      "name" : "tl value=4"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Desktop"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 4
+      },
+      "name" : "tr value=4"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Desktop"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 4
+      },
+      "name" : "bl value=4"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Desktop"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 4
+      },
+      "name" : "br value=4"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Start Screen Saver"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 5
+      },
+      "name" : "tl value=5"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Start Screen Saver"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 5
+      },
+      "name" : "tr value=5"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Start Screen Saver"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 5
+      },
+      "name" : "bl value=5"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Start Screen Saver"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 5
+      },
+      "name" : "br value=5"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Disable Screen Saver"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 6
+      },
+      "name" : "tl value=6"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Disable Screen Saver"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 6
+      },
+      "name" : "tr value=6"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Disable Screen Saver"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 6
+      },
+      "name" : "bl value=6"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Disable Screen Saver"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 6
+      },
+      "name" : "br value=6"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Dashboard"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 7
+      },
+      "name" : "tl value=7"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Dashboard"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 7
+      },
+      "name" : "tr value=7"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Dashboard"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 7
+      },
+      "name" : "bl value=7"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Dashboard"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 7
+      },
+      "name" : "br value=7"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Put Display to Sleep"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 10
+      },
+      "name" : "tl value=10"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Put Display to Sleep"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 10
+      },
+      "name" : "tr value=10"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Put Display to Sleep"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 10
+      },
+      "name" : "bl value=10"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Put Display to Sleep"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 10
+      },
+      "name" : "br value=10"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Launchpad"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 11
+      },
+      "name" : "tl value=11"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Launchpad"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 11
+      },
+      "name" : "tr value=11"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Launchpad"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 11
+      },
+      "name" : "bl value=11"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Launchpad"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 11
+      },
+      "name" : "br value=11"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Notification Center"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 12
+      },
+      "name" : "tl value=12"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Notification Center"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 12
+      },
+      "name" : "tr value=12"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Notification Center"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 12
+      },
+      "name" : "bl value=12"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Notification Center"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 12
+      },
+      "name" : "br value=12"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Lock Screen"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 13
+      },
+      "name" : "tl value=13"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Lock Screen"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 13
+      },
+      "name" : "tr value=13"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Lock Screen"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 13
+      },
+      "name" : "bl value=13"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Lock Screen"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 13
+      },
+      "name" : "br value=13"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Quick Note"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 14
+      },
+      "name" : "tl value=14"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Quick Note"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 14
+      },
+      "name" : "tr value=14"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Quick Note"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 14
+      },
+      "name" : "bl value=14"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "Quick Note"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 14
+      },
+      "name" : "br value=14"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 8
+      },
+      "name" : "tl value=8"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 8
+      },
+      "name" : "tr value=8"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 8
+      },
+      "name" : "bl value=8"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 8
+      },
+      "name" : "br value=8"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 9
+      },
+      "name" : "tl value=9"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 9
+      },
+      "name" : "tr value=9"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 9
+      },
+      "name" : "bl value=9"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 9
+      },
+      "name" : "br value=9"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 15
+      },
+      "name" : "tl value=15"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 15
+      },
+      "name" : "tr value=15"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 15
+      },
+      "name" : "bl value=15"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 15
+      },
+      "name" : "br value=15"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 99
+      },
+      "name" : "tl value=99"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 99
+      },
+      "name" : "tr value=99"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 99
+      },
+      "name" : "bl value=99"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 99
+      },
+      "name" : "br value=99"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : -1
+      },
+      "name" : "tl value=-1"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : -1
+      },
+      "name" : "tr value=-1"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : -1
+      },
+      "name" : "bl value=-1"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : -1
+      },
+      "name" : "br value=-1"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tl",
+        "value" : 1000
+      },
+      "name" : "tl value=1000"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "tr",
+        "value" : 1000
+      },
+      "name" : "tr value=1000"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "bl",
+        "value" : 1000
+      },
+      "name" : "bl value=1000"
+    },
+    {
+      "expected" : {
+        "isFree" : false,
+        "macAction" : "another action"
+      },
+      "input" : {
+        "corner" : "br",
+        "value" : 1000
+      },
+      "name" : "br value=1000"
+    }
+  ],
+  "cornerTitles" : [
+    {
+      "corner" : "tl",
+      "defaultsKey" : "wvous-tl-corner",
+      "title" : "Top left"
+    },
+    {
+      "corner" : "tr",
+      "defaultsKey" : "wvous-tr-corner",
+      "title" : "Top right"
+    },
+    {
+      "corner" : "bl",
+      "defaultsKey" : "wvous-bl-corner",
+      "title" : "Bottom left"
+    },
+    {
+      "corner" : "br",
+      "defaultsKey" : "wvous-br-corner",
+      "title" : "Bottom right"
+    }
+  ],
+  "note" : "`defaults read com.apple.dock wvous-<corner>-corner` value in, status out. Unset, 0 and 1 are free (ASSUMED). A value that is not in the table is taken ('another action'), never free. On Windows no corner is taken: that case is added in the Rust port and is not in this file."
+}

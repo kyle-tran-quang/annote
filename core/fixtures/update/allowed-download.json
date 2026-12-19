@@ -1,0 +1,131 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://github.com/x"
+      },
+      "name" : "https://github.com/x"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://github.com/kyle-tran-quang/annote/releases/download/v1/a.zip"
+      },
+      "name" : "https://github.com/kyle-tran-quang/annote/releases/download/v1/a.zip"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://release-assets.githubusercontent.com/x"
+      },
+      "name" : "https://release-assets.githubusercontent.com/x"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://objects.githubusercontent.com/x"
+      },
+      "name" : "https://objects.githubusercontent.com/x"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://github-releases.githubusercontent.com/x"
+      },
+      "name" : "https://github-releases.githubusercontent.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "http://github.com/x"
+      },
+      "name" : "http://github.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://github.com:443/x"
+      },
+      "name" : "https://github.com:443/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://github.com:8443/x"
+      },
+      "name" : "https://github.com:8443/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://user@github.com/x"
+      },
+      "name" : "https://user@github.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://user:pw@github.com/x"
+      },
+      "name" : "https://user:pw@github.com/x"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "url" : "https://GITHUB.COM/x"
+      },
+      "name" : "https://GITHUB.COM/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://evil.github.com/x"
+      },
+      "name" : "https://evil.github.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://github.com.evil.example/x"
+      },
+      "name" : "https://github.com.evil.example/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://githubusercontent.com/x"
+      },
+      "name" : "https://githubusercontent.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://api.github.com/x"
+      },
+      "name" : "https://api.github.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "ftp://github.com/x"
+      },
+      "name" : "ftp://github.com/x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "file:///x"
+      },
+      "name" : "file:///x"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "url" : "https://raw.githubusercontent.com/x"
+      },
+      "name" : "https://raw.githubusercontent.com/x"
+    }
+  ],
+  "note" : "Which hosts a download may touch."
+}

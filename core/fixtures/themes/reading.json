@@ -1,0 +1,953 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Onboarding copy is too long",
+          "Onboarding copy is too long"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:00:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 101,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Onboarding copy is too long",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Onboarding copy is too long"
+        }
+      },
+      "name" : "101"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Onboarding steps cut to three",
+          "Onboarding steps cut to three"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:01:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 102,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Onboarding steps cut to three",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Onboarding steps cut to three"
+        }
+      },
+      "name" : "102"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Onboarding tour removed",
+          "Onboarding tour removed"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:02:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 103,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Onboarding tour removed",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Onboarding tour removed"
+        }
+      },
+      "name" : "103"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Pricing table kept",
+          "Pricing table kept"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:03:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 104,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Pricing table kept",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Pricing table kept"
+        }
+      },
+      "name" : "104"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Pricing page layout",
+          "Pricing page layout"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:04:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 105,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Pricing page layout",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Pricing page layout"
+        }
+      },
+      "name" : "105"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Pricing tiers renamed",
+          "Pricing tiers renamed"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:05:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 106,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Pricing tiers renamed",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Pricing tiers renamed"
+        }
+      },
+      "name" : "106"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Settings icons",
+          "Settings icons"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:06:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 107,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Settings icons",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Settings icons"
+        }
+      },
+      "name" : "107"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Search is slow on mobile",
+          "Search is slow on mobile"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:07:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 108,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Search is slow on mobile",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Search is slow on mobile"
+        }
+      },
+      "name" : "108"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Search results cut off",
+          "Search results cut off"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:08:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 109,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Search results cut off",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Search results cut off"
+        }
+      },
+      "name" : "109"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Search filter hidden",
+          "Search filter hidden"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:09:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 110,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Search filter hidden",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Search filter hidden"
+        }
+      },
+      "name" : "110"
+    },
+    {
+      "expected" : {
+        "source" : "Safari",
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:20:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 111,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Safari"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Safari"
+        }
+      },
+      "name" : "111"
+    },
+    {
+      "expected" : {
+        "source" : "Safari",
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:21:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 112,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Safari"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Safari"
+        }
+      },
+      "name" : "112"
+    },
+    {
+      "expected" : {
+        "source" : "Safari",
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:22:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 113,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Safari"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Safari"
+        }
+      },
+      "name" : "113"
+    },
+    {
+      "expected" : {
+        "source" : "Safari",
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:23:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 114,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Safari"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Safari"
+        }
+      },
+      "name" : "114"
+    },
+    {
+      "expected" : {
+        "source" : "Slack",
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:30:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 115,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Slack"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Slack"
+        }
+      },
+      "name" : "115"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:31:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 116,
+          "image" : null,
+          "kind" : "Image",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "app" : "Clipboard"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Clipboard"
+        }
+      },
+      "name" : "116"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Cutting the tour",
+          "Cutting the tour"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:40:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 117,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Cutting the tour",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Cutting the tour"
+        }
+      },
+      "name" : "117"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Cuts to copy",
+          "Cuts to copy"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:41:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 118,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Cuts to copy",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Cuts to copy"
+        }
+      },
+      "name" : "118"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Cut a step",
+          "Cut a step"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:42:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 119,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Cut a step",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Cut a step"
+        }
+      },
+      "name" : "119"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Accessibility contrast on buttons",
+          "Accessibility contrast on buttons",
+          "Button states"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:50:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 120,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Accessibility contrast on buttons",
+          "project" : "p",
+          "props" : {
+            "window" : "Button states"
+          },
+          "starred" : false,
+          "title" : "Accessibility contrast on buttons"
+        }
+      },
+      "name" : "120"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Accessibility labels missing",
+          "Accessibility labels missing",
+          "Button states"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:51:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 121,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Accessibility labels missing",
+          "project" : "p",
+          "props" : {
+            "window" : "Button states"
+          },
+          "starred" : false,
+          "title" : "Accessibility labels missing"
+        }
+      },
+      "name" : "121"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Contrast of the error text",
+          "Contrast of the error text",
+          "Button states"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T09:52:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 122,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Contrast of the error text",
+          "project" : "p",
+          "props" : {
+            "window" : "Button states"
+          },
+          "starred" : false,
+          "title" : "Contrast of the error text"
+        }
+      },
+      "name" : "122"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Café menu layout",
+          "Café menu layout"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:00:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 123,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Café menu layout",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Café menu layout"
+        }
+      },
+      "name" : "123"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Cafe menu colors",
+          "Cafe menu colors"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:01:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 124,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Cafe menu colors",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Cafe menu colors"
+        }
+      },
+      "name" : "124"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Menu of the cafe",
+          "Menu of the cafe"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:02:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 125,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Menu of the cafe",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Menu of the cafe"
+        }
+      },
+      "name" : "125"
+    },
+    {
+      "expected" : {
+        "source" : "annote",
+        "texts" : [
+          "Fix crash on save",
+          "Fix crash on save",
+          "fix/crash-on-save"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:10:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 126,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "Fix crash on save",
+          "project" : "p",
+          "props" : {
+            "branch" : "fix/crash-on-save",
+            "repo" : "annote"
+          },
+          "starred" : false,
+          "title" : "Fix crash on save"
+        }
+      },
+      "name" : "126"
+    },
+    {
+      "expected" : {
+        "source" : "annote",
+        "texts" : [
+          "Fix crash on load",
+          "Fix crash on load",
+          "fix/crash-on-load"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:11:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 127,
+          "image" : null,
+          "kind" : "Build",
+          "note" : "Fix crash on load",
+          "project" : "p",
+          "props" : {
+            "branch" : "fix/crash-on-load",
+            "repo" : "annote"
+          },
+          "starred" : false,
+          "title" : "Fix crash on load"
+        }
+      },
+      "name" : "127"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Crash report",
+          "Crash report"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:12:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 128,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Crash report",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Crash report"
+        }
+      },
+      "name" : "128"
+    },
+    {
+      "expected" : {
+        "source" : "example.com",
+        "texts" : [
+          "",
+          "Pricing should be simple"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:20:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 129,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "quote" : "Pricing should be simple",
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Notes"
+        }
+      },
+      "name" : "129"
+    },
+    {
+      "expected" : {
+        "source" : "example.com",
+        "texts" : [
+          "",
+          "Pricing is hard to read"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:21:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 130,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "quote" : "Pricing is hard to read",
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Notes"
+        }
+      },
+      "name" : "130"
+    },
+    {
+      "expected" : {
+        "source" : "example.com",
+        "texts" : [
+          "",
+          "Simple pricing wins"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:22:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 131,
+          "image" : null,
+          "kind" : "Text",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+            "quote" : "Simple pricing wins",
+            "site" : "example.com"
+          },
+          "starred" : false,
+          "title" : "Screenshot of Notes"
+        }
+      },
+      "name" : "131"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "The the the and and",
+          "The the the and and"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:30:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 132,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "The the the and and",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "The the the and and"
+        }
+      },
+      "name" : "132"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          ""
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:31:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 133,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Screenshot of Notes"
+        }
+      },
+      "name" : "133"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "日本語のメモ",
+          "日本語のメモ"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:32:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 134,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "日本語のメモ",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "日本語のメモ"
+        }
+      },
+      "name" : "134"
+    },
+    {
+      "expected" : {
+        "source" : null,
+        "texts" : [
+          "Lone thought",
+          "Lone thought"
+        ]
+      },
+      "input" : {
+        "item" : {
+          "created" : "2026-12-01T10:33:00Z",
+          "edited" : null,
+          "fileName" : "",
+          "id" : 135,
+          "image" : null,
+          "kind" : "Note",
+          "note" : "Lone thought",
+          "project" : "p",
+          "props" : {
+
+          },
+          "starred" : false,
+          "title" : "Lone thought"
+        }
+      },
+      "name" : "135"
+    }
+  ],
+  "note" : "What the grouping reads from each item: `texts` (note, title unless it is a template, quote, window, file name, branch) and `source` (site, file, repo or app)."
+}

@@ -1,0 +1,558 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+
+        ],
+        "isEmpty" : true,
+        "markdown" : "Week 51, Harbor\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "empty"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          101
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Decided**\n- Cut the tour. (#101)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 101,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Cut the tour.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "one-decided"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          101,
+          103
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Shipped**\n- Shipped the fix (#105)\n\n**Decided**\n- Cut the tour (#101)\n- Header too tall (#103)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+          105
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 105,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Shipped the fix",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 101,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Cut the tour",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 103,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "Header too tall",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "shipped-and-decided"
+    },
+    {
+      "expected" : {
+        "cite" : "#110, #111, #112",
+        "decided" : [
+
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\nNo note: #110, #111, #112\n",
+        "noNote" : [
+          110,
+          111,
+          112
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 111,
+            "image" : null,
+            "kind" : "Frame",
+            "note" : "  ",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 112,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "only-no-note"
+    },
+    {
+      "expected" : {
+        "cite" : "#122, #124",
+        "decided" : [
+          121,
+          123
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Shipped**\n- B1 (#120)\n\n**Decided**\n- F1 (#121, https://www.figma.com/design/AbCdEf1234567/M?node-id=1-3)\n- T1 (#123)\n\nNo note: #122, #124\n",
+        "noNote" : [
+          122,
+          124
+        ],
+        "shipped" : [
+          120
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 120,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "B1",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 121,
+            "image" : null,
+            "kind" : "Frame",
+            "note" : "F1",
+            "project" : "harbor",
+            "props" : {
+              "link" : "https://www.figma.com/design/AbCdEf1234567/M?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 122,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 123,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "T1",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 124,
+            "image" : null,
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "all-three-sections"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          128,
+          129,
+          130
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Decided**\n- a (#128)\n- b (#129)\n- c (#130)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 130,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "c",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 128,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "a",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          },
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 129,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "b",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "sorted-by-number-not-input-order"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          140
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Decided**\n- word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word wo... (#140)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 140,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "long-note-cut-280"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          141
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Decided**\n- a b (#141)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 141,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "a\n\nb",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "multiline-note-collapsed"
+    },
+    {
+      "expected" : {
+        "cite" : "#150",
+        "decided" : [
+
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\nNo note: #150\n",
+        "noNote" : [
+          150
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 150,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "build-without-note-goes-to-no-note"
+    },
+    {
+      "expected" : {
+        "cite" : "",
+        "decided" : [
+          151
+        ],
+        "isEmpty" : false,
+        "markdown" : "Week 51, Harbor\n\n**Decided**\n- Layout (#151, https://x.test/a)\n\n",
+        "noNote" : [
+
+        ],
+        "shipped" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T09:00:00Z",
+            "edited" : null,
+            "fileName" : "",
+            "id" : 151,
+            "image" : null,
+            "kind" : "Frame",
+            "note" : "Layout",
+            "project" : "harbor",
+            "props" : {
+              "link" : "https://x.test/a"
+            },
+            "starred" : false,
+            "title" : "T"
+          }
+        ],
+        "project" : "Harbor",
+        "week" : {
+          "week" : 51,
+          "year" : 2026
+        }
+      },
+      "name" : "link-only-on-props"
+    }
+  ],
+  "note" : "Weekly Summary. Sections: Shipped (Build with a note), Decided (anything else with a note), No note. Items sorted by number."
+}

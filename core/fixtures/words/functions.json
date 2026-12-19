@@ -1,0 +1,47 @@
+{
+  "cases" : [
+    {
+      "expected" : "Saved to Harbor",
+      "input" : {
+        "project" : "Harbor"
+      },
+      "name" : "savedTo"
+    },
+    {
+      "expected" : "Saved to ",
+      "input" : {
+        "project" : ""
+      },
+      "name" : "savedTo empty"
+    },
+    {
+      "expected" : "No note: #1, #2",
+      "input" : {
+        "ids" : "#1, #2"
+      },
+      "name" : "noNoteList"
+    },
+    {
+      "expected" : "macOS uses this shortcut for Spotlight. Pick another one.",
+      "input" : {
+        "what" : "Spotlight"
+      },
+      "name" : "hotkeyMacOS"
+    },
+    {
+      "expected" : "Quick Note in macOS",
+      "input" : {
+        "action" : "Quick Note"
+      },
+      "name" : "cornerTakenRow"
+    },
+    {
+      "expected" : "Bottom left now runs Mission Control in macOS. Annote's corner is off.",
+      "input" : {
+        "action" : "Mission Control",
+        "corner" : "Bottom left"
+      },
+      "name" : "cornerTaken"
+    }
+  ]
+}

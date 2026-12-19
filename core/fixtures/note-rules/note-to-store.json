@@ -1,0 +1,197 @@
+{
+  "cases" : [
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "",
+        "mode" : "save"
+      },
+      "name" : "save: \"\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "   ",
+        "mode" : "save"
+      },
+      "name" : "save: \"   \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "\n\t",
+        "mode" : "save"
+      },
+      "name" : "save: \"\\n\\t\""
+    },
+    {
+      "expected" : "hello",
+      "input" : {
+        "draft" : "hello",
+        "mode" : "save"
+      },
+      "name" : "save: \"hello\""
+    },
+    {
+      "expected" : "hello",
+      "input" : {
+        "draft" : "  hello  ",
+        "mode" : "save"
+      },
+      "name" : "save: \"  hello  \""
+    },
+    {
+      "expected" : "a\nb",
+      "input" : {
+        "draft" : "a\nb",
+        "mode" : "save"
+      },
+      "name" : "save: \"a\\nb\""
+    },
+    {
+      "expected" : "é",
+      "input" : {
+        "draft" : "é",
+        "mode" : "save"
+      },
+      "name" : "save: \"é\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : " ",
+        "mode" : "save"
+      },
+      "name" : "save: \" \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "   ",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"   \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "\n\t",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"\\n\\t\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "hello",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"hello\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "  hello  ",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"  hello  \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "a\nb",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"a\\nb\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "é",
+        "mode" : "skip"
+      },
+      "name" : "skip: \"é\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : " ",
+        "mode" : "skip"
+      },
+      "name" : "skip: \" \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "   ",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"   \""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : "\n\t",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"\\n\\t\""
+    },
+    {
+      "expected" : "hello",
+      "input" : {
+        "draft" : "hello",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"hello\""
+    },
+    {
+      "expected" : "hello",
+      "input" : {
+        "draft" : "  hello  ",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"  hello  \""
+    },
+    {
+      "expected" : "a\nb",
+      "input" : {
+        "draft" : "a\nb",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"a\\nb\""
+    },
+    {
+      "expected" : "é",
+      "input" : {
+        "draft" : "é",
+        "mode" : "idle"
+      },
+      "name" : "idle: \"é\""
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "draft" : " ",
+        "mode" : "idle"
+      },
+      "name" : "idle: \" \""
+    }
+  ],
+  "note" : "What a close writes. null means leave the note as it is. Esc (skip) drops the text, an empty note changes nothing."
+}

@@ -1,0 +1,47 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "focused" : null,
+        "isFocused101" : false,
+        "links" : [
+
+        ]
+      },
+      "input" : {
+        "focus" : "none",
+        "related" : "101 is related to 105 and 121"
+      },
+      "name" : "none"
+    },
+    {
+      "expected" : {
+        "focused" : 101,
+        "isFocused101" : true,
+        "links" : [
+          105,
+          121
+        ]
+      },
+      "input" : {
+        "focus" : "item on canvas",
+        "related" : "101 is related to 105 and 121"
+      },
+      "name" : "item on canvas"
+    },
+    {
+      "expected" : {
+        "focused" : null,
+        "isFocused101" : false,
+        "links" : [
+
+        ]
+      },
+      "input" : {
+        "focus" : "item not on canvas",
+        "related" : "101 is related to 105 and 121"
+      },
+      "name" : "item not on canvas"
+    }
+  ]
+}

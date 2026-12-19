@@ -1,0 +1,218 @@
+{
+  "decode" : [
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Section"
+            },
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "My story"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: \"My story\"\n---\n# \"Section\"\n#101\n#102\n"
+      },
+      "name" : "file 0"
+    },
+    {
+      "expected" : {
+        "isNewer" : true,
+        "story" : null
+      },
+      "input" : {
+        "text" : "---\nversion: 2\ntitle: \"x\"\n---\n#101\n"
+      },
+      "name" : "file 1"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : null
+      },
+      "input" : {
+        "text" : "---\nversion: 0\ntitle: \"x\"\n---\n#101\n"
+      },
+      "name" : "file 2"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : null
+      },
+      "input" : {
+        "text" : "---\ntitle: \"x\"\n---\n#101\n"
+      },
+      "name" : "file 3"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : null
+      },
+      "input" : {
+        "text" : "#101\n"
+      },
+      "name" : "file 4"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\n---\n#101\n#101\n#102\n"
+      },
+      "name" : "file 5"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "A"
+            },
+            {
+              "item" : -5
+            },
+            {
+              "item" : 103
+            }
+          ],
+          "title" : "T"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: \"T\"\n---\n# \"A\"\n# not json\n#abc\n#\n#-5\n#103\nplain text\n"
+      },
+      "name" : "file 6"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "ok"
+            }
+          ],
+          "title" : "T"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: \"T\"\n---\n# \"  \"\n# \"ok\"\n"
+      },
+      "name" : "file 7"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: 5\n---\n#101\n"
+      },
+      "name" : "file 8"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : null
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: \"T\"\n"
+      },
+      "name" : "file 9"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : null
+      },
+      "input" : {
+        "text" : ""
+      },
+      "name" : "file 10"
+    },
+    {
+      "expected" : {
+        "isNewer" : false,
+        "story" : {
+          "entries" : [
+
+          ],
+          "title" : "T"
+        }
+      },
+      "input" : {
+        "text" : "---\nversion: 1\ntitle: \"T\"\n---\n"
+      },
+      "name" : "file 11"
+    }
+  ],
+  "encode" : [
+    {
+      "expected" : "---\nversion: 1\ntitle: \"Story\"\n---\n",
+      "input" : {
+        "story" : {
+          "entries" : [
+
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story 0"
+    },
+    {
+      "expected" : "---\nversion: 1\ntitle: \"A \\\"quoted\\\" / title\"\n---\n# \"Sect/ion \\\"q\\\"\"\n#101\n#5\n# \"é 日本\"\n",
+      "input" : {
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Sect/ion \"q\""
+            },
+            {
+              "item" : 101
+            },
+            {
+              "item" : 5
+            },
+            {
+              "section" : "é 日本"
+            }
+          ],
+          "title" : "A \"quoted\" / title"
+        }
+      },
+      "name" : "story 1"
+    }
+  ],
+  "note" : "The story file. Text in, story out (null: no story). A newer version is not read and never rewritten. A repeated item is kept once. A bad line is skipped. `encode` is byte for byte.",
+  "version" : 1
+}

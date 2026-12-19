@@ -1,0 +1,1351 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 4
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.17999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.38
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "two quick command taps fire at the second release"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.17999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 1
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "one tap does not fire"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.17999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.69999999999999996
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.78000000000000003
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "second tap too late"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.59999999999999998
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "gap exactly 0.4 still counts"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.50009999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.59999999999999998
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "gap just over 0.4 does not"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.34999999999999998
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.75
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "hold exactly 0.35 is a tap"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.35010000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "hold just over 0.35 is not"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.45000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.55000000000000004
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "held too long while still down spoils it"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.050000000000000003
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.28000000000000003
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "a key during the first tap cancels"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.40000000000000002
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "Command C does not count"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.080000000000000002
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.14999999999999999
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.28000000000000003
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "a click between the taps cancels"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.080000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 1,
+            "held" : 256,
+            "time" : 0.25
+          },
+          {
+            "activity" : 1,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "a scroll during the second tap cancels"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.080000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.28000000000000003
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "second tap with activity at its start only"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 768,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "two modifiers together spoil it"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 768,
+            "time" : 0.050000000000000003
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.14999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.25
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "a second modifier joining spoils it"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "different modifiers do not make a double tap"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0.050000000000000003
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "swapping one modifier for another spoils it"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "the watched modifier only"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 2048,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 2048,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 2048
+      },
+      "name" : "option double tap with option watched"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 4096,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 4096,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 4096,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 4096
+      },
+      "name" : "control double tap"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 512,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 512,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 512,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 512
+      },
+      "name" : "shift double tap"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : null
+      },
+      "name" : "watch all: command"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 512,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 512,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 512,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : null
+      },
+      "name" : "watch all: shift"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 512,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : null
+      },
+      "name" : "watch all: one then another does not fire"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          },
+          {
+            "modifier" : 256,
+            "sample" : 7
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.59999999999999998
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.69999999999999996
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "fires once, then needs two more taps"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "three quick taps fire once"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          },
+          {
+            "modifier" : 256,
+            "sample" : 7
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.59999999999999998
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.69999999999999996
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "four quick taps fire twice"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 6
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 768,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.29999999999999999
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.40000000000000002
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.59999999999999998
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "spoiled waits for all keys up"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 257,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 257,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "only non-modifier bits are masked off"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+
+        ],
+        "target" : 256
+      },
+      "name" : "empty script"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 1
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 2
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "always idle"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.59999999999999998
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.69999999999999996
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "first tap is slow, second is fine"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.55000000000000004
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "tap that starts exactly as the gap ends"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.10000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.20000000000000001
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "release then press in the same sample"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "modifier" : 256,
+            "sample" : 3
+          }
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 1
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.5
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.59999999999999998
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.69999999999999996
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "time going backwards"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ]
+      },
+      "input" : {
+        "samples" : [
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.10000000000000001
+          },
+          {
+            "reset" : true
+          },
+          {
+            "activity" : 0,
+            "held" : 256,
+            "time" : 0.20000000000000001
+          },
+          {
+            "activity" : 0,
+            "held" : 0,
+            "time" : 0.29999999999999999
+          }
+        ],
+        "target" : 256
+      },
+      "name" : "reset forgets the first tap (reset after sample 1)"
+    }
+  ],
+  "constants" : {
+    "all" : 6912,
+    "gap" : 0.40000000000000002,
+    "maxHold" : 0.34999999999999998
+  },
+  "note" : "A script of samples (time, modifiers held in Carbon bits, activity counter) in, the taps that fired out. `fired` lists the sample index and the modifier. The Rust port must give the same list for every script."
+}

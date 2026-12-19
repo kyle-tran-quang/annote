@@ -1,0 +1,804 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "h" : 150,
+        "w" : 200
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "scale" : 1,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "limit scale 1"
+    },
+    {
+      "expected" : {
+        "h" : 450,
+        "w" : 600
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "scale" : 2,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "limit scale 2"
+    },
+    {
+      "expected" : {
+        "h" : 2250,
+        "w" : 3000
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "scale" : 8,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "limit scale 8"
+    },
+    {
+      "expected" : {
+        "h" : 0,
+        "w" : 0
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "scale" : 0.5,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "limit scale 0.5"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 100,
+          "y" : -50
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 100,
+            "y" : -50
+          },
+          "scale" : 3
+        }
+      },
+      "name" : "clamped inside"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 1000,
+          "y" : -750
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 9999,
+            "y" : -9999
+          },
+          "scale" : 3
+        }
+      },
+      "name" : "clamped far"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 5,
+            "y" : 5
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "clamped at scale 1 resets"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 130,
+          "y" : -20
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "by" : {
+          "h" : 30,
+          "w" : 30
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 100,
+            "y" : -50
+          },
+          "scale" : 3
+        }
+      },
+      "name" : "panned"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 1000,
+          "y" : -750
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "by" : {
+          "h" : -900,
+          "w" : 900
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 100,
+            "y" : -50
+          },
+          "scale" : 3
+        }
+      },
+      "name" : "panned past the edge"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "by" : {
+          "h" : 30,
+          "w" : 30
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "panned at scale 1 does nothing"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : -50,
+          "y" : -20
+        },
+        "scale" : 2
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 50,
+          "y" : 20
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 2,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 2.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 0.10000000000000001,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 0.1"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 560,
+          "y" : -280
+        },
+        "scale" : 8
+      },
+      "input" : {
+        "anchor" : {
+          "x" : -80,
+          "y" : 40
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 100,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 100.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 0,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 0.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : -1,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by -1.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : "nan",
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by nan"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 10,
+          "y" : 10
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 1,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 1.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : -597,
+          "y" : -447
+        },
+        "scale" : 4
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 199,
+          "y" : 149
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 4,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "zoomed by 4.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "content" : {
+          "h" : 600,
+          "w" : 800
+        },
+        "factor" : 0.10000000000000001,
+        "viewport" : {
+          "h" : 300,
+          "w" : 400
+        },
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 100,
+            "y" : -50
+          },
+          "scale" : 3
+        }
+      },
+      "name" : "zoomed from 3 by 0.1 falls back to the whole picture"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "zoom" : {
+          "isZoomed" : false,
+          "offset" : {
+            "x" : 3,
+            "y" : 3
+          },
+          "scale" : 1
+        }
+      },
+      "name" : "settled 1.0"
+    },
+    {
+      "expected" : {
+        "isZoomed" : false,
+        "offset" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 3,
+            "y" : 3
+          },
+          "scale" : 1.03
+        }
+      },
+      "name" : "settled 1.03"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 3,
+          "y" : 3
+        },
+        "scale" : 1.04
+      },
+      "input" : {
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 3,
+            "y" : 3
+          },
+          "scale" : 1.04
+        }
+      },
+      "name" : "settled 1.04"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 3,
+          "y" : 3
+        },
+        "scale" : 1.0401
+      },
+      "input" : {
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 3,
+            "y" : 3
+          },
+          "scale" : 1.0401
+        }
+      },
+      "name" : "settled 1.0401"
+    },
+    {
+      "expected" : {
+        "isZoomed" : true,
+        "offset" : {
+          "x" : 3,
+          "y" : 3
+        },
+        "scale" : 2
+      },
+      "input" : {
+        "zoom" : {
+          "isZoomed" : true,
+          "offset" : {
+            "x" : 3,
+            "y" : 3
+          },
+          "scale" : 2
+        }
+      },
+      "name" : "settled 2.0"
+    },
+    {
+      "expected" : {
+        "h" : 266.66666666666669,
+        "w" : 400
+      },
+      "input" : {
+        "aspect" : 1.5,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 1.5"
+    },
+    {
+      "expected" : {
+        "h" : 300,
+        "w" : 300
+      },
+      "input" : {
+        "aspect" : 1,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 1.0"
+    },
+    {
+      "expected" : {
+        "h" : 200,
+        "w" : 400
+      },
+      "input" : {
+        "aspect" : 2,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 2.0"
+    },
+    {
+      "expected" : {
+        "h" : 300,
+        "w" : 150
+      },
+      "input" : {
+        "aspect" : 0.5,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 0.5"
+    },
+    {
+      "expected" : {
+        "h" : 0,
+        "w" : 0
+      },
+      "input" : {
+        "aspect" : 0,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 0.0"
+    },
+    {
+      "expected" : {
+        "h" : 0,
+        "w" : 0
+      },
+      "input" : {
+        "aspect" : 1.5,
+        "box" : {
+          "h" : 0,
+          "w" : 0
+        }
+      },
+      "name" : "fitted aspect 1.5"
+    },
+    {
+      "expected" : {
+        "h" : 0,
+        "w" : 0
+      },
+      "input" : {
+        "aspect" : "nan",
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect nan"
+    },
+    {
+      "expected" : {
+        "h" : 300,
+        "w" : 399.99999000000003
+      },
+      "input" : {
+        "aspect" : 1.3333333000000001,
+        "box" : {
+          "h" : 300,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 1.3333333"
+    },
+    {
+      "expected" : {
+        "h" : 0,
+        "w" : 0
+      },
+      "input" : {
+        "aspect" : 1,
+        "box" : {
+          "h" : 0,
+          "w" : 400
+        }
+      },
+      "name" : "fitted aspect 1.0"
+    }
+  ],
+  "constants" : {
+    "maxScale" : 8,
+    "snap" : 1.04
+  },
+  "note" : "The item page's picture zoom. Offsets are measured from the box's centre."
+}

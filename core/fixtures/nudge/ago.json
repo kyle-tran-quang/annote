@@ -1,0 +1,102 @@
+{
+  "cases" : [
+    {
+      "expected" : "0 minutes",
+      "input" : {
+        "minutes" : 0
+      },
+      "name" : "0"
+    },
+    {
+      "expected" : "1 minute",
+      "input" : {
+        "minutes" : 1
+      },
+      "name" : "1"
+    },
+    {
+      "expected" : "2 minutes",
+      "input" : {
+        "minutes" : 2
+      },
+      "name" : "2"
+    },
+    {
+      "expected" : "59 minutes",
+      "input" : {
+        "minutes" : 59
+      },
+      "name" : "59"
+    },
+    {
+      "expected" : "60 minutes",
+      "input" : {
+        "minutes" : 60
+      },
+      "name" : "60"
+    },
+    {
+      "expected" : "89 minutes",
+      "input" : {
+        "minutes" : 89
+      },
+      "name" : "89"
+    },
+    {
+      "expected" : "2 hours",
+      "input" : {
+        "minutes" : 90
+      },
+      "name" : "90"
+    },
+    {
+      "expected" : "2 hours",
+      "input" : {
+        "minutes" : 91
+      },
+      "name" : "91"
+    },
+    {
+      "expected" : "2 hours",
+      "input" : {
+        "minutes" : 119
+      },
+      "name" : "119"
+    },
+    {
+      "expected" : "2 hours",
+      "input" : {
+        "minutes" : 120
+      },
+      "name" : "120"
+    },
+    {
+      "expected" : "2 hours",
+      "input" : {
+        "minutes" : 149
+      },
+      "name" : "149"
+    },
+    {
+      "expected" : "3 hours",
+      "input" : {
+        "minutes" : 150
+      },
+      "name" : "150"
+    },
+    {
+      "expected" : "3 hours",
+      "input" : {
+        "minutes" : 180
+      },
+      "name" : "180"
+    },
+    {
+      "expected" : "10 hours",
+      "input" : {
+        "minutes" : 600
+      },
+      "name" : "600"
+    }
+  ]
+}

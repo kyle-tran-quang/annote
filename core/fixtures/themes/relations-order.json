@@ -1,0 +1,4 @@
+{
+  "note" : "Relations do not depend on input order. True in Swift.",
+  "sameInAnyOrder" : true
+}

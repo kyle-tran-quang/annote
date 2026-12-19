@@ -1,0 +1,3808 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 102
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place at the end"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          102,
+          103,
+          104,
+          101,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : 5,
+          "id" : 101
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place moves an existing item"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          109
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "item" : 109
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : 99,
+          "id" : 109
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place at index past the end"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          109,
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 109
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : -5,
+          "id" : 109
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place at negative index"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 103
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 999
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove absent"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          103,
+          102,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "entry" : {
+            "item" : 102
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move item down"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -1,
+          "entry" : {
+            "item" : 102
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move item up"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -3,
+          "entry" : {
+            "item" : 101
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move item up past the top"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 4,
+          "entry" : {
+            "item" : 105
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move item down past the end"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -1,
+          "entry" : {
+            "section" : "B"
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move section up"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "entry" : {
+            "item" : 999
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move absent"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 0,
+          "entry" : {
+            "item" : 102
+          }
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "move zero"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "section" : "New section"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : 2,
+          "text" : "  New   section  "
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add section"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "End"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : null,
+          "text" : "End"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add section at the end"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : false,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : null,
+          "text" : "   "
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add empty section"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : null,
+          "text" : "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add long section"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "P"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : 99,
+          "text" : "P"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add section past the end"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Q"
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "at" : -4,
+          "text" : "Q"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add section before the start"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "index" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove section"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "index" : 0
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove section on an item row does nothing"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "index" : 50
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove section out of range"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          104,
+          102,
+          103,
+          105
+        ],
+        "result" : 3,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 1 by 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -1,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 1 by -1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          104,
+          102,
+          103,
+          105
+        ],
+        "result" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -1,
+          "row" : 4
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 4 by -1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          105,
+          104
+        ],
+        "result" : 6,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "row" : 4
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 4 by 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          105,
+          104
+        ],
+        "result" : 4,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -1,
+          "row" : 6
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 6 by -1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 6,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "row" : 6
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 6 by 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 6,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 5,
+          "row" : 6
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 6 by 5"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : -5,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 1 by -5"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 0,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "row" : 0
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 0 by 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 2,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 1,
+          "row" : 2
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 2 by 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "by" : 0,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "moveGroup row 1 by 0"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "row" : 4
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove heading keeping items"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "row" : 2
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "remove heading on an item does nothing"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : true,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Renamed heading"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "row" : 1,
+          "text" : "  Renamed   heading "
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "rename section"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : false,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "row" : 1,
+          "text" : " "
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "rename section to empty"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : false,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "row" : 0,
+          "text" : "x"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "rename an item row"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          102,
+          103,
+          104,
+          101,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 101,
+          "row" : 4
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 101 under heading row 4"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          102,
+          103,
+          101,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 101,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 101 under heading row 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          105,
+          104
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 105
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 105,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 105 under heading row 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 105,
+          "row" : 6
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 105 under heading row 6"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          999,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 999
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 999,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 999 under heading row 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          103,
+          102,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 102,
+          "row" : 1
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 102 under heading row 1"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 104,
+          "row" : 4
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 104 under heading row 4"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          104,
+          105,
+          103
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            },
+            {
+              "item" : 103
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 103,
+          "row" : 6
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 103 under heading row 6"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "id" : 101,
+          "row" : 2
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "place 101 under heading row 2"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102,
+          103,
+          105,
+          106
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Onboarding"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "item" : 105
+            },
+            {
+              "item" : 106
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "items" : [
+            102,
+            103,
+            105,
+            106,
+            101
+          ],
+          "name" : "Onboarding"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add theme"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          102
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "items" : [
+            101,
+            102
+          ],
+          "name" : "T"
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add theme with nothing new"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          102
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 102
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "items" : [
+            102
+          ],
+          "name" : "  "
+        },
+        "story" : {
+          "entries" : [
+
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "add theme with an empty name"
+    },
+    {
+      "expected" : {
+        "itemIDs" : [
+          101,
+          103,
+          105
+        ],
+        "result" : null,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "input" : {
+        "args" : {
+          "existing" : [
+            101,
+            103,
+            105
+          ]
+        },
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "present drops numbers whose item is gone"
+    }
+  ],
+  "constants" : {
+    "sectionMax" : 60
+  },
+  "note" : "Edits to an Arrange list. Story in, story out. An item is in the story once."
+}

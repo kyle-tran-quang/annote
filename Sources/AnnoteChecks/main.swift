@@ -37,6 +37,13 @@ atexit {
 func check(_ name: String, _ ok: @autoclosure () -> Bool, _ detail: @autoclosure () -> String = "") {
     if ok() { passed += 1 } else { failed += 1; print("FAIL  \(name)  \(detail())") }
 }
+// `AnnoteChecks --fixtures <folder>` writes the parity fixtures for the Rust core (FixtureWriter.swift) and exits. It runs no checks.
+if let i = CommandLine.arguments.firstIndex(of: "--fixtures"), CommandLine.arguments.indices.contains(i + 1) {
+    let dir = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath, isDirectory: true)
+    generateFixtures(into: dir)
+    reachedSummary = true
+    exit(0)
+}
 // `AnnoteChecks --shots <folder>` draws the Library to PNG files and exits. It runs no checks.
 if let i = CommandLine.arguments.firstIndex(of: "--shots"), CommandLine.arguments.indices.contains(i + 1) {
     let dir = URL(fileURLWithPath: (CommandLine.arguments[i + 1] as NSString).expandingTildeInPath, isDirectory: true)

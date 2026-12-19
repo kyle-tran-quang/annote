@@ -1,0 +1,36 @@
+{
+  "cases" : [
+    {
+      "expected" : 1,
+      "input" : {
+        "edited" : false,
+        "starred" : false
+      },
+      "name" : "plain"
+    },
+    {
+      "expected" : 2,
+      "input" : {
+        "edited" : false,
+        "starred" : true
+      },
+      "name" : "starred"
+    },
+    {
+      "expected" : 3,
+      "input" : {
+        "edited" : true,
+        "starred" : false
+      },
+      "name" : "edited"
+    },
+    {
+      "expected" : 3,
+      "input" : {
+        "edited" : true,
+        "starred" : true
+      },
+      "name" : "edited and starred"
+    }
+  ]
+}

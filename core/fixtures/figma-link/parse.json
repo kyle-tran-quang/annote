@@ -1,0 +1,506 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "design-link"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1:3"
+      },
+      "name" : "design-link-colon-node"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/file/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "file-link-rewritten-as-design"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Flow",
+        "nodeID" : "10:20",
+        "url" : "https://www.figma.com/proto/AbCdEf1234567890/Flow?node-id=10-20"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/proto/AbCdEf1234567890/Flow?node-id=10-20"
+      },
+      "name" : "proto-link"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "bare-host"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://WWW.FIGMA.COM/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "uppercase-host"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890?node-id=1-3"
+      },
+      "name" : "no-slug"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/?node-id=1-3"
+      },
+      "name" : "no-slug-trailing-slash"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up v2",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock up v2?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock%20up%20v2?node-id=1-3"
+      },
+      "name" : "slug-with-percent"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "My Cool File",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/My-Cool-File?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/My-Cool-File?node-id=1-3"
+      },
+      "name" : "slug-with-dashes-become-spaces"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Café menu",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Café-menu?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Caf%C3%A9-menu?node-id=1-3"
+      },
+      "name" : "slug-with-utf8-percent"
+    },
+    {
+      "expected" : {
+        "fileKey" : "BrNcH12345678",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/BrNcH12345678/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/branch/BrNcH12345678/Mock-up?node-id=1-3"
+      },
+      "name" : "branch-link"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3&t=abc&p=f&m=dev"
+      },
+      "name" : "extra-query-params-dropped"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "12:34",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=12-34"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?t=abc&node-id=12-34"
+      },
+      "name" : "node-id-not-first-param"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3#top"
+      },
+      "name" : "fragment-ignored"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "  \n https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3 \n"
+      },
+      "name" : "surrounding-whitespace-trimmed"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "M",
+        "nodeID" : "123456:789012",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/M?node-id=123456-789012"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/M?node-id=123456-789012"
+      },
+      "name" : "big-node-ids"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up"
+      },
+      "name" : "no-node-id"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id="
+      },
+      "name" : "empty-node-id"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=a-b"
+      },
+      "name" : "bad-node-id-letters"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-2-3"
+      },
+      "name" : "bad-node-id-three-parts"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1;2"
+      },
+      "name" : "bad-node-id-semicolon"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "http://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "http-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://evil.example/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "other-host-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com.evil.example/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "lookalike-host-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://staging.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "subdomain-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com@evil.example/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "userinfo-host-trick-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/board/AbCdEf1234567890/Board?node-id=1-3"
+      },
+      "name" : "figjam-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/make/AbCdEf1234567890/Thing?node-id=1-3"
+      },
+      "name" : "make-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/community/file/123"
+      },
+      "name" : "community-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/short/Mock-up?node-id=1-3"
+      },
+      "name" : "key-too-short"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/Ab-CdEf1234567/Mock-up?node-id=1-3"
+      },
+      "name" : "key-with-dash"
+    },
+    {
+      "expected" : {
+        "fileKey" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fileName" : "M",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/M?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/M?node-id=1-3"
+      },
+      "name" : "key-40-chars"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/M?node-id=1-3"
+      },
+      "name" : "key-41-chars-refused"
+    },
+    {
+      "expected" : {
+        "fileKey" : "aaaaaaaaaa",
+        "fileName" : "M",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/aaaaaaaaaa/M?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/aaaaaaaaaa/M?node-id=1-3"
+      },
+      "name" : "key-10-chars"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/aaaaaaaaa/M?node-id=1-3"
+      },
+      "name" : "key-9-chars-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design?node-id=1-3"
+      },
+      "name" : "path-only-design"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : ""
+      },
+      "name" : "empty-string"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "   "
+      },
+      "name" : "whitespace-only"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3\nhttps://www.figma.com/design/AbCdEf1234567890/Other?node-id=2-3"
+      },
+      "name" : "two-lines-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock up?node-id=1-3"
+      },
+      "name" : "space-inside-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "Mock up frame"
+      },
+      "name" : "plain-text-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?node-id=1-3"
+      },
+      "name" : "too-long-refused"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?node-id=1-3"
+      },
+      "name" : "long-but-under-2048"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com:443/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "explicit-port"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design//AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "name" : "double-slash-in-path"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "Mock up",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/Mock-up/extra?node-id=1-3"
+      },
+      "name" : "trailing-extra-path-segment"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/---?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/---?node-id=1-3"
+      },
+      "name" : "slug-is-only-dashes"
+    },
+    {
+      "expected" : {
+        "fileKey" : "AbCdEf1234567890",
+        "fileName" : "a+b",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/AbCdEf1234567890/a+b?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/a+b?node-id=1-3"
+      },
+      "name" : "slug-with-plus"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "javascript:alert(1)"
+      },
+      "name" : "javascript-scheme-refused"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "ftp://www.figma.com/design/AbCdEf1234567890/M?node-id=1-3"
+      },
+      "name" : "ftp-refused"
+    },
+    {
+      "expected" : {
+        "fileKey" : "BrNcH12345678",
+        "fileName" : "",
+        "nodeID" : "1:3",
+        "url" : "https://www.figma.com/design/BrNcH12345678?node-id=1-3"
+      },
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/branch/BrNcH12345678?node-id=1-3"
+      },
+      "name" : "branch-without-name"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "https://www.figma.com/design/AbCdEf1234567890/branch/x/Mock-up?node-id=1-3"
+      },
+      "name" : "branch-key-too-short"
+    }
+  ],
+  "note" : "Clipboard text in, link out (null when it is not a single Figma frame link). The host check is exact: figma.com or www.figma.com, https only. Percent-decoding and URL parsing here follow Foundation's URLComponents: check the odd cases against the `url` crate in the port."
+}

@@ -1,0 +1,57 @@
+{
+  "cases" : [
+    {
+      "name" : "v1-note-empty",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-note-simple",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-frame",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-text",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-build",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-image",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v1-image-dropped",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v2-starred",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v3-edited",
+      "roundTrips" : true
+    },
+    {
+      "name" : "v3-edited-starred",
+      "roundTrips" : true
+    },
+    {
+      "name" : "weird-characters",
+      "roundTrips" : true
+    },
+    {
+      "name" : "big-id",
+      "roundTrips" : true
+    },
+    {
+      "name" : "all-props",
+      "roundTrips" : true
+    }
+  ],
+  "note" : "Every encode case read back. All true in Swift."
+}

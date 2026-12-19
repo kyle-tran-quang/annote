@@ -1,0 +1,81 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "name" : "bg-0a1b2c3d.png"
+      },
+      "name" : "bg-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0A1B2C3D.png"
+      },
+      "name" : "bg-0A1B2C3D.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0a1b2c3.png"
+      },
+      "name" : "bg-0a1b2c3.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0a1b2c3d4.png"
+      },
+      "name" : "bg-0a1b2c3d4.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0a1b2c3g.png"
+      },
+      "name" : "bg-0a1b2c3g.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0a1b2c3d.jpg"
+      },
+      "name" : "bg-0a1b2c3d.jpg"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "0a1b2c3d.png"
+      },
+      "name" : "0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-../x.png"
+      },
+      "name" : "bg-../x.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-0a1b2c3d.PNG"
+      },
+      "name" : "bg-0a1b2c3d.PNG"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "name" : "bg-٠a1b2c3d.png"
+      },
+      "name" : "bg-٠a1b2c3d.png"
+    }
+  ]
+}

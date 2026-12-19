@@ -1,0 +1,63 @@
+{
+  "cases" : [
+    {
+      "expected" : [
+        {
+          "occurrence" : 0,
+          "section" : "A"
+        },
+        {
+          "item" : 1
+        },
+        {
+          "occurrence" : 1,
+          "section" : "A"
+        },
+        {
+          "item" : 2
+        },
+        {
+          "occurrence" : 0,
+          "section" : "B"
+        },
+        {
+          "occurrence" : 2,
+          "section" : "A"
+        },
+        {
+          "item" : 3
+        }
+      ],
+      "input" : {
+        "story" : {
+          "entries" : [
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 1
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 2
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 3
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "row ids"
+    }
+  ],
+  "note" : "A stable identity for each row. A heading is its words plus how many headings with the same words sit above it."
+}

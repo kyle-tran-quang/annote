@@ -1,0 +1,54 @@
+{
+  "cases" : [
+    {
+      "expected" : 0,
+      "input" : {
+        "flags" : 0
+      },
+      "name" : "0"
+    },
+    {
+      "expected" : 4096,
+      "input" : {
+        "flags" : 262144
+      },
+      "name" : "262144"
+    },
+    {
+      "expected" : 2304,
+      "input" : {
+        "flags" : 1572864
+      },
+      "name" : "1572864"
+    },
+    {
+      "expected" : 6912,
+      "input" : {
+        "flags" : 1966080
+      },
+      "name" : "1966080"
+    },
+    {
+      "expected" : 6912,
+      "input" : {
+        "flags" : 2031904
+      },
+      "name" : "2031904"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "flags" : 65536
+      },
+      "name" : "65536"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "flags" : 8388608
+      },
+      "name" : "8388608"
+    }
+  ],
+  "note" : "macOS only. Not ported to Windows. Kept so the bit layout is written down."
+}

@@ -1,0 +1,698 @@
+{
+  "cases" : [
+    {
+      "expected" : null,
+      "input" : {
+        "row" : -1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at -1"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 0,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 0"
+    },
+    {
+      "expected" : {
+        "lower" : 1,
+        "upper" : 4
+      },
+      "input" : {
+        "row" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 1"
+    },
+    {
+      "expected" : {
+        "lower" : 4,
+        "upper" : 6
+      },
+      "input" : {
+        "row" : 4,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 4"
+    },
+    {
+      "expected" : {
+        "lower" : 6,
+        "upper" : 8
+      },
+      "input" : {
+        "row" : 6,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 6"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 7,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 7"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 8,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 8"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 20,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "group at 20"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : -1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of -1"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 0,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 0"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "row" : 1,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 1"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "row" : 2,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 2"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "row" : 3,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 3"
+    },
+    {
+      "expected" : 4,
+      "input" : {
+        "row" : 4,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 4"
+    },
+    {
+      "expected" : 4,
+      "input" : {
+        "row" : 5,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 5"
+    },
+    {
+      "expected" : 6,
+      "input" : {
+        "row" : 6,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 6"
+    },
+    {
+      "expected" : 6,
+      "input" : {
+        "row" : 7,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 7"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 8,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 8"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "row" : 20,
+        "story" : {
+          "entries" : [
+            {
+              "item" : 101
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 102
+            },
+            {
+              "item" : 103
+            },
+            {
+              "section" : "B"
+            },
+            {
+              "item" : 104
+            },
+            {
+              "section" : "A"
+            },
+            {
+              "item" : 105
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "headingRow of 20"
+    }
+  ],
+  "note" : "The rows a heading owns, and the heading an item sits under. Row numbers are positions in `entries`."
+}

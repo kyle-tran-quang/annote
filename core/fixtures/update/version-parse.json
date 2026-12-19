@@ -1,0 +1,279 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          0,
+          0
+        ],
+        "text" : "1.0.0"
+      },
+      "input" : {
+        "text" : "1.0.0"
+      },
+      "name" : "1.0.0"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          0
+        ],
+        "text" : "1.0"
+      },
+      "input" : {
+        "text" : "1.0"
+      },
+      "name" : "1.0"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1
+        ],
+        "text" : "1"
+      },
+      "input" : {
+        "text" : "1"
+      },
+      "name" : "1"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "v1.2.3"
+      },
+      "name" : "v1.2.3"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "V1.2.3"
+      },
+      "name" : "V1.2.3"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : " 1.2.3 "
+      },
+      "name" : " 1.2.3 "
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "1.2.3-beta"
+      },
+      "name" : "1.2.3-beta"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "1.2.3-beta-2"
+      },
+      "name" : "1.2.3-beta-2"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "1.2.3+build"
+      },
+      "name" : "1.2.3+build"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "1..2"
+      },
+      "name" : "1..2"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "1.2."
+      },
+      "name" : "1.2."
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : ".1"
+      },
+      "name" : ".1"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "v"
+      },
+      "name" : "v"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "abc"
+      },
+      "name" : "abc"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "1.a"
+      },
+      "name" : "1.a"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "-1"
+      },
+      "name" : "-1"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "1.-2"
+      },
+      "name" : "1.-2"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "01.02.03"
+      },
+      "name" : "01.02.03"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          10,
+          0,
+          0
+        ],
+        "text" : "10.0.0"
+      },
+      "input" : {
+        "text" : "10.0.0"
+      },
+      "name" : "10.0.0"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3,
+          4
+        ],
+        "text" : "1.2.3.4"
+      },
+      "input" : {
+        "text" : "1.2.3.4"
+      },
+      "name" : "1.2.3.4"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          0
+        ],
+        "text" : "0"
+      },
+      "input" : {
+        "text" : "0"
+      },
+      "name" : "0"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          0
+        ],
+        "text" : "0"
+      },
+      "input" : {
+        "text" : "00"
+      },
+      "name" : "00"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "999999999999999999999"
+      },
+      "name" : "999999999999999999999"
+    },
+    {
+      "expected" : {
+        "parts" : [
+          1,
+          2,
+          3
+        ],
+        "text" : "1.2.3"
+      },
+      "input" : {
+        "text" : "1.2.3 "
+      },
+      "name" : "1.2.3 "
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "text" : "１.２"
+      },
+      "name" : "１.２"
+    }
+  ],
+  "note" : "A pre-release label after '-' is ignored. A '+' build tag is NOT split off, so '1.2.3+build' is unreadable. Numbers above Int.max are unreadable."
+}

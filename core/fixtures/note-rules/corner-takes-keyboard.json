@@ -1,0 +1,46 @@
+{
+  "cases" : [
+    {
+      "expected" : false,
+      "input" : {
+        "secondsSinceKey" : 0
+      },
+      "name" : "0.0 s"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "secondsSinceKey" : 1.9990000000000001
+      },
+      "name" : "1.999 s"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "secondsSinceKey" : 2
+      },
+      "name" : "2.0 s"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "secondsSinceKey" : 2.0001000000000002
+      },
+      "name" : "2.0001 s"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "secondsSinceKey" : 8
+      },
+      "name" : "8.0 s"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "secondsSinceKey" : 1000
+      },
+      "name" : "1000.0 s"
+    }
+  ]
+}

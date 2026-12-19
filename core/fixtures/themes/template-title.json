@@ -1,0 +1,95 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "title" : "Screenshot"
+      },
+      "name" : "Screenshot"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "title" : "Figma frame"
+      },
+      "name" : "Figma frame"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "title" : "Screenshot of Safari"
+      },
+      "name" : "Screenshot of Safari"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Screenshots"
+      },
+      "name" : "Screenshots"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "screenshot"
+      },
+      "name" : "screenshot"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Figma frames"
+      },
+      "name" : "Figma frames"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Claude session"
+      },
+      "name" : "Claude session"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Text from example.com"
+      },
+      "name" : "Text from example.com"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "My note"
+      },
+      "name" : "My note"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "title" : "Screenshot of "
+      },
+      "name" : "Screenshot of "
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Figma frame in X"
+      },
+      "name" : "Figma frame in X"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "title" : "Image file \"a.png\""
+      },
+      "name" : "Image file \"a.png\""
+    }
+  ]
+}

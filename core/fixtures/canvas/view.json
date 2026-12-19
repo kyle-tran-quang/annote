@@ -1,0 +1,986 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 360,
+          "y" : 280
+        },
+        "scale" : 0.69999999999999996
+      },
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "home"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 395,
+          "y" : 280
+        },
+        "scale" : 0.69999999999999996
+      },
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 200,
+          "w" : 300,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "home of a small world"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -500,
+          "y" : -450
+        },
+        "scale" : 0.040000000000000001
+      },
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 40000,
+          "w" : 50000,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "home of a huge world"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 500,
+          "y" : 350
+        },
+        "scale" : 0.69999999999999996
+      },
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 0,
+          "w" : 0,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "home of nothing"
+    },
+    {
+      "expected" : 0.72499999999999998,
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "fit"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "fit small"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 100,
+          "w" : 0,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "fit zero width"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "viewport" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "fit zero viewport"
+    },
+    {
+      "expected" : 0.040000000000000001,
+      "input" : {
+        "viewport" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "fit tiny viewport"
+    },
+    {
+      "expected" : 0.040000000000000001,
+      "input" : {
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 10000000,
+          "w" : 10000000,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "fit huge world"
+    },
+    {
+      "expected" : {
+        "x" : 124,
+        "y" : 82
+      },
+      "input" : {
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        },
+        "world" : {
+          "x" : 30,
+          "y" : 40
+        }
+      },
+      "name" : "toScreen"
+    },
+    {
+      "expected" : {
+        "x" : 30,
+        "y" : 40
+      },
+      "input" : {
+        "screen" : {
+          "x" : 124,
+          "y" : 82
+        },
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "toWorld"
+    },
+    {
+      "expected" : {
+        "h" : 100,
+        "w" : 160,
+        "x" : 108,
+        "y" : 66
+      },
+      "input" : {
+        "rect" : {
+          "h" : 125,
+          "w" : 200,
+          "x" : 10,
+          "y" : 20
+        },
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "toScreen rect"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 70,
+          "y" : 62
+        },
+        "scale" : 0.80000000000000004
+      },
+      "input" : {
+        "by" : {
+          "h" : 12,
+          "w" : -30
+        },
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "panned"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -100.00000000000011,
+          "y" : -100.00000000000006
+        },
+        "scale" : 1.2000000000000002
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 500,
+          "y" : 350
+        },
+        "factor" : 1.5,
+        "minScale" : 0.10000000000000001,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 1.5 min 0.1"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 300,
+          "y" : 200
+        },
+        "scale" : 0.40000000000000002
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 500,
+          "y" : 350
+        },
+        "factor" : 0.5,
+        "minScale" : 0.29999999999999999,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 0.5 min 0.3"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 375,
+          "y" : 187.5
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 0,
+          "y" : 0
+        },
+        "factor" : 100,
+        "minScale" : 0.10000000000000001,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 100.0 min 0.1"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 942.8125,
+          "y" : 658.4375
+        },
+        "scale" : 0.050000000000000003
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 999,
+          "y" : 699
+        },
+        "factor" : 0.001,
+        "minScale" : 0.050000000000000003,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 0.001 min 0.05"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 100,
+          "y" : 50
+        },
+        "scale" : 0.80000000000000004
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 10,
+          "y" : 10
+        },
+        "factor" : 1,
+        "minScale" : 0.10000000000000001,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 1.0 min 0.1"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -300,
+          "y" : -250
+        },
+        "scale" : 1.6000000000000001
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 500,
+          "y" : 350
+        },
+        "factor" : 2,
+        "minScale" : 0.90000000000000002,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed by 2.0 min 0.9"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -1000,
+          "y" : -775
+        },
+        "scale" : 3
+      },
+      "input" : {
+        "anchor" : {
+          "x" : 500,
+          "y" : 350
+        },
+        "minScale" : 0.10000000000000001,
+        "to" : 5,
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        }
+      },
+      "name" : "zoomed to 5"
+    },
+    {
+      "expected" : [
+        1.5,
+        0.44814047465571649,
+        0.13388659001643394,
+        0.040000000000000001
+      ],
+      "input" : {
+        "big" : 0.040000000000000001
+      },
+      "name" : "stops, big 0.04"
+    },
+    {
+      "expected" : [
+        1.5,
+        0.76630943239355309,
+        0.39148676411688643,
+        0.20000000000000001
+      ],
+      "input" : {
+        "big" : 0.20000000000000001
+      },
+      "name" : "stops, big 0.2"
+    },
+    {
+      "expected" : [
+        1.5,
+        1.1634833857252809,
+        0.9024623925725086,
+        0.69999999999999996
+      ],
+      "input" : {
+        "big" : 0.69999999999999996
+      },
+      "name" : "stops, big 0.7"
+    },
+    {
+      "expected" : [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "input" : {
+        "big" : 1.5
+      },
+      "name" : "stops, big 1.5"
+    },
+    {
+      "expected" : [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "input" : {
+        "big" : 3
+      },
+      "name" : "stops, big 3.0"
+    },
+    {
+      "expected" : [
+        1.5,
+        0.29999999999999999
+      ],
+      "input" : {
+        "big" : 0.29999999999999999
+      },
+      "name" : "stopScale clamps k"
+    },
+    {
+      "expected" : 3,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0.029999999999999999
+      },
+      "name" : "nearestStop 0.03"
+    },
+    {
+      "expected" : 3,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0.10000000000000001
+      },
+      "name" : "nearestStop 0.1"
+    },
+    {
+      "expected" : 2,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0.29999999999999999
+      },
+      "name" : "nearestStop 0.3"
+    },
+    {
+      "expected" : 2,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0.5
+      },
+      "name" : "nearestStop 0.5"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0.69999999999999996
+      },
+      "name" : "nearestStop 0.7"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 1
+      },
+      "name" : "nearestStop 1.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 1.5
+      },
+      "name" : "nearestStop 1.5"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 2
+      },
+      "name" : "nearestStop 2.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 5
+      },
+      "name" : "nearestStop 5.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : -1
+      },
+      "name" : "nearestStop -1.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 0.20000000000000001,
+        "scale" : 0
+      },
+      "name" : "nearestStop 0.0"
+    },
+    {
+      "expected" : 0,
+      "input" : {
+        "big" : 1.5,
+        "scale" : 1
+      },
+      "name" : "nearestStop with big at close-up"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 360,
+          "y" : 280
+        },
+        "scale" : 0.69999999999999996
+      },
+      "input" : {
+        "from" : {
+          "offset" : {
+            "x" : 360,
+            "y" : 280
+          },
+          "scale" : 0.69999999999999996
+        },
+        "t" : 0,
+        "to" : {
+          "offset" : {
+            "x" : -300,
+            "y" : -200
+          },
+          "scale" : 1.5
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        }
+      },
+      "name" : "blended t=0.0"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 260.03714755348608,
+          "y" : 208.84538091381532
+        },
+        "scale" : 0.84692771451710791
+      },
+      "input" : {
+        "from" : {
+          "offset" : {
+            "x" : 360,
+            "y" : 280
+          },
+          "scale" : 0.69999999999999996
+        },
+        "t" : 0.25,
+        "to" : {
+          "offset" : {
+            "x" : -300,
+            "y" : -200
+          },
+          "scale" : 1.5
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        }
+      },
+      "name" : "blended t=0.25"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 124.27847191481476,
+          "y" : 110.90448212760938
+        },
+        "scale" : 1.0246950765959597
+      },
+      "input" : {
+        "from" : {
+          "offset" : {
+            "x" : 360,
+            "y" : 280
+          },
+          "scale" : 0.69999999999999996
+        },
+        "t" : 0.5,
+        "to" : {
+          "offset" : {
+            "x" : -300,
+            "y" : -200
+          },
+          "scale" : 1.5
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        }
+      },
+      "name" : "blended t=0.5"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -300,
+          "y" : -200
+        },
+        "scale" : 1.5
+      },
+      "input" : {
+        "from" : {
+          "offset" : {
+            "x" : 360,
+            "y" : 280
+          },
+          "scale" : 0.69999999999999996
+        },
+        "t" : 1,
+        "to" : {
+          "offset" : {
+            "x" : -300,
+            "y" : -200
+          },
+          "scale" : 1.5
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        }
+      },
+      "name" : "blended t=1.0"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 360,
+          "y" : 280
+        },
+        "scale" : 0.69999999999999996
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : 360,
+            "y" : 280
+          },
+          "scale" : 0.69999999999999996
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: on screen"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -660,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : -5000,
+            "y" : 0
+          },
+          "scale" : 1
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: far left"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 1260,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : 5000,
+            "y" : 0
+          },
+          "scale" : 1
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: far right"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 0,
+          "y" : -360
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : 0,
+            "y" : -5000
+          },
+          "scale" : 1
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: far up"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 0,
+          "y" : 860
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : 0,
+            "y" : 5000
+          },
+          "scale" : 1
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: far down"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 1060,
+          "y" : 710
+        },
+        "scale" : 0.5
+      },
+      "input" : {
+        "margin" : 140,
+        "view" : {
+          "offset" : {
+            "x" : 9000,
+            "y" : 9000
+          },
+          "scale" : 0.5
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: far corner"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : 100,
+          "y" : 50
+        },
+        "scale" : 0.80000000000000004
+      },
+      "input" : {
+        "view" : {
+          "offset" : {
+            "x" : 100,
+            "y" : 50
+          },
+          "scale" : 0.80000000000000004
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 0,
+          "w" : 0,
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "keeping: empty world"
+    },
+    {
+      "expected" : {
+        "offset" : {
+          "x" : -566.66666666666697,
+          "y" : 0
+        },
+        "scale" : 1
+      },
+      "input" : {
+        "margin" : 500,
+        "view" : {
+          "offset" : {
+            "x" : -5000,
+            "y" : 0
+          },
+          "scale" : 1
+        },
+        "viewport" : {
+          "h" : 700,
+          "w" : 1000
+        },
+        "world" : {
+          "h" : 800,
+          "w" : 1200,
+          "x" : -400,
+          "y" : -300
+        }
+      },
+      "name" : "keeping: margin 500"
+    }
+  ],
+  "constants" : {
+    "bigPictureCap" : 0.69999999999999996,
+    "closeUpScale" : 1.5,
+    "floorScale" : 0.040000000000000001,
+    "maxScale" : 3
+  },
+  "note" : "Zoom and pan. Screen = world * scale + offset. Positions and scales to 1e-9."
+}

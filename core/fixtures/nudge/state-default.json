@@ -1,0 +1,4 @@
+{
+  "encoded" : "{\"activeSinceNudge\":0,\"activeSinceSave\":0,\"shownToday\":0,\"streak\":0}",
+  "note" : "A fresh state. Dates in a stored state are seconds since 2001-01-01 (Foundation's default). The Rust port may store its own format: it is app state, not a vault file."
+}

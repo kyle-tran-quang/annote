@@ -1,0 +1,866 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "v1-plain"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: true\n---\n"
+      },
+      "name" : "v1-stray-starred-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : "images/120.png",
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nimage: \"images/120.png\"\nedited: \"images/120-edit-0a1b2c3d.png\"\n---\n"
+      },
+      "name" : "v1-stray-edited-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 2\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: true\n---\n"
+      },
+      "name" : "v2-starred"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 2\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "v2-not-starred"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 2\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: false\n---\n"
+      },
+      "name" : "v2-starred-false"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : "images/120.png",
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 2\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: true\nimage: \"images/120.png\"\nedited: \"images/120-edit-0a1b2c3d.png\"\n---\n"
+      },
+      "name" : "v2-stray-edited-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : "images/120-edit-0a1b2c3d.png",
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : "images/120.png",
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nimage: \"images/120.png\"\nedited: \"images/120-edit-0a1b2c3d.png\"\n---\n"
+      },
+      "name" : "v3-edited"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : "images/120-edit-0a1b2c3d.png",
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : "images/120.png",
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nimage: \"images/120.png\"\nedited: \"images/120-edit-0a1b2c3d.png\"\nstarred: true\n---\n"
+      },
+      "name" : "v3-edited-and-starred"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : "images/120.png",
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nimage: \"images/120.png\"\nedited: \"../x.png\"\n---\n"
+      },
+      "name" : "v3-edited-bad-path-dropped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nedited: \"images/120-edit-0A1B2C3D.png\"\n---\n"
+      },
+      "name" : "v3-edited-upper-hex-dropped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nedited: \"images/120-edit-0a1b2c3.png\"\n---\n"
+      },
+      "name" : "v3-edited-short-hex-dropped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nedited: \"images/-edit-0a1b2c3d.png\"\n---\n"
+      },
+      "name" : "v3-edited-no-id-dropped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nedited: 7\n---\n"
+      },
+      "name" : "v3-edited-wrong-type-dropped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 4\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "v4-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 99\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "v99-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "version-missing-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: \"1\"\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "version-string-skipped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 0\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "version-zero-read"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: -1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "version-negative-read"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nidx: 1\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "id-missing-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: \"120\"\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "id-string-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Video\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "kind-unknown-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "kind-lowercase-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"yesterday\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "created-bad-skipped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T07:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05+02:00\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "created-with-offset"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05.250Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "created-fractional-skipped-or-read"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "created-date-only-skipped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\nAnything here is not read.\n---\nversion: 99"
+      },
+      "name" : "body-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nmood: \"happy\"\ntags: [1, 2]\n---\n"
+      },
+      "name" : "unknown-keys-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 121,
+        "image" : null,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "file" : "F",
+          "files" : [
+            "a"
+          ]
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 121\nkind: \"Frame\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"file\":\"F\",\"extra\":\"x\",\"files\":[\"a\"]}\n---\n"
+      },
+      "name" : "props-unknown-keys-ignored"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 122,
+        "image" : null,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 122\nkind: \"Frame\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"file\": 5}\n---\n"
+      },
+      "name" : "props-wrong-type-gives-empty"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 123,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "x",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 123\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"x\"\n---\n"
+      },
+      "name" : "props-missing"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 124,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "x",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : ""
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 124\nkind: \"Note\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"x\"\nprops: {}\n---\n"
+      },
+      "name" : "title-missing-empty"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 125,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "x",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : ""
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 125\nkind: \"Note\"\ntitle: 5\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"x\"\nprops: {}\n---\n"
+      },
+      "name" : "title-wrong-type-empty"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 126,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "line\none   --- : x",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "Aé\n\"q\""
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 126\nkind: \"Note\"\ntitle: \"A\\u00e9\\n\\\"q\\\"\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"line\\none \\u2028 --- : x\"\nprops: {}\n---\n"
+      },
+      "name" : "note-escapes"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 127\nkind: \"Note\"\n"
+      },
+      "name" : "unterminated-frontmatter-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "version: 1\nid: 128\n"
+      },
+      "name" : "no-frontmatter-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : ""
+      },
+      "name" : "empty-skipped"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\r\nversion: 1\r\nid: 129\r\nkind: \"Note\"\r\ntitle: \"T\"\r\ncreated: \"2026-12-14T09:30:05Z\"\r\nnote: \"n\"\r\nprops: {}\r\n---\r\n"
+      },
+      "name" : "crlf-line-endings"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 130,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion:   1  \nid:130\nkind:\"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "spaces-after-colon"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 131,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : ""
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nthis line has no colon\nid: 131\nkind: \"Note\"\ntitle: not json\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "bad-line-skipped-others-read"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 133,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 132\nid: 133\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "duplicate-key-last-wins"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 134,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 134.0\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "id-float-whole"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 1\nid: 134.5\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n"
+      },
+      "name" : "id-float-fraction-skipped"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 3\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: true\n---\n"
+      },
+      "name" : "starred-true-on-v3-without-edited"
+    },
+    {
+      "expected" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 120,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "input" : {
+        "fileName" : "f.md",
+        "project" : "p",
+        "text" : "---\nversion: 2\nid: 120\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\nstarred: \"true\"\n---\n"
+      },
+      "name" : "starred-string-ignored"
+    }
+  ],
+  "newest" : 3,
+  "note" : "File text in, item out. null means the file is skipped. `newest` is the highest version this build reads."
+}

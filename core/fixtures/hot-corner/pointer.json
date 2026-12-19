@@ -1,0 +1,586 @@
+{
+  "cases" : [
+    {
+      "expected" : "bl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "bottom left exact"
+    },
+    {
+      "expected" : "bl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 2,
+          "y" : 2
+        }
+      },
+      "name" : "bottom left inset"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 3,
+          "y" : 0
+        }
+      },
+      "name" : "bottom left past inset"
+    },
+    {
+      "expected" : "br",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1440,
+          "y" : 0
+        }
+      },
+      "name" : "bottom right exact"
+    },
+    {
+      "expected" : "br",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1438,
+          "y" : 2
+        }
+      },
+      "name" : "bottom right inset"
+    },
+    {
+      "expected" : "tl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 0,
+          "y" : 900
+        }
+      },
+      "name" : "top left exact"
+    },
+    {
+      "expected" : "tr",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1440,
+          "y" : 900
+        }
+      },
+      "name" : "top right exact"
+    },
+    {
+      "expected" : "tr",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1438,
+          "y" : 898
+        }
+      },
+      "name" : "top right inset"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 700,
+          "y" : 900
+        }
+      },
+      "name" : "top edge middle"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 0,
+          "y" : 450
+        }
+      },
+      "name" : "left edge middle"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 720,
+          "y" : 450
+        }
+      },
+      "name" : "centre"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1441,
+          "y" : 0
+        }
+      },
+      "name" : "one past the right edge"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1442,
+          "y" : 0
+        }
+      },
+      "name" : "two past the right edge"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 0,
+          "y" : 901
+        }
+      },
+      "name" : "one past the top"
+    },
+    {
+      "expected" : "br",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1440,
+          "y" : 0
+        }
+      },
+      "name" : "second display bottom left"
+    },
+    {
+      "expected" : "br",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 3360,
+          "y" : 0
+        }
+      },
+      "name" : "second display bottom right"
+    },
+    {
+      "expected" : "tr",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 3360,
+          "y" : 1080
+        }
+      },
+      "name" : "second display top right"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1440,
+          "y" : 500
+        }
+      },
+      "name" : "shared edge between displays"
+    },
+    {
+      "expected" : "tr",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1440,
+          "y" : 900
+        }
+      },
+      "name" : "shared edge corner"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : 1440,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 700,
+          "y" : 2000
+        }
+      },
+      "name" : "above both"
+    },
+    {
+      "expected" : "bl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : -200,
+            "y" : 900
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : -200,
+          "y" : 900
+        }
+      },
+      "name" : "stacked top display bottom left"
+    },
+    {
+      "expected" : "tr",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : -200,
+            "y" : 900
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1720,
+          "y" : 1980
+        }
+      },
+      "name" : "stacked top display top right"
+    },
+    {
+      "expected" : "tl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          },
+          {
+            "h" : 1080,
+            "w" : 1920,
+            "x" : -200,
+            "y" : 900
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : -200,
+          "y" : 1980
+        }
+      },
+      "name" : "negative origin"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 0,
+          "y" : 0
+        }
+      },
+      "name" : "no frames"
+    },
+    {
+      "expected" : "bl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 1.5,
+          "y" : 1.5
+        }
+      },
+      "name" : "fractional"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 2,
+        "point" : {
+          "x" : 2.0001000000000002,
+          "y" : 0
+        }
+      },
+      "name" : "just inside inset"
+    },
+    {
+      "expected" : "bl",
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 10,
+        "point" : {
+          "x" : 8,
+          "y" : 8
+        }
+      },
+      "name" : "inset 10"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "frames" : [
+          {
+            "h" : 900,
+            "w" : 1440,
+            "x" : 0,
+            "y" : 0
+          }
+        ],
+        "inset" : 0,
+        "point" : {
+          "x" : 1,
+          "y" : 1
+        }
+      },
+      "name" : "inset 0"
+    }
+  ],
+  "note" : "Pointer position and display frames (Cocoa coordinates: origin at the bottom left, y up) in, corner out. Frames are grown by 1 point so a pointer exactly on the top or right edge counts. The Windows shell converts its own coordinates first."
+}

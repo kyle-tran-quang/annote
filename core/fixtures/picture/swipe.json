@@ -1,0 +1,608 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 2,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -30,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -30,
+            "dy" : 1,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          },
+          {
+            "began" : false,
+            "dx" : -30,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.10000000000000001
+          },
+          {
+            "began" : false,
+            "dx" : -30,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.14999999999999999
+          }
+        ]
+      },
+      "name" : "a sideways swipe to the left"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 1,
+            "step" : -1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : 40,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : 40,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          }
+        ]
+      },
+      "name" : "a sideways swipe to the right"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -20,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -20,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          }
+        ]
+      },
+      "name" : "a short move does nothing"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -70,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "exactly the distance"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -69.900000000000006,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "one under"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 50,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "mostly vertical does nothing"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 40,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "exactly twice as sideways does nothing"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 39.899999999999999,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "just over twice fires"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.10000000000000001
+          }
+        ]
+      },
+      "name" : "fires once per gesture"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          },
+          {
+            "event" : 1,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.10000000000000001
+          }
+        ]
+      },
+      "name" : "a new gesture fires again"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          },
+          {
+            "event" : 1,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.5
+          }
+        ]
+      },
+      "name" : "a pause of 0.4 starts a new gesture"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 1,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -40,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -40,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.39000000000000001
+          }
+        ]
+      },
+      "name" : "a pause under 0.4 continues"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          false
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : true,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "momentum alone never starts a gesture"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 1,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -40,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -40,
+            "dy" : 0,
+            "momentum" : true,
+            "time" : 0.050000000000000003
+          }
+        ]
+      },
+      "name" : "momentum continues a gesture"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : true,
+            "time" : 0.10000000000000001
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : true,
+            "time" : 0.20000000000000001
+          }
+        ]
+      },
+      "name" : "momentum after a fired swipe does not fire again"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : true,
+            "time" : 2
+          }
+        ]
+      },
+      "name" : "momentum after a long pause is ignored"
+    },
+    {
+      "expected" : {
+        "fired" : [
+          {
+            "event" : 0,
+            "step" : 1
+          }
+        ],
+        "isSidewaysAfterEach" : [
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : false,
+            "dx" : -80,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          }
+        ]
+      },
+      "name" : "first event not began, no gesture in hand"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          false
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -50,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : -10,
+            "dy" : 100,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          }
+        ]
+      },
+      "name" : "drifts sideways then vertical"
+    },
+    {
+      "expected" : {
+        "fired" : [
+
+        ],
+        "isSidewaysAfterEach" : [
+          true,
+          false,
+          true
+        ]
+      },
+      "input" : {
+        "events" : [
+          {
+            "began" : true,
+            "dx" : -60,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0
+          },
+          {
+            "began" : false,
+            "dx" : 60,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.050000000000000003
+          },
+          {
+            "began" : false,
+            "dx" : -60,
+            "dy" : 0,
+            "momentum" : false,
+            "time" : 0.10000000000000001
+          }
+        ]
+      },
+      "name" : "back and forth cancels"
+    }
+  ],
+  "constants" : {
+    "distance" : 70,
+    "pause" : 0.40000000000000002,
+    "sideways" : 2
+  },
+  "note" : "Events in, steps out. +1 is fingers going left (the older item), -1 right."
+}

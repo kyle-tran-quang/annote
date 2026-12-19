@@ -1,0 +1,577 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 128.56
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 15.66
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 15.66
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 34.799999999999997
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 38.279999999999994
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 38.279999999999994
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 38.279999999999994
+          }
+        ],
+        "wrap" : 69.599999999999994
+      },
+      "input" : {
+        "name" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 128.56
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 15.66
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 15.66
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 34.799999999999997
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 38.279999999999994
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 38.279999999999994
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 38.279999999999994
+          }
+        ],
+        "wrap" : 69.599999999999994
+      },
+      "input" : {
+        "name" : "A"
+      },
+      "name" : "A"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 371
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 65.25
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 65.25
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 145
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 159.5
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 159.5
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 159.5
+          }
+        ],
+        "wrap" : 290
+      },
+      "input" : {
+        "name" : "Onboarding"
+      },
+      "name" : "Onboarding"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 243.40000000000001
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 39.149999999999999
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 39.149999999999999
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 87
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 95.700000000000003
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 95.700000000000003
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 95.700000000000003
+          }
+        ],
+        "wrap" : 174
+      },
+      "input" : {
+        "name" : "Search"
+      },
+      "name" : "Search"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 339.10000000000002
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 58.725000000000001
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 58.725000000000001
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 130.5
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 143.55000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 143.55000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 143.55000000000001
+          }
+        ],
+        "wrap" : 261
+      },
+      "input" : {
+        "name" : "Two words"
+      },
+      "name" : "Two words"
+    },
+    {
+      "expected" : {
+        "lines" : 2,
+        "room" : {
+          "h" : 172,
+          "w" : 409.28000000000003
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 162.40000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 178.64000000000001
+          }
+        ],
+        "wrap" : 324.80000000000001
+      },
+      "input" : {
+        "name" : "Many many words in one name"
+      },
+      "name" : "Many many words in one name"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 919.68000000000006
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 177.47999999999999
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 177.47999999999999
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 394.39999999999998
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 433.83999999999997
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 433.83999999999997
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 433.83999999999997
+          }
+        ],
+        "wrap" : 788.79999999999995
+      },
+      "input" : {
+        "name" : "Supercalifragilisticexpialidocious"
+      },
+      "name" : "Supercalifragilisticexpialidoc"
+    },
+    {
+      "expected" : {
+        "lines" : 3,
+        "room" : {
+          "h" : 220,
+          "w" : 409.28000000000003
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 162.40000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 178.64000000000001
+          }
+        ],
+        "wrap" : 324.80000000000001
+      },
+      "input" : {
+        "name" : "A very long theme name that wraps over several lines of text"
+      },
+      "name" : "A very long theme name that wr"
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 147.69999999999999
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 19.574999999999999
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 19.574999999999999
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 43.5
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 47.850000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 47.850000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 47.850000000000001
+          }
+        ],
+        "wrap" : 87
+      },
+      "input" : {
+        "name" : "日本語"
+      },
+      "name" : "日本語"
+    },
+    {
+      "expected" : {
+        "lines" : 3,
+        "room" : {
+          "h" : 220,
+          "w" : 409.28000000000003
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 73.080000000000013
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 162.40000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 178.64000000000001
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 178.64000000000001
+          }
+        ],
+        "wrap" : 324.80000000000001
+      },
+      "input" : {
+        "name" : "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+      },
+      "name" : "word word word word word word "
+    },
+    {
+      "expected" : {
+        "lines" : 1,
+        "room" : {
+          "h" : 124,
+          "w" : 211.5
+        },
+        "style" : [
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.050000000000000003,
+            "wrap" : 32.625
+          },
+          {
+            "countFont" : 8,
+            "font" : 9,
+            "scale" : 0.20000000000000001,
+            "wrap" : 32.625
+          },
+          {
+            "countFont" : 8.4000000000000004,
+            "font" : 20,
+            "scale" : 0.5,
+            "wrap" : 72.5
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1,
+            "wrap" : 79.75
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 1.5,
+            "wrap" : 79.75
+          },
+          {
+            "countFont" : 9.2400000000000002,
+            "font" : 22,
+            "scale" : 3,
+            "wrap" : 79.75
+          }
+        ],
+        "wrap" : 145
+      },
+      "input" : {
+        "name" : "Other"
+      },
+      "name" : "Other"
+    }
+  ],
+  "note" : "How a name is set. `wrap` is the width in canvas points at the base size and `lines` the line count (an estimate from the word lengths). `style` is at several zoom scales."
+}

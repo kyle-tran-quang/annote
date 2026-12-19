@@ -1,0 +1,375 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Space"
+      },
+      "input" : {
+        "keyCode" : 49
+      },
+      "name" : "49"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Return"
+      },
+      "input" : {
+        "keyCode" : 36
+      },
+      "name" : "36"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Tab"
+      },
+      "input" : {
+        "keyCode" : 48
+      },
+      "name" : "48"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Delete"
+      },
+      "input" : {
+        "keyCode" : 51
+      },
+      "name" : "51"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Forward Delete"
+      },
+      "input" : {
+        "keyCode" : 117
+      },
+      "name" : "117"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Esc"
+      },
+      "input" : {
+        "keyCode" : 53
+      },
+      "name" : "53"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Left"
+      },
+      "input" : {
+        "keyCode" : 123
+      },
+      "name" : "123"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Right"
+      },
+      "input" : {
+        "keyCode" : 124
+      },
+      "name" : "124"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Down"
+      },
+      "input" : {
+        "keyCode" : 125
+      },
+      "name" : "125"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Up"
+      },
+      "input" : {
+        "keyCode" : 126
+      },
+      "name" : "126"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Home"
+      },
+      "input" : {
+        "keyCode" : 115
+      },
+      "name" : "115"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "End"
+      },
+      "input" : {
+        "keyCode" : 119
+      },
+      "name" : "119"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Page Up"
+      },
+      "input" : {
+        "keyCode" : 116
+      },
+      "name" : "116"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : "Page Down"
+      },
+      "input" : {
+        "keyCode" : 121
+      },
+      "name" : "121"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F1"
+      },
+      "input" : {
+        "keyCode" : 122
+      },
+      "name" : "122"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F2"
+      },
+      "input" : {
+        "keyCode" : 120
+      },
+      "name" : "120"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F3"
+      },
+      "input" : {
+        "keyCode" : 99
+      },
+      "name" : "99"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F4"
+      },
+      "input" : {
+        "keyCode" : 118
+      },
+      "name" : "118"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F5"
+      },
+      "input" : {
+        "keyCode" : 96
+      },
+      "name" : "96"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F6"
+      },
+      "input" : {
+        "keyCode" : 97
+      },
+      "name" : "97"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F7"
+      },
+      "input" : {
+        "keyCode" : 98
+      },
+      "name" : "98"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F8"
+      },
+      "input" : {
+        "keyCode" : 100
+      },
+      "name" : "100"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F9"
+      },
+      "input" : {
+        "keyCode" : 101
+      },
+      "name" : "101"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F10"
+      },
+      "input" : {
+        "keyCode" : 109
+      },
+      "name" : "109"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F11"
+      },
+      "input" : {
+        "keyCode" : 103
+      },
+      "name" : "103"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F12"
+      },
+      "input" : {
+        "keyCode" : 111
+      },
+      "name" : "111"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F13"
+      },
+      "input" : {
+        "keyCode" : 105
+      },
+      "name" : "105"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F14"
+      },
+      "input" : {
+        "keyCode" : 107
+      },
+      "name" : "107"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F15"
+      },
+      "input" : {
+        "keyCode" : 113
+      },
+      "name" : "113"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F16"
+      },
+      "input" : {
+        "keyCode" : 106
+      },
+      "name" : "106"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F17"
+      },
+      "input" : {
+        "keyCode" : 64
+      },
+      "name" : "64"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F18"
+      },
+      "input" : {
+        "keyCode" : 79
+      },
+      "name" : "79"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F19"
+      },
+      "input" : {
+        "keyCode" : 80
+      },
+      "name" : "80"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : true,
+        "name" : "F20"
+      },
+      "input" : {
+        "keyCode" : 90
+      },
+      "name" : "90"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : null
+      },
+      "input" : {
+        "keyCode" : 0
+      },
+      "name" : "0"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : null
+      },
+      "input" : {
+        "keyCode" : 40
+      },
+      "name" : "40"
+    },
+    {
+      "expected" : {
+        "isFunctionKey" : false,
+        "name" : null
+      },
+      "input" : {
+        "keyCode" : 200
+      },
+      "name" : "200"
+    }
+  ],
+  "note" : "Names for keys with no printable character. These are macOS virtual key codes: Windows maps its own codes to the same names in the shell."
+}

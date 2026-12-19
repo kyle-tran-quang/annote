@@ -1,0 +1,262 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Safari",
+          "window" : "Docs"
+        },
+        "topWindowID" : 2
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 300,
+          "y" : 300
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "over Safari"
+    },
+    {
+      "expected" : {
+        "label" : null,
+        "topWindowID" : null
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 10,
+          "y" : 10
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "over Annote only, excluded"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Annote",
+          "window" : "island"
+        },
+        "topWindowID" : 1
+      },
+      "input" : {
+        "excludingPID" : 999,
+        "point" : {
+          "x" : 10,
+          "y" : 10
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "over Annote only, not excluded"
+    },
+    {
+      "expected" : {
+        "label" : null,
+        "topWindowID" : null
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 700,
+          "y" : 10
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "menu bar layer skipped"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Safari",
+          "window" : "Docs"
+        },
+        "topWindowID" : 2
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 150,
+          "y" : 150
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "faded window skipped"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Safari",
+          "window" : "Docs"
+        },
+        "topWindowID" : 2
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 210,
+          "y" : 210
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "tiny window skipped"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Safari",
+          "window" : "Docs"
+        },
+        "topWindowID" : 2
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 100,
+          "y" : 100
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "exactly on the edge"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Notes",
+          "window" : ""
+        },
+        "topWindowID" : 6
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 900,
+          "y" : 700
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "exactly on the far edge"
+    },
+    {
+      "expected" : {
+        "label" : null,
+        "topWindowID" : null
+      },
+      "input" : {
+        "excludingPID" : 10,
+        "point" : {
+          "x" : 5000,
+          "y" : 5000
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "nothing there"
+    },
+    {
+      "expected" : {
+        "label" : {
+          "app" : "Safari",
+          "window" : "Docs"
+        },
+        "topWindowID" : 2
+      },
+      "input" : {
+        "excludingPID" : 999,
+        "point" : {
+          "x" : 300,
+          "y" : 300
+        },
+        "windows" : "see `windows`"
+      },
+      "name" : "under both Safari and Notes: first in the list wins"
+    }
+  ],
+  "note" : "Windows front to back and a point in, the window under it out. Layer 0 only, alpha above 0.05, at least 40 x 40. A rectangle contains its left and top edge and not its right and bottom edge.",
+  "windows" : [
+    {
+      "alpha" : 1,
+      "app" : "Annote",
+      "frame" : {
+        "h" : 40,
+        "w" : 400,
+        "x" : 0,
+        "y" : 0
+      },
+      "id" : 1,
+      "layer" : 0,
+      "pid" : 10,
+      "title" : "island"
+    },
+    {
+      "alpha" : 1,
+      "app" : "Safari",
+      "frame" : {
+        "h" : 600,
+        "w" : 800,
+        "x" : 100,
+        "y" : 100
+      },
+      "id" : 2,
+      "layer" : 0,
+      "pid" : 20,
+      "title" : "Docs"
+    },
+    {
+      "alpha" : 1,
+      "app" : "Menu",
+      "frame" : {
+        "h" : 24,
+        "w" : 1440,
+        "x" : 0,
+        "y" : 0
+      },
+      "id" : 3,
+      "layer" : 25,
+      "pid" : 30,
+      "title" : "bar"
+    },
+    {
+      "alpha" : 0.050000000000000003,
+      "app" : "Ghost",
+      "frame" : {
+        "h" : 600,
+        "w" : 800,
+        "x" : 100,
+        "y" : 100
+      },
+      "id" : 4,
+      "layer" : 0,
+      "pid" : 40,
+      "title" : "faded"
+    },
+    {
+      "alpha" : 1,
+      "app" : "Tiny",
+      "frame" : {
+        "h" : 200,
+        "w" : 39,
+        "x" : 200,
+        "y" : 200
+      },
+      "id" : 5,
+      "layer" : 0,
+      "pid" : 50,
+      "title" : "t"
+    },
+    {
+      "alpha" : 1,
+      "app" : "Notes",
+      "frame" : {
+        "h" : 800,
+        "w" : 1200,
+        "x" : 50,
+        "y" : 50
+      },
+      "id" : 6,
+      "layer" : 0,
+      "pid" : 60,
+      "title" : ""
+    }
+  ]
+}

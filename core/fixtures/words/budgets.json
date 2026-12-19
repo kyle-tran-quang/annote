@@ -1,0 +1,736 @@
+{
+  "note" : "Word budgets per state. Each is the sum of the words in the state's strings.",
+  "states" : [
+    {
+      "max" : 16,
+      "state" : "note card, empty",
+      "strings" : [
+        "Saved to ",
+        "esc",
+        "to dismiss",
+        "Add a note",
+        "Save",
+        "Delete"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, typing",
+      "strings" : [
+        "Saved to ",
+        "return",
+        "to save",
+        "Add a note",
+        "Save",
+        "Delete"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, corner",
+      "strings" : [
+        "Saved to ",
+        "Click the note to type.",
+        "Add a note",
+        "Save",
+        "Delete"
+      ]
+    },
+    {
+      "max" : 22,
+      "state" : "hover",
+      "strings" : [
+        "Click to open",
+        "Add note",
+        "Screenshot",
+        "Space"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "collapsed",
+      "strings" : [
+
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "confirmation",
+      "strings" : [
+        "Saved and copied"
+      ]
+    },
+    {
+      "max" : 7,
+      "state" : "selecting (ASSUMED: PRD 5.3 gives the sentence, not a budget)",
+      "strings" : [
+        "Drag an area or click a window."
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "panel title, tabs, footer",
+      "strings" : [
+        "Week 50",
+        "Timeline",
+        "Summary",
+        "Last week",
+        "Next week",
+        "Screenshot",
+        "Close",
+        "Open Annote"
+      ]
+    },
+    {
+      "max" : 70,
+      "state" : "first-run window, welcome (owner, 2026-12-10: limit 70)",
+      "strings" : [
+        "Save the why behind your design",
+        "Example uses",
+        "Weekly updates",
+        "Notes roll up into a Summary.",
+        "Reviews and write-ups",
+        "Start from decisions you already saved.",
+        "Sharing context",
+        "Copy a short comment to paste anywhere.",
+        "Private",
+        "Screenshots and notes are plain files on your Mac. No account, no cloud, no analytics. It goes online only for feedback you send and updates you ask for.",
+        "Get started"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "first-run window, allow access (assumed 24)",
+      "strings" : [
+        "Allow access",
+        "Screen Recording",
+        "Saves a screenshot.",
+        "Reset and allow",
+        "Dictation",
+        "Speak a note. Stays on this Mac.",
+        "Open System Settings",
+        "Continue"
+      ]
+    },
+    {
+      "max" : 42,
+      "state" : "first-run window, choose a model (assumed 42)",
+      "strings" : [
+        "Choose a model",
+        "A model lets you ask questions about your saved notes. Optional.",
+        "The model runs on this Mac. Your notes stay here.",
+        "Apple Intelligence",
+        "Getting ready",
+        "Ollama",
+        "Not installed",
+        "Download",
+        "Other server",
+        "Can't reach it",
+        "Try again",
+        "Skip",
+        "Continue"
+      ]
+    },
+    {
+      "max" : 14,
+      "state" : "first-run window, try it",
+      "strings" : [
+        "Try it now",
+        "saves what you're looking at",
+        "Space",
+        "Skip"
+      ]
+    },
+    {
+      "max" : 80,
+      "state" : "settings",
+      "strings" : [
+        "Save shortcut",
+        "Change",
+        "Use default",
+        "Hot corner",
+        "Off",
+        "Top left",
+        "Top right",
+        "Bottom left",
+        "Bottom right",
+        "Put Display to Sleep in macOS",
+        "Put Display to Sleep in macOS",
+        "Put Display to Sleep in macOS",
+        "Put Display to Sleep in macOS",
+        "Display",
+        "Automatic",
+        "Notch",
+        "Island",
+        "Off",
+        "Autohide",
+        "Screen Recording",
+        "Off",
+        "Reset and allow",
+        "Project name",
+        "Show in Finder",
+        "Open at login",
+        "Show in Dock",
+        "Figma MCP",
+        "Copy setup",
+        "Guide",
+        "Nudge",
+        "Settings",
+        "Saving",
+        "App",
+        "Access",
+        "Connections"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "settings, About (assumed 24)",
+      "strings" : [
+        "About",
+        "Version",
+        "0.1",
+        "Developer",
+        "Kyle Tran, 2026",
+        "Tutorial",
+        "View tutorial",
+        "Updates",
+        "Version 0.2 is available",
+        "Update",
+        "Check for updates",
+        "Download"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "settings, About, an update is downloading (assumed 24)",
+      "strings" : [
+        "About",
+        "Version",
+        "0.1",
+        "Developer",
+        "Kyle Tran, 2026",
+        "Tutorial",
+        "View tutorial",
+        "Updates",
+        "Downloading",
+        "Check for updates"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "settings, About, an update is ready (assumed 24)",
+      "strings" : [
+        "About",
+        "Version",
+        "0.1",
+        "Developer",
+        "Kyle Tran, 2026",
+        "Tutorial",
+        "View tutorial",
+        "Updates",
+        "Version 0.2 is ready",
+        "Restart",
+        "Check for updates"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "settings, About, an update is installing (assumed 24)",
+      "strings" : [
+        "About",
+        "Version",
+        "0.1",
+        "Developer",
+        "Kyle Tran, 2026",
+        "Tutorial",
+        "View tutorial",
+        "Updates",
+        "Restarting",
+        "Check for updates"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "settings, Feedback (assumed 16)",
+      "strings" : [
+        "Feedback",
+        "What should change?",
+        "Email for a reply, optional",
+        "Send",
+        "Sent. Thank you."
+      ]
+    },
+    {
+      "max" : 8,
+      "state" : "settings, the Figma MCP menu is open (limit 8)",
+      "strings" : [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "VS Code",
+        "Other"
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "settings, the MCP guide, Figma (assumed 30)",
+      "strings" : [
+        "Connect an MCP",
+        "Figma",
+        "Another server",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "VS Code",
+        "Other",
+        "Copy",
+        "Paste in",
+        "Terminal",
+        "Then sign in to Figma.",
+        "Close"
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "settings, the MCP guide, another server (assumed 30)",
+      "strings" : [
+        "Connect an MCP",
+        "Figma",
+        "Another server",
+        "Name",
+        "Address",
+        "Claude Code",
+        "Cursor",
+        "VS Code",
+        "Copy",
+        "Paste in",
+        "Terminal",
+        "Close"
+      ]
+    },
+    {
+      "max" : 20,
+      "state" : "nudge, in the island (limit 20)",
+      "strings" : [
+        "4 hours of work since your last save.",
+        "Space",
+        "saves what you're looking at",
+        "Dismiss"
+      ]
+    },
+    {
+      "max" : 22,
+      "state" : "first-run window, try it, shortcut taken",
+      "strings" : [
+        "Try it now",
+        "Another app now uses your save shortcut. Choose a new one in Settings to keep saving.",
+        "Open Settings",
+        "Skip"
+      ]
+    },
+    {
+      "max" : 32,
+      "state" : "shortcut notice window (assumed 32)",
+      "strings" : [
+        "Save shortcut is taken",
+        "macOS uses it for the next input source.",
+        "Pick another shortcut in Settings.",
+        "Keyboard Shortcuts",
+        "Space",
+        "Open Settings",
+        "Close"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, Frame, corner",
+      "strings" : [
+        "Saved to ",
+        "Click the note to type.",
+        "Add a note",
+        "Save",
+        "Delete",
+        "Linked to"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, Frame, empty",
+      "strings" : [
+        "Saved to ",
+        "esc",
+        "to dismiss",
+        "Add a note",
+        "Save",
+        "Delete",
+        "Linked to"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, Frame, typing",
+      "strings" : [
+        "Saved to ",
+        "return",
+        "to save",
+        "Add a note",
+        "Save",
+        "Delete",
+        "Linked to"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, Frame, corner, picture hovered",
+      "strings" : [
+        "Saved to ",
+        "Click the note to type.",
+        "Add a note",
+        "Save",
+        "Delete",
+        "Linked to",
+        "Copy image"
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "note card, Frame, status",
+      "strings" : [
+        "Saved to ",
+        "Image copied",
+        "Add a note",
+        "Save",
+        "Delete",
+        "Linked to",
+        "Copy image"
+      ]
+    },
+    {
+      "max" : 8,
+      "state" : "note card, the Save menu is open (assumed limit 8)",
+      "strings" : [
+        "Save and copy",
+        "Copy only"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "project menu, New project (assumed limit 4)",
+      "strings" : [
+        "New project"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "confirmation, Saved",
+      "strings" : [
+        "Saved"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "confirmation, Deleted",
+      "strings" : [
+        "Deleted"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "confirmation, Image copied",
+      "strings" : [
+        "Image copied"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "confirmation, Note deleted with Undo (assumed limit 4)",
+      "strings" : [
+        "Note deleted",
+        "Undo"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "panel row, editing (assumed 24)",
+      "strings" : [
+        "Save",
+        "Cancel",
+        "Add note",
+        "#101 Image: Screenshot of Slack"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "panel title, tabs, footer, with esc",
+      "strings" : [
+        "Week 50",
+        "Timeline",
+        "Summary",
+        "Last week",
+        "Next week",
+        "Screenshot",
+        "Close",
+        "esc",
+        "Space",
+        "Add note",
+        "Open Annote"
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "library, a project with an item selected (assumed 30)",
+      "strings" : [
+        "All projects",
+        "Projects",
+        "New project",
+        "Close-up",
+        "Big picture",
+        "Search",
+        "Timeline",
+        "Themes",
+        "items",
+        "Add a note",
+        "Save",
+        "Copy as prompt for agents",
+        "Repo",
+        "Branch",
+        "Changed",
+        "Settings",
+        "Arrange"
+      ]
+    },
+    {
+      "max" : 10,
+      "state" : "library, empty project",
+      "strings" : [
+        "Nothing saved yet.",
+        "saves what you're looking at."
+      ]
+    },
+    {
+      "max" : 6,
+      "state" : "library, the Add menu is open (PRD 5.16, limit 6)",
+      "strings" : [
+        "Note",
+        "Image",
+        "Screenshot",
+        "Paste screenshot"
+      ]
+    },
+    {
+      "max" : 8,
+      "state" : "library, the picture's right-click menu is open (PRD 5.17, limit 8)",
+      "strings" : [
+        "Copy image",
+        "Copy image and note"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "library, the Undo bar (PRD 5.17, limit 4)",
+      "strings" : [
+        "Deleted #112.",
+        "Undo"
+      ]
+    },
+    {
+      "max" : 4,
+      "state" : "library, the Undo bar after a Note (limit 4)",
+      "strings" : [
+        "Note deleted",
+        "Undo"
+      ]
+    },
+    {
+      "max" : 12,
+      "state" : "library, the delete project alert (PRD 5.18, limit 12)",
+      "strings" : [
+        "Delete Harbor and 9 items?",
+        "Cancel",
+        "Delete",
+        "Saves will go to Studio."
+      ]
+    },
+    {
+      "max" : 47,
+      "state" : "library, project settings page (PRD 5.18, limit 47)",
+      "strings" : [
+        "Name",
+        "About",
+        "With a note",
+        "Items",
+        "Handoff to agent",
+        "Show project folder",
+        "Delete project",
+        "Back",
+        "That name is taken.",
+        "Everything",
+        "This week",
+        "Story",
+        "Point AI agent to folder with this prompt",
+        "Show in Finder",
+        "Copy the prompt",
+        "In the folder",
+        "Open folder in",
+        "Open",
+        "Add app",
+        "Remove"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "library, Arrange (assumed 24)",
+      "strings" : [
+        "Add section",
+        "Add theme",
+        "Copy outline",
+        "Not placed",
+        "Drag items up to build the story."
+      ]
+    },
+    {
+      "max" : 12,
+      "state" : "library, Themes (assumed 12)",
+      "strings" : [
+        "Themes",
+        "No themes yet.",
+        "Other",
+        "3 items"
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "library, Ask pane, choose a model, Apple off and Ollama missing (assumed 30)",
+      "strings" : [
+        "Ask",
+        "Ask about this project",
+        "Choose a model",
+        "Apple Intelligence",
+        "Off",
+        "Turn on",
+        "Ollama",
+        "Not installed",
+        "Download",
+        "More in Settings",
+        "Check again"
+      ]
+    },
+    {
+      "max" : 35,
+      "state" : "library, Ask pane, choose a model, three rows at their longest (assumed 35, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask about this project",
+        "Choose a model",
+        "Apple Intelligence",
+        "Off",
+        "Turn on",
+        "Ollama",
+        "Can't reach it",
+        "Try again",
+        "Other server",
+        "Can't reach it",
+        "Try again",
+        "More in Settings",
+        "Check again"
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "library, Ask pane, a question failed (assumed 30)",
+      "strings" : [
+        "Ask",
+        "Ask about this project",
+        "Can't reach the model. Start it and try again.",
+        "Try again",
+        "Matching words. No model."
+      ]
+    },
+    {
+      "max" : 30,
+      "state" : "library, Ask pane, ready and empty (assumed 30)",
+      "strings" : [
+        "Ask",
+        "Ask about this project",
+        "Ask in your own words, or try one of these.",
+        "Tell the story of this project",
+        "Where I decided the direction",
+        "Feedback I got"
+      ]
+    },
+    {
+      "max" : 33,
+      "state" : "library, Ask pane, ready and empty, items chosen (assumed 33, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask about these items",
+        "Ask in your own words, or try one of these.",
+        "9 items",
+        "Tell the story of these",
+        "Why did I save these",
+        "What do these have in common"
+      ]
+    },
+    {
+      "max" : 12,
+      "state" : "library, Ask pane, ready with an answer (assumed 12)",
+      "strings" : [
+        "Ask",
+        "Ask a follow-up",
+        "Read 8 items on December 10."
+      ]
+    },
+    {
+      "max" : 16,
+      "state" : "library, Ask pane, an answer with its sources (assumed 16, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask a follow-up",
+        "Read 8 of 20 items on December 10.",
+        "Sources",
+        "3 more"
+      ]
+    },
+    {
+      "max" : 32,
+      "state" : "library, Ask pane, an answer with its sources and three buttons (assumed 32, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask a follow-up",
+        "Read 8 of 20 items on December 10.",
+        "Sources",
+        "3 more",
+        "Write it as a weekly update",
+        "Which items have no note",
+        "Why did I save #1234567"
+      ]
+    },
+    {
+      "max" : 24,
+      "state" : "library, Ask pane, a request being worked on (assumed 24, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask a follow-up",
+        "Looking for matching items",
+        "Reading words in 12 screenshots",
+        "Choosing 8 of 20 items",
+        "Waiting for Apple Intelligence"
+      ]
+    },
+    {
+      "max" : 36,
+      "state" : "library, Ask pane, an answer with its sources, three buttons and the chain closed (assumed 36, owner to confirm)",
+      "strings" : [
+        "Ask",
+        "Ask a follow-up",
+        "Worked for 33 seconds",
+        "Read 8 of 20 items on December 10.",
+        "Sources",
+        "3 more",
+        "Write it as a weekly update",
+        "Which items have no note",
+        "Why did I save #1234567"
+      ]
+    }
+  ]
+}

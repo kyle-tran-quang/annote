@@ -1,0 +1,39 @@
+{
+  "cases" : [
+    {
+      "expected" : null,
+      "input" : {
+        "size" : "auto"
+      },
+      "name" : "auto"
+    },
+    {
+      "expected" : 1.7777777777777777,
+      "input" : {
+        "size" : "wide"
+      },
+      "name" : "wide"
+    },
+    {
+      "expected" : 1.3333333333333333,
+      "input" : {
+        "size" : "standard"
+      },
+      "name" : "standard"
+    },
+    {
+      "expected" : 1,
+      "input" : {
+        "size" : "square"
+      },
+      "name" : "square"
+    },
+    {
+      "expected" : null,
+      "input" : {
+        "size" : "custom"
+      },
+      "name" : "custom"
+    }
+  ]
+}

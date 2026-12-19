@@ -1,0 +1,161 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "file" : "2026-W51",
+        "label" : "Week 51",
+        "week" : 51,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2026-12-14T12:00:00Z"
+      },
+      "name" : "2026-12-14 Monday"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W51",
+        "label" : "Week 51",
+        "week" : 51,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2026-12-20T23:59:59Z"
+      },
+      "name" : "2026-12-20 Sunday"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W52",
+        "label" : "Week 52",
+        "week" : 52,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2026-12-21T00:00:00Z"
+      },
+      "name" : "2026-12-21 Monday"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2026-12-28T12:00:00Z"
+      },
+      "name" : "2026-12-28 Monday, week 53"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2027-01-01T12:00:00Z"
+      },
+      "name" : "2027-01-01 Friday, still week 53 of 2026"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2027-01-03T23:59:59Z"
+      },
+      "name" : "2027-01-03 Sunday, still week 53 of 2026"
+    },
+    {
+      "expected" : {
+        "file" : "2027-W01",
+        "label" : "Week 1",
+        "week" : 1,
+        "year" : 2027
+      },
+      "input" : {
+        "date" : "2027-01-04T00:00:00Z"
+      },
+      "name" : "2027-01-04 Monday, week 1"
+    },
+    {
+      "expected" : {
+        "file" : "2025-W01",
+        "label" : "Week 1",
+        "week" : 1,
+        "year" : 2025
+      },
+      "input" : {
+        "date" : "2024-12-30T12:00:00Z"
+      },
+      "name" : "2024-12-30 Monday, week 1 of 2025"
+    },
+    {
+      "expected" : {
+        "file" : "2025-W01",
+        "label" : "Week 1",
+        "week" : 1,
+        "year" : 2025
+      },
+      "input" : {
+        "date" : "2025-01-01T12:00:00Z"
+      },
+      "name" : "2025-01-01 Wednesday, week 1"
+    },
+    {
+      "expected" : {
+        "file" : "2020-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2020
+      },
+      "input" : {
+        "date" : "2021-01-03T12:00:00Z"
+      },
+      "name" : "2021-01-03 Sunday, week 53 of 2020"
+    },
+    {
+      "expected" : {
+        "file" : "2020-W09",
+        "label" : "Week 9",
+        "week" : 9,
+        "year" : 2020
+      },
+      "input" : {
+        "date" : "2020-02-29T12:00:00Z"
+      },
+      "name" : "2020-02-29 leap day"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W01",
+        "label" : "Week 1",
+        "week" : 1,
+        "year" : 2026
+      },
+      "input" : {
+        "date" : "2026-01-01T12:00:00Z"
+      },
+      "name" : "2026-01-01 Thursday, week 1"
+    },
+    {
+      "expected" : {
+        "file" : "2022-W52",
+        "label" : "Week 52",
+        "week" : 52,
+        "year" : 2022
+      },
+      "input" : {
+        "date" : "2023-01-01T12:00:00Z"
+      },
+      "name" : "2023-01-01 Sunday, week 52 of 2022"
+    }
+  ],
+  "note" : "Which ISO week a date is in, read in UTC. `file` is the name of the summary file, year-Www."
+}

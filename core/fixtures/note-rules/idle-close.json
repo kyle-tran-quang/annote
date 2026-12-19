@@ -1,0 +1,132 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "draft" : "",
+        "pointerInside" : false
+      },
+      "name" : "\"\" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "",
+        "pointerInside" : true
+      },
+      "name" : "\"\" inside=true"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "draft" : "   ",
+        "pointerInside" : false
+      },
+      "name" : "\"   \" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "   ",
+        "pointerInside" : true
+      },
+      "name" : "\"   \" inside=true"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "draft" : "\n\t",
+        "pointerInside" : false
+      },
+      "name" : "\"\\n\\t\" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "\n\t",
+        "pointerInside" : true
+      },
+      "name" : "\"\\n\\t\" inside=true"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "hello",
+        "pointerInside" : false
+      },
+      "name" : "\"hello\" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "hello",
+        "pointerInside" : true
+      },
+      "name" : "\"hello\" inside=true"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "  hello  ",
+        "pointerInside" : false
+      },
+      "name" : "\"  hello  \" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "  hello  ",
+        "pointerInside" : true
+      },
+      "name" : "\"  hello  \" inside=true"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "a\nb",
+        "pointerInside" : false
+      },
+      "name" : "\"a\\nb\" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "a\nb",
+        "pointerInside" : true
+      },
+      "name" : "\"a\\nb\" inside=true"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "é",
+        "pointerInside" : false
+      },
+      "name" : "\"é\" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : "é",
+        "pointerInside" : true
+      },
+      "name" : "\"é\" inside=true"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "draft" : " ",
+        "pointerInside" : false
+      },
+      "name" : "\" \" inside=false"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "draft" : " ",
+        "pointerInside" : true
+      },
+      "name" : "\" \" inside=true"
+    }
+  ]
+}

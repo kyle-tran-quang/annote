@@ -1,0 +1,12 @@
+{
+  "cornerCooldown" : 1.5,
+  "cornerDwell" : 0.40000000000000002,
+  "errorSeconds" : 7,
+  "hoverRearmSeconds" : 3,
+  "idleSeconds" : 8,
+  "revealDwell" : 0.29999999999999999,
+  "revealHideDelay" : 0.59999999999999998,
+  "toastSeconds" : 1.6000000000000001,
+  "typingWindow" : 2,
+  "undoSeconds" : 6
+}

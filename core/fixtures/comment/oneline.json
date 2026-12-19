@@ -1,0 +1,132 @@
+{
+  "cases" : [
+    {
+      "expected" : "",
+      "input" : {
+        "n" : 10,
+        "text" : ""
+      },
+      "name" : "empty"
+    },
+    {
+      "expected" : "hello",
+      "input" : {
+        "n" : 10,
+        "text" : "hello"
+      },
+      "name" : "short"
+    },
+    {
+      "expected" : "0123456789",
+      "input" : {
+        "n" : 10,
+        "text" : "0123456789"
+      },
+      "name" : "exactly-n"
+    },
+    {
+      "expected" : "0123456...",
+      "input" : {
+        "n" : 10,
+        "text" : "01234567890"
+      },
+      "name" : "one-over"
+    },
+    {
+      "expected" : "a b c",
+      "input" : {
+        "n" : 10,
+        "text" : "a  b\t\nc"
+      },
+      "name" : "spaces-collapse"
+    },
+    {
+      "expected" : "abcdef...",
+      "input" : {
+        "n" : 10,
+        "text" : "abcdef gh ijk lmn"
+      },
+      "name" : "cut-trims-space-before-dots"
+    },
+    {
+      "expected" : "abcdefg...",
+      "input" : {
+        "n" : 10,
+        "text" : "abcdefghijklmnop"
+      },
+      "name" : "cut-in-a-word"
+    },
+    {
+      "expected" : "",
+      "input" : {
+        "n" : 10,
+        "text" : "   "
+      },
+      "name" : "only-spaces"
+    },
+    {
+      "expected" : "...",
+      "input" : {
+        "n" : 3,
+        "text" : "abcdef"
+      },
+      "name" : "n-is-3"
+    },
+    {
+      "expected" : "a...",
+      "input" : {
+        "n" : 4,
+        "text" : "abcdef"
+      },
+      "name" : "n-is-4"
+    },
+    {
+      "expected" : "😀😀😀😀😀😀😀...",
+      "input" : {
+        "n" : 10,
+        "text" : "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      },
+      "name" : "emoji"
+    },
+    {
+      "expected" : "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧...",
+      "input" : {
+        "n" : 10,
+        "text" : "👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧👨‍👩‍👧"
+      },
+      "name" : "family"
+    },
+    {
+      "expected" : "ééééééé...",
+      "input" : {
+        "n" : 10,
+        "text" : "éééééééééééééééééééé"
+      },
+      "name" : "combining"
+    },
+    {
+      "expected" : "a b",
+      "input" : {
+        "n" : 10,
+        "text" : "a\r\nb"
+      },
+      "name" : "crlf"
+    },
+    {
+      "expected" : "abcdefg...",
+      "input" : {
+        "n" : 10,
+        "text" : "abcdefg hij klm"
+      },
+      "name" : "cut-point-lands-on-space"
+    },
+    {
+      "expected" : "a b c",
+      "input" : {
+        "n" : 10,
+        "text" : "a  b c"
+      },
+      "name" : "unicode-whitespace"
+    }
+  ]
+}

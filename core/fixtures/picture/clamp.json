@@ -1,0 +1,593 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 0,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 100,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 0,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 100,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 0,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 100,
+        "padding" : 40,
+        "shadow" : 100,
+        "size" : "auto",
+        "softness" : 100
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 0,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 0,
+        "padding" : 0,
+        "shadow" : 0,
+        "size" : "auto",
+        "softness" : 0
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "wide",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "standard",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "square",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 64,
+        "customWidth" : 64,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 6144,
+        "customWidth" : 6144,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 64,
+        "customWidth" : 6144,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 0,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 100,
+        "shadow" : 0,
+        "size" : "auto",
+        "softness" : 0
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 80,
+        "shadow" : 50,
+        "size" : "wide",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "image" : "../../etc/passwd"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "a background name that could be a path is replaced"
+    },
+    {
+      "expected" : {
+        "background" : {
+          "image" : "bg-0a1b2c3d.png"
+        },
+        "corners" : 30,
+        "customHeight" : 1000,
+        "customWidth" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "input" : {
+        "style" : {
+          "background" : {
+            "image" : "bg-0a1b2c3d.png"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "a valid background name stays"
+    }
+  ]
+}

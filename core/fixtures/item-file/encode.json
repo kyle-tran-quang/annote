@@ -1,0 +1,312 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 101\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 101,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v1-note-empty"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Cut the tour\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Three steps, not seven.\"\nprops: {}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 102,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "Three steps, not seven.",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "Cut the tour"
+      },
+      "name" : "v1-note-simple"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 103\nkind: \"Frame\"\ntitle: \"Figma frame\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"file\":\"Mock up\",\"link\":\"https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3\"}\nimage: \"images/103.png\"\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 103,
+        "image" : "images/103.png",
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "file" : "Mock up",
+          "link" : "https://www.figma.com/design/AbCdEf1234567/Mock-up?node-id=1-3"
+        },
+        "starred" : false,
+        "title" : "Figma frame"
+      },
+      "name" : "v1-frame"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 104\nkind: \"Text\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"quote\":\"A \\\"quoted\\\" line\",\"site\":\"example.com\"}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 104,
+        "image" : null,
+        "kind" : "Text",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "quote" : "A \"quoted\" line",
+          "site" : "example.com"
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v1-text"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 105\nkind: \"Build\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"branch\":\"main\",\"files\":[\"a.swift\",\"b/c.swift\"],\"repo\":\"annote\"}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 105,
+        "image" : null,
+        "kind" : "Build",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "branch" : "main",
+          "files" : [
+            "a.swift",
+            "b/c.swift"
+          ],
+          "repo" : "annote"
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v1-build"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 106\nkind: \"Image\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"1,586 x 1,026\",\"window\":\"Docs\"}\nimage: \"images/106.png\"\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 106,
+        "image" : "images/106.png",
+        "kind" : "Image",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "app" : "Safari",
+          "size" : "1,586 x 1,026",
+          "window" : "Docs"
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v1-image"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 107\nkind: \"Image\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"dropped\":\"Mock up v2.png\"}\nimage: \"images/107.png\"\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 107,
+        "image" : "images/107.png",
+        "kind" : "Image",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "dropped" : "Mock up v2.png"
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v1-image-dropped"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 2\nid: 108\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Starred\"\nprops: {}\nstarred: true\n---\n",
+        "version" : 2
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 108,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "Starred",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "name" : "v2-starred"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 3\nid: 109\nkind: \"Image\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {}\nimage: \"images/109.png\"\nedited: \"images/109-edit-0a1b2c3d.png\"\n---\n",
+        "version" : 3
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : "images/109-edit-0a1b2c3d.png",
+        "fileName" : "f.md",
+        "id" : 109,
+        "image" : "images/109.png",
+        "kind" : "Image",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "v3-edited"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 3\nid: 110\nkind: \"Image\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {}\nimage: \"images/110.png\"\nedited: \"images/110-edit-ffffffff.png\"\nstarred: true\n---\n",
+        "version" : 3
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : "images/110-edit-ffffffff.png",
+        "fileName" : "f.md",
+        "id" : 110,
+        "image" : "images/110.png",
+        "kind" : "Image",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : true,
+        "title" : "T"
+      },
+      "name" : "v3-edited-starred"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 111\nkind: \"Note\"\ntitle: \"Quote \\\" and \\\\ back, slash / here, tab\\t, newline\\nline two, ---, colon: ok, é, 😀, \\u0001,  , \"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"Quote \\\" and \\\\ back, slash / here, tab\\t, newline\\nline two, ---, colon: ok, é, 😀, \\u0001,  , \"\nprops: {}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 111,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "Quote \" and \\ back, slash / here, tab\t, newline\nline two, ---, colon: ok, é, 😀, \u0001,  , ",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "Quote \" and \\ back, slash / here, tab\t, newline\nline two, ---, colon: ok, é, 😀, \u0001,  , "
+      },
+      "name" : "weird-characters"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 1234567\nkind: \"Note\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"n\"\nprops: {}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1234567,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "n",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "big-id"
+    },
+    {
+      "expected" : {
+        "text" : "---\nversion: 1\nid: 112\nkind: \"Frame\"\ntitle: \"T\"\ncreated: \"2026-12-14T09:30:05Z\"\nnote: \"\"\nprops: {\"app\":\"a\",\"branch\":\"b\",\"dropped\":\"d\",\"file\":\"f\",\"files\":[],\"link\":\"l\",\"quote\":\"q\",\"repo\":\"r\",\"site\":\"s\",\"size\":\"z\",\"window\":\"w\"}\n---\n",
+        "version" : 1
+      },
+      "input" : {
+        "created" : "2026-12-14T09:30:05Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 112,
+        "image" : null,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+          "app" : "a",
+          "branch" : "b",
+          "dropped" : "d",
+          "file" : "f",
+          "files" : [
+
+          ],
+          "link" : "l",
+          "quote" : "q",
+          "repo" : "r",
+          "site" : "s",
+          "size" : "z",
+          "window" : "w"
+        },
+        "starred" : false,
+        "title" : "T"
+      },
+      "name" : "all-props"
+    }
+  ],
+  "note" : "Item in, file text out. Byte for byte. `fileName` and `project` are not written to the file."
+}

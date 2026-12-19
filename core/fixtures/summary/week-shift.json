@@ -1,0 +1,130 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "file" : "2026-W50",
+        "label" : "Week 50",
+        "week" : 50,
+        "year" : 2026
+      },
+      "input" : {
+        "by" : -1,
+        "week" : 51,
+        "year" : 2026
+      },
+      "name" : "back one"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W52",
+        "label" : "Week 52",
+        "week" : 52,
+        "year" : 2026
+      },
+      "input" : {
+        "by" : 1,
+        "week" : 51,
+        "year" : 2026
+      },
+      "name" : "forward one"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2026
+      },
+      "input" : {
+        "by" : 1,
+        "week" : 52,
+        "year" : 2026
+      },
+      "name" : "forward into week 53"
+    },
+    {
+      "expected" : {
+        "file" : "2027-W01",
+        "label" : "Week 1",
+        "week" : 1,
+        "year" : 2027
+      },
+      "input" : {
+        "by" : 1,
+        "week" : 53,
+        "year" : 2026
+      },
+      "name" : "week 53 forward into next year"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W53",
+        "label" : "Week 53",
+        "week" : 53,
+        "year" : 2026
+      },
+      "input" : {
+        "by" : -1,
+        "week" : 1,
+        "year" : 2027
+      },
+      "name" : "week 1 back into last year"
+    },
+    {
+      "expected" : {
+        "file" : "2027-W09",
+        "label" : "Week 9",
+        "week" : 9,
+        "year" : 2027
+      },
+      "input" : {
+        "by" : 52,
+        "week" : 10,
+        "year" : 2026
+      },
+      "name" : "across a whole year"
+    },
+    {
+      "expected" : {
+        "file" : "2026-W10",
+        "label" : "Week 10",
+        "week" : 10,
+        "year" : 2026
+      },
+      "input" : {
+        "by" : 0,
+        "week" : 10,
+        "year" : 2026
+      },
+      "name" : "zero"
+    },
+    {
+      "expected" : {
+        "file" : "2025-W49",
+        "label" : "Week 49",
+        "week" : 49,
+        "year" : 2025
+      },
+      "input" : {
+        "by" : -5,
+        "week" : 2,
+        "year" : 2026
+      },
+      "name" : "back across year start"
+    },
+    {
+      "expected" : {
+        "file" : "2027-W17",
+        "label" : "Week 17",
+        "week" : 17,
+        "year" : 2027
+      },
+      "input" : {
+        "by" : 30,
+        "week" : 40,
+        "year" : 2026
+      },
+      "name" : "forward many"
+    }
+  ]
+}

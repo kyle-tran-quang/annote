@@ -1,0 +1,124 @@
+{
+  "cases" : [
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3d.png"
+      },
+      "name" : "images/112-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0A1B2C3D.png"
+      },
+      "name" : "images/112-edit-0A1B2C3D.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3.png"
+      },
+      "name" : "images/112-edit-0a1b2c3.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3d4.png"
+      },
+      "name" : "images/112-edit-0a1b2c3d4.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/-edit-0a1b2c3d.png"
+      },
+      "name" : "images/-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/abc-edit-0a1b2c3d.png"
+      },
+      "name" : "images/abc-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3d.jpg"
+      },
+      "name" : "images/112-edit-0a1b2c3d.jpg"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "112-edit-0a1b2c3d.png"
+      },
+      "name" : "112-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3d.png "
+      },
+      "name" : "images/112-edit-0a1b2c3d.png "
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/../112-edit-0a1b2c3d.png"
+      },
+      "name" : "images/../112-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3g.png"
+      },
+      "name" : "images/112-edit-0a1b2c3g.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-0a1b2c3d-edit-0a1b2c3d.png"
+      },
+      "name" : "images/112-edit-0a1b2c3d-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112.png"
+      },
+      "name" : "images/112.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "images/1-edit-00000000.png"
+      },
+      "name" : "images/1-edit-00000000.png"
+    },
+    {
+      "expected" : true,
+      "input" : {
+        "path" : "images/٣-edit-0a1b2c3d.png"
+      },
+      "name" : "images/٣-edit-0a1b2c3d.png"
+    },
+    {
+      "expected" : false,
+      "input" : {
+        "path" : "images/112-edit-٠a1b2c3d.png"
+      },
+      "name" : "images/112-edit-٠a1b2c3d.png"
+    }
+  ],
+  "note" : "The one shape an edited picture's path may have. Anything else is not read."
+}

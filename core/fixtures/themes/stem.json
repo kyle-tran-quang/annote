@@ -1,0 +1,487 @@
+{
+  "cases" : [
+    {
+      "expected" : "cut",
+      "input" : {
+        "word" : "cutting"
+      },
+      "name" : "cutting"
+    },
+    {
+      "expected" : "cut",
+      "input" : {
+        "word" : "cuts"
+      },
+      "name" : "cuts"
+    },
+    {
+      "expected" : "cut",
+      "input" : {
+        "word" : "cut"
+      },
+      "name" : "cut"
+    },
+    {
+      "expected" : "box",
+      "input" : {
+        "word" : "boxes"
+      },
+      "name" : "boxes"
+    },
+    {
+      "expected" : "box",
+      "input" : {
+        "word" : "box"
+      },
+      "name" : "box"
+    },
+    {
+      "expected" : "match",
+      "input" : {
+        "word" : "matches"
+      },
+      "name" : "matches"
+    },
+    {
+      "expected" : "match",
+      "input" : {
+        "word" : "match"
+      },
+      "name" : "match"
+    },
+    {
+      "expected" : "status",
+      "input" : {
+        "word" : "status"
+      },
+      "name" : "status"
+    },
+    {
+      "expected" : "access",
+      "input" : {
+        "word" : "access"
+      },
+      "name" : "access"
+    },
+    {
+      "expected" : "copy",
+      "input" : {
+        "word" : "copies"
+      },
+      "name" : "copies"
+    },
+    {
+      "expected" : "copy",
+      "input" : {
+        "word" : "copy"
+      },
+      "name" : "copy"
+    },
+    {
+      "expected" : "state",
+      "input" : {
+        "word" : "states"
+      },
+      "name" : "states"
+    },
+    {
+      "expected" : "state",
+      "input" : {
+        "word" : "state"
+      },
+      "name" : "state"
+    },
+    {
+      "expected" : "run",
+      "input" : {
+        "word" : "running"
+      },
+      "name" : "running"
+    },
+    {
+      "expected" : "run",
+      "input" : {
+        "word" : "runs"
+      },
+      "name" : "runs"
+    },
+    {
+      "expected" : "run",
+      "input" : {
+        "word" : "run"
+      },
+      "name" : "run"
+    },
+    {
+      "expected" : "hop",
+      "input" : {
+        "word" : "hopping"
+      },
+      "name" : "hopping"
+    },
+    {
+      "expected" : "hoped",
+      "input" : {
+        "word" : "hoped"
+      },
+      "name" : "hoped"
+    },
+    {
+      "expected" : "hope",
+      "input" : {
+        "word" : "hopes"
+      },
+      "name" : "hopes"
+    },
+    {
+      "expected" : "stop",
+      "input" : {
+        "word" : "stopped"
+      },
+      "name" : "stopped"
+    },
+    {
+      "expected" : "sing",
+      "input" : {
+        "word" : "sing"
+      },
+      "name" : "sing"
+    },
+    {
+      "expected" : "ring",
+      "input" : {
+        "word" : "ring"
+      },
+      "name" : "ring"
+    },
+    {
+      "expected" : "bring",
+      "input" : {
+        "word" : "bring"
+      },
+      "name" : "bring"
+    },
+    {
+      "expected" : "thing",
+      "input" : {
+        "word" : "thing"
+      },
+      "name" : "thing"
+    },
+    {
+      "expected" : "bus",
+      "input" : {
+        "word" : "bus"
+      },
+      "name" : "bus"
+    },
+    {
+      "expected" : "gas",
+      "input" : {
+        "word" : "gas"
+      },
+      "name" : "gas"
+    },
+    {
+      "expected" : "this",
+      "input" : {
+        "word" : "this"
+      },
+      "name" : "this"
+    },
+    {
+      "expected" : "is",
+      "input" : {
+        "word" : "is"
+      },
+      "name" : "is"
+    },
+    {
+      "expected" : "ss",
+      "input" : {
+        "word" : "ss"
+      },
+      "name" : "ss"
+    },
+    {
+      "expected" : "ies",
+      "input" : {
+        "word" : "ies"
+      },
+      "name" : "ies"
+    },
+    {
+      "expected" : "ing",
+      "input" : {
+        "word" : "ing"
+      },
+      "name" : "ing"
+    },
+    {
+      "expected" : "ed",
+      "input" : {
+        "word" : "ed"
+      },
+      "name" : "ed"
+    },
+    {
+      "expected" : "es",
+      "input" : {
+        "word" : "es"
+      },
+      "name" : "es"
+    },
+    {
+      "expected" : "s",
+      "input" : {
+        "word" : "s"
+      },
+      "name" : "s"
+    },
+    {
+      "expected" : "ax",
+      "input" : {
+        "word" : "ax"
+      },
+      "name" : "ax"
+    },
+    {
+      "expected" : "axe",
+      "input" : {
+        "word" : "axes"
+      },
+      "name" : "axes"
+    },
+    {
+      "expected" : "dish",
+      "input" : {
+        "word" : "dishes"
+      },
+      "name" : "dishes"
+    },
+    {
+      "expected" : "wish",
+      "input" : {
+        "word" : "wishes"
+      },
+      "name" : "wishes"
+    },
+    {
+      "expected" : "buzz",
+      "input" : {
+        "word" : "buzzes"
+      },
+      "name" : "buzzes"
+    },
+    {
+      "expected" : "fizz",
+      "input" : {
+        "word" : "fizzing"
+      },
+      "name" : "fizzing"
+    },
+    {
+      "expected" : "glass",
+      "input" : {
+        "word" : "glasses"
+      },
+      "name" : "glasses"
+    },
+    {
+      "expected" : "class",
+      "input" : {
+        "word" : "classes"
+      },
+      "name" : "classes"
+    },
+    {
+      "expected" : "pass",
+      "input" : {
+        "word" : "pass"
+      },
+      "name" : "pass"
+    },
+    {
+      "expected" : "pass",
+      "input" : {
+        "word" : "passes"
+      },
+      "name" : "passes"
+    },
+    {
+      "expected" : "crash",
+      "input" : {
+        "word" : "crashes"
+      },
+      "name" : "crashes"
+    },
+    {
+      "expected" : "fixed",
+      "input" : {
+        "word" : "fixed"
+      },
+      "name" : "fixed"
+    },
+    {
+      "expected" : "fixing",
+      "input" : {
+        "word" : "fixing"
+      },
+      "name" : "fixing"
+    },
+    {
+      "expected" : "design",
+      "input" : {
+        "word" : "designs"
+      },
+      "name" : "designs"
+    },
+    {
+      "expected" : "design",
+      "input" : {
+        "word" : "designed"
+      },
+      "name" : "designed"
+    },
+    {
+      "expected" : "design",
+      "input" : {
+        "word" : "designing"
+      },
+      "name" : "designing"
+    },
+    {
+      "expected" : "analysis",
+      "input" : {
+        "word" : "analysis"
+      },
+      "name" : "analysis"
+    },
+    {
+      "expected" : "new",
+      "input" : {
+        "word" : "news"
+      },
+      "name" : "news"
+    },
+    {
+      "expected" : "sery",
+      "input" : {
+        "word" : "series"
+      },
+      "name" : "series"
+    },
+    {
+      "expected" : "specy",
+      "input" : {
+        "word" : "species"
+      },
+      "name" : "species"
+    },
+    {
+      "expected" : "ice",
+      "input" : {
+        "word" : "ice"
+      },
+      "name" : "ice"
+    },
+    {
+      "expected" : "icing",
+      "input" : {
+        "word" : "icing"
+      },
+      "name" : "icing"
+    },
+    {
+      "expected" : "need",
+      "input" : {
+        "word" : "needed"
+      },
+      "name" : "needed"
+    },
+    {
+      "expected" : "feed",
+      "input" : {
+        "word" : "feeding"
+      },
+      "name" : "feeding"
+    },
+    {
+      "expected" : "agre",
+      "input" : {
+        "word" : "agreed"
+      },
+      "name" : "agreed"
+    },
+    {
+      "expected" : "try",
+      "input" : {
+        "word" : "tries"
+      },
+      "name" : "tries"
+    },
+    {
+      "expected" : "tried",
+      "input" : {
+        "word" : "tried"
+      },
+      "name" : "tried"
+    },
+    {
+      "expected" : "trying",
+      "input" : {
+        "word" : "trying"
+      },
+      "name" : "trying"
+    },
+    {
+      "expected" : "lie",
+      "input" : {
+        "word" : "lies"
+      },
+      "name" : "lies"
+    },
+    {
+      "expected" : "die",
+      "input" : {
+        "word" : "dies"
+      },
+      "name" : "dies"
+    },
+    {
+      "expected" : "movy",
+      "input" : {
+        "word" : "movies"
+      },
+      "name" : "movies"
+    },
+    {
+      "expected" : "cafe",
+      "input" : {
+        "word" : "cafes"
+      },
+      "name" : "cafes"
+    },
+    {
+      "expected" : "café",
+      "input" : {
+        "word" : "café"
+      },
+      "name" : "café"
+    },
+    {
+      "expected" : "日本語",
+      "input" : {
+        "word" : "日本語"
+      },
+      "name" : "日本語"
+    },
+    {
+      "expected" : "",
+      "input" : {
+        "word" : ""
+      },
+      "name" : "(empty)"
+    }
+  ]
+}

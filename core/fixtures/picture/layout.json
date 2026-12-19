@@ -1,0 +1,6470 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 159
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1100,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 1100
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4437,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 102.40000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4864,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 115.2,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 288
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 192
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "default, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 120,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 240,
+        "shadowOffset" : 150
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4608,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 4608,
+          "w" : 6144,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 138.24000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 245.75999999999999,
+        "shadowOffset" : 153.59999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : -0,
+          "y" : -0
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 0,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no padding, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1820,
+          "w" : 2380
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 397,
+          "y" : 397
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 150,
+          "w" : 150
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 25,
+          "y" : 25
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2300,
+          "w" : 6000
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 1000,
+          "y" : 1000
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6000,
+          "w" : 2300
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 1000,
+          "y" : 1000
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4779,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2731,
+          "w" : 4096,
+          "x" : 1024,
+          "y" : 1024
+        },
+        "radius" : 81.920000000000002,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 163.84,
+        "shadowOffset" : 102.39999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 5120,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3072,
+          "w" : 4096,
+          "x" : 1024,
+          "y" : 1024
+        },
+        "radius" : 92.159999999999997,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 163.84,
+        "shadowOffset" : 102.39999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3240,
+          "w" : 4320
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 720,
+          "y" : 720
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2040.5,
+          "w" : 2880.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 480,
+          "y" : 480
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 100,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full padding, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 159
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1100,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 1100
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4437,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4864,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 288
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 192
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no corners, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 159
+        },
+        "radius" : 102.60000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 10,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.10000000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.10000000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1100,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 30,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 1100
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 30,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4437,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 341.33333333333337,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4864,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 384,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 288
+        },
+        "radius" : 180,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 192
+        },
+        "radius" : 108.10000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 100,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "full corners, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 159
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1100,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 1100
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4437,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 102.40000000000001,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4864,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 115.2,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 288
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 192
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 50
+        }
+      },
+      "name" : "no shadow, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 159
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 126.88000000000001,
+        "shadowOffset" : 79.300000000000011
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 8,
+        "shadowOffset" : 5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 0.080000000000000002,
+        "shadowOffset" : 0.050000000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 0.080000000000000002,
+        "shadowOffset" : 0.050000000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1100,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 320,
+        "shadowOffset" : 200
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 1100
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 400,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 320,
+        "shadowOffset" : 200
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4437,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 102.40000000000001,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 409.60000000000002,
+        "shadowOffset" : 256
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4864,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 115.2,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 409.60000000000002,
+        "shadowOffset" : 256
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 288
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 230.40000000000001,
+        "shadowOffset" : 144
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 192
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.55000000000000004,
+        "shadowBlur" : 153.68000000000001,
+        "shadowOffset" : 96.050000000000011
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 100,
+          "padding" : 40,
+          "shadow" : 100,
+          "size" : "auto",
+          "softness" : 100
+        }
+      },
+      "name" : "full shadow, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4608,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 4608,
+          "w" : 6144,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : -0,
+          "y" : -0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 0,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 0,
+          "padding" : 0,
+          "shadow" : 0,
+          "size" : "auto",
+          "softness" : 0
+        }
+      },
+      "name" : "flat, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1344,
+          "w" : 2390
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 402,
+          "y" : 159
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 214
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 57,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2700,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 1200
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2880,
+          "w" : 216,
+          "x" : 2964,
+          "y" : 288
+        },
+        "radius" : 6.4794937895476918,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.19100070307007,
+        "shadowOffset" : 71.994375439418803
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2658,
+          "w" : 3987,
+          "x" : 1079,
+          "y" : 399
+        },
+        "radius" : 79.749053542455385,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 159.49810708491077,
+        "shadowOffset" : 99.686316928069218
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2728,
+          "w" : 3638,
+          "x" : 1253,
+          "y" : 364
+        },
+        "radius" : 81.851285340701637,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 145.51339616124736,
+        "shadowOffset" : 90.945872600779595
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2376,
+          "w" : 4224
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 672,
+          "y" : 288
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1464.5,
+          "w" : 2604
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 342,
+          "y" : 192
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1428,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 201
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 160
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 30,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3600,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 1650
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4608,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 288,
+          "x" : 2928,
+          "y" : 384
+        },
+        "radius" : 8.6400000000000006,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 153.59999999999999,
+        "shadowOffset" : 96
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4608,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 598
+        },
+        "radius" : 102.40000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4608,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3638,
+          "w" : 4851,
+          "x" : 647,
+          "y" : 485
+        },
+        "radius" : 109.13684210526316,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 194.02105263157895,
+        "shadowOffset" : 121.26315789473684
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2592,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 396
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1729,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 324
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "standard",
+          "softness" : 50
+        }
+      },
+      "name" : "standard, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1904,
+          "w" : 1904
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 159,
+          "y" : 439
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 120,
+          "w" : 120
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 10,
+          "y" : 10
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 400,
+          "y" : 2250
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4800,
+          "w" : 4800
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 2250,
+          "y" : 400
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1366
+        },
+        "radius" : 102.40000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1152
+        },
+        "radius" : 115.2,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 3456
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 288,
+          "y" : 828
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2305,
+          "w" : 2304.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 192,
+          "y" : 612
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "square",
+          "softness" : 50
+        }
+      },
+      "name" : "square, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 764,
+          "w" : 1181,
+          "x" : 210,
+          "y" : 118
+        },
+        "radius" : 22.919999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 47.240000000000002,
+        "shadowOffset" : 29.525000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 833,
+          "w" : 833,
+          "x" : 384,
+          "y" : 84
+        },
+        "radius" : 24.989999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 33.32,
+        "shadowOffset" : 20.825000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 833,
+          "w" : 833,
+          "x" : 384,
+          "y" : 84
+        },
+        "radius" : 24.989999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 33.32,
+        "shadowOffset" : 20.825000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 833,
+          "w" : 833,
+          "x" : 384,
+          "y" : 84
+        },
+        "radius" : 24.989999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 33.32,
+        "shadowOffset" : 20.825000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 1333,
+          "x" : 134,
+          "y" : 450
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 53.32,
+        "shadowOffset" : 33.325000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 833,
+          "w" : 63,
+          "x" : 769,
+          "y" : 84
+        },
+        "radius" : 1.8899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 33.32,
+        "shadowOffset" : 20.825000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 769,
+          "w" : 1154,
+          "x" : 223,
+          "y" : 116
+        },
+        "radius" : 23.07,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 46.160000000000004,
+        "shadowOffset" : 28.850000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 789,
+          "w" : 1053,
+          "x" : 274,
+          "y" : 106
+        },
+        "radius" : 23.669999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 42.119999999999997,
+        "shadowOffset" : 26.325000000000003
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 758,
+          "w" : 1212,
+          "x" : 194,
+          "y" : 121
+        },
+        "radius" : 22.739999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 48.480000000000004,
+        "shadowOffset" : 30.300000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1000,
+          "w" : 1600
+        },
+        "picture" : {
+          "h" : 738,
+          "w" : 1311,
+          "x" : 145,
+          "y" : 131
+        },
+        "radius" : 22.140000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 52.439999999999998,
+        "shadowOffset" : 32.774999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 35,
+          "w" : 53,
+          "x" : 6,
+          "y" : 15
+        },
+        "radius" : 1.05,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 6,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 6,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 6,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 4,
+          "w" : 53,
+          "x" : 6,
+          "y" : 30
+        },
+        "radius" : 0.12,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 4,
+          "x" : 30,
+          "y" : 6
+        },
+        "radius" : 0.12,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 36,
+          "w" : 53,
+          "x" : 6,
+          "y" : 14
+        },
+        "radius" : 1.0800000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 40,
+          "w" : 53,
+          "x" : 6,
+          "y" : 12
+        },
+        "radius" : 1.2,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 33,
+          "w" : 53,
+          "x" : 6,
+          "y" : 16
+        },
+        "radius" : 0.98999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 64
+        },
+        "picture" : {
+          "h" : 30,
+          "w" : 53,
+          "x" : 6,
+          "y" : 17
+        },
+        "radius" : 0.89999999999999991,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 64,
+          "customWidth" : 64,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom small, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3312,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1416
+        },
+        "radius" : 99.359999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 5120,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 153.59999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 5120,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 153.59999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 5120,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 512
+        },
+        "radius" : 153.59999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 384,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 2880
+        },
+        "radius" : 11.52,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 5120,
+          "w" : 384,
+          "x" : 2880,
+          "y" : 512
+        },
+        "radius" : 11.52,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3413,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1366
+        },
+        "radius" : 102.39,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3840,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1152
+        },
+        "radius" : 115.19999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3200,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1472
+        },
+        "radius" : 96,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6144,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2881,
+          "w" : 5120,
+          "x" : 512,
+          "y" : 1632
+        },
+        "radius" : 86.429999999999993,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 204.80000000000001,
+        "shadowOffset" : 128
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 6144,
+          "customWidth" : 6144,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom huge, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 49,
+          "w" : 76,
+          "x" : 3034,
+          "y" : 8
+        },
+        "radius" : 1.47,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 3.04,
+        "shadowOffset" : 1.9000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 3046,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 3046,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 53,
+          "x" : 3046,
+          "y" : 6
+        },
+        "radius" : 1.5899999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 17,
+          "w" : 233,
+          "x" : 2956,
+          "y" : 24
+        },
+        "radius" : 0.51000000000000001,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 9.3200000000000003,
+        "shadowOffset" : 5.8250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 53,
+          "w" : 4,
+          "x" : 3070,
+          "y" : 6
+        },
+        "radius" : 0.12,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.1200000000000001,
+        "shadowOffset" : 1.3250000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 49,
+          "w" : 74,
+          "x" : 3035,
+          "y" : 8
+        },
+        "radius" : 1.47,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.96,
+        "shadowOffset" : 1.8500000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 51,
+          "w" : 67,
+          "x" : 3039,
+          "y" : 7
+        },
+        "radius" : 1.53,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 2.6800000000000002,
+        "shadowOffset" : 1.675
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 48,
+          "w" : 78,
+          "x" : 3033,
+          "y" : 8
+        },
+        "radius" : 1.4399999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 3.1200000000000001,
+        "shadowOffset" : 1.9500000000000002
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 64,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 47,
+          "w" : 84,
+          "x" : 3030,
+          "y" : 9
+        },
+        "radius" : 1.4099999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 3.3599999999999999,
+        "shadowOffset" : 2.1000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : -5,
+          "customWidth" : 99999,
+          "distance" : 50,
+          "padding" : 40,
+          "shadow" : 50,
+          "size" : "custom",
+          "softness" : 50
+        }
+      },
+      "name" : "custom out of range, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1820,
+          "w" : 2380
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 397,
+          "y" : 397
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 150,
+          "w" : 150
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 25,
+          "y" : 25
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 0,
+          "y" : 0
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2300,
+          "w" : 6000
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 1000,
+          "y" : 1000
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 6000,
+          "w" : 2300
+        },
+        "picture" : {
+          "h" : 4000,
+          "w" : 300,
+          "x" : 1000,
+          "y" : 1000
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 4779,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2731,
+          "w" : 4096,
+          "x" : 1024,
+          "y" : 1024
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 102.39999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 5120,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 3072,
+          "w" : 4096,
+          "x" : 1024,
+          "y" : 1024
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 102.39999999999999
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3240,
+          "w" : 4320
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 720,
+          "y" : 720
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2040.5,
+          "w" : 2880.5
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 480,
+          "y" : 480
+        },
+        "radius" : 0,
+        "shadowAlpha" : 0,
+        "shadowBlur" : 0,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : -20,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 500,
+          "shadow" : "nan",
+          "size" : "auto",
+          "softness" : "inf"
+        }
+      },
+      "name" : "sliders out of range, 1920.5x1080.5"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1660,
+          "w" : 2952
+        },
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586,
+          "x" : 683,
+          "y" : 317
+        },
+        "radius" : 30.779999999999998,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 63.440000000000005,
+        "shadowOffset" : 39.650000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1026,
+          "w" : 1586
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 1586.0x1026.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 140,
+          "w" : 249
+        },
+        "picture" : {
+          "h" : 100,
+          "w" : 100,
+          "x" : 75,
+          "y" : 20
+        },
+        "radius" : 3,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 4,
+        "shadowOffset" : 2.5
+      },
+      "input" : {
+        "picture" : {
+          "h" : 100,
+          "w" : 100
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 100.0x100.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1,
+          "w" : 1
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 1.0x1.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1,
+          "w" : 2
+        },
+        "picture" : {
+          "h" : 1,
+          "w" : 1,
+          "x" : 1,
+          "y" : 0
+        },
+        "radius" : 0.029999999999999999,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 0.040000000000000001,
+        "shadowOffset" : 0.025000000000000001
+      },
+      "input" : {
+        "picture" : {
+          "h" : 0,
+          "w" : 0
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 0.0x0.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3150,
+          "w" : 5600
+        },
+        "picture" : {
+          "h" : 300,
+          "w" : 4000,
+          "x" : 800,
+          "y" : 1425
+        },
+        "radius" : 9,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 160,
+        "shadowOffset" : 100
+      },
+      "input" : {
+        "picture" : {
+          "h" : 300,
+          "w" : 4000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 4000.0x300.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2468,
+          "w" : 185,
+          "x" : 2980,
+          "y" : 494
+        },
+        "radius" : 5.5540377661711524,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 98.738449176376051,
+        "shadowOffset" : 61.71153073523503
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 300
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 300.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2160,
+          "w" : 3240,
+          "x" : 1452,
+          "y" : 648
+        },
+        "radius" : 64.798734399718754,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 129.59746879943751,
+        "shadowOffset" : 80.998417999648439
+      },
+      "input" : {
+        "picture" : {
+          "h" : 4000,
+          "w" : 6000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 6000.0x4000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 3456,
+          "w" : 6144
+        },
+        "picture" : {
+          "h" : 2254,
+          "w" : 3005,
+          "x" : 1570,
+          "y" : 601
+        },
+        "radius" : 67.615553925165074,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 120.20542920029348,
+        "shadowOffset" : 75.128393250183422
+      },
+      "input" : {
+        "picture" : {
+          "h" : 9000,
+          "w" : 12000
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 12000.0x9000.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 2952,
+          "w" : 5248
+        },
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880,
+          "x" : 1184,
+          "y" : 576
+        },
+        "radius" : 54,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 115.2,
+        "shadowOffset" : 72
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1800,
+          "w" : 2880
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 2880.0x1800.0"
+    },
+    {
+      "expected" : {
+        "canvas" : {
+          "h" : 1848.5,
+          "w" : 3287
+        },
+        "picture" : {
+          "h" : 1081,
+          "w" : 1921,
+          "x" : 683,
+          "y" : 384
+        },
+        "radius" : 32.43,
+        "shadowAlpha" : 0.27500000000000002,
+        "shadowBlur" : 76.840000000000003,
+        "shadowOffset" : 48.025000000000006
+      },
+      "input" : {
+        "picture" : {
+          "h" : 1080.5,
+          "w" : 1920.5
+        },
+        "style" : {
+          "background" : {
+            "preset" : "mist"
+          },
+          "corners" : 30,
+          "customHeight" : 1000,
+          "customWidth" : 1600,
+          "distance" : 50,
+          "padding" : 80,
+          "shadow" : 50,
+          "size" : "wide",
+          "softness" : 50
+        }
+      },
+      "name" : "wide with padding, 1920.5x1080.5"
+    }
+  ],
+  "constants" : {
+    "customMax" : 6144,
+    "customMin" : 64,
+    "maxSide" : 6144
+  },
+  "note" : "The editor's look and the picture's size in pixels in, where everything goes out (canvas size, the picture's rectangle, corner radius, shadow). Rounding follows Swift's .rounded() (half away from zero) and ceil. A NaN or infinite slider is read as 0 and then clamped. The saved file is never above `maxSide` on its long side."
+}

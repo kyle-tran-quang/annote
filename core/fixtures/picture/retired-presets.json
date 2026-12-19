@@ -1,0 +1,82 @@
+{
+  "cases" : [
+    {
+      "expected" : "mist",
+      "input" : {
+        "name" : "mist"
+      },
+      "name" : "mist"
+    },
+    {
+      "expected" : "clay",
+      "input" : {
+        "name" : "blush"
+      },
+      "name" : "blush"
+    },
+    {
+      "expected" : "graphite",
+      "input" : {
+        "name" : "slate"
+      },
+      "name" : "slate"
+    },
+    {
+      "expected" : "fog",
+      "input" : {
+        "name" : "dusk"
+      },
+      "name" : "dusk"
+    },
+    {
+      "expected" : "midnight",
+      "input" : {
+        "name" : "cobalt"
+      },
+      "name" : "cobalt"
+    },
+    {
+      "expected" : "midnight",
+      "input" : {
+        "name" : "aurora"
+      },
+      "name" : "aurora"
+    },
+    {
+      "expected" : "umber",
+      "input" : {
+        "name" : "ember"
+      },
+      "name" : "ember"
+    },
+    {
+      "expected" : "graphite",
+      "input" : {
+        "name" : "ink"
+      },
+      "name" : "ink"
+    },
+    {
+      "expected" : "mist",
+      "input" : {
+        "name" : "unknown"
+      },
+      "name" : "unknown"
+    },
+    {
+      "expected" : "mist",
+      "input" : {
+        "name" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : "mist",
+      "input" : {
+        "name" : "MIST"
+      },
+      "name" : "MIST"
+    }
+  ],
+  "note" : "A preset name from an earlier build gives the preset that stands in for it. An unknown name gives Mist."
+}

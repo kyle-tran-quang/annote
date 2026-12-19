@@ -1,0 +1,180 @@
+{
+  "cases" : [
+    {
+      "expected" : "harbor",
+      "input" : {
+        "name" : "Harbor"
+      },
+      "name" : "Harbor"
+    },
+    {
+      "expected" : "harbor",
+      "input" : {
+        "name" : "  Harbor  "
+      },
+      "name" : "  Harbor  "
+    },
+    {
+      "expected" : "harbor",
+      "input" : {
+        "name" : "Harbor!"
+      },
+      "name" : "Harbor!"
+    },
+    {
+      "expected" : "my-project-2",
+      "input" : {
+        "name" : "My Project 2"
+      },
+      "name" : "My Project 2"
+    },
+    {
+      "expected" : "a-b-c",
+      "input" : {
+        "name" : "a/b\\c"
+      },
+      "name" : "a/b\\c"
+    },
+    {
+      "expected" : "project",
+      "input" : {
+        "name" : ".."
+      },
+      "name" : ".."
+    },
+    {
+      "expected" : "project",
+      "input" : {
+        "name" : "---"
+      },
+      "name" : "---"
+    },
+    {
+      "expected" : "project",
+      "input" : {
+        "name" : ""
+      },
+      "name" : "(empty)"
+    },
+    {
+      "expected" : "project",
+      "input" : {
+        "name" : "   "
+      },
+      "name" : "   "
+    },
+    {
+      "expected" : "ünïcödé-café",
+      "input" : {
+        "name" : "Ünïcödé Café"
+      },
+      "name" : "Ünïcödé Café"
+    },
+    {
+      "expected" : "日本語プロジェクト",
+      "input" : {
+        "name" : "日本語プロジェクト"
+      },
+      "name" : "日本語プロジェクト"
+    },
+    {
+      "expected" : "upper-lower",
+      "input" : {
+        "name" : "UPPER lower"
+      },
+      "name" : "UPPER lower"
+    },
+    {
+      "expected" : "a-b",
+      "input" : {
+        "name" : "a--b"
+      },
+      "name" : "a--b"
+    },
+    {
+      "expected" : "lead-and-trail",
+      "input" : {
+        "name" : "-lead-and-trail-"
+      },
+      "name" : "-lead-and-trail-"
+    },
+    {
+      "expected" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "input" : {
+        "name" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "name" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "expected" : "emoji-name",
+      "input" : {
+        "name" : "emoji 😀 name"
+      },
+      "name" : "emoji 😀 name"
+    },
+    {
+      "expected" : "tab-name",
+      "input" : {
+        "name" : "tab\tname"
+      },
+      "name" : "tab\tname"
+    },
+    {
+      "expected" : "dots-in-name",
+      "input" : {
+        "name" : "dots.in.name"
+      },
+      "name" : "dots.in.name"
+    },
+    {
+      "expected" : "under-score",
+      "input" : {
+        "name" : "under_score"
+      },
+      "name" : "under_score"
+    },
+    {
+      "expected" : "harbor-2026-12",
+      "input" : {
+        "name" : "Harbor 2026-12"
+      },
+      "name" : "Harbor 2026-12"
+    },
+    {
+      "expected" : "àéî",
+      "input" : {
+        "name" : "ÀÉÎ"
+      },
+      "name" : "ÀÉÎ"
+    },
+    {
+      "expected" : "ß-straße",
+      "input" : {
+        "name" : "ß straße"
+      },
+      "name" : "ß straße"
+    },
+    {
+      "expected" : "i̇stanbul",
+      "input" : {
+        "name" : "İstanbul"
+      },
+      "name" : "İstanbul"
+    },
+    {
+      "expected" : "ǆ",
+      "input" : {
+        "name" : "ǅ"
+      },
+      "name" : "ǅ"
+    },
+    {
+      "expected" : "x́y",
+      "input" : {
+        "name" : "x́y"
+      },
+      "name" : "x́y"
+    }
+  ],
+  "note" : "Project display name in, folder name out. Letters and digits (Unicode aware) are kept, lower-cased. Everything else is a dash. Runs of dashes become one. At most 48 characters. Empty gives 'project'. UNVERIFIED: Foundation's lowercased() and CharacterSet.alphanumerics for non-ASCII. The Rust port should match the ASCII and Latin-1 cases exactly and report any difference elsewhere."
+}
