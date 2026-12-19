@@ -6,20 +6,36 @@ struct LibraryFlowLayout: Layout {
     var lineSpacing: CGFloat = 6
     var centered = false
 
-    private func lines(_ subviews: Subviews, width: CGFloat) -> [[(index: Int, size: CGSize)]] {
-        var out: [[(Int, CGSize)]] = [[]], x: CGFloat = 0
+    private typealias Line = [(index: Int, size: CGSize)]
+
+    private func lines(_ subviews: Subviews, width: CGFloat) -> [Line] {
+        var out: [Line] = [[]]
+        var x: CGFloat = 0
         for (i, s) in subviews.enumerated() {
-            let size = s.sizeThatFits(.unspecified)
+            let size: CGSize = s.sizeThatFits(.unspecified)
             if x > 0, x + size.width > width { out.append([]); x = 0 }
-            out[out.count - 1].append((i, size)); x += size.width + spacing
+            out[out.count - 1].append((index: i, size: size)); x += size.width + spacing
         }
-        return out.filter { !$0.isEmpty }.map { $0.map { (index: $0.0, size: $0.1) } }
+        return out.filter { !$0.isEmpty }
+    }
+    private func lineWidth(_ l: Line) -> CGFloat {
+        var sum: CGFloat = 0
+        for item in l { sum += item.size.width }
+        return sum + spacing * CGFloat(max(0, l.count - 1))
+    }
+    private func lineHeight(_ l: Line) -> CGFloat {
+        var tallest: CGFloat = 0
+        for item in l { tallest = max(tallest, item.size.height) }
+        return tallest
     }
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let w = proposal.width ?? .infinity
-        let ls = lines(subviews, width: w)
-        let h = ls.map { $0.map(\.size.height).max() ?? 0 }.reduce(0, +) + lineSpacing * CGFloat(max(0, ls.count - 1))
-        let used = ls.map { l in l.map(\.size.width).reduce(0, +) + spacing * CGFloat(max(0, l.count - 1)) }.max() ?? 0
+        let w: CGFloat = proposal.width ?? .infinity
+        let ls: [Line] = lines(subviews, width: w)
+        // Written out with the types named: the one-line version took the compiler about 1.6 s to type-check.
+        var heights: CGFloat = 0
+        var used: CGFloat = 0
+        for l in ls { heights += lineHeight(l); used = max(used, lineWidth(l)) }
+        let h: CGFloat = heights + lineSpacing * CGFloat(max(0, ls.count - 1))
         return CGSize(width: w.isFinite ? w : used, height: h)
     }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

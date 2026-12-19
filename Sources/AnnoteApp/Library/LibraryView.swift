@@ -37,6 +37,10 @@ public struct LibraryView: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
+        // Get a model (PRD 5.12). One sheet for the whole window, because both the Ask pane and the Settings page ask for it.
+        .sheet(isPresented: Binding(get: { state.model.models.showGetModel }, set: { state.model.models.showGetModel = $0 })) {
+            GetModelSheet(hub: state.model.models, close: { state.model.models.showGetModel = false; state.model.models.clearDownload() })
+        }
         .onDrop(of: [.fileURL, .image, .png, .tiff], delegate: LibraryDropDelegate(state: state))
         // The system's own toggle does not appear in this window, with or without the SDK stamp. Read from the toolbar items by the shots
         // tool, not guessed: with this button and the line below both removed, the toolbar holds only the search field, and the search
@@ -134,6 +138,12 @@ public struct LibraryView: View {
                             LibraryZoomControl(stop: onCanvas ? state.themeStop : state.stop, enabled: state.zoomPillEnabled, onCanvas: onCanvas) { onCanvas ? state.setThemeStop($0) : state.setStop($0) }
                         }
                         Spacer(minLength: 0)
+                        if let n = state.namer.progress {
+                            HStack(spacing: 8) {
+                                Text(Words.Library.naming(n.done, of: n.of)).font(.callout).foregroundStyle(.secondary).accessibilityAddTraits(.updatesFrequently)
+                                Button(Words.Library.stopNaming) { state.namer.stop() }.buttonStyle(.link).font(.callout)
+                            }.padding(.trailing, 8)
+                        }
                         if let m = state.importMessage {
                             Text(m).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.trailing).lineLimit(2).frame(maxWidth: 280, alignment: .trailing)
                                 .padding(.trailing, 8).transition(.opacity).accessibilityAddTraits(.updatesFrequently)
@@ -142,6 +152,7 @@ public struct LibraryView: View {
                     }
                     if state.projectID != nil && !state.scopeItems.isEmpty { modeSwitch }
                 }
+                .overlay(alignment: .bottom) { if state.hasPicks { LibrarySelectionBar(state: state).padding(.bottom, 54).transition(.opacity) } }
             }
             .padding(.horizontal, 18).padding(.bottom, 18)
         }

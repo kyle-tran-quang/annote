@@ -20,3 +20,6 @@ Cargo.lock
 # Node / npm
 node_modules/
 windows/ui/dist/
+
+# The fast local app build (scripts/bundle.sh)
+.build-fast/

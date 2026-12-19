@@ -66,7 +66,8 @@ struct IslandRootView: View {
         case .collapsed: "collapsed"; case .peek: "peek"; case .selecting: "selecting"; case .card: "card"; case .panel: "panel"
         case .error(let e): "error \(e.text)"
         case .confirm(let s): "confirm \(s)"
-        case .reminder: "reminder"
+        case .undo(let s): "undo \(s)"
+        case .nudge: "nudge"
         }
     }
 
@@ -75,7 +76,7 @@ struct IslandRootView: View {
         if style.isNotch { return IslandShape(top: 0, bottom: open ? 26 : 11) }
         if !open { return IslandShape(top: size.height / 2, bottom: size.height / 2) }
         switch v {
-        case .selecting, .confirm: return IslandShape(top: 20, bottom: 20)
+        case .selecting, .confirm, .undo: return IslandShape(top: 20, bottom: 20)
         default: return IslandShape(top: 24, bottom: 24)
         }
     }
@@ -97,10 +98,11 @@ struct IslandRootView: View {
                 .accessibilityAddTraits(.isButton)
         case .selecting: SelectingView(style: style)
         case .confirm(let s): ConfirmView(text: s, style: style)
+        case .undo(let s): UndoView(text: s, style: style, onUndo: { model.undoFromIsland() })
         case .card: NoteCardView(model: model, style: style, micState: env.micState, onMic: env.onMic)
         case .panel: PanelView(model: model, style: style, mic: env.panelMic, openLibrary: env.openLibrary, openItem: env.openItem)
         case .error(let e): ErrorView(error: e, style: style, onFix: { env.fix(e); model.dismissError() }, onDismiss: { model.dismissError() })
-        case .reminder(let m): ReminderView(minutes: m, keys: model.hotkey.caps, style: style, onDismiss: { model.dismissReminder() })
+        case .nudge(let m): NudgeView(minutes: m, keys: model.hotkey.caps, style: style, onDismiss: { model.dismissNudge() })
         }
     }
 }
@@ -178,6 +180,23 @@ struct ConfirmView: View {
     var body: some View { ToastView(text: text, style: style) }
 }
 
+/// "Note deleted" and its Undo button, in one row (owner, 2026-12-18). It is the one confirmation with a button, so it does not use
+/// `ToastView`. The island is non-activating: a click on Undo works without taking the keyboard, and no key is read here.
+struct UndoView: View {
+    let text: String
+    let style: IslandStyle
+    let onUndo: () -> Void
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(text).font(.system(size: 13, weight: .medium)).foregroundStyle(Ink.primary).lineLimit(1)
+            Button(Words.undo, action: onUndo).buttonStyle(IslandButtonStyle())
+        }
+        .padding(.horizontal, IslandLayout.side)
+        .padding(.top, style.topInset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 /// The problem, the fix, and Dismiss. No apology.
 struct ErrorView: View {
     let error: IslandError
@@ -202,21 +221,21 @@ struct ErrorView: View {
     }
 }
 
-/// The reminder: how long since the last save, the shortcut that saves, and Dismiss. No Snooze (owner, 2026-12-09). No sound, no focus
-/// (the island is non-activating). The shortcut is shown so the cue comes with its action. The 7 second timer pauses while the pointer is on it.
-struct ReminderView: View {
+/// The nudge: how much work since the last save, the shortcut that saves, and Dismiss. No Snooze. No sound, no focus (the island is
+/// non-activating). The shortcut is shown so the cue comes with its action. It closes by itself after 7 seconds.
+struct NudgeView: View {
     let minutes: Int
     let keys: [String]
     let style: IslandStyle
     let onDismiss: () -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: IslandLayout.gap) {
-            Text(Words.reminderLine(minutes)).font(.system(size: 13)).foregroundStyle(Ink.primary)
+            Text(Words.nudgeLine(minutes)).font(.system(size: 13)).foregroundStyle(Ink.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 4) {
                 ForEach(Array(keys.enumerated()), id: \.offset) { KeyCap(text: $0.element) }
-                Text(Words.reminderDo).font(.system(size: 12)).foregroundStyle(Ink.muted).padding(.leading, 4).lineLimit(1)
+                Text(Words.nudgeDo).font(.system(size: 12)).foregroundStyle(Ink.muted).padding(.leading, 4).lineLimit(1)
                 Spacer(minLength: 8)
                 Button(Words.dismiss, action: onDismiss).buttonStyle(IslandButtonStyle())
             }
@@ -300,12 +319,18 @@ struct ProjectMenu: View {
     let weight: Font.Weight
     let choose: (String) -> Void
     var maxWidth: CGFloat = 200
+    /// The last entry, "New project" with a plus (owner, 2026-12-17). nil leaves it out.
+    var addProject: (() -> Void)? = nil
     @Environment(\.isRendering) private var rendering
 
     var body: some View {
         if rendering { label } else {
             Menu {
                 ForEach(projects) { p in Button(p.name) { choose(p.id) } }
+                if let addProject {
+                    Divider()
+                    Button(action: addProject) { Label(Words.newProject, systemImage: "plus") }
+                }
             } label: { label }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize(horizontal: false, vertical: true).frame(maxWidth: maxWidth + 14, alignment: .leading)
             .padding(.leading, -4)        // the borderless menu button adds about 4 pt of inset (seen in a snapshot of the real view)
@@ -333,6 +358,57 @@ struct ProjectMenu: View {
             .lineLimit(1).truncationMode(.tail)
             .frame(maxWidth: maxWidth + 14, alignment: .leading)
             .contentShape(Rectangle())
+    }
+}
+
+/// The name field that takes the project menu's place after "New project" (owner, 2026-12-17). Return makes the project. Esc is the
+/// controller's (`KeyRouter.cancelNaming`). Clicking away from an empty field closes it, as in the Library's sidebar. It always asks for the
+/// keyboard: choosing the entry is the click that lets the island take it. While rendering it draws a stand-in with the same metrics.
+struct ProjectNameField: View {
+    @Binding var text: String
+    let size: CGFloat
+    var maxWidth: CGFloat = 200
+    let onSubmit: () -> Void
+    let onCancel: () -> Void
+    @FocusState private var focused: Bool
+    /// Set once the field has held the keyboard. Losing focus closes an empty field only after that, so a field that opens before its window
+    /// is key (a corner card) is not closed by the focus it never had yet.
+    @State private var hadFocus = false
+    @Environment(\.isRendering) private var rendering
+    private let caret = Color(red: 0.30, green: 0.52, blue: 1.0)
+
+    var body: some View {
+        Group {
+            if rendering {
+                HStack(spacing: 1) {
+                    if text.isEmpty { Rectangle().fill(caret).frame(width: 2, height: size + 3); Text(Words.newProject).foregroundStyle(Ink.muted) }
+                    else { Text(text).foregroundStyle(Ink.primary).lineLimit(1); Rectangle().fill(caret).frame(width: 2, height: size + 3) }
+                    Spacer(minLength: 0)
+                }
+                .font(.system(size: size, weight: .semibold))
+            } else {
+                // As in NoteField: the system's own prompt colour is too faint on black, so the placeholder is drawn on top.
+                TextField("", text: $text)
+                    .textFieldStyle(.plain).focusEffectDisabled()
+                    .overlay(alignment: .leading) {
+                        if text.isEmpty { Text(Words.newProject).font(.system(size: size, weight: .semibold)).foregroundStyle(Ink.muted).allowsHitTesting(false) }
+                    }
+                    .font(.system(size: size, weight: .semibold)).foregroundStyle(Ink.primary).tint(caret)
+                    .focused($focused)
+                    .onSubmit(onSubmit)
+                    .onAppear { focused = true }
+                    // The window becomes key a moment after the view appears (a card that had no keyboard). Ask again then.
+                    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+                        DispatchQueue.main.async { focused = true }
+                    }
+                    .onChange(of: focused) { _, now in
+                        if now { hadFocus = true }
+                        else if hadFocus && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { onCancel() }
+                    }
+            }
+        }
+        .padding(.horizontal, 8).frame(width: maxWidth + 14, height: 24, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Ink.well))
     }
 }
 

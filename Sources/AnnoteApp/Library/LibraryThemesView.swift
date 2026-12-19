@@ -79,6 +79,7 @@ struct LibraryThemesView: View {
             else if canvas.focus == .item(item.id) { canvas.focus = .none }
         }
         .onTapGesture { if !canvas.justDragged { state.open(item: item.id) } }
+        .modifier(LibraryAskMenu(state: state, id: item.id))
         .accessibilityElement(children: .ignore).accessibilityAddTraits(.isButton)
         .accessibilityLabel("#\(item.id) \(LibraryGrouping.title(item))")
         .accessibilityAction { state.open(item: item.id) }

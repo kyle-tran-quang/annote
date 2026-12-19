@@ -130,7 +130,7 @@ import AnnoteCore
         let r = Rig(); defer { r.cleanup() }
         await open(r); r.model.draft = "oops"
         r.model.deleteCardItem()
-        check("Delete removes the item and says Deleted", r.model.items.isEmpty && r.model.view == .confirm(Words.deleted))
+        check("Delete removes the item and says Deleted, with Undo", r.model.items.isEmpty && r.model.view == .undo(Words.deleted), "\(r.model.view)")
         check("Delete leaves the Library's Undo bar able to restore it", r.model.undoBar == .item(101), "\(String(describing: r.model.undoBar))")
     }
     do {
@@ -150,6 +150,71 @@ import AnnoteCore
         check("a failed Delete keeps the card and the item", r.model.view == .card && r.model.items.count == 1 && r.model.cardItemID != nil, "\(r.model.view)")
         check("and says so after the card closes", { r.model.closeCard(.save); r.sched.fire("toast"); return r.model.view == .error(.deleteFailed) }(), "\(r.model.view)")
         check("the error is the Library's own words", IslandError.deleteFailed.text == Words.Library.deleteFailed && (12...20).contains(Words.count(IslandError.deleteFailed.text)))
+    }
+
+    // ---- Delete of a plain Note: "Note deleted" with an Undo button (owner, 2026-12-18) ----
+    func noteCard(_ r: Rig, _ text: String) -> Int? {
+        let project = r.model.activeProject
+        guard r.model.addNote(text, to: project), let made = r.model.items.first(where: { $0.kind == .note && $0.note == text }) else { return nil }
+        r.model.openCard(made.id, keyboard: true)
+        return made.id
+    }
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        await open(r); r.model.closeCard(.save); r.sched.fire("toast")
+        guard let id = noteCard(r, "Cut the tour.") else { check("a Note could be made for the delete checks", false); return }
+        r.model.deleteCardItem()
+        check("deleting a Note says Note deleted, with Undo, and not the old one word toast", r.model.view == .undo(Words.noteDeleted) && r.model.items.first(where: { $0.id == id }) == nil, "\(r.model.view)")
+        check("the message stays for as long as the delete can be undone", r.sched.pending["toast"]?.0 == NoteRules.undoSeconds && r.sched.pending["undo-delete"]?.0 == NoteRules.undoSeconds, "\(String(describing: r.sched.pending["toast"]?.0)) \(String(describing: r.sched.pending["undo-delete"]?.0))")
+        check("the word budget holds: Note deleted and Undo are three words", Words.count(Words.noteDeleted) + Words.count(Words.undo) == 3)
+        r.model.undoFromIsland()
+        check("Undo brings the Note back with its number and its note, and the island goes quiet", r.model.items.contains { $0.id == id && $0.note == "Cut the tour." } && r.model.view == .collapsed && r.model.deletedItems.isEmpty, "\(r.model.view)")
+        let fresh = Vault(root: r.root); try? fresh.reload()
+        check("and it is on disk again", fresh.item(id)?.note == "Cut the tour.")
+    }
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        guard let id = noteCard(r, "Keep this one.") else { check("a Note could be made for the delete checks", false); return }
+        r.model.deleteCardItem()
+        r.sched.fire("toast")
+        check("when the time is up the message goes and the island is quiet", r.model.view == .collapsed)
+        r.sched.fire("undo-delete")
+        check("and the delete can no longer be undone", r.model.deletedItems.isEmpty && r.model.items.first(where: { $0.id == id }) == nil)
+    }
+    do {
+        // The Library's bar brought it back first: the island's Undo has nothing to restore, and must not bring back anything else.
+        let r = Rig(); defer { r.cleanup() }
+        guard let id = noteCard(r, "Back already.") else { check("a Note could be made for the delete checks", false); return }
+        r.model.deleteCardItem()
+        r.model.undoLast()
+        let count = r.model.items.count
+        r.model.undoFromIsland()
+        check("an Undo already done in the Library leaves the island's message closing quietly", r.model.view == .collapsed && r.model.items.count == count && r.model.items.contains { $0.id == id }, "\(r.model.view)")
+    }
+    do {
+        // The restore fails (the folder cannot be written): the person is told, with the Library's own words, and the item stays deleted.
+        let r = Rig(); defer { r.cleanup() }
+        guard let id = noteCard(r, "Cannot return.") else { check("a Note could be made for the delete checks", false); return }
+        r.model.deleteCardItem()
+        try? FileManager.default.removeItem(at: r.root.appendingPathComponent(r.model.activeProject).appendingPathComponent("items"))
+        try? "block".write(to: r.root.appendingPathComponent(r.model.activeProject).appendingPathComponent("items"), atomically: true, encoding: .utf8)
+        r.model.undoFromIsland()
+        check("a restore that fails says so in the Library's words", r.model.view == .error(.undoFailed) && r.model.items.first(where: { $0.id == id }) == nil, "\(r.model.view)")
+        check("the error text is the Library's and within its limit", IslandError.undoFailed.text == Words.Library.undoFailed && (12...20).contains(Words.count(IslandError.undoFailed.text)), "\(Words.count(IslandError.undoFailed.text))")
+    }
+    do {
+        // Only a Note gets the new words. An Image keeps the one word toast it had, and the Undo bar keeps its number.
+        let r = Rig(); defer { r.cleanup() }
+        await open(r); r.model.deleteCardItem()
+        check("an Image still says Deleted, with Undo", r.model.view == .undo(Words.deleted), "\(r.model.view)")
+        let gone = r.model.deletedItem!
+        check("the Library's bar names a Note as Note deleted and any other kind by its number", Words.Library.deleted(gone) == Words.Library.deletedNumber(gone.id) && { var n = gone; n.kind = .note; return Words.Library.deleted(n) == Words.noteDeleted }())
+    }
+    do {
+        // A key on this state does nothing: it takes no keys (the island is non-activating), so a stray Return cannot undo or save.
+        check("the Undo state takes no keys", KeyRouter.action(keyCode: KeyRouter.returnKey, flags: [], view: .undo(Words.noteDeleted), editing: false, composing: false) == .passThrough
+              && KeyRouter.action(keyCode: KeyRouter.escape, flags: [], view: .undo(Words.noteDeleted), editing: false, composing: false) == .passThrough
+              && !KeyRule.allowsKey(view: .undo(Words.noteDeleted), cardHasKeyboard: true, userClicked: true))
     }
 
     // ---- first run is not ended by anything but a save ----
@@ -175,12 +240,12 @@ import AnnoteCore
         check("the next save replaces it", r.model.view == .card, "\(r.model.view)")
     }
     do {
-        // The two timed things stay timed: the Saved status, and the reminder.
+        // The two timed things stay timed: the Saved status, and the nudge.
         let r = Rig(); defer { r.cleanup() }
         await open(r); r.model.closeCard(.save)
         check("the Saved status is timed at the toast time", r.sched.pending["toast"]?.0 == NoteRules.toastSeconds)
-        r.model.showReminderSample()
-        check("the reminder is still timed", r.sched.pending["error"]?.0 == NoteRules.errorSeconds)
+        r.model.show(.nudge(45))
+        check("the nudge is still timed", r.sched.pending["error"]?.0 == NoteRules.errorSeconds)
     }
 
     // ---- the panel's row: Save, Cancel, and Esc are one path ----
@@ -210,7 +275,7 @@ import AnnoteCore
 
     // ---- the Esc fix: another window of Annote's taking over closes the card or the panel ----
     do {
-        let views: [IslandView] = [.collapsed, .peek, .selecting, .card, .panel, .error(.paused), .confirm(Words.saved), .reminder(30)]
+        let views: [IslandView] = [.collapsed, .peek, .selecting, .card, .panel, .error(.paused), .confirm(Words.saved), .nudge(30)]
         for v in views {
             let opens = v == .card || v == .panel
             check("click away rule, a titled window of Annote's, \(v): \(opens)", ClickAwayRule.closes(view: v, isIsland: false, isTitled: true) == opens)
@@ -231,6 +296,13 @@ import AnnoteCore
         check("keys: Delete and Command-Delete are not routed", act(51) == .passThrough && act(51, .command) == .passThrough)
         check("keys: Esc while composing passes through", act(esc, composing: true) == .passThrough)
         check("keys: Esc with a modifier passes through", act(esc, .command) == .passThrough)
+        func naming(_ k: UInt16, _ f: NSEvent.ModifierFlags = [], _ v: IslandView, composing: Bool = false) -> KeyAction {
+            KeyRouter.action(keyCode: k, flags: f, view: v, editing: false, composing: composing, naming: true)
+        }
+        check("keys: Esc with the project name field open closes only the field, on the card and on the panel", naming(esc, [], .card) == .cancelNaming && naming(esc, [], .panel) == .cancelNaming)
+        check("keys: with the name field open Return and Command-Return are not ours", naming(ret, [], .card) == .passThrough && naming(ret, .command, .card) == .saveAndCopyCard && naming(ret, [], .panel) == .passThrough)
+        check("keys: Esc with the name field open still passes through while composing or with a modifier", naming(esc, [], .card, composing: true) == .passThrough && naming(esc, .command, .panel) == .passThrough)
+        check("keys: the name field adds no key to any other view", [IslandView.collapsed, .selecting, .peek, .confirm(Words.saved), .error(.paused)].allSatisfy { naming(esc, [], $0) == .passThrough })
         check("keys: Esc closes the panel, or cancels a row edit", act(esc, [], .panel) == .closePanel && act(esc, [], .panel, editing: true) == .cancelEdit)
         for v in [IslandView.collapsed, .selecting, .peek, .confirm(Words.saved), .error(.paused)] {
             check("keys: nothing is routed on \(v)", act(esc, [], v) == .passThrough && act(ret, .command, v) == .passThrough)

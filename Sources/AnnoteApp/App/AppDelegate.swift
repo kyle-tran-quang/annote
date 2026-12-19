@@ -35,6 +35,7 @@ import AnnoteCore
         let model = AppModel(vault: Vault(root: vaultRoot), clipboard: s.clipboard, front: s.front, capture: s.capture, hotkeys: s.hotkeys,
                              systemShortcuts: s.systemShortcuts, corners: s.corners, scheduler: s.scheduler, defaults: defaults)
         model.secondsSinceKey = s.secondsSinceKey
+        model.secondsSinceInput = TypingClock.secondsSinceInput
         // UX 2.3.4: pause never survives a quit. The model remembers it, so it is cleared here.
         if model.paused { model.setPaused(false) }
         model.start()
@@ -57,6 +58,13 @@ import AnnoteCore
         Wiring.refreshWhenNeeded(model)
 
         shortcutNotice = ShortcutNoticeController(model: model, openSettings: open.settings)
+        // Settings, About, View tutorial (owner, 2026-12-17). It plays first run again as a replay (FirstRunFlow.replay), and a window that
+        // is already up, the real first run or an earlier replay, is brought forward and not made twice.
+        model.viewTutorial = { [weak self] in
+            guard let self, let model = self.model else { return }
+            self.firstRun = FirstRunWindowController.tutorial(model: model, current: self.firstRun, openSettings: open.settings,
+                                                              onClosed: { [weak self] in self?.syncShortcutNotice() })
+        }
 
         showIsland()
         if let step = FirstRun.stepAtLaunch(model) {
@@ -86,6 +94,9 @@ import AnnoteCore
         showLibrary()
         return false
     }
+
+    /// Writes the decision files that are waiting (PRD 5.26), so a change made just before quitting is not lost.
+    public func applicationWillTerminate(_ notification: Notification) { model?.flushContext() }
 
     /// A menu bar app stays alive with no window open.
     public func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

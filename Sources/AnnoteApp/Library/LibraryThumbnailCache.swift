@@ -21,6 +21,16 @@ public final class LibraryThumbnailCache: @unchecked Sendable {
         return img
     }
 
+    /// The picture's own size in pixels as it is shown (a turned picture is swapped), read from the file's header without decoding it.
+    /// nil when the file is missing or is not an image.
+    public static func pixelSize(of url: URL) -> CGSize? {
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let p = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+              let w = p[kCGImagePropertyPixelWidth] as? Int, let h = p[kCGImagePropertyPixelHeight] as? Int, w > 0, h > 0 else { return nil }
+        let turned = (5...8).contains((p[kCGImagePropertyOrientation] as? Int) ?? 1)
+        return turned ? CGSize(width: h, height: w) : CGSize(width: w, height: h)
+    }
+
     static func decode(_ url: URL, maxPixel: Int) -> CGImage? {
         guard let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
         let opts: [CFString: Any] = [

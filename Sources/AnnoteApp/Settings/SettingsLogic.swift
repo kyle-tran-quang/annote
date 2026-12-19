@@ -133,23 +133,55 @@ enum SettingsLogic {
         p.directoryURL = Vault.defaultRoot.deletingLastPathComponent()
         return QuietWindows.runModal(p) ? p.url : nil
     }
-    /// The local model, as the runtime reports it. Filled by `refreshModel`. Settings shows the name, size and runtime, never a path (PRD 5.12).
-    var modelState: LocalModelState = .notFound
-    var modelChosen: String { model.defaults.string(forKey: AskState.chosenKey) ?? modelChoices.first?.name ?? "" }
-    var modelChoices: [LocalModelInfo] { if case .ready(let m) = modelState { m } else { [] } }
+    /// The models, as the app's one hub reports them (PRD 5.12). Settings and the Ask pane read the same one, so they cannot disagree.
+    var hub: ModelHub { model.models }
+    var modelChoices: [LocalModelInfo] { hub.models }
+    var modelChosen: String { hub.activeModel?.name ?? "" }
+    /// What the row says: the model in use and where it runs, or what is missing.
     var modelSummary: String {
-        switch modelState {
-        case .ready(let m): if let c = LocalModel.pick(model.defaults.string(forKey: AskState.chosenKey), from: m) { return [c.name, c.sizeText, "Ollama"].filter { !$0.isEmpty }.joined(separator: ", ") } else { return Words.off }
+        let s = hub.shown
+        switch s.state {
+        case .ready:
+            guard let c = hub.activeModel else { return Words.off }
+            return [c.name, c.sizeText, c.name == AppleModel.modelName ? "" : Self.runtimeName(s.runtime)].filter { !$0.isEmpty }.joined(separator: ", ")
         case .notFound: return Words.Library.noLocalModel
         case .notRunning: return Words.Library.startToAsk
         case .noModel: return Words.Library.noModelInstalled
         case .cannotReach: return Words.Library.cannotReachModel
+        case .appleOff: return Words.Library.appleOff
+        case .appleDownloading: return Words.Library.appleDownloading
         }
     }
-    @ObservationIgnored var client = LocalModel(transport: LocalModel.localTransport(timeout: 4))
-    @ObservationIgnored var runtimeInstalled: () -> Bool = { LocalModel.installPaths.contains { FileManager.default.fileExists(atPath: $0) } }
-    func refreshModel() async { modelState = await client.state(installed: runtimeInstalled()) }
-    func chooseModel(_ name: String) { model.defaults.set(name, forKey: AskState.chosenKey) }
+    static func runtimeName(_ r: ModelRuntime) -> String {
+        switch r { case .apple: Words.Library.sourceApple; case .ollama: Words.Library.sourceOllama; case .server: Words.Library.sourceServer }
+    }
+    func refreshModel() async { await hub.refresh(); portDraft = hub.serverPort.map(String.init) ?? "" }
+    func chooseSource(_ p: ModelPreference) { hub.choose(p); Task { await hub.refresh() } }
+    /// The port as typed. Kept as text so a half-typed number is not thrown away.
+    var portDraft = ""
+    /// Commits the typed port, then looks again. Not a port: the old one comes back and nothing else changes.
+    func commitPort() {
+        if hub.setServerPort(portDraft) { Task { await hub.refresh() } }
+        portDraft = hub.serverPort.map(String.init) ?? ""
+    }
+    /// The one button for the state shown. Nil when there is nothing to press, or when it would not help (an Other server has no download).
+    var modelButton: (title: String, action: ModelHub.Action)? {
+        let a = hub.action
+        switch a {
+        case .none, .tryAgain: return nil
+        case .setUp: return (Words.Library.setUp, a)
+        case .start: return (Words.Library.start, a)
+        case .getModel: return (Words.Library.getModel, a)
+        case .copyCommand: return (Words.Library.copyCommand, a)
+        case .openAppleSettings: return (Words.Library.openAppleSettings, a)
+        }
+    }
+    func pressModelButton() {
+        guard let b = modelButton else { return }
+        if b.action == .getModel { hub.showGetModel = true; return }
+        Task { await hub.perform(b.action) { model.clipboard.write($0) }; await refreshModel() }
+    }
+    func chooseModel(_ name: String) { hub.choose(model: name) }
 
     /// Change opens the picker. The folder is not used until the user says what happens to the files already saved.
     /// A folder that already holds nothing of Annote's and a log with nothing in it need no question.
@@ -197,6 +229,8 @@ enum SettingsLogic {
     // MARK: About and updates
 
     /// The version the running app says it is. A `swift run` build has no bundle, so it reads "0".
+    /// The About row's button (owner, 2026-12-17): plays first run again. The app sets what it does (`AppModel.viewTutorial`).
+    func viewTutorial() { model.viewTutorial() }
     @ObservationIgnored var currentVersion: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     /// The update check's answer. Nil until the person presses the button. Never run by itself (AGENTS.md: no background network).
     var update: UpdateResult?

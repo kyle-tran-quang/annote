@@ -207,6 +207,7 @@ struct LibraryArrangeView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture { state.open(item: it.id) }
+            .modifier(LibraryAskMenu(state: state, id: it.id))
             .accessibilityElement(children: .ignore).accessibilityLabel(label)
             .accessibilityAddTraits(.isButton).accessibilityAction { state.open(item: it.id) }
             if let index {

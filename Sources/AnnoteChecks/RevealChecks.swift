@@ -140,7 +140,7 @@ import AnnoteCore
         r.model.setNotchGestures(false)
         // Owner, 2026-12-12: "disabling notch/island gestures gets the island pill persist on display. I don't want that". This used to be the
         // opposite (gestures off kept it drawn, because a hidden island nobody can hover is out of reach). The way back is now the save
-        // shortcut, the hot corner and the menu bar icon, and the pill still shows for a save, an error or a reminder.
+        // shortcut, the hot corner and the menu bar icon, and the pill still shows for a save, an error or a nudge.
         check("hidden: gestures off keeps it hidden, it does not stay on screen", r.model.islandHidden && r.model.hidesIdleIsland)
         check("hidden: and the reveal strip is not watched, because resting the pointer there is a gesture", !r.model.watchesReveal)
         r.model.revealIsland()
@@ -154,7 +154,7 @@ import AnnoteCore
         let r = Rig(); defer { r.cleanup() }
         notchless(r)
         let states: [(String, IslandView)] = [("peek", .peek), ("selecting", .selecting), ("card", .card), ("panel", .panel), ("error", .error(.screenOff)),
-                                              ("confirm", .confirm(Words.saved)), ("reminder", .reminder(30))]
+                                              ("confirm", .confirm(Words.saved)), ("nudge", .nudge(30))]
         for (name, v) in states {
             r.model.show(v)
             check("hidden: \(name) is drawn", !r.model.islandHidden, "\(r.model.view)")
@@ -180,7 +180,7 @@ import AnnoteCore
         r.model.setHideWhenIdle(true)
         check("setting: on is stored", Rig(root: r.root, suite: r.suite).model.hideWhenIdle)
     }
-    do {  // saves, the reminder and errors do not wait for a reveal
+    do {  // saves, the nudge and errors do not wait for a reveal
         let r = Rig(); defer { r.cleanup() }
         notchless(r)
         r.model.hotkeyPressed(); await r.settle()
@@ -197,10 +197,10 @@ import AnnoteCore
         check("while hidden: an error is drawn and stays", r.model.view == .error(.screenOff) && !r.model.islandHidden)
         r.model.dismissError()
         check("while hidden: dismissing the error hides again", r.model.islandHidden)
-        _ = r.model.showReminderSample()
-        check("while hidden: the reminder is drawn", !r.model.islandHidden)
-        r.model.dismissReminder()
-        check("while hidden: dismissing the reminder hides again", r.model.islandHidden)
+        r.model.show(.nudge(45))
+        check("while hidden: the nudge is drawn", !r.model.islandHidden)
+        r.model.dismissNudge()
+        check("while hidden: dismissing the nudge hides again", r.model.islandHidden)
     }
 
     // ---------- layout, settings, words ----------

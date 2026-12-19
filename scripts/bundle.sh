@@ -52,10 +52,34 @@ mic="$(usage NSMicrophoneUsageDescription)"
 speech="$(usage NSSpeechRecognitionUsageDescription)"
 downloads="$(usage NSDownloadsFolderUsageDescription)"
 
-echo "Building release"
-swift build -c release --product "$name"
-bin_dir="$(swift build -c release --show-bin-path)"
+# FAST BUILD (2026-12-17). Two ways to build, chosen by RELEASE:
+#   unset   FAST. A debug build with -O, in its own scratch folder (.build-fast). Swift compiles one file at a time instead of the whole
+#           module, so changing one file takes about 3 s where a release build takes about 16 s (measured: clean 15.7 s against 28 s).
+#           The editor's drawing runs as fast as a release build (39 ms against 38 ms for a preview, measured). The macOS 27.2 SDK stamp is
+#           the same (vtool shows sdk 27.2). It is for trying a change. It also carries the `--render-previews` developer flag, because
+#           that code is inside `#if DEBUG`, so it must never be shipped.
+#   RELEASE=1  the real release build (-O, whole module). scripts/package.sh sets it, and a release is checked below.
+# Why its own scratch folder: scripts/check.sh builds plain debug in .build. Changing the flags in one folder makes SwiftPM rebuild
+# everything each time (measured: 6 to 12 s each way), so the two builds would undo each other's work.
+if [ "${RELEASE:-}" = "1" ]; then
+  config=release; scratch=(); extra=()
+  echo "Building release"
+else
+  config=debug; scratch=(--scratch-path "$root/.build-fast"); extra=(-Xswiftc -O)
+  echo "Building fast (debug with -O). Not for release: scripts/package.sh builds the real one."
+fi
+swift build -c "$config" --product "$name" ${scratch[@]+"${scratch[@]}"} ${extra[@]+"${extra[@]}"}
+bin_dir="$(swift build -c "$config" --show-bin-path ${scratch[@]+"${scratch[@]}"})"
 if [ ! -x "$bin_dir/$name" ]; then echo "bundle.sh: $bin_dir/$name was not built" >&2; exit 1; fi
+# A shipped build must not contain the developer-only flag. The string is only present when `#if DEBUG` code was compiled in.
+# `grep -c`, not `grep -q`: with pipefail, -q quits at the first match, `strings` gets SIGPIPE, and the pipeline reads as "not found".
+# Measured 2026-12-17: the -q form missed the flag in a debug binary that holds it.
+if [ "${RELEASE:-}" = "1" ]; then
+  debug_hits="$(strings -a "$bin_dir/$name" | grep -c -- "--render-previews" || true)"
+  if [ "$debug_hits" -gt 0 ]; then
+    echo "bundle.sh: the release binary contains debug-only code (--render-previews). It was not built as a release." >&2; exit 1
+  fi
+fi
 
 echo "Writing $app"
 rm -rf "$app"

@@ -40,7 +40,7 @@ public final class LibraryState {
     public static let zoomKey = "libraryZoom", sidebarKey = "librarySidebar"
     public let model: AppModel
     public private(set) var stop: ZoomStop
-    public var mode: LibraryMode = .timeline
+    public var mode: LibraryMode = .timeline { didSet { if mode != oldValue { picks.clear() } } }
     /// The Themes canvas (PRD 5.9) and the stop the zoom pill shows while it is up. Not the Timeline's stop and not remembered: the canvas
     /// opens on the whole project, and pinching it must not change how the Timeline is zoomed.
     @ObservationIgnored lazy var canvas: ThemeCanvasModel = {
@@ -49,7 +49,7 @@ public final class LibraryState {
         return m
     }()
     public private(set) var themeStop: ZoomStop = .bigPicture
-    public var query = ""
+    public var query = "" { didSet { if query != oldValue { prunePicks() } } }
     /// Whatever sets this away from the item being edited (another item, the page closing, a project switch, Settings, a delete) ends the editor, so it never comes back on its own.
     public var selectedID: Int? { didSet { if let e = editor, e.itemID != selectedID { endEditing() } } }
     public var handoff: HandoffController?
@@ -88,7 +88,7 @@ public final class LibraryState {
     public var dropTargeted = false
     /// The Starred toggle in the toolbar (PRD 5.17). Timeline only, off when the Library opens, reset on a project switch.
     public var starredOnly = false {
-        didSet { if starredOnly { starredKeep = [] } }
+        didSet { if starredOnly { starredKeep = [] }; if starredOnly != oldValue { prunePicks() } }
     }
     /// Items un-starred while the toggle is on stay in view until the toggle, project or zoom changes (PRD 5.17).
     public private(set) var starredKeep: Set<Int> = []
@@ -104,6 +104,15 @@ public final class LibraryState {
     public var noteFieldOpen = false
     /// The trailing pane (PRD 5.12).
     public var pane: LibraryPane = .detail
+    /// True while an item is open that was reached from an answer, so Back brings the chat back (`AskReturn`, owner 2026-12-18). Set only by a
+    /// source or a reference in the Ask pane. Arrows and the strip keep it. Every other way off the page clears it.
+    public private(set) var returnToAsk = false
+    /// The items picked in the Timeline (owner, 2026-12-18). A pick is only a set to act on: today the one action is to ask about it. It is not
+    /// kept when the Library closes, the project changes, or Settings opens.
+    public private(set) var picks = ItemSelection()
+    /// The modifier keys of the click being handled. The click reaches a SwiftUI button with no event, so it is read from the current event. A
+    /// seam, so a check can press Cmd or Shift without a real click (a nil event under `window.sendEvent` was measured).
+    @ObservationIgnored var modifiers: () -> NSEvent.ModifierFlags = { NSApp.currentEvent?.modifierFlags ?? NSEvent.modifierFlags }
     /// A project menu asked for the name field (Rename) or the thumbnail picker. Each is used once by the project settings page.
     public var focusName = false
     public var pickingThumbnail = false
@@ -111,6 +120,15 @@ public final class LibraryState {
     public var dropProject: String?
     /// Ask and Arrange and theme suggestions. Made once, so a conversation lasts until the Library closes and is never written to disk.
     @ObservationIgnored public lazy var ask = AskState(model: model, scope: { [unowned self] in (self.projectID, self.scopeItems) })
+    /// Names made from what is on a picture (owner, 2026-12-18). In memory only, started from a button, and gone when the Library closes.
+    @ObservationIgnored public lazy var namer: TitleNamer = {
+        let made = TitleNamer(model: model, pictures: ask.pictures, hub: model.models)
+        // Built first and wired after: reaching `self.namer` from inside its own initialiser would re-enter it. A question stops a run when it
+        // starts (`willAsk`), and a run does not start while a question is running (`isAsking`).
+        ask.willAsk = { [weak made] in made?.stop() }
+        made.isAsking = { [weak self] in self?.ask.asking ?? false }
+        return made
+    }()
     @ObservationIgnored public lazy var arrange = ArrangeState(model: model, project: { [unowned self] in self.projectID })
     /// The file picker. A closure so AnnoteChecks can answer it without opening a panel (the same way as `HandoffController.pickApp`).
     @ObservationIgnored var pickImages: () -> [URL] = { LibraryState.runImagePicker() }
@@ -195,7 +213,7 @@ public final class LibraryState {
     public func showSettings() {
         guard page != .settings else { return }
         commitAbout(); commitProjectName(); settleNote()
-        page = .settings; selectedID = nil; handoff = nil
+        page = .settings; selectedID = nil; handoff = nil; returnToAsk = false; picks.clear()
         settings.opened()
     }
     /// One project's settings page (PRD 5.18). From the toolbar icon once a project is selected. It does not make the project active.
@@ -203,7 +221,7 @@ public final class LibraryState {
     public func showProjectSettings() {
         guard canShowProjectSettings, page != .project else { return }
         settleNote()
-        page = .project; selectedID = nil; pane = .detail
+        page = .project; selectedID = nil; pane = .detail; returnToAsk = false; picks.clear()
         handoff = makeHandoff()
         loadAbout(); nameDraft = projectID.map { model.name(of: $0) } ?? ""; nameMessage = nil; confirmingDelete = false
     }
@@ -226,7 +244,9 @@ public final class LibraryState {
         commitAbout()
         clearImportMessage()
         settleNote()
-        selectedID = nil; noteFieldOpen = false; pickingThumbnail = false
+        selectedID = nil; noteFieldOpen = false; pickingThumbnail = false; returnToAsk = false
+        picks.clear()
+        namer.stop()                              // a name run belongs to the project it started in
         focusNoteID = nil                         // a pending note field belongs to an item of the project just left
         starredOnly = false                       // resets on a project switch (PRD 5.17)
         if page == .project && projectID == nil { page = .library }
@@ -294,7 +314,7 @@ public final class LibraryState {
         guard projectID == project else { return true }
         query = ""; starredOnly = false
         if id == nil { placeInStory([itemID]) }            // a paste onto a card goes on that card and leaves the story alone
-        selectedID = itemID; focusNoteID = itemID; pane = .detail
+        selectedID = itemID; focusNoteID = itemID; pane = .detail; returnToAsk = false
         if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
         return true
     }
@@ -406,7 +426,7 @@ public final class LibraryState {
         guard let id, projectID == project else { return }
         query = ""; starredOnly = false
         placeInStory([id])
-        selectedID = id; focusNoteID = id; pane = .detail
+        selectedID = id; focusNoteID = id; pane = .detail; returnToAsk = false
         if NoteRules.cornerTakesKeyboard(secondsSinceKey: model.secondsSinceKey()) { activate() }
     }
     /// The Add menu's Note entry opens a one-line field in place. Return adds a Note item.
@@ -451,7 +471,7 @@ public final class LibraryState {
         guard let it = model.items.first(where: { $0.id == id }) else { return }
         if noteEditingID != id { settleNote() }
         endEditing()        // the note and the picture editor never share the page's right column
-        pane = .detail; selectedID = id
+        pane = .detail; selectedID = id; returnToAsk = false
         noteEditingID = id; noteDraft = it.note
     }
     /// An image was just added by hand and has no note yet: the field opens empty.
@@ -530,7 +550,7 @@ public final class LibraryState {
     @discardableResult
     public func openNeighbour(_ delta: Int) -> Bool {
         guard showsItemPage, let id = selectedID, let n = neighbour(of: id, delta) else { return false }
-        open(item: n); return true
+        navigate(to: n); return true
     }
     /// Only a plain Left or Right moves. Anything with a modifier, any other key, and any key while a note is being typed (the arrows then move the caret) do not.
     public static func arrowStep(keyCode: UInt16, modifiers: NSEvent.ModifierFlags, editing: Bool) -> Int? {
@@ -560,7 +580,8 @@ public final class LibraryState {
     public func deleteItem(_ id: Int) {
         if noteEditingID == id { cancelNote() }
         model.delete(id)
-        if selectedID == id { selectedID = nil }
+        picks.remove(id)
+        if selectedID == id { selectedID = nil; leaveItem() }
     }
     /// The bar's Undo. A removal from the story is the newest thing the person did when one is pending, so it goes first.
     public func undo() { if arrange.removed != nil { arrange.undoRemoved() } else { model.undoLast() } }
@@ -572,6 +593,15 @@ public final class LibraryState {
     public func open(item id: Int) {
         guard model.items.contains(where: { $0.id == id }) else { return }
         if noteEditingID != id { settleNote() }
+        returnToAsk = AskReturn.remembers(route: .other, chatShowing: pane == .ask, was: returnToAsk)
+        pane = .detail; selectedID = id
+    }
+    /// The arrows and the strip along the bottom of an item page: another item on the same page. The memory of the chat stays, so Back
+    /// from the third neighbour still brings the conversation back (owner, 2026-12-18).
+    public func navigate(to id: Int) {
+        guard model.items.contains(where: { $0.id == id }) else { return }
+        if noteEditingID != id { settleNote() }
+        returnToAsk = AskReturn.remembers(route: .navigate, chatShowing: pane == .ask, was: returnToAsk)
         pane = .detail; selectedID = id
     }
     /// Closing the page from Arrange returns to the row of the item that is open now, which may not be the one that was clicked: the strip and
@@ -580,6 +610,13 @@ public final class LibraryState {
         settleNote()
         if mode == .arrange, let id = selectedID { arrange.opening(id) }
         selectedID = nil
+        leaveItem()
+    }
+    /// The page is gone by Back, a delete or a move. If it was reached from an answer the chat comes back, once. Otherwise nothing changes.
+    private func leaveItem() {
+        guard returnToAsk else { return }
+        returnToAsk = false
+        if page == .library { pane = .ask }
     }
     /// The strip under an open item: everything saved in the same project, in timeline order.
     public func carousel(for item: Item) -> [Item] { model.items.filter { $0.project == item.project } }
@@ -591,8 +628,9 @@ public final class LibraryState {
         if noteEditingID == id { commitNote() }
         guard model.move(id, to: project) else { return false }
         if projectID != nil {
-            if selectedID == id { selectedID = nil }
+            if selectedID == id { selectedID = nil; leaveItem() }
         }
+        picks.remove(id)
         arrange.load()
         return true
     }
@@ -662,28 +700,88 @@ public final class LibraryState {
         ask.close(); arrange.load()
         if model.deleteProject(p) { page = .library; selectedID = nil; handoff = nil; projectChanged() }
     }
+    /// True for two seconds after the line for agents was copied (PRD 5.26). The button says "Copied" meanwhile.
+    public private(set) var agentLineCopied = false
+    /// Copies the one line that points an agent at this project's DECISIONS.md. The file is written first, so the path is a real file.
+    public func copyAgentLine() {
+        guard let p = projectID, let line = model.agentLine(for: p) else { return }
+        model.clipboard.write(line)
+        agentLineCopied = true
+        model.scheduler.after(2, "agent-line") { [weak self] in self?.agentLineCopied = false }
+    }
     public func showProjectFolder() { if let p = projectID { QuietWindows.open(model.vault.root.appendingPathComponent(p, isDirectory: true)) } }
+
+    // MARK: picking items (owner, 2026-12-18)
+
+    /// A click on a tile. Plain opens it, as it always did. Cmd adds it to or takes it from the pick. Shift picks the range from the last one
+    /// picked to this one, in the order the tiles are drawn. Only the Timeline's tiles call this. A Themes tile and an Arrange row open on a plain click and have no modifier click (PRD 5.16).
+    public func tileClicked(_ id: Int) {
+        let flags = modifiers()
+        if flags.contains(.shift) { picks.extend(to: id, order: readingOrder); return }
+        if flags.contains(.command) { picks.toggle(id); return }
+        // A plain click on a tile while items are picked opens that tile and leaves the picks alone (decided: a pick is not a mode).
+        open(item: id)
+    }
+    /// The box on a tile, and the tile's own accessibility action: the same as Cmd-click.
+    public func togglePick(_ id: Int) { picks.toggle(id) }
+    public func clearPicks() { picks.clear() }
+    /// Whether the Timeline's tiles are what is on screen: a project's Timeline, not Themes, Arrange, an item, Settings, or the project grid.
+    public var canPick: Bool { page == .library && mode == .timeline && !showsItemPage && !showsProjectGrid }
+    /// Cmd-A: every item the Timeline shows.
+    public func selectAllShown() { picks.selectAll(readingOrder) }
+    /// What a menu opened on this item acts on: every pick when it is one of them, otherwise only it.
+    public func targets(for id: Int) -> [Int] { picks.targets(for: id, order: readingOrder) }
+    public var hasPicks: Bool { !picks.isEmpty }
+    /// Every pick, in the order the tiles are drawn.
+    public var picksInOrder: [Int] {
+        let rank = Dictionary(readingOrder.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        return picks.ids.sorted { (rank[$0] ?? Int.max, $0) < (rank[$1] ?? Int.max, $1) }
+    }
+
+    /// The bar's button: ask about every pick, in the order the tiles are drawn. One named call, so the bar and the checks share it and a bar that
+    /// passed the picks in another order would be a change to this function, which the checks see (review, 2026-12-18).
+    public func askAboutPicks() { askAbout(picksInOrder) }
+    /// "Ask about this", "Ask about 3 items": opens the chat about exactly these. The picks are used up, so the next click starts clean.
+    public func askAbout(_ ids: [Int]) {
+        guard !ids.isEmpty else { return }
+        openAsk()
+        ask.setSubject(ids)
+        picks.clear()
+    }
+    /// "Add to chat": these items as well as the ones the chat is already about.
+    public func addToChat(_ ids: [Int]) {
+        guard !ids.isEmpty else { return }
+        if pane != .ask { openAsk() }
+        ask.attach(ids)
+        picks.clear()
+    }
+    /// A pick follows what is on the page: an item that was deleted, moved out of view or hidden by a search is not picked any more.
+    /// With the project grid showing (a search on All projects was cleared) there are no tiles, so there is nothing to have picked.
+    private func prunePicks() { if showsProjectGrid { picks.clear() } else { picks.prune(to: Set(shownItems.map(\.id))) } }
 
     // MARK: Ask pane (PRD 5.12)
 
     public func openAsk() {
         settleNote()
-        pane = .ask; selectedID = nil
+        pane = .ask; selectedID = nil; returnToAsk = false
         Task { await ask.refresh() }
     }
     public var showsPane: Bool { page == .library && (pane == .ask || selectedItem != nil || model.undoBar != nil || arrange.removed != nil) }
     /// Clicking a number in an answer shows that item. A row in the island panel does the same (`LibraryWindowController.show(item:)`),
     /// possibly while the window is on Settings or a project's settings, so those pages are left first: the item page only shows on the
     /// Library page.
-    public func show(item id: Int) {
+    public func show(item id: Int, fromAsk: Bool = false) {
         guard model.items.contains(where: { $0.id == id }) else { return }
         leaveSettings(); leaveProjectSettings()
         if noteEditingID != id { settleNote() }
-        if let p = model.items.first(where: { $0.id == id })?.project, projectID != nil, projectID != p { select(project: p) }
+        // A reference from the chat keeps the Library where it is. Switching project here moved the scope under the answer: from a Harbor
+        // chat, one reference to another project took the Library to that project and the next question saw 9 items, not 53 (measured).
+        if !fromAsk, let p = model.items.first(where: { $0.id == id })?.project, projectID != nil, projectID != p { select(project: p) }
+        returnToAsk = AskReturn.remembers(route: fromAsk ? .fromAsk : .other, chatShowing: pane == .ask, was: returnToAsk)
         pane = .detail; selectedID = id
     }
     /// Reset when the window closes. The conversation is never kept.
-    public func windowClosed() { settleNote(); endEditing(); ask.close(); pane = .detail; mic.stop(); promptOpen = false }
+    public func windowClosed() { settleNote(); endEditing(); ask.close(); namer.close(); pane = .detail; returnToAsk = false; picks.clear(); mic.stop(); promptOpen = false }
 
     // MARK: zoom
 
@@ -701,6 +799,7 @@ public final class LibraryState {
         anchorOffset = max(0, anchorID.flatMap { top(of: $0) } ?? 0)
         stop = s
         starredKeep = []
+        prunePicks()        // an item that stayed in view only because it was just un-starred is gone now, and so is its pick
         model.defaults.set(s.rawValue, forKey: Self.zoomKey)
         zoomTick += 1
     }

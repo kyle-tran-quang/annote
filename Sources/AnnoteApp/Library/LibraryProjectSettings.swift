@@ -72,6 +72,12 @@ struct LibraryProjectSettings: View {
                     // One row, each with an icon (PRD 5.18). The words stay: the icons are not enough alone.
                     HStack(spacing: 10) {
                         Button { state.showProjectFolder() } label: { Label(Words.Library.showProjectFolder, systemImage: "folder") }
+                        // PRD 5.26: the decision file is written by the app, so there is no "make" step. This copies the line that points an agent at it.
+                        // An icon with a tooltip and a spoken name, like the item page's Copy, so it adds no drawn words to the page's limit of 47.
+                        // It turns into a check for two seconds after a copy.
+                        Button { state.copyAgentLine() } label: { Image(systemName: state.agentLineCopied ? "checkmark" : "doc.on.doc") }
+                            .help(state.agentLineCopied ? Words.Library.agentLineCopied : Words.Library.copyAgentLine)
+                            .accessibilityLabel(state.agentLineCopied ? Words.Library.agentLineCopied : Words.Library.copyAgentLine)
                         Button(role: .destructive) { state.confirmingDelete = true } label: { Label(Words.Library.deleteProject, systemImage: "trash") }.disabled(!state.canDeleteProject)
                         Spacer(minLength: 0)
                     }

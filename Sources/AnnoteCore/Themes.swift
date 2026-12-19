@@ -102,7 +102,7 @@ public enum ThemeGrouper {
     // MARK: reading an item
 
     /// Annote's own titles ("Screenshot of Safari", "Figma frame") say where an item came from, not what it is about.
-    private static func isTemplateTitle(_ t: String) -> Bool {
+    public static func isTemplateTitle(_ t: String) -> Bool {
         t == "Screenshot" || t == "Figma frame" || t.hasPrefix("Screenshot of ")
     }
     static func texts(of it: Item) -> [String] {

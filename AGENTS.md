@@ -28,10 +28,11 @@ Decided in the wireframe: the note field on save, Copy as the only agent interac
 Three triggers, one destination. Every trigger ends in the same item model. Don't add a fourth without a stated need.
 
 - **Hotkey** (default `⌃⌥Space`, rebindable, or one modifier tapped twice, owner 2026-12-12): saves what the frontmost app is showing (Figma frame, highlighted browser text, latest terminal build, otherwise a screenshot). The item is written first. Then the **note card** opens with the note field already focused: type, press Return.
-- **Note card:** `Return` saves the note and the island says "Saved". `⌘Return` saves and copies the comment. `Esc` skips the note and keeps the item. Pressing the hotkey again, or clicking back into the user's app, saves whatever is typed and closes. Save is the prominent button at the bottom right, with a menu: Save and copy, or Copy only. Delete (red, bottom left) removes the item. Clicking the picture copies it and the card stays open (owner, 2026-12-12). The card stays until the person acts on it: an empty card hands the keyboard back after ~8 s and says "Click the note to type.", but never closes by itself. Island errors stay until dismissed or acted on. Only the "Saved" status and the reminder time out.
+- **Note card:** `Return` saves the note and the island says "Saved". `⌘Return` saves and copies the comment. `Esc` skips the note and keeps the item. Pressing the hotkey again, or clicking back into the user's app, saves whatever is typed and closes. Save is the prominent button at the bottom right, with a menu: Save and copy, or Copy only. Delete (red, bottom left) removes the item. Clicking the picture copies it and the card stays open (owner, 2026-12-12). The card stays until the person acts on it: an empty card hands the keyboard back after ~8 s and says "Click the note to type.", but never closes by itself. Island errors stay until dismissed or acted on. Only the "Saved" status and the nudge time out.
 - **Library Add button (bottom right):** only inside a project, where it opens a menu (Note, Image, Screenshot, Paste screenshot). On All projects it is not drawn: the first tile of the project grid makes a project (owner, 2026-12-12). The Note entry is a note field in the Library, added on the owner's request, so treat it as a decision to confirm. Remove it by making `LibraryState.add` return nil.
 - **Click the notch/island:** opens the panel (Timeline, Summary). The note field at the top is focused.
 - **Click a note in the panel** (owner, 2026-12-10): a Timeline row, a Summary line or a number in the "No note" line opens that item's page in the Library window. The panel closes first and keeps anything typed or dictated, as for any click away. Add note and Copy on a row are their own buttons and do not open it. Both note fields in the panel (the top one and a row's) have the microphone, same as the note card.
+- **Picking items in the Library** (owner, 2026-12-18) is not a trigger and saves nothing. Cmd-click, Shift-click, the box on a tile and Cmd-A pick items on a project's Timeline, and the one thing to do with them is "Ask about N items". Picks live in memory, are let go when the project, view, page or window changes, and are never a filter or a stored setting. Cmd-A and Esc are taken only while the Library is the key window, the Timeline is shown and no text box has the keyboard. Esc is taken only when something is picked. Don't add a bulk delete or move without a stated need: the Library's Undo holds one item. The drag box is **not built** (PRD 5.16).
 - **Hot corner:** see below. Action is always "save". There is no "open panel" corner action.
 
 Key rules, because the island is a non-activating panel:
@@ -59,6 +60,7 @@ Every item has a **Copy** button (Timeline row, note card). Summary has one too.
 - **Short on purpose.** Notes are cut to 280 characters and quotes to 140, ending in "..." when cut. The full note stays in the app. Tested worst cases stay under 560 characters.
 - **No file is read on the agent's behalf.** An image line is a path. A coding agent can open that path. A chat app can't, so the user attaches the file themselves. This is a known limit, not solved.
 - **Quotes are untrusted.** Highlighted web text goes into the comment on a labelled `Quote:` line, and the cap limits it. A page could still hide instruction-like text in a quote. There is deliberately no warning line in the comment, because that adds words to every paste. Reconsider if this proves a problem.
+- **Ask reads the picture, and says what it did.** The Ask models are text only. A picture reaches one as words read by Apple Vision, labelled `On screen:`, apart from `Note:` (the person's reason) and `Saved from:`. The chain under a request shows what Annote did ("Worked for 3 seconds"), never the model's own reasoning, and holds only numbers and the model's name, so no note or picture text reaches the screen or a log through it. A name worked out from a picture is **memory only**: never written to `Item.title`, never a heading, started by the person and never in the background, and shown in italics so it reads as a guess. The answer's Copy ends with an `Entries: #117, #118` line (added on judgement, owner to confirm).
 - Out of scope for v1: sending to an agent from the app, a brief folder, agents writing back into the log.
 
 ## Hot corner
@@ -81,11 +83,11 @@ Plain words, short sentences. Say what a control does.
 - No filler or hype ("seamless", "effortless", "powerful", "simply", "just"), no "AI-powered", no exclamation marks, no emoji.
 - Errors say what's wrong and what to do. No apologies.
 - **Settings demos** (owner, 2026-12-09, PRD 5.22): a row that needs explaining gets a small picture at the right, never a sentence. A demo carries no words, so it does not count toward a budget.
-- **Word budgets** (UI words only, user text excluded): collapsed 4, hover 22, note card 16, drag over 4, reminder 20, errors 12 to 20. Panel title, tabs and footer together: 24 or fewer. The hover state says what the hotkey will save right now. The first-run welcome is the one exception, 70 (owner, 2026-12-10, PRD 5.11): it is shown once, with a video, and states what the app keeps private.
+- **Word budgets** (UI words only, user text excluded): collapsed 4, hover 22, note card 16, drag over 4, nudge 20, errors 12 to 20. Panel title, tabs and footer together: 24 or fewer. The hover state says what the hotkey will save right now. The first-run welcome is the one exception, 70 (owner, 2026-12-10, PRD 5.11): it is shown once, with a video, and states what the app keeps private. The first-run model step is 42 (**assumed**, owner to confirm, PRD 5.11; the step itself was asked for 2026-12-17): it shows the Ask pane's own model rows, never a key field.
 
 ## Non-negotiables
 
-- Never steal focus unprompted. The island is a non-activating `NSPanel`. It takes the keyboard only when the user saves with the hotkey (so they can type a note) or clicks. It never takes it from someone mid-sentence. No modal from a reminder.
+- Never steal focus unprompted. The island is a non-activating `NSPanel`. It takes the keyboard only when the user saves with the hotkey (so they can type a note) or clicks. It never takes it from someone mid-sentence. No modal from a nudge.
 - Local-first. No network calls except the Figma REST API, the update check and feedback. The update check is one GET to `api.github.com` for the latest release, and runs only when the person presses "Check for updates" in Settings. Never in the background. Installing is two more presses (owner, 2026-12-12): Update downloads the release zip from github.com (and the asset host it redirects to, nowhere else), checks its size and SHA-256 against what GitHub lists for it, and checks the app inside (bundle id, version newer than the running one, code signature, no quarantine flag). Restart swaps it in and opens it again, and the app never quits by itself, so it never closes mid-note. A copy that cannot replace itself (run from a disk image, or not in a writable folder) keeps Download, which opens the release page. Feedback (owner, 2026-12-10) is one POST of JSON to the owner's Formspree form (`Feedback.swift`), only when the person presses Send in Settings. The body is the typed message, the optional reply email and the label "Annote app". It carries no item, project name, screenshot or version, and the request refuses any address but the form's. No model calls in v1.
 - Screenshots and transcripts are sensitive. Every passive source is opt-in per project. Never log their content.
 - Plain files are the source of truth. The in-memory index must be rebuildable from disk.
@@ -107,7 +109,7 @@ Plain words, short sentences. Say what a control does.
 
 ```
 Annote/App/        app lifecycle
-Annote/Island/     NSPanel, notch geometry, hover/expand, drop target, hot corner, reminders
+Annote/Island/     NSPanel, notch geometry, hover/expand, drop target, hot corner, the nudge
 Annote/Vault/      item model, markdown + frontmatter I/O
 Annote/Comment/    the Copy templates (one per kind)
 Annote/Sources/    Figma/, Git/, ClaudeCode/, Manual/  (each yields items)
@@ -128,6 +130,7 @@ Vault: `~/Annote/<project>/`
 
 - `items/<timestamp>-<slug>.md`: frontmatter `id, kind, title, created, note, props, image`, plus `starred` when true (version 2) and `edited` when the picture was styled and saved into the note (version 3, owner 2026-12-15); body unused. `images/<id>.png` is the picture as it was saved and is never changed. A styled one is `images/<id>-edit-<8 hex>.png`. Pages, cards, thumbnails and Copy image show it. The editor, Copy's `Image:` path and Hand off use the saved one.
 - `props` holds only what the Copy templates need: `link, file, page, size` (Frame); `repo, branch, files` (Build); `site, quote` (Text); `app, window, size, dropped` (Image).
+- `DECISIONS.md` at the project's root: the whole log as one file for an agent, written by the app and never read back (owner, 2026-12-17, PRD 5.26). A copy, so the format needs no version.
 - `images/<id>.png`, `summaries/<YYYY-Www>.md`, `project.json`. Backgrounds a person added to the picture editor live outside any project, in `<save folder>/Custom backgrounds/bg-<8 hex>.png`.
 - Kinds: `Frame | Text | Build | Image | Note`. Stacks, URLs and video are later.
 - Changing the format requires a version field and a migration.
@@ -167,6 +170,8 @@ Vault: `~/Annote/<project>/`
 ## Working agreements for agents
 
 - Make the smallest change that satisfies the task. Don't add settings, sources or kinds without a stated user need.
+- **Version rule** (owner, 2026-12-17). Each release is the last one with its third number plus one: 1.3.0, then 1.3.1, then 1.3.2, and from 1.2.x it is 1.2.(x+1). Always three numbers. Never bump the first or second number on your own: only the owner picks that. `scripts/check-version.sh` enforces it, and `package.sh` and `release.sh` both run it.
+- **Two builds.** `scripts/bundle.sh` is the fast local build (debug with `-O`, in `.build-fast`) and carries developer-only code, so it is never shipped. `scripts/package.sh` builds the real release. Do not set `RELEASE=1` for a test build, and do not copy `build/Annote.app` into a release.
 - The Summary cites item numbers (#112). Never invent a decision the user didn't record.
 - Keep the UI copy inside the word budgets. Run the checks before saying a copy change is done.
 - State what you verified and what you didn't. If a platform API behavior is assumed, say so in a code comment or PR.

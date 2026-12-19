@@ -137,6 +137,10 @@ struct LibraryProjectMenuItems: View {
             Button(Words.Library.chooseImage) { Task { await state.chooseThumbnailImage(for: project) } }
             Button(Words.Library.useAutomatic) { state.chooseThumbnail(nil, for: project) }.disabled(!model.hasChosenThumbnail(project))
         }
+        // Names every picture of this project that still has Annote's own title, newest 24 (owner, 2026-12-18). It runs from here and from nowhere else.
+        Button(state.namer.isRunning ? Words.Library.stopNaming : Words.Library.nameFromPictures) {
+            if state.namer.isRunning { state.namer.stop() } else { state.namer.start(model.items.filter { $0.project == project }) }
+        }.disabled(!state.namer.isRunning && !state.namer.canName(model.items.filter { $0.project == project }))
         Divider()
         Button(Words.Library.showProjectFolder) { state.showFolder(of: project) }
         Divider()

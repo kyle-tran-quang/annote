@@ -11,6 +11,8 @@ public enum NoteRules {
     public static let typingWindow = 2.0         // a corner trigger never takes the keyboard from someone who typed this recently
     public static let toastSeconds = 1.6
     public static let errorSeconds = 7.0
+    /// How long a delete can be undone, in the Library's bar and in the island's "Note deleted" state. One number, so the two end together.
+    public static let undoSeconds = 6.0
     /// Autohide (owner, 2026-12-12): the pointer rests in the zone at the top middle this long before the hidden island shows,
     /// and stays away from it this long before it hides again. Both are guesses to be felt on a real screen.
     public static let revealDwell = 0.3
