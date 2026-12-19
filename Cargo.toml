@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "core",
+    "windows/src-tauri",
+]
+resolver = "2"

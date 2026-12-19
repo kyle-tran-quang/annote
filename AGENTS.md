@@ -1,10 +1,12 @@
 # AGENTS.md: Annote
 
-Annote is a lightweight native macOS app that lives at the top of the screen, in the notch on notched MacBooks and as a floating "dynamic island" pill everywhere else. It keeps a decision log for designers so they can tell honest stories about their work (weekly updates, case studies, meeting decks, moodboards) without breaking flow.
+Annote is a lightweight app that lives at the top of the screen, in the notch on notched MacBooks and as a floating "dynamic island" pill everywhere else. It keeps a decision log for designers so they can tell honest stories about their work (weekly updates, case studies, meeting decks, moodboards) without breaking flow. The Mac app is native SwiftUI. A Windows port using a shared Rust core and Tauri + React is in progress (see `windows-port-plan.md`).
 
 ## Status
 
-Built as a SwiftPM prototype (`Package.swift`, `Sources/`, checks in `scripts/check.sh`). No Xcode project yet. `HANDOVER.md` has the current state. Sections marked *(planned)* describe intended structure, not always what is on disk.
+**Mac:** Built as a SwiftPM prototype (`Package.swift`, `Sources/`, checks in `scripts/check.sh`). No Xcode project yet. `HANDOVER.md` has the current state. Sections marked *(planned)* describe intended structure, not always what is on disk.
+
+**Windows:** Sub-task 1 of `windows-port-plan.md` is in progress. The Cargo workspace (`core/`) and Tauri skeleton (`windows/`) exist but contain no product features yet. All Windows platform behavior is **unverified** unless noted otherwise.
 
 Decided in the wireframe: the note field on save, Copy as the only agent interaction, hot corners read from macOS, minimal copy. Not decided: nothing the wireframe asks about. What is unproven is listed under **Unverified** below.
 
@@ -87,12 +89,19 @@ Plain words, short sentences. Say what a control does.
 - Local-first. No network calls except the Figma REST API, the update check and feedback. The update check is one GET to `api.github.com` for the latest release, and runs only when the person presses "Check for updates" in Settings. Never in the background. Installing is two more presses (owner, 2026-12-12): Update downloads the release zip from github.com (and the asset host it redirects to, nowhere else), checks its size and SHA-256 against what GitHub lists for it, and checks the app inside (bundle id, version newer than the running one, code signature, no quarantine flag). Restart swaps it in and opens it again, and the app never quits by itself, so it never closes mid-note. A copy that cannot replace itself (run from a disk image, or not in a writable folder) keeps Download, which opens the release page. Feedback (owner, 2026-12-10) is one POST of JSON to the owner's Formspree form (`Feedback.swift`), only when the person presses Send in Settings. The body is the typed message, the optional reply email and the label "Annote app". It carries no item, project name, screenshot or version, and the request refuses any address but the form's. No model calls in v1.
 - Screenshots and transcripts are sensitive. Every passive source is opt-in per project. Never log their content.
 - Plain files are the source of truth. The in-memory index must be rebuildable from disk.
-- No third-party runtime dependencies without discussion.
+- No third-party runtime dependencies without discussion. **Exception approved by owner (2026-12-19, `windows-port-plan.md`):** Rust (core logic and Tauri backend), Tauri (Windows shell), and React (Windows UI) are accepted for the Windows port. All three use permissive licenses compatible with MIT. No further runtime dependencies may be added without a new discussion.
 
 ## Stack *(planned)*
 
+**Mac:**
 - Swift + SwiftUI, AppKit for the panel. Minimum macOS 14. Async/await and actors. UI types are `@MainActor`.
 - Project generated from `project.yml` (XcodeGen), so the repo stays diffable. Confirm XcodeGen is available at M0. Never hand-edit a generated `.xcodeproj`.
+
+**Windows (approved, owner 2026-12-19):**
+- Shared Rust core (`core/`): item model, vault I/O, Copy templates, Summary, rules. No OS or UI code.
+- Tauri shell (`windows/src-tauri/`): window control, hotkeys, capture, tray, clipboard, updater.
+- React UI (`windows/ui/`): island, note card, panel, Library, Settings, first-run.
+- Minimum Windows 10. WebView2 for the UI layer. Mica/Acrylic backdrop on Windows 11, solid fallback on Windows 10. **Unverified:** backdrop availability, non-activating always-on-top window behavior, dictation on device.
 
 ## Layout *(planned)*
 
@@ -105,6 +114,12 @@ Annote/Sources/    Figma/, Git/, ClaudeCode/, Manual/  (each yields items)
 Annote/Summary/    weekly Summary, export
 AnnoteTests/
 wireframes/             clickable wireframe (exists today)
+core/              Rust crate: shared logic (no OS or UI code)
+core/fixtures/     golden inputs and outputs for parity tests (sub-task 2)
+bindings/swift/    (later) Swift package wrapping core for the Mac app
+windows/           Tauri app
+windows/src-tauri/ Rust: window control, hotkeys, capture, tray, clipboard, updater
+windows/ui/        React UI
 ```
 
 ## Data format *(planned)*
@@ -128,11 +143,20 @@ Vault: `~/Annote/<project>/`
 ## Signing and license
 
 - **License: MIT.** `LICENSE` is at the repo root. The copyright line says "Kyle Tran" (owner, 2026-12-09). Any dependency added later must use a permissive license that works with MIT.
+
+**Mac signing:**
 - **Signing: free.** Use an Apple Account with Xcode's "Personal Team" (an Apple Development certificate). There is no paid Developer Program membership, so there is no Developer ID certificate and no notarization.
 - **What that means:** builds run on the developer's own Mac. Apple's membership page says a free account can't distribute apps. Other people build from source with their own free account, or open an unsigned build after approving it in System Settings. Don't promise a one-click download.
 - **Likely paid-only:** iCloud sync, which the iPhone companion would need. Not verified. Check before planning it.
 - **Unverified, check at M0:** that a Personal Team certificate keeps the Screen Recording and Accessibility grants across rebuilds, and whether the 7-day profile expiry applies to a Mac app that needs no special entitlements.
 - If the app is ever shipped to other people, the path is the $99 per year Apple Developer Program, then Developer ID and notarization, distributed outside the Mac App Store. The App Store sandbox would likely block Accessibility and reading `~/.claude`. That is general knowledge, not checked.
+
+**Windows signing:**
+- No Windows code-signing certificate exists. Builds are unsigned.
+- Unsigned executables and installers trigger a Windows SmartScreen warning on first run ("Windows protected your PC"). The user must click "More info" then "Run anyway". Do not promise a one-click install experience.
+- Self-signed certificates are not better: they produce the same warning and add setup friction.
+- The path to removing the warning is an EV (Extended Validation) code-signing certificate from a trusted CA. That requires a paid membership and identity verification. It is out of scope for now.
+- Document the SmartScreen situation clearly in release notes and in `DEVELOPING.md`. Do not hide it.
 
 ## Testing
 

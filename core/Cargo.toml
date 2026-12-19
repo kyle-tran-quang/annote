@@ -1,0 +1,10 @@
+[package]
+name = "annote-core"
+version = "0.1.0"
+edition = "2021"
+description = "Shared logic for Annote: item model, vault I/O, Copy templates, Summary. No OS or UI code."
+license = "MIT"
+
+[dependencies]
+
+[dev-dependencies]

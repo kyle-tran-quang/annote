@@ -12,3 +12,11 @@ scripts/_frames/
 
 # Design notes and prototypes
 designs/
+
+# Rust / Cargo build artefacts
+target/
+Cargo.lock
+
+# Node / npm
+node_modules/
+windows/ui/dist/

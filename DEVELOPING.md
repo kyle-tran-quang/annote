@@ -6,9 +6,11 @@ One gesture saves what you are looking at. A note field opens at once, already f
 
 ## Status
 
-Prototype. It builds with SwiftPM and runs as a menu bar app. It shows a Dock icon while the Library window is open, and Settings can turn that off. No Xcode project yet. A person has not driven every behavior on a real display, and `PRD.md` and `HANDOVER.md` list what is unproven.
+**Mac:** Prototype. It builds with SwiftPM and runs as a menu bar app. It shows a Dock icon while the Library window is open, and Settings can turn that off. No Xcode project yet. A person has not driven every behavior on a real display, and `PRD.md` and `HANDOVER.md` list what is unproven.
 
-There are no downloads. Builds are signed ad hoc or with a free Personal Team certificate, so you build it yourself.
+**Windows:** Sub-task 1 skeleton only. The Cargo workspace (`core/`) and Tauri skeleton (`windows/`) exist. No product features are built yet. See `windows-port-plan.md` for the full plan.
+
+There are no downloads for either platform. Mac builds are signed ad hoc or with a free Personal Team certificate, so you build it yourself. Windows builds are unsigned; SmartScreen will warn on first run (see Windows signing below).
 
 ## How it works
 
@@ -23,8 +25,16 @@ An item is one of five kinds: Frame, Text, Build, Image or Note.
 
 ## Requirements
 
+**Mac:**
 - macOS 14 or later
 - Swift 6 toolchain (Xcode or Command Line Tools)
+
+**Windows:**
+- Windows 10 or later
+- Rust stable toolchain (`rustup`, msvc target `x86_64-pc-windows-msvc`)
+- Node 18 or later and npm (for the React UI)
+- WebView2 runtime (pre-installed on Windows 10 1803+ and all Windows 11)
+- `cargo-tauri` CLI: `cargo install tauri-cli`
 
 ## Build and run
 
@@ -66,6 +76,14 @@ scripts/release.sh "One line on what changed"    # pushes, then makes the GitHub
 
 Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording again, and the old entry says off. In the app, the "Reset and allow" button (Settings, Screen Recording, or the island error) clears the app's own entry and asks again. **Unverified:** that a certificate-signed build keeps a real grant across a real rebuild. The identity is the same (measured), but no grant was made and kept.
 
+## Windows signing
+
+There is no Windows code-signing certificate. Unsigned builds and installers trigger a SmartScreen warning on first run: "Windows protected your PC". The user clicks "More info" then "Run anyway" to proceed.
+
+Self-signed certificates do not remove the warning. The path to suppressing SmartScreen is an EV (Extended Validation) certificate from a trusted CA, which requires paid identity verification. This is out of scope for now.
+
+Document this in release notes. Do not promise a one-click Windows install.
+
 ## Checks
 
 ```
@@ -91,6 +109,11 @@ Sources/AnnoteChecks/   checks and screenshot tools
 scripts/                bundle.sh, check.sh, try.sh
 designs/                decisions, UX direction, native component maps
 wireframes/             clickable wireframe (open index.html)
+core/                   Rust crate: shared logic, no OS or UI code
+core/fixtures/          golden inputs and outputs for parity tests (sub-task 2)
+windows/                Tauri app
+windows/src-tauri/      Rust: window control, hotkeys, capture, tray, clipboard, updater
+windows/ui/             React UI
 ```
 
 ## Where your data lives
