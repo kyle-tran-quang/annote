@@ -45,19 +45,16 @@ struct LibraryItemPage: View {
         .onExitCommand { if state.editor != nil { state.endEditing() } else { state.closeItem() } }
     }
 
-    /// A picture fills the space, fitted. Other kinds draw their card large, so a quote or a list of files has a face too.
-    @ViewBuilder private var preview: some View {
-        if hasPicture {
-            if let url = imageURL {
-                LibraryItemImage(url: url, maxPixel: 1800, contentMode: .fit, backdrop: false)
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
-                    .modifier(ItemImageCopyMenu(state: state, item: item))
-            } else {
+    /// A picture fills the space, fitted, and a pinch zooms into it (owner, 2026-12-18). Two fingers swipe to the next or previous item, and
+    /// move the picture once it is zoomed in (`LibraryPictureStage`). Other kinds draw their card large, so a quote or a list of files has a
+    /// face too, and they swipe but do not zoom. The stage is NOT keyed by the item: it keeps the swipe across items and starts each one whole.
+    private var preview: some View {
+        LibraryPictureStage(state: state, item: item, url: hasPicture ? imageURL : nil) {
+            if hasPicture {
                 Text(Words.Library.noImage).foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity).background(.quaternary)
+            } else {
+                LibraryItemCard(item: item, vault: model.vault, maxPixel: 1200).frame(maxWidth: 720)
             }
-        } else {
-            LibraryItemCard(item: item, vault: model.vault, maxPixel: 1200).frame(maxWidth: 720)
         }
     }
 }
@@ -75,7 +72,7 @@ struct LibraryCarousel: View {
                 LazyHStack(spacing: 10) {
                     ForEach(all) { it in
                         let current = it.id == item.id
-                        Button { state.open(item: it.id) } label: {
+                        Button { state.navigate(to: it.id) } label: {
                             LibraryItemCard(item: it, vault: state.model.vault, maxPixel: 320).frame(width: cell)
                                 .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor, lineWidth: current ? 2.5 : 0))
                                 .contentShape(Rectangle())

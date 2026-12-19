@@ -38,8 +38,12 @@ struct NoteCardView: View {
     private var header: some View {
         HStack(spacing: 6) {
             Text(Words.savedToPrefix).font(.system(size: 13)).foregroundStyle(Ink.secondary)
-            ProjectMenu(name: model.name(of: item?.project ?? model.activeProject), projects: model.projects,
-                        size: 13, weight: .semibold, choose: { model.moveCardItem(to: $0) }, maxWidth: 180)
+            if model.namingProject {
+                ProjectNameField(text: $model.projectDraft, size: 13, maxWidth: 180, onSubmit: { model.submitNewProject() }, onCancel: { model.cancelNewProject() })
+            } else {
+                ProjectMenu(name: model.name(of: item?.project ?? model.activeProject), projects: model.projects,
+                            size: 13, weight: .semibold, choose: { model.moveCardItem(to: $0) }, maxWidth: 180, addProject: { model.beginNewProject() })
+            }
             Spacer(minLength: 8)
             hint
         }
@@ -86,7 +90,7 @@ struct NoteCardView: View {
         HStack(spacing: 8) {
             MicButton(state: micState, action: onMic)
             ZStack {
-                NoteField(text: $model.draft, placeholder: Words.placeholder, wantsFocus: model.cardHasKeyboard,
+                NoteField(text: $model.draft, placeholder: Words.placeholder, wantsFocus: model.cardHasKeyboard && !model.namingProject,
                           onSubmit: { model.closeCard(.save) }, onEdit: { model.draftChanged() })
                     .allowsHitTesting(model.cardHasKeyboard)
                 // A corner save leaves the keyboard with the user's app. A click on the note asks for it (AGENTS.md).

@@ -3,10 +3,11 @@ import Observation
 import ImageIO
 import AnnoteCore
 
-public enum IslandView: Equatable { case collapsed, peek, selecting, card, panel, error(IslandError), confirm(String), reminder(Int) }
+/// `undo` is the message after a delete, with an Undo button. It lasts as long as the delete can be undone (`NoteRules.undoSeconds`).
+public enum IslandView: Equatable { case collapsed, peek, selecting, card, panel, error(IslandError), confirm(String), nudge(Int), undo(String) }
 public enum PanelTab: String, Equatable { case timeline, summary }
 public enum IslandError: Equatable {
-    case screenOff, captureFailed, saveFailed, deleteFailed, paused, folderMissing
+    case screenOff, captureFailed, saveFailed, deleteFailed, undoFailed, paused, folderMissing
     case cornerTaken(corner: Corner, action: String)
     public var text: String {
         switch self {
@@ -14,6 +15,7 @@ public enum IslandError: Equatable {
         case .captureFailed: Words.captureFailed
         case .saveFailed: Words.saveFailed
         case .deleteFailed: Words.Library.deleteFailed
+        case .undoFailed: Words.Library.undoFailed
         case .paused: Words.paused
         case .folderMissing: Words.Library.saveFolderMissing
         case .cornerTaken(let c, let a): Words.cornerTaken(c.title, a)
@@ -38,6 +40,11 @@ public final class AppModel {
     /// Called at the end of `closeCard` with the item's number and whether the comment was copied. Not called by Delete, which removes the item.
     /// First run listens here to know the person's first save is done (FirstRun.swift). Nothing else uses it.
     @ObservationIgnored public var onCardClosed: ((_ id: Int, _ copied: Bool) -> Void)?
+    /// Plays first run again (Settings, About, View tutorial: owner, 2026-12-17). Set by the app, which owns the first-run window. Until it
+    /// is set the button does nothing, which is what the checks see.
+    @ObservationIgnored public var viewTutorial: () -> Void = {}
+    /// Which models this Mac has and which one Ask uses (PRD 5.12). One for the app, so Settings and the Ask pane always agree.
+    @ObservationIgnored public lazy var models = ModelHub(defaults: defaults)
 
     // what the island shows
     public private(set) var view: IslandView = .collapsed
@@ -103,7 +110,7 @@ public final class AppModel {
     public private(set) var display: DisplayStyle
     public private(set) var paused: Bool
     /// Hover and click on the notch or island. On unless the user turned it off in the menu bar menu. Off: hovering shows no peek and a click on
-    /// the collapsed island does nothing. The hotkey, the hot corner, and a card, error or reminder already on screen are not affected.
+    /// the collapsed island does nothing. The hotkey, the hot corner, and a card, error or nudge already on screen are not affected.
     public private(set) var notchGestures: Bool
     /// Whether hovering the collapsed island opens the peek. Both the menu bar's Notch gestures and Display Off can turn it off.
     public var hoverOpensPeek: Bool { notchGestures && display != .off }
@@ -119,24 +126,28 @@ public final class AppModel {
     /// turning them off on a screen with no notch hides it. The way back is the save shortcut, the hot corner or the menu bar icon.
     public var hidesIdleIsland: Bool { hideWhenIdle && islandOnNotchlessScreen }
     /// Whether the reveal strip at the top middle is watched. Showing the pill by resting the pointer is a hover gesture, so it is off
-    /// with the rest of them: gestures off means the pill only appears for a save, an error or a reminder.
+    /// with the rest of them: gestures off means the pill only appears for a save, an error or a nudge.
     public var watchesReveal: Bool { hidesIdleIsland && notchGestures }
-    /// Draw nothing. Every state but the resting one is on screen whatever this says, so a save, a reminder or an error never waits for a reveal.
+    /// Draw nothing. Every state but the resting one is on screen whatever this says, so a save, a nudge or an error never waits for a reveal.
     public var islandHidden: Bool { view == .collapsed && hidesIdleIsland && !islandRevealed }
     public func revealIsland() { guard watchesReveal, view == .collapsed || view == .peek else { return }; islandRevealed = true }
     public func unrevealIsland() { islandRevealed = false }
     public func setHideWhenIdle(_ on: Bool) { hideWhenIdle = on; defaults.set(on, forKey: "hideIdleIsland"); islandRevealed = false }
-    /// The reminder (Reminder.swift). Off until the user chooses an interval in Settings. Kept as minutes in preferences, 0 for off.
-    public private(set) var reminder: Reminder
-    @ObservationIgnored var reminderDismissedOn: Date?
-    @ObservationIgnored var reminderShownAt: Date?
-    /// True while the nudge on screen is the sample from Settings. Its Dismiss must not silence the real reminder for the day.
-    @ObservationIgnored var reminderIsSample = false
+    /// The nudge (Nudge.swift, PRD 5.20). Off until the person turns it on in Settings (owner, 2026-12-17). It replaces the reminder.
+    public private(set) var nudgeOn: Bool
+    /// What the rules remember: active minutes, how many showed today, and any quiet period. Kept in preferences, so a relaunch keeps it.
+    @ObservationIgnored var nudgeState: Nudge.State
+    /// When the first change not yet written to a project's DECISIONS.md happened, so a steady stream of changes still writes (PRD 5.26).
+    @ObservationIgnored var contextFirstChange: Date?
     /// Whether the Library window puts an icon in the Dock while it is open (DockIcon.swift). On unless the user turned it off.
     public private(set) var dockIcon: Bool
     /// Seconds since the user last pressed a key anywhere. The real value is `CGEventSource.secondsSinceLastEventType`, which needs no permission.
     /// UNVERIFIED on this Mac: that it reports keystrokes made in other apps while Annote is in the background.
     public var secondsSinceKey: () -> Double = { 1000 }
+    /// Seconds since any key, click, scroll or pointer movement, in any app. The real value is `CGEventSource.secondsSinceLastEventType` with
+    /// the any-input type, which needs no permission and says only that something happened. UNVERIFIED on this Mac with a real keyboard and
+    /// mouse: the probe ran from a shell with no one at the machine.
+    public var secondsSinceInput: () -> Double = { 1000 }
     public private(set) var systemList: [SystemShortcut] = []
 
     public init(vault: Vault, clipboard: Clipboard, front: FrontApp, capture: ScreenCapture, hotkeys: HotkeyRegistrar,
@@ -148,8 +159,13 @@ public final class AppModel {
         paused = defaults.bool(forKey: "paused")
         notchGestures = defaults.object(forKey: "notchGestures") as? Bool ?? true
         hideWhenIdle = defaults.object(forKey: "hideIdleIsland") as? Bool ?? true
-        reminder = Reminder(minutes: defaults.integer(forKey: "reminderMinutes"), startHour: defaults.integer(forKey: "reminderStart"),
-                            endHour: defaults.integer(forKey: "reminderEnd"), weekends: defaults.bool(forKey: "reminderWeekends"))
+        // The reminder became the nudge (owner, 2026-12-17). Someone who had the reminder on keeps a nudge on, and its old keys are removed.
+        let hadReminder = defaults.integer(forKey: "reminderMinutes") > 0
+        let on = defaults.object(forKey: "nudge") as? Bool ?? hadReminder
+        nudgeOn = on
+        nudgeState = defaults.data(forKey: "nudgeState").flatMap { try? JSONDecoder().decode(Nudge.State.self, from: $0) } ?? Nudge.State()
+        for k in ["reminderMinutes", "reminderStart", "reminderEnd", "reminderWeekends"] { defaults.removeObject(forKey: k) }
+        if defaults.object(forKey: "nudge") == nil, on { defaults.set(true, forKey: "nudge") }
         dockIcon = defaults.object(forKey: "dockIcon") as? Bool ?? true
         corner = defaults.string(forKey: "corner").flatMap(Corner.init(rawValue:))
     }
@@ -164,10 +180,11 @@ public final class AppModel {
         activeProject = vault.projects.contains { $0.id == defaults.string(forKey: "active") } ? defaults.string(forKey: "active")! : (vault.projects.first?.id ?? "")
         if !paused { applyHotkey() }
         refreshSystem()
-        if reminder.isOn { armReminderTimer() }
+        if nudgeOn { armNudgeTimer() }
+        noteContextChange()        // catches up: a project whose file is missing or behind is written, and one that is current is left alone
     }
 
-    func refresh() { projects = vault.projects; items = vault.items }
+    func refresh() { projects = vault.projects; items = vault.items; noteContextChange() }
 
     // MARK: derived
 
@@ -191,53 +208,36 @@ public final class AppModel {
         display = d; defaults.set(d.rawValue, forKey: "display")
         if !hoverOpensPeek, view == .peek { view = .collapsed }
     }
-    /// Settings, Reminder. Anything that is not one of `Reminder.choices` turns it off. Starts or stops the minute timer. The hours and the
-    /// weekends choice are kept, so turning it off and on again does not lose them.
-    public func setReminder(minutes: Int) { applyReminder(Reminder(minutes: minutes, startHour: reminder.startHour, endHour: reminder.endHour, weekends: reminder.weekends)) }
-    /// Settings, From and Until. A pair that would leave no hours (Until at or before From) is refused whole and nothing changes.
-    @discardableResult
-    public func setReminderHours(start: Int, end: Int) -> Bool {
-        guard (Reminder.firstHour...Reminder.lastHour).contains(start), (Reminder.firstHour...Reminder.lastHour).contains(end), end > start else { return false }
-        applyReminder(Reminder(minutes: reminder.minutes, startHour: start, endHour: end, weekends: reminder.weekends)); return true
+    /// Settings, Nudge. Turning it on starts a fresh count, so minutes worked before it was on never show up in its first line.
+    public func setNudge(_ on: Bool) {
+        guard on != nudgeOn else { return }
+        nudgeOn = on; defaults.set(on, forKey: "nudge")
+        nudgeState = Nudge.State(); saveNudgeState()
+        if on { armNudgeTimer() } else { scheduler.cancel("nudge"); if case .nudge = view { view = .collapsed } }
     }
-    public func setReminderWeekends(_ on: Bool) { applyReminder(Reminder(minutes: reminder.minutes, startHour: reminder.startHour, endHour: reminder.endHour, weekends: on)) }
-    private func applyReminder(_ r: Reminder) {
-        reminder = r
-        defaults.set(r.minutes, forKey: "reminderMinutes"); defaults.set(r.startHour, forKey: "reminderStart")
-        defaults.set(r.endHour, forKey: "reminderEnd"); defaults.set(r.weekends, forKey: "reminderWeekends")
-        reminderDismissedOn = nil; reminderShownAt = nil
-        if r.isOn { armReminderTimer() } else { scheduler.cancel("reminder"); if case .reminder = view { view = .collapsed } }
-    }
-    /// Settings, "Show a sample": the nudge, now, so the person sees what it looks like and where. It says the real time since the last save,
-    /// or the chosen interval when nothing is saved yet. It is shown only when the island is quiet (not over a card, panel or selection),
-    /// does not count as the day's nudge, and its Dismiss does not silence the real one. False when it could not show.
-    @discardableResult
-    public func showReminderSample() -> Bool {
-        if case .error = view { return false }
-        guard !isBusy else { return false }
-        reminderIsSample = true
-        show(.reminder(lastSave.map { Reminder.minutesSince($0, now: now()) } ?? reminder.minutes))
-        return true
-    }
-    func armReminderTimer() {
-        scheduler.cancel("reminder")
-        guard reminder.isOn else { return }
-        scheduler.after(60, "reminder") { [weak self] in self?.checkReminder(); self?.armReminderTimer() }
+    private func saveNudgeState() { defaults.set(try? JSONEncoder().encode(nudgeState), forKey: "nudgeState") }
+    func armNudgeTimer() {
+        scheduler.cancel("nudge")
+        guard nudgeOn else { return }
+        scheduler.after(60, "nudge") { [weak self] in self?.checkNudge(); self?.armNudgeTimer() }
     }
     /// The newest save in any project. nil when nothing was ever saved, and then nothing is overdue.
     var lastSave: Date? { items.map(\.created).max() }
-    /// Shows the nudge when it is due and the island is quiet. It never replaces a card, a panel, a screenshot selection or an error,
-    /// and never takes the keyboard (the island is a non-activating panel). One check, called once a minute.
-    func checkReminder() {
-        guard view == .collapsed, !isBusy else { return }
-        guard reminder.due(now: now(), lastSave: lastSave, dismissedOn: reminderDismissedOn, shownAt: reminderShownAt, paused: paused) else { return }
-        reminderShownAt = now(); reminderIsSample = false
-        let m = lastSave.map { Reminder.minutesSince($0, now: now()) } ?? 0
-        show(.reminder(m))
+    /// One check a minute. Counts the minute if the person was at the machine, and shows the nudge when the rules say so and the island is
+    /// quiet. It never replaces a card, a panel, a screenshot selection, an error or the hover state, and never takes the keyboard (the
+    /// island is a non-activating panel).
+    func checkNudge() {
+        guard nudgeOn else { return }
+        let ready = view == .collapsed && !isBusy && !paused
+        let m = Nudge.tick(&nudgeState, now: now(), idle: secondsSinceInput(), sinceKey: secondsSinceKey(), lastSave: lastSave, ready: ready)
+        saveNudgeState()
+        if let m { show(.nudge(m)) }
     }
-    /// Dismiss closes it and keeps it quiet for the rest of today. The next day it can show again.
-    /// A sample from Settings is only closed: it is not the day's nudge, so it keeps nothing quiet.
-    public func dismissReminder() { if !reminderIsSample { reminderDismissedOn = now() }; reminderIsSample = false; if case .reminder = view { view = .collapsed } }
+    /// Dismiss closes it and keeps it quiet for the rest of today. Two days in a row, and it stays quiet for a week (Nudge.swift).
+    public func dismissNudge() {
+        Nudge.dismiss(&nudgeState, now: now()); saveNudgeState()
+        if case .nudge = view { view = .collapsed }
+    }
     public func setDockIcon(_ on: Bool) { dockIcon = on; defaults.set(on, forKey: "dockIcon") }
     public func setNotchGestures(_ on: Bool) {
         notchGestures = on; defaults.set(on, forKey: "notchGestures")
@@ -290,9 +290,40 @@ public final class AppModel {
     public func setAbout(_ text: String, in project: String) -> Bool {
         do { try vault.setAbout(project, text) } catch { tell(.saveFailed); return false }
         projects = vault.projects
+        noteContextChange()
         return true
     }
     public func newProject(_ name: String) { if let p = try? vault.createProject(name) { refresh(); setActive(p.id) } }
+
+    /// The island's project menu has "New project" (owner, 2026-12-17). A menu entry cannot hold a text field, so choosing it turns the
+    /// project's name in the card or panel header into a name field. Return makes the project (`submitNewProject`), Esc closes the field and
+    /// nothing else (`KeyRouter`). The field is not kept across views: any change of the island's view drops it and what was typed.
+    public var namingProject = false
+    public var projectDraft = ""
+
+    /// Opens the name field. On a card that has not got the keyboard (a corner save), choosing the entry is the click that asks for it.
+    public func beginNewProject() {
+        guard view == .card || view == .panel else { return }
+        projectDraft = ""; namingProject = true
+        if view == .card { cardClicked() }
+    }
+    /// Closes the field. The idle timer fired once while it was open and did nothing, so an empty card asks for it again now.
+    public func cancelNewProject() { let was = namingProject; dropNewProject(); if was { armIdle() } }
+    private func dropNewProject() { namingProject = false; projectDraft = "" }
+    /// Makes the project and makes it the active one, as in the Library. From a card the item moves into it too, as for any other choice in
+    /// the card's menu. An empty name makes nothing and keeps the field open. A project that cannot be written closes the field and says so.
+    @discardableResult
+    public func submitNewProject() -> Bool {
+        let name = projectDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard namingProject, !name.isEmpty else { return false }
+        let before = Set(projects.map(\.id))
+        newProject(name)
+        let made = projects.first { !before.contains($0.id) }
+        cancelNewProject()
+        guard let made else { tell(.saveFailed); return false }
+        if view == .card { moveCardItem(to: made.id) }
+        return true
+    }
 
     public func refreshSystem() {
         systemList = systemShortcuts.read()
@@ -343,17 +374,20 @@ public final class AppModel {
 
     /// An error stays until the person acts on it (owner, 2026-12-12: "island action needs to be persistent, remove the set interval"):
     /// Dismiss, its fix button, or another island state taking its place. Only the two things with no button of their own are timed: the
-    /// "Saved" toast, which is a status and not an action, and the reminder, which is an unprompted nudge that must not nag.
+    /// "Saved" toast, which is a status and not an action, and the nudge, which is an unprompted nudge that must not nag.
     func show(_ v: IslandView) {
         scheduler.cancel("idle"); scheduler.cancel("toast"); scheduler.cancel("error")
+        dropNewProject()
         view = v
         if v != .collapsed { islandRevealed = false }       // whatever shows now is on screen anyway, and afterwards the island hides again
         if !isBusy, let e = waitingError, v == .collapsed { waitingError = nil; view = .error(e); return }
         switch v {
         // Through show(), so an error that arrived while the toast was up still surfaces when it ends.
         case .confirm: scheduler.after(NoteRules.toastSeconds, "toast") { [weak self] in if case .confirm = self?.view { self?.show(.collapsed) } }
-        // The reminder goes away by itself, as in the wireframe. It is not lost: it asks again after one more interval.
-        case .reminder: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .reminder = self?.view { self?.view = .collapsed; self?.reminderIsSample = false } }
+        // The delete message stays as long as the delete can be undone, and then goes the way a toast does. Another state replacing it cancels this.
+        case .undo: scheduler.after(NoteRules.undoSeconds, "toast") { [weak self] in if case .undo = self?.view { self?.show(.collapsed) } }
+        // The nudge goes away by itself. That is not a dismissal: it counts as shown, and the next one needs another stretch of work.
+        case .nudge: scheduler.after(NoteRules.errorSeconds, "error") { [weak self] in if case .nudge = self?.view { self?.view = .collapsed } }
         default: break
         }
     }
@@ -364,7 +398,7 @@ public final class AppModel {
         scheduler.cancel("idle")
         guard view == .card, cardHasKeyboard else { return }
         scheduler.after(s, "idle") { [weak self] in
-            guard let self, self.view == .card, self.cardHasKeyboard, !self.holdIdle, NoteRules.shouldIdleClose(draft: self.draft, pointerInside: self.pointerInside) else { return }
+            guard let self, self.view == .card, self.cardHasKeyboard, !self.holdIdle, !self.namingProject, NoteRules.shouldIdleClose(draft: self.draft, pointerInside: self.pointerInside) else { return }
             self.cardHasKeyboard = false
         }
     }
@@ -450,10 +484,19 @@ public final class AppModel {
     /// Delete, in red on the card (owner, 2026-12-12: "Undo" read as unclear). Removes what this card saved, to the Trash, and the Library's
     /// Undo bar can bring it back for 6 seconds. A button, never a key (AGENTS.md). A failed write keeps the card and says so.
     public func deleteCardItem() {
-        guard view == .card, let id = cardItemID else { return }
+        guard view == .card, let id = cardItemID, let gone = items.first(where: { $0.id == id }) else { return }
         guard delete(id) else { tell(.deleteFailed); return }
         draft = ""; cardItemID = nil; cardHasKeyboard = false; clearCardStatus()
-        show(.confirm(Words.deleted))
+        // "Note deleted" with an Undo button (owner, 2026-12-18), for as long as the delete can be undone. Another kind keeps the word it had.
+        show(.undo(gone.kind == .note ? Words.noteDeleted : Words.deleted))
+    }
+    /// The island's Undo button: brings back the newest deleted item and closes the message. If the Library's bar already brought it back
+    /// there is nothing to restore and the message just closes. A restore that fails stays on the island as an error with its own words.
+    public func undoFromIsland() {
+        guard case .undo = view else { return }
+        let restored = deletedItems.isEmpty || undoDelete() != nil
+        show(.collapsed)
+        if !restored { tell(.undoFailed) }
     }
     public func saveAndCopyCard() { closeCard(.save, copy: true) }
 
@@ -779,7 +822,7 @@ public final class AppModel {
         do { try vault.trash(id) } catch { tellLibrary(Words.Library.deleteFailed); return false }
         deletedItems.append(DeletedItem(item: it, image: image, edited: edited)); projectIsNewest = false
         refresh()
-        scheduler.after(6, "undo-delete") { [weak self] in self?.deletedItems = [] }
+        scheduler.after(NoteRules.undoSeconds, "undo-delete") { [weak self] in self?.deletedItems = [] }
         return true
     }
     /// Brings back the newest deleted item.

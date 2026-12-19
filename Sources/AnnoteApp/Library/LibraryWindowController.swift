@@ -135,8 +135,8 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
     private func installArrowMonitor() {
         guard arrowMonitor == nil else { return }
         arrowMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            let code = event.keyCode, flags = event.modifierFlags
-            let handled = MainActor.assumeIsolated { self?.handleArrow(keyCode: code, flags: flags) ?? false }
+            let code = event.keyCode, flags = event.modifierFlags, chars = event.charactersIgnoringModifiers
+            let handled = MainActor.assumeIsolated { self?.handleArrow(keyCode: code, flags: flags) == true || self?.handlePickKey(keyCode: code, flags: flags, characters: chars) == true }
             return handled ? nil : event
         }
     }
@@ -160,6 +160,23 @@ public final class LibraryWindowController: NSWindowController, NSWindowDelegate
         guard let step = LibraryState.arrowStep(keyCode: keyCode, modifiers: flags, editing: typing) else { return false }
         state.openNeighbour(step)
         return true         // at either end too, so the arrow does not reach the sidebar
+    }
+
+    /// Cmd-A picks every item the Timeline shows, and Esc lets the picks go (owner, 2026-12-18). Only while this window is key, a project's Timeline is
+    /// on screen (no item page, no editor, no other page) and no text box has the keyboard: in one, Cmd-A selects its text and Esc is its own.
+    /// Esc is taken only when something is picked, so it stays free otherwise. `isKey` is for AnnoteChecks only, as in `handleArrow`.
+    /// Select all is the key that TYPES "a", read from the event's characters and not its position: on an AZERTY keyboard the key in the ANSI "A"
+    /// place types "q", so matching position took Cmd-Q for Select all and swallowed the Quit shortcut (found by a review, 2026-12-18). Esc is the
+    /// same key everywhere, so it is matched by code.
+    func handlePickKey(keyCode: UInt16, flags: NSEvent.ModifierFlags, characters: String? = nil, isKey: Bool? = nil) -> Bool {
+        guard isKey ?? (window?.isKeyWindow == true), state.canPick, state.editor == nil, state.noteEditingID == nil, !state.noteFieldOpen else { return false }
+        if let text = window?.firstResponder as? NSTextView, text.isEditable { return false }
+        let mods = flags.intersection([.command, .option, .control, .shift])
+        switch (keyCode, mods) {
+        case _ where mods == [.command] && characters?.lowercased() == "a": state.selectAllShown(); return true
+        case (53, []) where state.hasPicks: state.clearPicks(); return true  // Esc
+        default: return false
+        }
     }
 
     /// Handles Command-V / Edit -> Paste when the Library window is focused.

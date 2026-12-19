@@ -223,31 +223,96 @@ private struct TimelineCard: View {
             }
             .onHover { hovering.value = $0 }
             // Drag onto a project in the sidebar or on All projects to move it there. The menu does the same without dragging.
-            .onDrag { LibraryItemDrag.provider(item.id) }
+            .onDrag { NSItemProvider(object: ItemsDrag.payload(state.targets(for: item.id)) as NSString) }
             .contextMenu {
+                // Ask first (owner, 2026-12-18): it acts on every pick when this tile is one of them, otherwise on this tile alone.
+                let targets = state.targets(for: item.id)
+                Button(Words.Library.askAbout(targets.count)) { state.askAbout(targets) }
+                    .disabled(!state.ask.canAskAbout)
+                Button(Words.Library.addToChat) { state.addToChat(targets) }.disabled(!state.ask.canAskAbout)
+                Button(picked ? Words.Library.deselect : Words.Library.select) { state.togglePick(item.id) }
+                Divider()
                 // The same entries as the hover pill (owner, 2026-12-12), so the pointer is not the only way to reach one.
                 let others = state.model.projects.filter { $0.id != item.project }
+                if targets.count == 1 {
                 Button(item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
                 Button(Words.Library.editNote) { state.beginNote(item.id) }
-                if LibraryCardActions.offersCopyImage(item, model: state.model) {
+                }
+                if targets.count == 1, LibraryCardActions.offersCopyImage(item, model: state.model) {
                     Button(Words.Library.copyImage) { state.model.copyImage(item, announce: false) }
                 }
-                Menu(Words.Library.moveTo) { ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } } }.disabled(others.isEmpty)
-                Divider()
-                Button(Words.Library.delete, role: .destructive) { state.deleteItem(item.id) }
+                // Not for several picks: there is no bulk move (PRD 5.16), and a menu that reads as acting on the pick must not move one tile.
+                if targets.count == 1 {
+                    Menu(Words.Library.moveTo) { ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } } }.disabled(others.isEmpty)
+                    if derivedName != nil { Button(Words.Library.removeName) { state.namer.remove(item.id) } }
+                    else if state.namer.canName([item]) { Button(Words.Library.nameFromPicture) { state.namer.start([item]) } }
+                    Divider()
+                    Button(Words.Library.delete, role: .destructive) { state.deleteItem(item.id) }
+                }
             }
             // Each hover action is also a VoiceOver action on the card (PRD 5.16), so the pointer is never the only way.
             .accessibilityAction(named: item.starred ? Words.Library.unstar : Words.Library.star) { state.toggleStar(item.id) }
             .accessibilityAction(named: Words.Library.editNote) { state.beginNote(item.id) }
             .accessibilityAction(named: Words.Library.menuNote) { state.openNoteField() }
+            .accessibilityAction(named: Words.Library.askAbout(state.targets(for: item.id).count)) { state.askAbout(state.targets(for: item.id)) }
+            .accessibilityAction(named: picked ? Words.Library.deselect : Words.Library.select) { state.togglePick(item.id) }
             .accessibilityAction(named: Words.Library.delete) { state.deleteItem(item.id) }
     }
 
+    /// True when this tile is one of the picks (owner, 2026-12-18).
+    private var picked: Bool { state.picks.contains(item.id) }
+    /// The box on the picture's bottom left corner. It shows while the pointer is over the tile, and on every tile once anything is picked, so a
+    /// person who started picking can carry on with plain clicks on the boxes. It sits on the picture, never on the star, and it is a real button
+    /// with a spoken name, so the keyboard and VoiceOver can pick too. Not drawn at the small stops, where a tile is too small to hold one.
+    @ViewBuilder private var pickBox: some View {
+        if stop == .closeUp || stop == .medium, hovering.value || state.hasPicks || addingNote.value {
+            Button { state.togglePick(item.id) } label: {
+                Image(systemName: picked ? "checkmark.circle.fill" : "circle").font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(picked ? Color.white : Color.white.opacity(0.95), picked ? Color.accentColor : Color.black.opacity(0.35))
+                    .shadow(color: .black.opacity(0.35), radius: 1.5)
+                    .padding(7).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(picked ? Words.Library.deselect : Words.Library.select)
+            .accessibilityLabel(picked ? Words.Library.deselect : Words.Library.select)
+            .accessibilityAddTraits(.isToggle)
+        }
+    }
+
+    /// The name read from the picture, when there is one for this item (it only ever stands in for a template title).
+    private var derivedName: String? { state.namer.name(for: item) }
+
+    /// The small line under a Close-up card: "#12 Image  Screenshot of Brave", or the name read from the picture in its place, quieter and in
+    /// italics so it never reads as the person's own words (owner, 2026-12-18). Its tooltip and its spoken form say where it came from.
+    @ViewBuilder private func smallLine(prefix: String, size: CGFloat, mono: Bool) -> some View {
+        if let name = derivedName {
+            (Text(prefix).font(.system(size: size, design: .monospaced)) + Text(name).font(.system(size: size)).italic())
+                .foregroundStyle(Color(nsColor: .secondaryLabelColor)).lineLimit(1).truncationMode(.tail)
+                .help(Words.Library.readFromPicture)
+        } else {
+            Text(prefix + LibraryGrouping.title(item)).font(.system(size: size, design: mono ? .monospaced : .default))
+                .foregroundStyle(Color(nsColor: .secondaryLabelColor)).lineLimit(1).truncationMode(.tail)
+        }
+    }
+
+    /// The Medium caption. The note when there is one (owner, 2026-12-18). Otherwise the title, or the name read from the picture in its place.
+    @ViewBuilder private var mediumCaption: some View {
+        if !item.hasNote, let name = derivedName {
+            (Text("#\(item.id) ").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) + Text(name).italic().foregroundStyle(.secondary))
+                .font(.system(size: 12)).lineLimit(1).truncationMode(.tail).padding(.top, 6).help(Words.Library.readFromPicture)
+        } else {
+            (Text("#\(item.id) ").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
+                + Text(item.hasNote ? item.note : LibraryGrouping.title(item)).fontWeight(item.hasNote ? .semibold : .regular))
+                .font(.system(size: 12)).lineLimit(1).truncationMode(.tail).padding(.top, 6)
+        }
+    }
+
     private func card(selected: Bool) -> some View {
-        Button { state.open(item: item.id) } label: {
+        Button { state.tileClicked(item.id) } label: {
             VStack(alignment: .leading, spacing: 0) {
                 LibraryItemCard(item: item, vault: state.model.vault, maxPixel: LibraryLayout.pixels(stop))
-                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor, lineWidth: selected ? 2.5 : 0))
+                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor, lineWidth: selected || picked ? 2.5 : 0))
+                    .overlay(alignment: .bottomLeading) { pickBox }
                 switch stop {
                 case .closeUp:
                     // The note is the heading of the card, because it is the decision (the owner, 2026-12-08). The item's own title and its
@@ -258,12 +323,12 @@ private struct TimelineCard: View {
                         } else {
                             Text(LibraryGrouping(now: state.model.now()).captureStamp(item.created)).font(.system(size: 15)).foregroundStyle(Color(nsColor: .secondaryLabelColor))
                         }
-                        Text("#\(item.id) \(item.kind.rawValue)  \(LibraryGrouping.title(item))").font(.system(size: 11, design: .monospaced))
-                            .foregroundStyle(Color(nsColor: .secondaryLabelColor)).lineLimit(1).truncationMode(.tail)
+                        smallLine(prefix: "#\(item.id) \(item.kind.rawValue)  ", size: 11, mono: true)
                     }.padding(.top, 9)
                 case .medium:
-                    (Text("#\(item.id) ").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary) + Text(LibraryGrouping.title(item)))
-                        .font(.system(size: 12)).lineLimit(1).truncationMode(.tail).padding(.top, 6)
+                    // The note is the line when there is one (owner, 2026-12-18), as at Close-up, so the decision is what you read. Without
+                    // a note the item's own title stays, in the regular weight.
+                    mediumCaption
                 case .small, .bigPicture: EmptyView()
                 }
             }
@@ -272,8 +337,8 @@ private struct TimelineCard: View {
         // Close-up and Medium show the hover strip, which is the feedback. Small and Big picture have no strip, so the picture gets an outline.
         .buttonStyle(.hoverOutline(off: selected || hasStrip))
         .help(stop.rawValue >= 3 ? "#\(item.id) \(LibraryGrouping.title(item))" : "")
-        .accessibilityLabel("#\(item.id) \(item.kind.rawValue), \(LibraryGrouping.title(item)). \(item.hasNote ? item.note : "\(Words.noNote), \(LibraryGrouping(now: state.model.now()).captureStamp(item.created))")" + (item.starred ? ". \(Words.Library.starredMark)" : ""))
-        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityLabel("#\(item.id) \(item.kind.rawValue), \(derivedName.map(Words.Library.namedFromPicture) ?? LibraryGrouping.title(item)). \(item.hasNote ? item.note : "\(Words.noNote), \(LibraryGrouping(now: state.model.now()).captureStamp(item.created))")" + (item.starred ? ". \(Words.Library.starredMark)" : ""))
+        .accessibilityAddTraits(selected || picked ? [.isButton, .isSelected] : .isButton)
     }
 }
 

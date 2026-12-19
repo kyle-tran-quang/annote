@@ -284,234 +284,6 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
     }
 }
 
-// ---------- Reminder (open #5, the owner's request: set it up in Settings, for habit) ----------
-// The rules are `Reminder` (pure, so fixed dates decide them), then the model on fake time and a fake scheduler.
-// 2026-12-09: no Snooze (owner). Dismiss means "not again today". A gap only counts inside one day (UX review).
-@MainActor func reminderChecks(_ report: @escaping (String, Bool, String) -> Void) {
-    func check(_ name: String, _ ok: @autoclosure () -> Bool, _ detail: @autoclosure () -> String = "") { report(name, ok(), detail()) }
-    // The person's own day: the rules read the Mac's calendar and time zone, so the check builds its dates the same way.
-    let cal = Calendar.current
-    func at(_ d: Int, _ h: Int, _ m: Int = 0) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: d, hour: h, minute: m))! }
-    // 2026-12-07 is a Monday, 12-12 a Saturday, 12-13 a Sunday.
-    let monday = 7, tuesday = 8, saturday = 12, sunday = 13
-    let r60 = Reminder(minutes: 60)
-    func due(_ r: Reminder = r60, now: Date, last: Date?, dismissed: Date? = nil, shown: Date? = nil, paused: Bool = false) -> Bool {
-        r.due(now: now, lastSave: last, dismissedOn: dismissed, shownAt: shown, paused: paused, calendar: cal)
-    }
-
-    check("reminder: off by default", !Reminder().isOn && Reminder().minutes == 0)
-    check("reminder: only the offered intervals count, anything else is off", Reminder(minutes: 7).minutes == 0 && Reminder(minutes: -60).minutes == 0 && Reminder(minutes: 1).minutes == 0 && Reminder(minutes: 60).minutes == 60)
-    check("reminder: off never fires", !due(Reminder(), now: at(monday, 14), last: at(monday, 9)))
-    check("reminder: nothing saved yet means nothing is overdue", !due(now: at(monday, 14), last: nil))
-    check("reminder: not before the interval has passed", !due(now: at(monday, 10, 59), last: at(monday, 10)))
-    check("reminder: fires at the interval", due(now: at(monday, 11), last: at(monday, 10)))
-    check("reminder: paused stops it", !due(now: at(monday, 14), last: at(monday, 10), paused: true))
-    check("reminder: not from 18:00", !due(now: at(monday, 18), last: at(monday, 10)))
-    check("reminder: fires at 17:59", due(now: at(monday, 17, 59), last: at(monday, 10)))
-    check("reminder: never on a Saturday or a Sunday", !due(now: at(saturday, 14), last: at(saturday, 9)) && !due(now: at(sunday, 14), last: at(sunday, 9)))
-    // The case the UX review found: a long gap that began on an earlier day.
-    check("reminder: it does not greet you the next morning", !due(now: at(tuesday, 9), last: at(monday, 17)))
-    check("reminder: ...nor after a weekend", !due(now: at(monday + 7, 9, 30), last: at(monday + 4, 17)))
-    check("reminder: ...nor later that same morning, if nothing was saved today", !due(now: at(tuesday, 14), last: at(monday, 17)))
-    check("reminder: a first save today starts the wait", due(now: at(tuesday, 11), last: at(tuesday, 10)) && !due(now: at(tuesday, 10, 59), last: at(tuesday, 10)))
-    // Dismiss
-    check("reminder: Dismiss keeps it quiet for the rest of the day", !due(now: at(monday, 16), last: at(monday, 10), dismissed: at(monday, 11)))
-    check("reminder: ...but only that day", due(now: at(tuesday, 11), last: at(tuesday, 10), dismissed: at(monday, 11)))
-    // One nudge per interval
-    check("reminder: one nudge per interval", !due(now: at(monday, 11, 30), last: at(monday, 10), shown: at(monday, 11)))
-    check("reminder: it asks again one interval after it showed", due(now: at(monday, 12), last: at(monday, 10), shown: at(monday, 11)))
-    check("reminder: a save after it showed starts a new wait", !due(now: at(monday, 12, 30), last: at(monday, 12), shown: at(monday, 11)))
-    check("reminder: minutes since is whole and never negative", Reminder.minutesSince(at(monday, 10), now: at(monday, 11, 59)) == 119 && Reminder.minutesSince(at(monday, 12), now: at(monday, 10)) == 0)
-    // The words
-    check("reminder: minutes up to 89, then hours", Reminder.ago(minutes: 30) == "30 minutes" && Reminder.ago(minutes: 89) == "89 minutes" && Reminder.ago(minutes: 90) == "2 hours" && Reminder.ago(minutes: 120) == "2 hours" && Reminder.ago(minutes: 479) == "8 hours", "\(Reminder.ago(minutes: 90)) \(Reminder.ago(minutes: 479))")
-    check("reminder: one minute is singular", Reminder.ago(minutes: 1) == "1 minute")
-    check("reminder: a long gap never reads as thousands of minutes", !Words.reminderLine(3840).contains("3840"), Words.reminderLine(3840))
-
-    // The model, on fake time.
-    func saveOne(_ r: Rig, _ when: Date) { try? r.model.vault.add(kind: .note, title: "A", props: Props(), image: nil, note: "n", project: r.model.activeProject, created: when); r.model.reload() }
-    do {
-        let r = Rig(); defer { r.cleanup() }
-        check("reminder: a new install has it off", !r.model.reminder.isOn && r.defaults.integer(forKey: "reminderMinutes") == 0)
-        check("reminder: off sets no timer", r.sched.pending["reminder"] == nil)
-        r.model.setReminder(minutes: 60)
-        check("reminder: Settings turns it on and keeps the choice", r.model.reminder.minutes == 60 && r.defaults.integer(forKey: "reminderMinutes") == 60)
-        check("reminder: turning it on starts a one minute timer", r.sched.pending["reminder"]?.0 == 60, "\(String(describing: r.sched.pending["reminder"]?.0))")
-        r.model.setReminder(minutes: 0)
-        check("reminder: Off stops the timer", r.sched.pending["reminder"] == nil && !r.model.reminder.isOn)
-        r.model.setReminder(minutes: 45)
-        check("reminder: a choice that is not offered turns it off", !r.model.reminder.isOn && r.sched.pending["reminder"] == nil)
-    }
-    do {   // It shows, when nothing else is open, and goes away.
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 10))
-        r.model.now = { at(monday, 12) }
-        r.model.setReminder(minutes: 60)
-        r.model.checkReminder()
-        check("reminder: the island shows it with the minutes since the last save", r.model.view == .reminder(120), "\(r.model.view)")
-        check("reminder: it goes away by itself, as an error does", r.sched.pending["error"]?.0 == NoteRules.errorSeconds)
-        r.sched.fire("error")
-        check("reminder: ...and the island is collapsed again", r.model.view == .collapsed, "\(r.model.view)")
-        r.model.now = { at(monday, 12, 30) }; r.model.checkReminder()
-        check("reminder: it does not come straight back", r.model.view == .collapsed)
-        r.model.now = { at(monday, 13) }; r.model.checkReminder()
-        check("reminder: it comes back one interval later", r.model.view == .reminder(180), "\(r.model.view)")
-        r.model.dismissReminder()
-        check("reminder: Dismiss closes it", r.model.view == .collapsed)
-        r.model.now = { at(monday, 16) }; r.model.checkReminder()
-        check("reminder: ...and it stays quiet for the rest of the day", r.model.view == .collapsed, "\(r.model.view)")
-        saveOne(r, at(tuesday, 9, 30)); r.model.now = { at(tuesday, 10, 30) }; r.model.checkReminder()
-        check("reminder: the next day it can show again", r.model.view == .reminder(60), "\(r.model.view)")
-    }
-    do {
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 10)); r.model.now = { at(monday, 12) }; r.model.setReminder(minutes: 60)
-        r.model.setPaused(true); r.model.checkReminder()
-        check("reminder: Pause stops it", r.model.view == .collapsed)
-    }
-    do {
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 17)); r.model.now = { at(tuesday, 9, 5) }; r.model.setReminder(minutes: 30)
-        r.model.checkReminder()
-        check("reminder: first thing next morning it stays quiet", r.model.view == .collapsed, "\(r.model.view)")
-    }
-    do {   // It never interrupts.
-        for busy in [IslandView.card, .panel, .selecting] {
-            let r = Rig(); defer { r.cleanup() }
-            saveOne(r, at(monday, 10)); r.model.now = { at(monday, 14) }; r.model.setReminder(minutes: 60)
-            r.model.show(busy); r.model.checkReminder()
-            check("reminder: it never replaces \(busy)", r.model.view == busy, "\(r.model.view)")
-        }
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 10)); r.model.now = { at(monday, 14) }; r.model.setReminder(minutes: 60)
-        r.model.show(.error(.screenOff)); r.model.checkReminder()
-        check("reminder: it never replaces an error", r.model.view == .error(.screenOff), "\(r.model.view)")
-        r.model.show(.collapsed); r.model.show(.peek); r.model.checkReminder()
-        check("reminder: it does not cover the hover state either", r.model.view == .peek, "\(r.model.view)")
-    }
-    do {   // A choice made in an earlier launch is honoured, and its timer starts.
-        let r = Rig(); defer { r.cleanup() }
-        r.defaults.set(120, forKey: "reminderMinutes")
-        let again = Rig(root: r.root, suite: r.suite); defer { again.cleanup() }
-        check("reminder: the choice survives a relaunch", again.model.reminder.minutes == 120)
-        check("reminder: ...and the timer starts on launch", again.sched.pending["reminder"]?.0 == 60)
-    }
-    // ---------- the settings flow (owner, 2026-12-09): hours, weekends, a sample ----------
-    check("reminder: the defaults are weekdays, 09:00 to 18:00", r60.startHour == 9 && r60.endHour == 18 && !r60.weekends)
-    check("reminder: a pair of hours that is out of range or empty falls back as a pair", [(18, 9), (12, 12), (-1, 5), (30, 40), (9, 25), (24, 24), (0, 0), (5, -3)].allSatisfy {
-        let r = Reminder(minutes: 60, startHour: $0.0, endHour: $0.1); return r.startHour == 9 && r.endHour == 18 }, "\(Reminder(minutes: 60, startHour: 18, endHour: 9))")
-    check("reminder: any hour of the day is allowed, from 00:00 to 24:00", { let r = Reminder(minutes: 60, startHour: 0, endHour: 24); return r.startHour == 0 && r.endHour == 24 }() && Reminder(minutes: 60, startHour: 23, endHour: 24).startHour == 23 && Reminder(minutes: 60, startHour: 0, endHour: 1).endHour == 1 && Reminder(minutes: 60, startHour: 3, endHour: 5).startHour == 3)
-    let allDay = Reminder(minutes: 60, startHour: 0, endHour: 24), night = Reminder(minutes: 60, startHour: 1, endHour: 5)
-    check("reminder: a window to 24:00 includes the last hour of the day", due(allDay, now: at(monday, 23, 59), last: at(monday, 22)) && !due(Reminder(minutes: 60, startHour: 9, endHour: 23), now: at(monday, 23, 30), last: at(monday, 21)))
-    check("reminder: a window from 00:00 includes the first hour of the day", due(allDay, now: at(monday, 1, 30), last: at(monday, 0, 15)))
-    check("reminder: ...and still waits the interval inside it", !due(allDay, now: at(monday, 0, 45), last: at(monday, 0, 0)))
-    check("reminder: an early morning window works", due(night, now: at(monday, 3, 30), last: at(monday, 2)) && !due(night, now: at(monday, 5), last: at(monday, 3)) && !due(night, now: at(monday, 0, 40), last: at(monday, 0, 0)))
-    check("reminder: a wait never carries over midnight", !due(allDay, now: at(tuesday, 0, 30), last: at(monday, 23, 0)) && !due(allDay, now: at(tuesday, 8), last: at(monday, 23, 30)))
-    check("reminder: every hour of the day is in or out, as chosen", (0..<24).allSatisfy { h in
-        let day = Reminder(minutes: 60, startHour: 9, endHour: 18); let inside = (9..<18).contains(h)
-        return day.inHours(at(monday, h, 30), calendar: cal) == inside && allDay.inHours(at(monday, h, 30), calendar: cal) }, "\((0..<24).filter { !allDay.inHours(at(monday, $0, 30), calendar: cal) })")
-    let early = Reminder(minutes: 60, startHour: 8, endHour: 20)
-    check("reminder: a later end hour is honoured", !due(now: at(monday, 19, 30), last: at(monday, 17)) && due(early, now: at(monday, 19, 30), last: at(monday, 17)))
-    check("reminder: ...and an earlier start hour", !due(now: at(monday, 8, 30), last: at(monday, 7)) && due(early, now: at(monday, 8, 30), last: at(monday, 7)))
-    check("reminder: a shorter window still stops at its end", !due(Reminder(minutes: 60, startHour: 10, endHour: 12), now: at(monday, 12), last: at(monday, 10, 30)) && due(Reminder(minutes: 60, startHour: 10, endHour: 12), now: at(monday, 11, 45), last: at(monday, 10, 30)))
-    let wk = Reminder(minutes: 60, weekends: true)
-    check("reminder: weekends off keeps Saturday and Sunday quiet", !due(now: at(saturday, 14), last: at(saturday, 10)) && !due(now: at(sunday, 14), last: at(sunday, 10)))
-    check("reminder: weekends on lets them show", due(wk, now: at(saturday, 14), last: at(saturday, 10)) && due(wk, now: at(sunday, 14), last: at(sunday, 10)))
-    check("reminder: weekends on does not lift the hours", !due(wk, now: at(saturday, 20), last: at(saturday, 10)) && !due(wk, now: at(saturday, 8), last: at(saturday, 7)))
-    check("reminder: weekdays are the same with weekends on", due(wk, now: at(monday, 14), last: at(monday, 10)) && !due(wk, now: at(monday, 18), last: at(monday, 10)))
-    // The pop-ups can only offer pairs that are allowed.
-    check("reminder: From offers every hour before Until, and no other", Reminder.startChoices(end: 18) == Array(0...17) && Reminder.startChoices(end: 1) == [0] && Reminder.startChoices(end: 24) == Array(0...23))
-    check("reminder: Until offers every hour after From, and no other", Reminder.endChoices(start: 9) == Array(10...24) && Reminder.endChoices(start: 23) == [24] && Reminder.endChoices(start: 0) == Array(1...24) && Reminder.endChoices(start: 24) == [])
-    check("reminder: at the limits, a pop-up offers nothing rather than a window with no hours", Reminder.startChoices(end: 0) == [] && Reminder.startChoices(end: -5) == [] && Reminder.endChoices(start: 24) == [] && Reminder.endChoices(start: 40) == [] && Reminder.startChoices(end: 99) == Array(0...23) && Reminder.endChoices(start: -7) == Array(1...24), "\(Reminder.startChoices(end: 0)) \(Reminder.endChoices(start: 40)) \(Reminder.startChoices(end: 99)) \(Reminder.endChoices(start: -7))")
-    check("reminder: any From and Until the pop-ups offer make a window that stays as chosen", (0...24).allSatisfy { e in Reminder.startChoices(end: e).allSatisfy { s in Reminder(minutes: 60, startHour: s, endHour: e).startHour == s && Reminder(minutes: 60, startHour: s, endHour: e).endHour == e } })
-    check("reminder: ...and from the other side", (0...24).allSatisfy { s in Reminder.endChoices(start: s).allSatisfy { e in Reminder(minutes: 60, startHour: s, endHour: e).startHour == s && Reminder(minutes: 60, startHour: s, endHour: e).endHour == e } })
-    check("reminder: every pair the two pop-ups can make is offered, once each, and no empty window", (0...23).allSatisfy { s in Reminder.endChoices(start: s).count == 24 - s } && (1...24).allSatisfy { e in Reminder.startChoices(end: e).count == e })
-    check("reminder: the sample row's label and its button are not the same word", Words.reminderSample != Words.reminderShow)
-    check("reminder: the choices read as 24-hour times", Words.reminderHour(9) == "09:00" && Words.reminderHour(18) == "18:00" && Words.reminderHour(0) == "00:00" && Words.reminderHour(24) == "24:00" && Words.reminderHour(6) == "06:00")
-
-    do {   // The model keeps the choices.
-        let r = Rig(); defer { r.cleanup() }
-        check("reminder: hours start at 09:00 to 18:00 and weekends off", r.model.reminder.startHour == 9 && r.model.reminder.endHour == 18 && !r.model.reminder.weekends)
-        check("reminder: Settings sets the hours and keeps them", r.model.setReminderHours(start: 8, end: 20) && r.model.reminder.startHour == 8 && r.model.reminder.endHour == 20 && r.defaults.integer(forKey: "reminderStart") == 8 && r.defaults.integer(forKey: "reminderEnd") == 20)
-        check("reminder: an empty window is refused and nothing changes", !r.model.setReminderHours(start: 15, end: 15) && !r.model.setReminderHours(start: 16, end: 10) && r.model.reminder.startHour == 8 && r.model.reminder.endHour == 20)
-        check("reminder: an hour outside the day is refused", !r.model.setReminderHours(start: -1, end: 10) && !r.model.setReminderHours(start: 10, end: 25) && !r.model.setReminderHours(start: 24, end: 24) && r.model.reminder.startHour == 8 && r.model.reminder.endHour == 20)
-        check("reminder: the whole day can be chosen", r.model.setReminderHours(start: 0, end: 24) && r.model.reminder.startHour == 0 && r.model.reminder.endHour == 24)
-        do { let again = Rig(root: r.root, suite: r.suite); defer { again.cleanup() }
-            check("reminder: ...and it is kept across a relaunch", again.model.reminder.startHour == 0 && again.model.reminder.endHour == 24, "\(again.model.reminder)") }
-        _ = r.model.setReminderHours(start: 8, end: 20)
-        r.model.setReminderWeekends(true)
-        check("reminder: weekends are kept", r.model.reminder.weekends && r.defaults.bool(forKey: "reminderWeekends"))
-        r.model.setReminder(minutes: 60); r.model.setReminder(minutes: 0); r.model.setReminder(minutes: 120)
-        check("reminder: turning it off and on keeps the hours and weekends", r.model.reminder.minutes == 120 && r.model.reminder.startHour == 8 && r.model.reminder.endHour == 20 && r.model.reminder.weekends)
-        check("reminder: setting the hours while it is off leaves it off and starts no timer", { let q = Rig(); defer { q.cleanup() }; _ = q.model.setReminderHours(start: 7, end: 19); q.model.setReminderWeekends(true); return !q.model.reminder.isOn && q.sched.pending["reminder"] == nil }())
-        let again = Rig(root: r.root, suite: r.suite); defer { again.cleanup() }
-        check("reminder: hours and weekends survive a relaunch", again.model.reminder == Reminder(minutes: 120, startHour: 8, endHour: 20, weekends: true), "\(again.model.reminder)")
-    }
-    do {   // A hand-edited preference cannot give an empty window or fire at 3 in the morning.
-        let r = Rig(); defer { r.cleanup() }
-        r.defaults.set(60, forKey: "reminderMinutes"); r.defaults.set(20, forKey: "reminderStart"); r.defaults.set(4, forKey: "reminderEnd")
-        let again = Rig(root: r.root, suite: r.suite); defer { again.cleanup() }
-        check("reminder: a damaged hours preference falls back to 09:00 to 18:00", again.model.reminder.startHour == 9 && again.model.reminder.endHour == 18 && again.model.reminder.minutes == 60, "\(again.model.reminder)")
-    }
-    do {   // A saved evening window makes the real nudge fire in the evening.
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 18)); r.model.now = { at(monday, 19, 30) }; r.model.setReminder(minutes: 60)
-        r.model.checkReminder()
-        check("reminder: at 19:30 the default hours stay quiet", r.model.view == .collapsed)
-        _ = r.model.setReminderHours(start: 9, end: 21); r.model.checkReminder()
-        check("reminder: after Until moves to 21:00 the same moment shows", r.model.view == .reminder(90), "\(r.model.view)")
-    }
-    do {   // The sample.
-        let r = Rig(); defer { r.cleanup() }
-        r.model.setReminder(minutes: 60)
-        check("sample: with nothing saved it says the chosen interval", r.model.showReminderSample() && r.model.view == .reminder(60), "\(r.model.view)")
-        r.model.dismissReminder()
-        saveOne(r, at(saturday, 14)); r.model.now = { at(saturday, 16, 30) }
-        check("sample: it shows on a Saturday outside the hours, because the person asked", r.model.showReminderSample() && r.model.view == .reminder(150), "\(r.model.view)")
-        check("sample: it goes away by itself like the real one", r.sched.pending["error"]?.0 == NoteRules.errorSeconds)
-    }
-    do {
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 10)); r.model.now = { at(monday, 12) }; r.model.setReminder(minutes: 60)
-        _ = r.model.showReminderSample(); r.model.dismissReminder()
-        check("sample: Dismiss closes it", r.model.view == .collapsed)
-        r.model.checkReminder()
-        check("sample: its Dismiss does not silence the real reminder for the day", r.model.view == .reminder(120), "\(r.model.view)")
-        r.model.dismissReminder(); r.model.now = { at(monday, 15) }; r.model.checkReminder()
-        check("sample: a real Dismiss after it still does", r.model.view == .collapsed, "\(r.model.view)")
-    }
-    do {
-        let r = Rig(); defer { r.cleanup() }
-        saveOne(r, at(monday, 10)); r.model.now = { at(monday, 12) }; r.model.setReminder(minutes: 60)
-        _ = r.model.showReminderSample(); r.sched.fire("error")
-        check("sample: when it closes by itself the real nudge is still to come", r.model.view == .collapsed)
-        r.model.checkReminder()
-        check("sample: ...and it does not count as the nudge of this interval", r.model.view == .reminder(120), "\(r.model.view)")
-        r.model.dismissReminder(); r.model.now = { at(monday, 16) }; r.model.checkReminder()
-        check("sample: its flag is cleared, so this real Dismiss keeps the day quiet", r.model.view == .collapsed, "\(r.model.view)")
-    }
-    do {   // The sample never covers what the person is doing.
-        for busy in [IslandView.card, .panel, .selecting, .error(.screenOff)] {
-            let r = Rig(); defer { r.cleanup() }
-            r.model.setReminder(minutes: 60); r.model.show(busy)
-            check("sample: it does not replace \(busy)", !r.model.showReminderSample() && r.model.view == busy, "\(r.model.view)")
-        }
-        let r = Rig(); defer { r.cleanup() }
-        r.model.setReminder(minutes: 60); r.model.show(.confirm("Copied")); r.model.showReminderSample()
-        check("sample: it may follow a short confirmation", r.model.view != .confirm("Copied"))
-    }
-    do {   // Turning the reminder off closes a nudge that is showing, a sample too.
-        let r = Rig(); defer { r.cleanup() }
-        r.model.setReminder(minutes: 60); _ = r.model.showReminderSample(); r.model.setReminder(minutes: 0)
-        check("sample: turning the reminder off closes it", r.model.view == .collapsed && r.sched.pending["reminder"] == nil, "\(r.model.view)")
-    }
-    do {   // The words.
-        check("reminder: the line and the words pass the banned words and the budget", [Words.reminderLine(240), Words.reminderDo, Words.setReminder, Words.reminderFrom, Words.reminderUntil, Words.reminderWeekends, Words.reminderSample, Words.reminderShow].allSatisfy { Words.everyString.contains($0) } && Words.budgets.contains { $0.state.hasPrefix("reminder, in the island") })
-        check("reminder: the line reads as a sentence", Words.reminderLine(45) == "45 minutes since your last save." && Words.reminderLine(150) == "3 hours since your last save.", "\(Words.reminderLine(150))")
-        check("reminder: the choices read as words", Reminder.choices.map(Words.reminderChoice) == ["30 minutes", "1 hour", "2 hours"], "\(Reminder.choices.map(Words.reminderChoice))")
-        check("reminder: there is no Snooze anywhere in the words", !Words.everyString.contains { $0.lowercased().contains("snooze") })
-    }
-}
-
 // ---------- The MCP guide (owner, 2026-12-09) ----------
 // The text that reaches the clipboard comes from AgentSetup, whose header names the source of each shape. The custom path writes a command
 // the person pastes into a terminal, so the checks lean hardest on what it refuses.
@@ -720,8 +492,8 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         f.closeWindow = { closes += 1 }
         return (r, f, { closes })
     }
-    /// The welcome's button, then the permissions step's Continue: the person is on the try step.
-    func toTry(_ f: FirstRunFlow) { f.begin(); f.next() }
+    /// The welcome's button, the permissions step's Continue, then the model step's Continue: the person is on the try step.
+    func toTry(_ f: FirstRunFlow) { f.begin(); f.next(); f.modelNext() }
     /// The hotkey, then the card's Return. `note` empty is Esc: the item stays with "No note".
     func save(_ r: Rig, note: String = "", skip: Bool = false) async {
         r.model.hotkeyPressed(); await r.settle()
@@ -749,6 +521,92 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         ok("an existing user with a renamed project never sees it", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 40, done: false, saved: nil, granted: true) == nil)
         ok("a renamed project and no saved step is not first run", FirstRun.stepAtLaunch(projectNames: ["Harbor"], itemCount: 0, done: false, saved: nil, granted: true) == nil)
         ok("a missing grant does not skip the welcome", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: nil, granted: false) == .welcome)
+        // The model step (owner, 2026-12-17). It needs no grant, so only the try step is sent back for one.
+        ok("a quit at the model step resumes there", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .model, granted: true) == .model)
+        ok("a quit at the model step resumes there even with Screen Recording off, because nothing there needs it", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: false, saved: .model, granted: false) == .model)
+        ok("the model step is over once anything is saved", FirstRun.stepAtLaunch(projectNames: names, itemCount: 1, done: false, saved: .model, granted: true) == nil)
+        ok("done wins over a remembered model step", FirstRun.stepAtLaunch(projectNames: names, itemCount: 0, done: true, saved: .model, granted: true) == nil)
+        ok("the model step is the window of three rows: wider than nothing, taller than the permissions step", FirstRun.size(for: .model).width == FirstRun.size(for: .allow).width && FirstRun.size(for: .model).height > FirstRun.size(for: .allow).height)
+    }
+    // ---- the model step (owner, 2026-12-17) ----
+    do {
+        // Nothing ready: the step stays, and shows the rows of the Ask pane.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .notEnabled })
+        f.begin(); f.next()
+        ok("model: Continue on the permissions step goes to it, with no wait", f.step == .model, "\(f.step)")
+        ok("model: it has not looked yet, so it draws no rows", !f.lookedAtModels)
+        await f.modelStepOpened()
+        ok("model: it looked once when it opened", f.lookedAtModels)
+        ok("model: with nothing ready it stays", f.step == .model && !f.modelReady && !f.finished, "\(f.step)")
+        ok("model: it shows the same rows as the Ask pane", f.modelRows == r.model.models.rows && f.modelRows.map(\.runtime) == [.apple, .ollama], "\(f.modelRows.map(\.runtime))")
+        ok("model: it watches nothing, so no one is polled while they read it", r.sched.pending[FirstRunFlow.watchKey] == nil)
+    }
+    do {
+        // A model is already ready (Apple's, on a Mac that has it on): nothing to choose, so the step moves on by itself.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .ready(contextTokens: 4096) })
+        f.begin(); f.next()
+        await f.modelStepOpened()
+        ok("model: with one ready it goes on to the try step by itself", f.step == .tryIt && !f.finished, "\(f.step)")
+        ok("model: and the try step is what is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "tryIt")
+    }
+    do {
+        // Skip and Continue are the same: both go on, and neither chooses anything.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .notEnabled })
+        let before = r.model.models.preference
+        f.begin(); f.next(); await f.modelStepOpened()
+        f.modelNext()
+        ok("model: Skip and Continue go to the try step", f.step == .tryIt && !f.finished, "\(f.step)")
+        ok("model: neither chose a source", r.model.models.preference == before)
+    }
+    do {
+        // Something saved while the step was up (the shortcut is live): first run is over, with no payoff card.
+        let (r, f, closes) = fresh(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .notEnabled })
+        f.begin(); f.next(); await f.modelStepOpened()
+        r.model.hotkeyPressed(); await r.settle(); r.model.closeCard(.skip)
+        f.modelNext()
+        ok("model: an item saved meanwhile ends first run at Continue", f.finished && closes() == 1, "\(f.step) finished \(f.finished)")
+    }
+    do {
+        // A press chooses the source and does its step. Ollama running with no model needs the Library's sheet, so it opens Settings.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        var settings = 0
+        f.openSettings = { settings += 1 }
+        let server = FakeModelServer(); server.tags = .success(#"{"models":[]}"#); server.plug(into: r.model.models)
+        r.model.models.apple = AppleModel(reader: { .unsupportedMacOS })
+        f.begin(); f.next(); await f.modelStepOpened()
+        guard let row = f.modelRows.first(where: { $0.step == .getModel }) else { ok("model: Ollama with no model has a Get a model row", false, "\(f.modelRows)"); return }
+        await f.pressModel(row)
+        ok("model: Get a model opens Settings, where the sheet is", settings == 1 && r.model.models.showGetModel)
+        ok("model: and it chose that source", r.model.models.preference == ModelPreference.ollama)
+        ok("model: and downloaded nothing", server.sent.allSatisfy { $0.path != "/api/pull" } && r.model.models.download == .idle, "\(server.sent.map(\.path))")
+        ok("model: and stayed on the step", f.step == .model && !f.finished)
+    }
+    do {
+        // A press on Turn on opens the Apple Intelligence pane and nothing else.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        var opened: [URL] = []
+        r.model.models.openURL = { opened.append($0) }
+        r.model.models.apple = AppleModel(reader: { .notEnabled })
+        f.begin(); f.next(); await f.modelStepOpened()
+        guard let row = f.modelRows.first(where: { $0.step == .turnOn }) else { ok("model: Apple off has a Turn on row", false); return }
+        await f.pressModel(row)
+        ok("model: Turn on opens Apple's pane and no website", opened == [ModelHub.appleIntelligencePane!].compactMap { $0 }, "\(opened)")
+        ok("model: and chose Apple", r.model.models.preference == ModelPreference.apple)
+    }
+    do {
+        // A press from any other step does nothing, so a late tap after the step has gone cannot choose a source.
+        let (r, f, _) = fresh(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .notEnabled })
+        f.begin(); f.next(); await f.modelStepOpened()
+        let row = f.modelRows[0]
+        f.modelNext()
+        let was = r.model.models.preference
+        await f.pressModel(row)
+        ok("model: a press after the step has gone changes nothing", r.model.models.preference == was && f.step == .tryIt)
     }
     // the welcome, then the permissions step. There is no name step and nothing is renamed.
     do {
@@ -768,7 +626,10 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         f.begin()
         ok("Get started twice does nothing more", f.step == .allow && sizes == [.allow])
         f.next()
-        ok("Continue goes to the try step", f.step == .tryIt && sizes == [.allow, .tryIt], "\(sizes)")
+        ok("Continue goes to the model step", f.step == .model && sizes == [.allow, .model], "\(sizes)")
+        ok("the model step is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "model")
+        f.modelNext()
+        ok("the model step's Continue goes to the try step", f.step == .tryIt && sizes == [.allow, .model, .tryIt], "\(sizes)")
         ok("the try step is remembered", r.defaults.string(forKey: FirstRun.stepKey) == "tryIt")
         ok("first run is not done yet", !f.finished && !r.defaults.bool(forKey: FirstRun.doneKey))
     }
@@ -875,7 +736,8 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         ok("permissions: a grant redraws the row and does not move the step", f.step == .allow && f.screenGranted && !f.finished, "\(f.step)")
         ok("permissions: it keeps watching, because the voice row may still change", r.sched.pending[FirstRunFlow.watchKey] != nil)
         f.next()
-        ok("permissions: Continue goes to the try step and stops the watch", f.step == .tryIt && r.sched.pending[FirstRunFlow.watchKey] == nil)
+        ok("permissions: Continue goes to the model step and stops the watch", f.step == .model && r.sched.pending[FirstRunFlow.watchKey] == nil)
+        f.modelNext()
         await save(r, note: "after the grant")
         ok("permissions: the save after the grant ends first run with the Timeline", f.finished && r.model.view == .panel, "\(r.model.view)")
     }
@@ -884,7 +746,7 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         let (r, f, _) = fresh(); defer { r.cleanup() }
         r.cap.hasPermission = false
         f.begin(); f.next()
-        ok("permissions: Continue works with nothing allowed", f.step == .tryIt && !f.finished)
+        ok("permissions: Continue works with nothing allowed", f.step == .model && !f.finished)
         ok("permissions: and asked nothing", r.cap.requested == 0 && r.voice.requests == 0)
     }
     do {
@@ -907,7 +769,7 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         await f.allowVoice()
         ok("voice: the next press opens the pane and never asks again", r.voice.requests == 1 && QuietWindows.wouldHaveOpened.contains { $0 == SettingsLogic.privacyPane("Privacy_Microphone") })
         f.next()
-        ok("voice: a refusal does not stop Continue", f.step == .tryIt)
+        ok("voice: a refusal does not stop Continue", f.step == .model)
     }
     do {
         // Screen Recording is asked once per version, not on every failed save.
@@ -1124,7 +986,10 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
     do {
         let strings = [Words.firstRunContinue, Words.firstRunTry, Words.firstRunSkip, Words.firstRunLine, Words.firstRunAllowTitle, Words.firstRunAllow, Words.permScreenWhy, Words.permVoice, Words.permVoiceWhy]
         ok("the labels pass the banned-word list", strings.allSatisfy { Words.everyString.contains($0) })
-        ok("each step is a counted state", ["first-run window, allow access (assumed 24)", "first-run window, try it", "first-run window, try it, shortcut taken", "shortcut notice window (assumed 32)"]
+        ok("the model step's words pass the banned-word list", [Words.firstRunModelTitle, Words.firstRunModelWhy, Words.firstRunModelPrivate].allSatisfy { Words.everyString.contains($0) })
+        ok("the model step says what a model is for and that it is optional", Words.firstRunModelWhy.contains("ask questions about your saved notes") && Words.firstRunModelWhy.contains("Optional"))
+        ok("the model step says the model runs here, and never claims nothing goes online (a download does)", Words.firstRunModelPrivate.contains("runs on this Mac") && !Words.firstRunModelPrivate.lowercased().contains("online") && !Words.firstRunModelPrivate.lowercased().contains("offline"))
+        ok("each step is a counted state", ["first-run window, allow access (assumed 24)", "first-run window, choose a model (assumed 42)", "first-run window, try it", "first-run window, try it, shortcut taken", "shortcut notice window (assumed 32)"]
             .allSatisfy { n in Words.budgets.contains { $0.state == n } })
         ok("the try step says nothing about permissions", !Words.firstRunTry.lowercased().contains("permission") && !Words.firstRunLine.lowercased().contains("permissi"))
         ok("each permission has one short reason", [Words.permScreenWhy, Words.permVoiceWhy].allSatisfy { Words.count($0) <= 8 })
@@ -1139,5 +1004,145 @@ let J = Hotkey(keyCode: 38, modifiers: Hotkey.control | Hotkey.option, key: "J")
         let worst = [Words.noticeTitle, Words.noticeCause(.macOS("the next input source")), Words.noticeFix, Words.openKeyboardShortcuts, "Space", Words.openSettings, Words.close].reduce(0) { $0 + Words.count($1) }
         ok("notice words: inside 32", worst <= 32, "\(worst)")
         ok("notice words: no em dash, middot, exclamation mark or symbol", ([Words.noticeTitle, Words.noticeFix, Words.openKeyboardShortcuts] + causes).allSatisfy { s in !["—", "·", "!", "✓", "●"].contains { s.contains($0) } })
+    }
+
+    // ---- View tutorial (owner, 2026-12-17): first run again, from Settings, as a replay ----
+    /// A vault that is already in use: three items, first run long done. This is the person who will press the button.
+    func inUse() async -> (Rig, FirstRunFlow, () -> Int) {
+        let r = Rig()
+        r.defaults.set(true, forKey: FirstRun.doneKey)
+        for n in 1...3 { r.model.hotkeyPressed(); await r.settle(); r.model.draft = "note \(n)"; r.model.closeCard(.save) }
+        var closes = 0
+        let f = FirstRunFlow(model: r.model, step: .welcome, replay: true)
+        f.closeWindow = { closes += 1 }
+        return (r, f, { closes })
+    }
+    do {
+        let (r, f, closes) = await inUse(); defer { r.cleanup() }
+        ok("replay: the vault already holds items, as it does for the person who presses the button", r.model.items.count == 3, "\(r.model.items.count)")
+        f.begin()
+        ok("replay: the welcome's button goes on although items are saved, where first run would have ended", f.step == .allow && !f.finished && closes() == 0, "\(f.step) finished \(f.finished)")
+        f.next()
+        ok("replay: the permissions step goes on although items are saved", f.step == .model && !f.finished, "\(f.step)")
+        f.modelNext()
+        ok("replay: the model step goes on although items are saved", f.step == .tryIt && !f.finished, "\(f.step)")
+        ok("replay: it reaches all four steps in order and nothing closed the window", closes() == 0)
+    }
+    do {
+        // Every permission already on: first run skips the permissions step, a replay shows it (its rows say On).
+        let (r, f, _) = await inUse(); defer { r.cleanup() }
+        r.cap.hasPermission = true; r.voice.isGranted = true; f.readGrants()
+        f.begin()
+        ok("replay: with every permission on the permissions step is still shown", f.step == .allow, "\(f.step)")
+        ok("replay: and its rows read as on", f.screenGranted && f.voiceGranted)
+        let r2 = Rig(); defer { r2.cleanup() }
+        r2.cap.hasPermission = true; r2.voice.isGranted = true
+        let first = FirstRunFlow(model: r2.model); first.begin()
+        ok("replay: first run itself still skips the permissions step when all is on (the contrast this guards)", first.step == .tryIt, "\(first.step)")
+    }
+    do {
+        // A model already ready: first run skips the step, a replay keeps it.
+        let (r, f, _) = await inUse(); defer { r.cleanup() }
+        r.model.models.apple = AppleModel(reader: { .ready(contextTokens: 4096) })
+        f.begin(); f.next(); await f.modelStepOpened()
+        ok("replay: with a model ready the model step is still shown", f.step == .model && f.lookedAtModels && f.modelReady, "\(f.step)")
+        let r2 = Rig(); defer { r2.cleanup() }
+        r2.model.models.apple = AppleModel(reader: { .ready(contextTokens: 4096) })
+        let first = FirstRunFlow(model: r2.model); first.begin(); first.next(); await first.modelStepOpened()
+        ok("replay: first run itself still skips a ready model (the contrast this guards)", first.step == .tryIt, "\(first.step)")
+    }
+    do {
+        // The permissions step's timer ends first run when something is saved. A replay must not end because of it.
+        let (r, f, _) = await inUse(); defer { r.cleanup() }
+        f.begin()
+        r.sched.fire(FirstRunFlow.watchKey)
+        ok("replay: the permissions timer does not end it although items are saved", f.step == .allow && !f.finished, "\(f.step) finished \(f.finished)")
+        f.permissionChanged()
+        ok("replay: re-reading the grants does not end it either", f.step == .allow && !f.finished)
+    }
+    do {
+        // Nothing is read from or written to the remembered step or the done flag, so a quit in the middle changes nothing at next launch.
+        let r = Rig(); defer { r.cleanup() }
+        let f = FirstRunFlow(model: r.model, step: .welcome, replay: true)
+        ok("replay: nothing is remembered before it starts", r.defaults.string(forKey: FirstRun.stepKey) == nil && !r.defaults.bool(forKey: FirstRun.doneKey))
+        f.begin(); f.next(); f.modelNext()
+        ok("replay: it remembers no step on the way through", r.defaults.string(forKey: FirstRun.stepKey) == nil, "\(String(describing: r.defaults.string(forKey: FirstRun.stepKey)))")
+        f.skip()
+        ok("replay: Skip ends it and the window closes", f.finished)
+        ok("replay: ending it does not mark first run done", !r.defaults.bool(forKey: FirstRun.doneKey))
+        ok("replay: ending it leaves no step behind", r.defaults.string(forKey: FirstRun.stepKey) == nil)
+    }
+    do {
+        // A person whose vault never showed first run (done unset, a renamed project, many items) must still not see it at the next launch.
+        let r = Rig(); defer { r.cleanup() }
+        for n in 1...2 { r.model.hotkeyPressed(); await r.settle(); r.model.draft = "n\(n)"; r.model.closeCard(.save) }
+        let before = FirstRun.stepAtLaunch(r.model)
+        let f = FirstRunFlow(model: r.model, step: .welcome, replay: true)
+        f.begin(); f.windowClosed()
+        ok("replay: closing the window mid-way ends it", f.finished)
+        ok("replay: the next launch decides exactly as it did before", FirstRun.stepAtLaunch(r.model) == before && !r.defaults.bool(forKey: FirstRun.doneKey), "\(String(describing: FirstRun.stepAtLaunch(r.model)))")
+    }
+    do {
+        // A save made on an earlier step is only a save. The first save on the try step is what ends a replay, with the Timeline as payoff.
+        let (r, f, closes) = await inUse(); defer { r.cleanup() }
+        f.begin()
+        let before = r.model.items.count
+        r.model.hotkeyPressed(); await r.settle(); r.model.draft = "early"; r.model.closeCard(.save)
+        ok("replay: a save on the permissions step is saved", r.model.items.count == before + 1)
+        ok("replay: and does not end the walk-through", !f.finished && f.step == .allow && closes() == 0, "\(f.step) finished \(f.finished)")
+        f.next()
+        r.model.hotkeyPressed(); await r.settle(); r.model.draft = "early again"; r.model.closeCard(.save)
+        ok("replay: nor does a save on the model step", !f.finished && f.step == .model && closes() == 0, "\(f.step) finished \(f.finished)")
+        f.modelNext()
+        ok("replay: on the try step now", f.step == .tryIt, "\(f.step)")
+        r.model.hotkeyPressed(); await r.settle(); r.model.draft = "the lesson"; r.model.closeCard(.save)
+        ok("replay: the first save on the try step ends it", f.finished && closes() == 1, "\(f.step) finished \(f.finished) closes \(closes())")
+        ok("replay: ending it with the first save does not touch the done flag a vault in use already has", r.defaults.bool(forKey: FirstRun.doneKey))
+        ok("replay: and the Timeline opens as the payoff", r.model.view == .panel && r.model.tab == .timeline, "\(r.model.view)")
+    }
+    do {
+        // Settings has the button, and it reaches the app.
+        let r = Rig(); defer { r.cleanup() }
+        let st = SettingsState(model: r.model, recorder: FakeRecorder())
+        var pressed = 0
+        st.viewTutorial()
+        ok("tutorial: with nothing wired, the button does nothing and nothing breaks", pressed == 0)
+        r.model.viewTutorial = { pressed += 1 }
+        st.viewTutorial()
+        ok("tutorial: the About row's button reaches the app", pressed == 1, "\(pressed)")
+        ok("tutorial: it asks once for one press", pressed == 1)
+    }
+    do {
+        // The launcher. The real first run listens on `model.onCardClosed`, and a second flow would take that over, so a window that is
+        // already up is brought forward and no second flow is made. Quiet mode: the window is transparent and behind everything.
+        let r = Rig(); defer { r.cleanup() }
+        var closed = 0
+        let real = FirstRunWindowController(model: r.model, step: .allow, openSettings: {})
+        real.show()
+        ok("launcher: the real first run window is up", real.isVisible)
+        let got = FirstRunWindowController.tutorial(model: r.model, current: real, openSettings: {}, onClosed: { closed += 1 })
+        ok("launcher: with first run up it hands back that window and makes no second flow", got === real)
+        r.model.hotkeyPressed(); await r.settle(); r.model.draft = "first"; r.model.closeCard(.save)
+        ok("launcher: the real first run ended on that save", real.flow.finished && r.defaults.bool(forKey: FirstRun.doneKey), "finished \(real.flow.finished)")
+        ok("launcher: and it is a real first run, not a replay", !real.flow.replay)
+
+        // After it closed, the same call makes a replay that starts at the welcome.
+        let again = FirstRunWindowController.tutorial(model: r.model, current: real, openSettings: {}, onClosed: { closed += 1 })
+        ok("launcher: once the window is closed it makes a new one", again !== real)
+        ok("launcher: that one is a replay, at the welcome, and is shown", again.flow.replay && again.flow.step == .welcome && again.isVisible)
+        // Pressed again while the replay is up: the same window, not a third.
+        let twice = FirstRunWindowController.tutorial(model: r.model, current: again, openSettings: {}, onClosed: { closed += 1 })
+        ok("launcher: pressed twice it gives the same window", twice === again)
+        again.flow.skip()
+        ok("launcher: Skip closes it and tells the app", !again.isVisible && closed == 1, "closed \(closed) visible \(again.isVisible)")
+        ok("launcher: and a replay did not unset done", r.defaults.bool(forKey: FirstRun.doneKey))
+    }
+    do {
+        // The words: a label and one button, held to the lists.
+        let strings = [Words.aboutTutorial, Words.aboutViewTutorial]
+        ok("tutorial words: held to the banned-word list", strings.allSatisfy { Words.everyString.contains($0) })
+        ok("tutorial words: the label is one word and the button is two", Words.count(Words.aboutTutorial) == 1 && Words.count(Words.aboutViewTutorial) == 2)
+        ok("tutorial words: they are in every About budget, because the row is always drawn", Words.budgets.filter { $0.state.hasPrefix("settings, About") }.allSatisfy { b in strings.allSatisfy { b.strings.contains($0) } })
+        ok("tutorial words: there are four About budgets and they share one limit", Set(Words.budgets.filter { $0.state.hasPrefix("settings, About") }.map(\.max)).count == 1 && Words.budgets.filter { $0.state.hasPrefix("settings, About") }.count == 4)
     }
 }

@@ -252,11 +252,12 @@ public final class IslandController {
     private func handle(keyCode: UInt16, flags: NSEvent.ModifierFlags) -> Bool {
         guard panel.isKeyWindow else { return false }
         let composing = (panel.firstResponder as? NSTextView)?.hasMarkedText() ?? false
-        switch KeyRouter.action(keyCode: keyCode, flags: flags, view: model.view, editing: model.editingID != nil, composing: composing) {
+        switch KeyRouter.action(keyCode: keyCode, flags: flags, view: model.view, editing: model.editingID != nil, composing: composing, naming: model.namingProject) {
         case .skipCard: model.closeCard(.skip); return true
         case .saveAndCopyCard: model.saveAndCopyCard(); return true
         case .closePanel: model.closePanel(keepText: false); return true
         case .cancelEdit: model.cancelEdit(); return true
+        case .cancelNaming: model.cancelNewProject(); return true
         case .passThrough: return false
         }
     }

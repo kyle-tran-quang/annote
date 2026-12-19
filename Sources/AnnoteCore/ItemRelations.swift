@@ -59,9 +59,18 @@ public struct ItemRelations: Sendable {
     /// the lines (the shots tool prints it). Empty for items that share nothing it counts.
     public func why(_ id: Int, _ other: Int) -> [String] {
         guard let mine = terms[id], let theirs = terms[other] else { return [] }
-        let own = ownTerms[id] ?? [], ownOther = ownTerms[other] ?? []
-        let words = mine.intersection(theirs).filter { !own.contains($0) && !ownOther.contains($0) }.compactMap { t in weight[t].map { (t, $0) } }
-            .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0 < $1.0 }.map { "\($0.0) \(String(format: "%.1f", $0.1))" }
+        let own: Set<String> = ownTerms[id] ?? [], ownOther: Set<String> = ownTerms[other] ?? []
+        // Written out step by step with the types named: one long chained closure here took the compiler about 3 s to type-check.
+        var weighted: [(term: String, weight: Double)] = []
+        for t in mine.intersection(theirs) where !own.contains(t) && !ownOther.contains(t) {
+            if let w = weight[t] { weighted.append((term: t, weight: w)) }
+        }
+        weighted.sort { (a: (term: String, weight: Double), b: (term: String, weight: Double)) -> Bool in
+            a.weight != b.weight ? a.weight > b.weight : a.term < b.term
+        }
+        let words: [String] = weighted.map { (entry: (term: String, weight: Double)) -> String in
+            "\(entry.term) \(String(format: "%.1f", entry.weight))"
+        }
         let shared = source[id] != nil && source[id] == source[other] && source[id] != ownSource[id] && ownSource[other] != source[id]
         return words + (shared ? ["source \(source[id]!) \(Self.sourceWeight)"] : [])
     }

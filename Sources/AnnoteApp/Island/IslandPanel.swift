@@ -97,8 +97,13 @@ final class IslandHostingView: NSHostingView<IslandRootView> {
         let a = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil)
         addTrackingArea(a); area = a
     }
-    override func mouseEntered(with event: NSEvent) { onEnter() }
-    override func mouseExited(with event: NSEvent) { onExit() }
+    // Both call super. SwiftUI puts its own hover tracking area on this same view and names the view as its owner (read from a probe: one
+    // `mouseEntered|mouseMoved|activeAlways|inVisibleRect` area, owner NSHostingView). AppKit sends the area's enter and exit here, so an
+    // override that stops at `onEnter()` keeps them from `onHover`, and no island button gets a hover state.
+    // UNVERIFIED: that this is what stopped the hover. A probe could not make `onHover` fire offscreen, even on a plain hosting view,
+    // so only a pointer over build/Annote.app can show it.
+    override func mouseEntered(with event: NSEvent) { super.mouseEntered(with: event); onEnter() }
+    override func mouseExited(with event: NSEvent) { super.mouseExited(with: event); onExit() }
 }
 
 /// When a window of Annote's own taking the keyboard, or a click in one, counts as clicking away from the island (owner, 2026-12-12: with the
@@ -112,13 +117,16 @@ enum ClickAwayRule {
 /// What a key means to the island. Used only by a LOCAL key monitor that exists while the island has the keyboard
 /// (local monitors only see events sent to Annote's own windows, never keys meant for the user's app).
 /// Every key not listed here passes through untouched (AGENTS.md: never intercept anything else).
-enum KeyAction: Equatable { case skipCard, saveAndCopyCard, closePanel, cancelEdit, passThrough }
+enum KeyAction: Equatable { case skipCard, saveAndCopyCard, closePanel, cancelEdit, cancelNaming, passThrough }
 
 enum KeyRouter {
     static let escape: UInt16 = 53, returnKey: UInt16 = 36, keypadEnter: UInt16 = 76
 
-    static func action(keyCode: UInt16, flags: NSEvent.ModifierFlags, view: IslandView, editing: Bool, composing: Bool) -> KeyAction {
+    /// `naming` is the project name field in the header (owner, 2026-12-17). Esc then closes that field and nothing else, so it never
+    /// skips the card or closes the panel with a half-typed name in it.
+    static func action(keyCode: UInt16, flags: NSEvent.ModifierFlags, view: IslandView, editing: Bool, composing: Bool, naming: Bool = false) -> KeyAction {
         let mods = flags.intersection(.deviceIndependentFlagsMask).subtracting([.capsLock, .numericPad, .function])
+        if naming, keyCode == escape, mods.isEmpty, !composing, view == .card || view == .panel { return .cancelNaming }
         switch (keyCode, view) {
         case (escape, .card) where mods.isEmpty && !composing: return .skipCard
         case (escape, .panel) where mods.isEmpty && !composing: return editing ? .cancelEdit : .closePanel

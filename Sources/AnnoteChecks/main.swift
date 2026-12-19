@@ -71,8 +71,49 @@ if CommandLine.arguments.contains("--only-editor") {
     QuietWindows.on = true
     MainActor.assumeIsolated {
         libraryReport = { name, ok, detail in check(name, ok, detail) }
-        pictureEditorChecks(); pictureBackdropChecks()
+        pictureEditorChecks(); pictureBackdropChecks(); pictureZoomChecks()
     }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
+// `AnnoteChecks --only-ask` runs just how Ask reads a request and shows an entry (a second), for use between edits to that part.
+if CommandLine.arguments.contains("--only-ask") {
+    QuietWindows.on = true
+    askPlanChecks { name, ok, detail in check(name, ok, detail) }
+    await askConversationChecks { name, ok, detail in check(name, ok, detail) }
+    await askClickChecks { name, ok, detail in check(name, ok, detail) }
+    await askSourcesChecks { name, ok, detail in check(name, ok, detail) }
+    await askFollowUpChecks { name, ok, detail in check(name, ok, detail) }
+    await askChainChecks { name, ok, detail in check(name, ok, detail) }
+    await pictureTitleChecks { name, ok, detail in check(name, ok, detail) }
+    await askSubjectChecks { name, ok, detail in check(name, ok, detail) }
+    await pickChecks { name, ok, detail in check(name, ok, detail) }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
+// `AnnoteChecks --only-firstrun` runs just the first-run flow checks (a few seconds), for use between edits to that part.
+if CommandLine.arguments.contains("--only-firstrun") {
+    QuietWindows.on = true
+    await firstRunFlowChecks { name, ok, detail in check(name, ok, detail) }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
+// `AnnoteChecks --only-nudge` runs just the nudge and decision file checks (a second), for use between edits to that part.
+if CommandLine.arguments.contains("--only-nudge") {
+    QuietWindows.on = true
+    await MainActor.run { nudgeChecks { name, ok, detail in check(name, ok, detail) } }
+    await MainActor.run { contextChecks { name, ok, detail in check(name, ok, detail) } }
+    print("\n\(passed) passed, \(failed) failed")
+    reachedSummary = true
+    exit(failed == 0 ? 0 : 1)
+}
+// `AnnoteChecks --only-pictures` runs just the checks that read the words on a picture (a few seconds).
+if CommandLine.arguments.contains("--only-pictures") {
+    QuietWindows.on = true
+    await pictureAskChecks { name, ok, detail in check(name, ok, detail) }
     print("\n\(passed) passed, \(failed) failed")
     reachedSummary = true
     exit(failed == 0 ? 0 : 1)
@@ -103,7 +144,7 @@ let day = Date(timeIntervalSince1970: 1_796_000_000)
 // `await` (layout lands on a different turn: 5 of 21 failed there, with the same code), so they run FIRST, synchronously, like the builder's own runner.
 MainActor.assumeIsolated {
     libraryReport = { name, ok, detail in check(name, ok, detail) }
-    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks(); panelOpenChecks(); itemDetailChecks(); themeGroupingChecks(); themeCanvasChecks(); pictureEditorChecks(); pictureBackdropChecks()
+    libraryScrollChecks(); libraryWindowChecks(); dockChecks(); feedbackRoundChecks(); libraryGlassChecks(); aboutChecks(); imageImportChecks(); projectMoveChecks(); projectFolderChecks(); arrangeChecks(); handoffSheetChecks(); panelOpenChecks(); itemDetailChecks(); themeGroupingChecks(); themeCanvasChecks(); pictureEditorChecks(); pictureBackdropChecks(); pictureZoomChecks()
 }
 
 // ---------- Copy templates ----------
@@ -331,12 +372,25 @@ stage("about and updates"); await updateChecks { name, ok, detail in check(name,
 stage("update install"); await updateInstallChecks { name, ok, detail in check(name, ok, detail) }
 stage("feedback"); await feedbackChecks { name, ok, detail in check(name, ok, detail) }
 stage("save folder flow"); await MainActor.run { }; await saveFolderFlowChecks { name, ok, detail in check(name, ok, detail) }
-stage("reminder"); await MainActor.run { reminderChecks { name, ok, detail in check(name, ok, detail) } }
+stage("nudge"); await MainActor.run { nudgeChecks { name, ok, detail in check(name, ok, detail) } }
+stage("decision file"); await MainActor.run { contextChecks { name, ok, detail in check(name, ok, detail) } }
 stage("mcp guide"); await MainActor.run { mcpGuideChecks { name, ok, detail in check(name, ok, detail) } }
 await MainActor.run { libraryReport = { name, ok, detail in check(name, ok, detail) } }
 stage("library"); await libraryChecks()
 stage("image import"); await imageImportStateChecks()
 stage("prd"); await prdChecks()
+stage("model sources"); await modelSourceChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask plan"); askPlanChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask conversation"); await askConversationChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask click"); await askClickChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask sources"); await askSourcesChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask follow-ups"); await askFollowUpChecks { name, ok, detail in check(name, ok, detail) }
+stage("ask chain"); await askChainChecks { name, ok, detail in check(name, ok, detail) }
+stage("picture names"); await pictureTitleChecks { name, ok, detail in check(name, ok, detail) }
+stage("chosen items"); await askSubjectChecks { name, ok, detail in check(name, ok, detail) }
+stage("picking items"); await pickChecks { name, ok, detail in check(name, ok, detail) }
+stage("pictures in ask"); await pictureAskChecks { name, ok, detail in check(name, ok, detail) }
+stage("welcome list"); await welcomeListChecks { name, ok, detail in check(name, ok, detail) }
 stage("trial"); await MainActor.run { trialChecks { name, ok, detail in check(name, ok, detail) } }
 stage("prd done")
 

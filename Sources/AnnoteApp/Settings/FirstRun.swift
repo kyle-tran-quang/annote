@@ -2,14 +2,15 @@ import AppKit
 import SwiftUI
 import AnnoteCore
 
-/// PRD 5.11: one small window. Welcome, then every permission in one step, then press the shortcut once (owner, 2026-12-12). There is no
-/// name step: the project is "My project" and is renamed in the Library. Each permission is asked only when the person presses its Allow.
+/// PRD 5.11: one small window. Welcome, then every permission in one step, then a model for Ask (owner, 2026-12-17, optional), then press the
+/// shortcut once (owner, 2026-12-12). There is no name step: the project is "My project" and is renamed in the Library. Each permission is
+/// asked only when the person presses its Allow, and a model is only looked for when its step opens.
 enum FirstRun {
     static let doneKey = "firstRunDone"
     /// The step the person had reached. Kept so a quit (a Screen Recording grant can need one) resumes at that step, not at the welcome.
     static let stepKey = "firstRunStep"
     /// `name` is the retired step. A step remembered by an older version still reads as `name`, and `stepAtLaunch` sends it to `allow`.
-    enum Step: String { case welcome, name, allow, tryIt }
+    enum Step: String { case welcome, name, allow, model, tryIt }
 
     /// The window's content size for a step. The welcome is large because it carries the video. The others are the small window they always were.
     /// The permissions step is taller, for its two rows.
@@ -17,6 +18,8 @@ enum FirstRun {
         switch step {
         case .welcome: CGSize(width: 560, height: 624)
         case .allow: CGSize(width: 380, height: 260)
+        // Three rows at most, a reason and a line on privacy, so it is taller than the permissions step.
+        case .model: CGSize(width: 380, height: 340)
         case .name, .tryIt: CGSize(width: 380, height: 200)
         }
     }
@@ -34,10 +37,14 @@ enum FirstRun {
     /// to "allow", because the press could not save. That happens after a rebuild, since an ad hoc signature loses the grant.
     static func stepAtLaunch(projectNames: [String], itemCount: Int, done: Bool, saved: Step?, granted: Bool) -> Step? {
         if done { return nil }
-        if saved == .allow || saved == .tryIt {
+        if saved == .allow || saved == .model || saved == .tryIt {
             guard itemCount == 0 else { return nil }
             // The permissions step stays until the person moves on, because it holds the voice row as well as Screen Recording.
-            return saved == .allow ? .allow : (granted ? .tryIt : .allow)
+            if saved == .allow { return .allow }
+            // The model step needs no grant, so a quit there resumes there whatever macOS says. Only the try step needs Screen Recording to
+            // save, so a remembered "try it" with it off goes back to "allow" (after a rebuild an ad hoc signature loses the grant).
+            if saved == .model { return .model }
+            return granted ? .tryIt : .allow
         }
         guard shouldShow(projectNames: projectNames, itemCount: itemCount, done: done) else { return nil }
         // A quit after the welcome comes back to the permissions step. The welcome (and its video) is shown once, not on every launch.
@@ -76,9 +83,14 @@ enum FirstRun {
     @ObservationIgnored let model: AppModel
     /// Closes the window. Set by the window controller.
     @ObservationIgnored var closeWindow: () -> Void = {}
+    /// True when the person asked to see first run again (Settings, About, View tutorial: owner, 2026-12-17). It plays the same steps in the
+    /// same window, but it is not first run, so: something already saved does not end it, a step that is already satisfied (every
+    /// permission on, a model ready) is still shown, and it never reads or writes the remembered step or the done flag. A quit in the middle
+    /// therefore changes nothing at the next launch. Only the first save on the try step, Skip and the close button end it.
+    @ObservationIgnored let replay: Bool
 
-    init(model: AppModel, step: FirstRun.Step = .welcome) {
-        self.model = model; self.step = step
+    init(model: AppModel, step: FirstRun.Step = .welcome, replay: Bool = false) {
+        self.model = model; self.step = step; self.replay = replay
         readGrants()
         model.onCardClosed = { [weak self] id, _ in self?.cardClosed(id) }
         if step == .allow { watchPermission() }
@@ -91,6 +103,8 @@ enum FirstRun {
     /// permission is already on, there is nothing to ask, so it goes straight to the try step.
     func begin() {
         guard step == .welcome, !finished else { return }
+        // A replay always shows the permissions step. With everything on, its rows say "On", which is what the person would see.
+        if replay { go(to: .allow); return }
         if !model.items.isEmpty { finish(payoff: false); return }
         readGrants()
         go(to: screenGranted && (!voiceAvailable || voiceGranted) ? .tryIt : .allow)
@@ -126,7 +140,48 @@ enum FirstRun {
     /// the save then says what is off. Ends here when something was saved in the meantime.
     func next() {
         guard step == .allow, !finished else { return }
-        if !model.items.isEmpty { finish(payoff: false); return }
+        if !replay, !model.items.isEmpty { finish(payoff: false); return }
+        go(to: .model)
+    }
+
+    // MARK: the model step (owner, 2026-12-17)
+
+    /// Looks at the sources once, when the step opens. Never in the background and never on a timer: a person who is reading the step is not
+    /// being watched. A press on a row looks again by itself (`ModelHub.press`). If a model is already ready (Apple's is, on a Mac that has it
+    /// on), there is nothing to choose, so the step moves on to the try step by itself and the person never sees it.
+    func modelStepOpened() async {
+        guard step == .model, !finished else { return }
+        await model.models.refresh()
+        lookedAtModels = true
+        // A replay keeps the step even when a model is ready, so the person sees it.
+        if !replay, step == .model, !finished, modelReady { modelNext() }
+    }
+    /// True while the first look is still running, so the step does not flash "No model found" before it has looked.
+    private(set) var lookedAtModels = false
+    /// What the step draws: the same rows as the Ask pane, from the same hub, so the two never disagree.
+    var modelRows: [ModelRow] { model.models.rows }
+    /// True once a source is ready to answer. The step then has nothing left to ask, and Continue is all that is left.
+    var modelReady: Bool { model.models.active != nil && model.models.activeModel != nil }
+    /// A row's button. It chooses that source and does its step. Nothing downloads from here: Get a model opens the Library's sheet, and a
+    /// download still needs its own press there.
+    func pressModel(_ row: ModelRow) async {
+        guard step == .model, !finished else { return }
+        if row.step == .getModel {
+            // The sheet is drawn by the Library window, which this small window is not. Settings is a page of it, so the press goes there
+            // and the flag is set for the sheet to open. The source is still chosen, as everywhere else.
+            model.models.choose(ModelPreference(row.runtime))
+            openSettings()
+            model.models.showGetModel = true
+            return
+        }
+        await model.models.press(row)
+    }
+    /// Set by the window controller: opens Settings. Used by the one row whose step needs the Library's sheet.
+    @ObservationIgnored var openSettings: () -> Void = {}
+    /// The model step's Continue, and Return. Skip does the same and chooses nothing. Ends here when something was saved in the meantime.
+    func modelNext() {
+        guard step == .model, !finished else { return }
+        if !replay, !model.items.isEmpty { finish(payoff: false); return }
         go(to: .tryIt)
     }
     /// Re-reads the grants. Called by the timer while the permissions step is up, so the rows follow System Settings. It does not move the
@@ -134,11 +189,11 @@ enum FirstRun {
     func permissionChanged() {
         guard step == .allow, !finished else { return }
         readGrants()
-        if !model.items.isEmpty && model.view != .card { finish(payoff: false) }
+        if !replay, !model.items.isEmpty && model.view != .card { finish(payoff: false) }
     }
     private func go(to next: FirstRun.Step) {
         step = next
-        model.defaults.set(next.rawValue, forKey: FirstRun.stepKey)
+        if !replay { model.defaults.set(next.rawValue, forKey: FirstRun.stepKey) }
         if next == .allow { watchPermission() } else { model.scheduler.cancel(Self.watchKey) }
     }
     /// Every 1.5 s while the allow step is up. It reads one flag. No screen content, nothing logged.
@@ -157,6 +212,8 @@ enum FirstRun {
     private func cardClosed(_ id: Int) {
         // The shortcut is live from the first second, so a save on the welcome is not the lesson. One on the permissions step or later counts.
         guard step != .welcome, !finished, model.items.contains(where: { $0.id == id }) else { return }
+        // A replay is a walk through the steps, so a save made on an earlier one is only a save. The try step is where it ends.
+        if replay, step != .tryIt { return }
         finish(payoff: true)
     }
 
@@ -166,8 +223,11 @@ enum FirstRun {
         finished = true
         model.onCardClosed = nil
         model.scheduler.cancel(Self.watchKey)
-        model.defaults.set(true, forKey: FirstRun.doneKey)
-        model.defaults.removeObject(forKey: FirstRun.stepKey)
+        // A replay leaves both alone: someone who never saw first run (an existing vault) must not have "done" set, or a step remembered.
+        if !replay {
+            model.defaults.set(true, forKey: FirstRun.doneKey)
+            model.defaults.removeObject(forKey: FirstRun.stepKey)
+        }
         if payoff { model.showFirstSave() }
         closeWindow()
     }
@@ -204,7 +264,7 @@ struct FirstRunView: View {
             switch flow.step {
             case .welcome: welcomeStep
             case .allow, .name: allowStep           // `name` is retired. `stepAtLaunch` never returns it, so this is only a safe default.
-            
+            case .model: modelStep
             case .tryIt: tryStep
             }
         }
@@ -220,8 +280,17 @@ struct FirstRunView: View {
             _ = new
             headingFocused = true                                          // VoiceOver follows the new heading
         }
-        // Esc on the welcome and the permissions step ends first run, like the close button. The try step has its own Skip button.
-        .onExitCommand { if flow.step == .welcome || flow.step == .allow { flow.skip() } }
+        // The sources are looked at once, when the model step opens (never on a timer). A person who quit there comes back to it.
+        .task(id: flow.step) { if flow.step == .model { await flow.modelStepOpened() } }
+        // Esc on the welcome and the permissions step ends first run, like the close button. The model step's Esc is its Skip. The try step
+        // has its own Skip button.
+        .onExitCommand {
+            switch flow.step {
+            case .welcome, .allow: flow.skip()
+            case .model: flow.modelNext()
+            case .tryIt, .name: break
+            }
+        }
     }
 
     /// One fade and a small rise, `beat` seconds after the one before. Nothing moves with Reduce Motion.
@@ -302,6 +371,51 @@ struct FirstRunView: View {
         }
     }
 
+    /// A model for Ask (owner, 2026-12-17). Optional, so it says so, and Skip is as easy to reach as Continue. The rows are the Ask pane's own.
+    /// There is no field for a key: a hosted service would take the notes off this Mac, and the line says the model runs here.
+    private var modelStep: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(Words.firstRunModelTitle).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
+                Text(Words.firstRunModelWhy).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            // Nothing is drawn until the first look is done, so the step never says "no model" about a Mac it has not looked at yet.
+            if flow.lookedAtModels {
+                VStack(spacing: 0) {
+                    ForEach(Array(flow.modelRows.enumerated()), id: \.element.id) { i, row in
+                        if i > 0 { Divider().padding(.horizontal, 12) }
+                        modelRow(row)
+                    }
+                }
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(.quaternary))
+            }
+            Text(Words.firstRunModelPrivate).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            HStack {
+                Button(Words.firstRunSkip, action: flow.modelNext).keyboardShortcut(.cancelAction)
+                Spacer()
+                Button(Words.firstRunContinue, action: flow.modelNext).keyboardShortcut(.defaultAction)
+            }
+        }
+    }
+
+    /// One source: its name, where it stands, and the one button. A ready one shows "Ready" in the button's place, like a permission that is on.
+    /// A row with nothing to press (Apple still getting ready) has no button.
+    private func modelRow(_ row: ModelRow) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(row.name).font(.system(size: 13, weight: .medium))
+                Text(row.statusText).font(.system(size: 12)).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            if let title = row.stepTitle {
+                Button(title) { Task { await flow.pressModel(row) } }.accessibilityLabel("\(title), \(row.name)")
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+    }
+
     private var tryStep: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(Words.firstRunTry).font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($headingFocused)
@@ -334,11 +448,12 @@ struct FirstRunView: View {
     /// Called once the window has closed, however it closed. The shortcut notice waits for this, because the try step says the same thing.
     var onClosed: () -> Void = {}
 
-    init(model: AppModel, step: FirstRun.Step = .welcome, openSettings: @escaping () -> Void) {
+    init(model: AppModel, step: FirstRun.Step = .welcome, replay: Bool = false, openSettings: @escaping () -> Void) {
         self.model = model; self.openSettings = openSettings
-        flow = FirstRunFlow(model: model, step: step)
+        flow = FirstRunFlow(model: model, step: step, replay: replay)
         super.init()
         flow.closeWindow = { [weak self] in self?.close() }
+        flow.openSettings = openSettings
         flow.stepChanged = { [weak self] step in self?.resize(for: step) }
     }
 
@@ -361,6 +476,19 @@ struct FirstRunView: View {
 
     /// False once it is closing, so a notice waiting for this window can show from `onClosed`.
     var isVisible: Bool { window?.isVisible == true && !closing }
+
+    /// Settings, About, View tutorial (owner, 2026-12-17): plays first run again from the welcome, in the same window, so a person can see
+    /// how it works. Returns the controller the caller should keep. A window that is already up, the real first run or an earlier replay,
+    /// is brought forward and returned, and no second flow is made: `FirstRunFlow.init` takes over `model.onCardClosed`, so a second one
+    /// would stop the real first run from ending on the first save. The replay itself is `FirstRunFlow.replay`.
+    static func tutorial(model: AppModel, current: FirstRunWindowController?, openSettings: @escaping () -> Void,
+                         onClosed: @escaping () -> Void) -> FirstRunWindowController {
+        if let current, current.isVisible { current.show(); return current }
+        let c = FirstRunWindowController(model: model, step: .welcome, replay: true, openSettings: openSettings)
+        c.onClosed = onClosed
+        c.show()
+        return c
+    }
 
     func show() {
         if window == nil {

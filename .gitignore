@@ -12,3 +12,6 @@ scripts/_frames/
 
 # Design notes and prototypes
 designs/
+
+# The fast local app build (scripts/bundle.sh)
+.build-fast/

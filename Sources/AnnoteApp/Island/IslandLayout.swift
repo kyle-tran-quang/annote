@@ -37,6 +37,8 @@ enum IslandLayout {
     static let panelBodyHeight: CGFloat = 430
     static let headerHeight: CGFloat = 24, fieldHeight: CGFloat = 36, linkedHeight: CGFloat = 16, gap: CGFloat = 12
     static let toastHeight: CGFloat = 40
+    /// The Undo button beside a message: its label and padding, and the gap before it.
+    static let undoButtonWidth: CGFloat = 64
     static let actionHeight: CGFloat = 28, actionGap: CGFloat = 8, cardBottom: CGFloat = 12
 
     /// Where the first line of content starts. In the notch presentation nothing is drawn in the hardware notch band.
@@ -58,8 +60,11 @@ enum IslandLayout {
             return CGSize(width: max(280, textWidth(Words.dragOrClick, 13, .medium) + 56), height: style.topInset + toastHeight)
         case .confirm(let s):
             return CGSize(width: max(200, textWidth(s, 13, .medium) + 56), height: style.topInset + toastHeight)
-        case .reminder(let m):
-            let text = textHeight(Words.reminderLine(m), 13, .regular, width: errorWidth - 2 * side)
+        case .undo(let s):
+            // One line and one button, in a row: the message at the left, Undo at the right. Wide enough for the message and the button.
+            return CGSize(width: max(240, textWidth(s, 13, .medium) + 56 + undoButtonWidth), height: style.topInset + toastHeight)
+        case .nudge(let m):
+            let text = textHeight(Words.nudgeLine(m), 13, .regular, width: errorWidth - 2 * side)
             return CGSize(width: errorWidth, height: top + text + gap + 28 + bottom)
         case .error(let e):
             let text = textHeight(e.text, 13, .regular, width: errorWidth - 2 * side)

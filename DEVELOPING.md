@@ -33,7 +33,9 @@ scripts/bundle.sh
 open build/Annote.app
 ```
 
-`scripts/bundle.sh` builds a release binary and writes `build/Annote.app`. It signs with the one Apple Development identity in your keychain, and ad hoc when there is none. To pick one yourself, or to force ad hoc with `-`:
+`scripts/bundle.sh` writes `build/Annote.app` from a fast build: a debug build with `-O`, in its own folder, `.build-fast`. Changing one file takes about 3 s of compiling where a release build takes about 16 s (measured 2026-12-17; a clean build is about 16 s against 28 s). The editor's drawing runs at release speed and the app is stamped for the same macOS 27.2 SDK, so it looks the same. It also carries the `--render-previews` developer flag, so it is for trying a change and is never shipped. `RELEASE=1 scripts/bundle.sh` makes the real release build, and `scripts/package.sh` always does. The script refuses a release binary that contains the developer flag.
+
+It signs with the one Apple Development identity in your keychain, and ad hoc when there is none. To pick one yourself, or to force ad hoc with `-`:
 
 ```
 SIGN_IDENTITY="Apple Development: ..." scripts/bundle.sh
@@ -56,13 +58,15 @@ Settings, About, Check for updates. It asks GitHub for the newest release, only 
 ## Package and release
 
 ```
-echo 1.1.0 > VERSION          # the only place the version lives
-scripts/package.sh            # dist/Annote-1.1.0.dmg, .zip and .sha256
-git add -A && git commit -m "Annote 1.1.0"
+echo 1.3.1 > VERSION          # the only place the version lives
+scripts/package.sh            # dist/Annote-1.3.1.dmg, .zip and .sha256
+git add -A && git commit -m "Annote 1.3.1"
 scripts/release.sh "One line on what changed"    # pushes, then makes the GitHub release
 ```
 
-`release.sh` needs the GitHub CLI signed in to github.com. The tag is `v` plus the version, and the update check compares it with the version inside the app.
+**Version rule** (owner, 2026-12-17). Every release is the last one with its third number plus one: after 1.3.0 comes 1.3.1, then 1.3.2, and from 1.2.x it would be 1.2.(x+1). Always three numbers. The first and second numbers change only when the owner says so. `scripts/check-version.sh` enforces it against the newest `v` tag, and both `package.sh` and `release.sh` run it. For a bigger jump the owner asked for, run `ALLOW_BIGGER_BUMP=1 scripts/package.sh` and the same for `release.sh`. Before 1.3.0 the second number was bumped for features (1.1.0, 1.2.0, 1.3.0). That is no longer the rule.
+
+`release.sh` needs the GitHub CLI signed in to github.com. The tag is `v` plus the version, and the update check compares it with the version inside the app. The app compares the numbers as numbers, so 1.3.10 is newer than 1.3.9.
 
 Ad hoc builds get a new code identity on every rebuild, so macOS may ask for Screen Recording again, and the old entry says off. In the app, the "Reset and allow" button (Settings, Screen Recording, or the island error) clears the app's own entry and asks again. **Unverified:** that a certificate-signed build keeps a real grant across a real rebuild. The identity is the same (measured), but no grant was made and kept.
 

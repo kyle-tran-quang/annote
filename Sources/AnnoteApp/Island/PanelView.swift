@@ -18,7 +18,7 @@ struct PanelView: View {
             header.frame(height: 28)
             HStack(spacing: 4) {
                 if let mic { MicButton(state: mic.state(for: .top), action: { mic.toggle(.top) }) }
-                NoteField(text: $model.panelDraft, placeholder: Words.addNote, wantsFocus: model.editingID == nil, onSubmit: { submitTop() })
+                NoteField(text: $model.panelDraft, placeholder: Words.addNote, wantsFocus: model.editingID == nil && !model.namingProject, onSubmit: { submitTop() })
             }
             .padding(.leading, mic == nil ? 12 : 4).padding(.trailing, 12).frame(height: IslandLayout.fieldHeight)
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Ink.well))
@@ -38,7 +38,12 @@ struct PanelView: View {
 
     private var header: some View {
         HStack(spacing: 0) {
-            ProjectMenu(name: model.activeName, projects: model.projects, size: 15, weight: .semibold, choose: { model.setActive($0) }, maxWidth: 130)
+            if model.namingProject {
+                ProjectNameField(text: $model.projectDraft, size: 15, maxWidth: 130, onSubmit: { model.submitNewProject() }, onCancel: { model.cancelNewProject() })
+            } else {
+                ProjectMenu(name: model.activeName, projects: model.projects, size: 15, weight: .semibold, choose: { model.setActive($0) }, maxWidth: 130,
+                            addProject: { model.beginNewProject() })
+            }
             Spacer(minLength: 8)
             HStack(spacing: 2) {
                 Button(Words.timeline) { model.tab = .timeline }.buttonStyle(IslandTextButtonStyle(active: model.tab == .timeline))

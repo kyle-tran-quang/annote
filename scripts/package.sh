@@ -5,6 +5,8 @@
 #   SIGN_IDENTITY="Apple Development: ..." scripts/package.sh
 #
 # The version is the one in VERSION. Change it there, run this, then publish with scripts/release.sh.
+# The rule (owner, 2026-12-17): each release is the last one with its third number plus one, 1.3.0 then 1.3.1. scripts/check-version.sh enforces it.
+# This always builds the real release (RELEASE=1 for bundle.sh). The fast local build is never packaged.
 #
 # NOT notarized. There is no paid Developer ID (AGENTS.md "Signing and license"), so macOS blocks the first open of a
 # downloaded copy. The person opens it once with right-click, Open, or from System Settings, Privacy and Security, Open Anyway.
@@ -13,6 +15,9 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
+
+# The version must be the last release with its third number plus one (owner, 2026-12-17). Checked first, so a wrong VERSION fails before a build.
+"$root/scripts/check-version.sh"
 
 name="Annote"
 version="$(tr -d '[:space:]' < VERSION)"
@@ -26,7 +31,8 @@ base="$name-$version"
 # of that one build, so each update is a new app to macOS and its Screen Recording entry is left behind. The in-app "Reset and allow" button
 # clears that entry. A stable release identity needs a certificate you are happy to publish: set SIGN_IDENTITY for it.
 export SIGN_IDENTITY="${SIGN_IDENTITY--}"
-"$root/scripts/bundle.sh"
+# RELEASE=1 makes bundle.sh do the real release build. Without it bundle.sh builds the fast one, which carries developer-only code.
+RELEASE=1 "$root/scripts/bundle.sh"
 
 built="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
 if [ "$built" != "$version" ]; then echo "package.sh: the app says $built but VERSION says $version" >&2; exit 1; fi

@@ -83,6 +83,8 @@ struct LibraryItemDetailBody: View {
         case .note: break
         }
         if state.projectID == nil || fullPage { out.insert((Words.Library.propProject, model.name(of: item.project)), at: 2) }
+        // The name read from the picture is a fact about it, not the person's words, so it sits with the facts and not in the heading.
+        if let name = state.namer.name(for: item) { out.insert((Words.Library.pictureShows, name), at: min(2, out.count)) }
         return out
     }
 
@@ -158,6 +160,8 @@ struct LibraryItemDetailBody: View {
     /// it opens the editor (PRD 5.24), it never edits the note, which is changed by clicking it. No theme control (themes are worked out).
     private var actions: some View {
         HStack(spacing: 4) {
+            // Ask about this (owner, 2026-12-18: "in the details of the note itself"). First, because it is the one that opens a conversation.
+            iconButton("sparkles", Words.Library.askAbout(1)) { state.askAbout([item.id]) }
             let star = item.starred ? Words.Library.unstar : Words.Library.star
             Button { state.toggleStar(item.id) } label: { iconLabel(item.starred ? "star.fill" : "star").foregroundStyle(item.starred ? Color.yellow : Color.secondary) }
                 .buttonStyle(.plain).help(star).accessibilityLabel(star)
@@ -183,6 +187,9 @@ struct ItemImageCopyMenu: ViewModifier {
         if (item.kind == .frame || item.kind == .image), model.hasImageFile(item) {
             content
                 .contextMenu {
+                    Button(Words.Library.askAbout(1)) { state.askAbout([item.id]) }
+                    Button(Words.Library.addToChat) { state.addToChat([item.id]) }
+                    Divider()
                     Button(Words.Library.copyImage) { copy(withNote: false) }
                     if item.hasNote { Button(Words.Library.copyImageAndNote) { copy(withNote: true) } }
                 }

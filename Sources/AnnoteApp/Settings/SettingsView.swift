@@ -11,6 +11,7 @@ import AnnoteCore
 /// Every word comes from `Words`.
 struct SettingsView: View {
     let state: SettingsState
+    @FocusState private var portFocused: Bool
     private var model: AppModel { state.model }
 
     var body: some View {
@@ -69,49 +70,15 @@ struct SettingsView: View {
             HotCornerDemo(corner: model.corner, statuses: model.cornerStatuses)
         }
         SettingsDivider()
-        // Reminder (open #5): off until chosen. A habit cue for saving, so it sits with the ways to save. Turning it on opens the rows that
-        // shape it: the hours, weekends, and a sample, so a person sees the nudge before it ever comes unasked.
-        // One demo spans the Reminder row and the rows under it, and reacts to all of them.
+        // Nudge (PRD 5.20): off until turned on. A habit cue for saving, so it sits with the ways to save. One switch and no hours: it counts
+        // active time, so there is nothing to schedule.
         SettingsDemoGroup {
-            SettingsRow(Words.setReminder) {
-                Picker(Words.setReminder, selection: Binding(get: { model.reminder.minutes }, set: { model.setReminder(minutes: $0) })) {
-                    Text(Words.off).tag(0)
-                    ForEach(Reminder.choices, id: \.self) { Text(Words.reminderChoice($0)).tag($0) }
-                }
-                .labelsHidden().fixedSize()
+            SettingsRow(Words.setNudge) {
+                Toggle(Words.setNudge, isOn: Binding(get: { model.nudgeOn }, set: { model.setNudge($0) }))
+                    .labelsHidden().toggleStyle(.switch)
             }
-            if model.reminder.isOn { reminderRows }
         } demo: {
-            ReminderDemo(reminder: model.reminder, caps: model.hotkey.caps)
-        }
-    }
-
-    /// The rows under the Reminder choice. From can only go as late as the hour before Until, and Until only as early as the hour after From,
-    /// so the window is never empty. Nothing explains them: the sample is how a person learns what the nudge is.
-    @ViewBuilder private var reminderRows: some View {
-        let r = model.reminder
-        SettingsDivider()
-        SettingsRow(Words.reminderFrom) {
-            Picker(Words.reminderFrom, selection: Binding(get: { r.startHour }, set: { model.setReminderHours(start: $0, end: r.endHour) })) {
-                ForEach(Reminder.startChoices(end: r.endHour), id: \.self) { Text(Words.reminderHour($0)).tag($0) }
-            }
-            .labelsHidden().fixedSize()
-        }
-        SettingsDivider()
-        SettingsRow(Words.reminderUntil) {
-            Picker(Words.reminderUntil, selection: Binding(get: { r.endHour }, set: { model.setReminderHours(start: r.startHour, end: $0) })) {
-                ForEach(Reminder.endChoices(start: r.startHour), id: \.self) { Text(Words.reminderHour($0)).tag($0) }
-            }
-            .labelsHidden().fixedSize()
-        }
-        SettingsDivider()
-        SettingsRow(Words.reminderWeekends) {
-            Toggle(Words.reminderWeekends, isOn: Binding(get: { r.weekends }, set: { model.setReminderWeekends($0) }))
-                .labelsHidden().toggleStyle(.switch)
-        }
-        SettingsDivider()
-        SettingsRow(Words.reminderSample) {
-            Button(Words.reminderShow) { model.showReminderSample() }.buttonStyle(.bordered)
+            NudgeDemo(isOn: model.nudgeOn, caps: model.hotkey.caps)
         }
     }
 
@@ -225,7 +192,29 @@ struct SettingsView: View {
             }
         }
         SettingsDivider()
-        // PRD 5.12: which model Ask uses. One shared store: Annote lists every model the runtime has and keeps no copy.
+        // PRD 5.12: where Ask gets its answers, and which model. Three sources behind one picker, so nothing is tied to one program.
+        // Annote keeps no model files. Ollama holds what Get a model downloads, in its own store.
+        SettingsRow(Words.Library.modelSource) {
+            Picker(Words.Library.modelSource, selection: Binding(get: { state.hub.preference }, set: { state.chooseSource($0) })) {
+                Text(Words.automatic).tag(ModelPreference.automatic)
+                Text(Words.Library.sourceApple).tag(ModelPreference.apple)
+                Text(Words.Library.sourceOllama).tag(ModelPreference.ollama)
+                Text(Words.Library.sourceServer).tag(ModelPreference.server)
+            }
+            .labelsHidden().fixedSize()
+        }
+        if state.hub.preference == .server {
+            SettingsDivider()
+            SettingsRow(Words.Library.sourcePort) {
+                TextField(String(OpenAIModel.defaultPort), text: Binding(get: { state.portDraft }, set: { state.portDraft = $0 }))
+                    .textFieldStyle(.roundedBorder).frame(width: 80).multilineTextAlignment(.trailing)
+                    .focused($portFocused)
+                    .onSubmit { state.commitPort() }
+                    // Clicking away saves it too. It used to be lost unless Return was pressed.
+                    .onChange(of: portFocused) { _, now in if !now { state.commitPort() } }
+            }
+        }
+        SettingsDivider()
         SettingsRow(Words.Library.localModel) { Text(state.modelSummary).foregroundStyle(.secondary) }
         if state.modelChoices.count > 1 {
             SettingsDivider()
@@ -236,6 +225,13 @@ struct SettingsView: View {
                 .labelsHidden().fixedSize()
             }
         }
+        // What the one button does for the state the row shows: Set up, Start, Get a model, or Open System Settings for Apple's.
+        if let b = state.modelButton {
+            SettingsDivider()
+            SettingsRow(Words.Library.getModel) {
+                Button(b.title) { state.pressModelButton() }.buttonStyle(.bordered)
+            }
+        }
     }
 
     // MARK: About
@@ -244,6 +240,10 @@ struct SettingsView: View {
         SettingsRow(Words.aboutVersion) { Text(state.currentVersion).foregroundStyle(.secondary) }
         SettingsDivider()
         SettingsRow(Words.aboutDeveloper) { Text(Words.aboutDeveloperValue).foregroundStyle(.secondary) }
+        SettingsDivider()
+        SettingsRow(Words.aboutTutorial) {
+            Button(Words.aboutViewTutorial) { state.viewTutorial() }.buttonStyle(.bordered)
+        }
         SettingsDivider()
         SettingsRow(Words.aboutUpdates) {
             HStack(spacing: 12) {

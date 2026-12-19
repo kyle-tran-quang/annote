@@ -131,7 +131,9 @@ import AnnoteCore
 /// shortcut could not be registered, and the shortcut notice window.
 @MainActor func firstRunShots(into dir: URL) {
     try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-    func scene(_ name: String, step: FirstRun.Step, shortcutTaken: Bool = false, asked: Bool = false) {
+    /// `sources` sets what the model step finds: nothing at all, Apple off with Ollama missing, Ollama running with no model, or a ready one.
+    enum Sources { case none, appleOff, noModel, ready }
+    func scene(_ name: String, step: FirstRun.Step, shortcutTaken: Bool = false, asked: Bool = false, sources: Sources = .none) {
         // An empty vault with the fake services, so the model is what a first launch has. `Rig` has no window of its own.
         let rig = Rig(); defer { rig.cleanup() }
         rig.cap.hasPermission = step != .allow          // the allow step is only ever shown while Screen Recording is off
@@ -142,9 +144,20 @@ import AnnoteCore
             model.voiceAccess = rig.voice
             model.start()
         }
+        // The model step looks at the hub, which starts with every source absent under the checks. A scripted one gives each state.
+        let hub = model.models
+        switch sources {
+        case .none: break
+        case .appleOff: hub.apple = AppleModel(reader: { .notEnabled })
+        case .noModel:
+            let server = FakeModelServer(); server.tags = .success(#"{"models":[]}"#); server.plug(into: hub)
+        case .ready:
+            let server = FakeModelServer(); server.plug(into: hub)
+        }
         let c = FirstRunWindowController(model: model, step: step, openSettings: {})
         c.mediaBundle = posterOnlyBundle() ?? .main
         if asked { c.flow.allow() }          // asks the fake capture once, so the button now opens System Settings
+        if step == .model { Task { @MainActor in await c.flow.modelStepOpened() }; libSpin(6) }
         c.show()
         guard let w = NSApp.windows.last(where: { $0.contentViewController is NSHostingController<FirstRunView> }) else { print("no window for \(name)"); return }
         w.appearance = NSAppearance(named: .aqua)
@@ -155,6 +168,9 @@ import AnnoteCore
     scene("first-run-0-welcome", step: .welcome)
     scene("first-run-1a-allow", step: .allow)
     scene("first-run-1b-allow-asked", step: .allow, asked: true)
+    scene("first-run-1c-model-apple-off", step: .model, sources: .appleOff)
+    scene("first-run-1d-model-none", step: .model)
+    scene("first-run-1e-model-no-model-installed", step: .model, sources: .noModel)
     scene("first-run-2-try", step: .tryIt)
     scene("first-run-3-try-shortcut-taken", step: .tryIt, shortcutTaken: true)
     // The shortcut notice: the macOS case, which has the longest text.
@@ -179,6 +195,30 @@ import AnnoteCore
     let st = c.state
 
     rig.model.libraryProject = harbor; st.projectChanged(); st.setStop(.closeUp); snap("1-project-closeup")
+    // Names read from the pictures (owner, 2026-12-18): real screenshots get Annote's own title, then the namer runs against a scripted model.
+    do {
+        for k in 0..<3 { _ = try? rig.model.vault.add(kind: .image, title: "Screenshot of Brave Browser", props: Props(app: "Brave Browser", window: "Feedback Details - SAP", size: "1440 x 900"), image: art(hue: 0.15 * Double(k + 2), w: 960, h: 600), note: k == 1 ? "Kept this one for the tone" : "", project: harbor, created: LibRig.now.addingTimeInterval(Double(-k) * 600)) }
+        rig.model.reload(); st.projectChanged()
+        let srv = FakeModelServer(); srv.plug(into: rig.model.models)
+        srv.chat = FakeModelServer.answer("Feedback details from Sushmita")
+        st.ask.pictures.read = { _ in "Feedback Details / Sushmita Kari / Continuous Feedback / Feedback from Sushmita on contributions" }
+        Task { @MainActor in await st.ask.refresh() }; libSpin(8)
+        st.namer.start(st.scopeItems); Task { @MainActor in await st.namer.waitForRun() }; libSpin(14)
+        snap("1b-project-closeup-named")
+        st.setStop(.medium); snap("1c-project-medium-named"); st.setStop(.closeUp)
+        st.namer.close()
+    }
+    // Picked items and the bar (owner, 2026-12-18): Cmd-click, then Shift-click for a range, at two zooms.
+    do {
+        let order = LibraryGrouping(now: rig.model.now()).groups(st.shownItems, by: st.stop.by).flatMap { $0.items.map(\.id) }
+        if order.count >= 5 {
+            var keys: NSEvent.ModifierFlags = [.command]; st.modifiers = { keys }
+            st.tileClicked(order[0]); keys = [.shift]; st.tileClicked(order[2]); keys = [.command]; st.tileClicked(order[4])
+            snap("1d-project-closeup-picked")
+            st.setStop(.medium); snap("1e-project-medium-picked"); st.setStop(.closeUp)
+            st.clearPicks(); st.modifiers = { NSApp.currentEvent?.modifierFlags ?? NSEvent.modifierFlags }
+        }
+    }
     st.setStop(.bigPicture); snap("2-project-bigpicture")
     st.setStop(.closeUp)
     rig.model.libraryProject = nil; st.projectChanged(); snap("3-all-projects")
@@ -343,7 +383,7 @@ import AnnoteCore
     // The Ask pane (PRD 5.12) in its three looks. The model is a fake transport, so nothing leaves this process.
     do {
         let server = FakeModelServer()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
+        server.plug(into: rig.model.models)
         st.openAsk(); libSpin(10); snap("10-ask-ready-empty")
         let cited = st.shownItems.first?.id ?? 0
         server.chat = FakeModelServer.answer("You settled on the shorter flow in #\(cited), after the second round of feedback.")
@@ -352,27 +392,66 @@ import AnnoteCore
         st.ask.close()
         st.ask.question = "What did we decide about the checkout flow and why did the team"; libSpin(6); snap("12-ask-typing")
         st.ask.question = ""
-        st.ask.client = LocalModel(transport: { _, _ in throw LocalModelError.unreachable }); st.ask.runtimeInstalled = { false }
+        // The welcome list (owner, 2026-12-17). Apple off and Ollama missing: the usual first look. Then Apple ready alongside a stopped
+        // Ollama and a saved Other server that does not answer: the longest the list gets.
+        rig.model.models.apple = AppleModel(reader: { .notEnabled })
+        unplug(rig.model.models)
         st.openAsk(); libSpin(10); snap("13-ask-no-model")
+        unplug(rig.model.models, installed: true)
+        _ = rig.model.models.setServerPort("1234")
+        rig.model.models.apple = AppleModel(reader: { .ready(contextTokens: 8192) })
+        rig.model.models.choose(.server)
+        Task { @MainActor in await st.ask.refresh() }; libSpin(10); snap("13b-ask-three-rows")
+        rig.model.models.choose(.automatic)
         st.pane = .detail; libSpin(4)
     }
     // The Ask pane alone, outside the inspector, at the inspector's width. Tells a drawing problem of the pane from one of the offscreen
     // inspector. Never ordered front, so nothing shows on screen.
     do {
         let server = FakeModelServer()
-        st.ask.client = LocalModel(transport: server.transport()); st.ask.runtimeInstalled = { true }
+        server.plug(into: rig.model.models)
         Task { @MainActor in await st.ask.refresh() }; libSpin(6)
         let host = NSHostingView(rootView: LibraryAskPane(state: st).frame(width: 340, height: 520).background(Color(nsColor: .windowBackgroundColor)))
         let alone = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 340, height: 520), styleMask: [.borderless], backing: .buffered, defer: false)
         alone.appearance = NSAppearance(named: .aqua); alone.contentView = host; alone.isReleasedWhenClosed = false
         host.frame = NSRect(x: 0, y: 0, width: 340, height: 520); libSpin(6)
         shotWindow(alone, to: dir.appendingPathComponent("14-ask-alone\(suffix).png")); print("wrote 14-ask-alone\(suffix).png")
-        // With text in the field the send button is live. Then the reply, so the conversation layout is seen too.
-        server.chat = FakeModelServer.answer("You settled on the shorter flow in #\(st.shownItems.first?.id ?? 0), after the second round of feedback.")
-        st.ask.question = "Where did we decide the direction?"; libSpin(6)
+        // The chat in its states: a request and its story, a rewrite, a question being typed, and one still being answered.
+        let ids = st.shownItems.map(\.id)
+        let a1 = ids.first ?? 0, a2 = ids.dropFirst().first ?? a1, a3 = ids.dropFirst(2).first ?? a1
+        server.chat = FakeModelServer.answer("You spent the morning in Brave Browser reading feedback on your work in SAP SuccessFactors (#\(a1), #\(a2)), including Ester's note on the M-GRAT collaboration, which you captioned yourself. Cindy and Sushmita both wrote about the watsonx challenge (#\(a3)). Entries #\(a2) and #\(a3) have no note.")
+        st.ask.question = "Tell the story of this project"; libSpin(6)
         shotWindow(alone, to: dir.appendingPathComponent("15-ask-alone-typing\(suffix).png")); print("wrote 15-ask-alone-typing\(suffix).png")
         st.ask.submit(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
         shotWindow(alone, to: dir.appendingPathComponent("16-ask-alone-answer\(suffix).png")); print("wrote 16-ask-alone-answer\(suffix).png")
+        server.chat = FakeModelServer.answer("You read feedback from colleagues in Brave Browser. Two of the entries have no note.\nEntries: #\(a1), #\(a2), #\(a3)")
+        st.ask.question = "make it shorter"; st.ask.submit(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("17-ask-alone-followup\(suffix).png")); print("wrote 17-ask-alone-followup\(suffix).png")
+        // The buttons under the newest answer, and the request that code answers.
+        st.ask.newChat()
+        server.chat = FakeModelServer.answer("You read feedback from colleagues in Brave Browser and kept your own caption on one of them. Two of the entries have no note, so the log says what they show and not why you saved them.\nEntries: #\(a1), #\(a2), #\(a3)")
+        st.ask.question = "Tell the story of this project"; st.ask.submit(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("18-ask-alone-buttons\(suffix).png")); print("wrote 18-ask-alone-buttons\(suffix).png")
+        st.ask.question = "Which items have no note"; st.ask.submit(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("18b-ask-alone-no-note\(suffix).png")); print("wrote 18b-ask-alone-no-note\(suffix).png")
+        // Chosen items (owner, 2026-12-18): the chip above the field with the suggestions for them, then a question with its small pictures.
+        st.ask.newChat()
+        st.ask.setSubject([a1, a2, a3]); libSpin(8)
+        shotWindow(alone, to: dir.appendingPathComponent("21-ask-alone-chosen\(suffix).png")); print("wrote 21-ask-alone-chosen\(suffix).png")
+        server.chat = FakeModelServer.answer("All three are feedback from colleagues in Brave Browser, and none of them says why you kept it.\nEntries: #\(a1), #\(a2), #\(a3)")
+        st.ask.question = "What do these have in common"; st.ask.submit(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("22-ask-alone-chosen-answer\(suffix).png")); print("wrote 22-ask-alone-chosen-answer\(suffix).png")
+        // The chain: open and moving while the model works, then one quiet line under the answer, then opened.
+        st.ask.newChat()
+        let hold = Gate()
+        let heldModel = LocalModel(transport: { path, _ in
+            if path == "/api/tags" { return Data(#"{"models":[{"name":"qwen3.5:4b","size":1}]}"#.utf8) }
+            await hold.wait(); return Data(#"{"message":{"role":"assistant","content":"You read feedback from colleagues in Brave Browser.\nEntries: #\#(a1), #\#(a2)"}}"#.utf8) })
+        st.model.models.ollama = heldModel; st.model.models.askOllama = heldModel
+        st.ask.question = "Tell the story of this project"; st.ask.submit(); libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("19-ask-alone-working\(suffix).png")); print("wrote 19-ask-alone-working\(suffix).png")
+        hold.open(); Task { @MainActor in await st.ask.waitForAnswer() }; libSpin(10)
+        shotWindow(alone, to: dir.appendingPathComponent("20-ask-alone-worked\(suffix).png")); print("wrote 20-ask-alone-worked\(suffix).png")
         st.ask.close()
         alone.close()
     }
@@ -425,10 +504,10 @@ import AnnoteCore
     // Display Off (owner, 2026-12-10): hover only. The demo rests on the pointer over the closed island.
     // The timeline is about 2.4 s: the first shot lands with the keys pressed, the second after it ends.
     rig.model.setDisplay(.off); libSpin(17); snap("7a-settings-display-off-playing"); libSpin(24); snap("7a-settings-display-off"); rig.model.setDisplay(.automatic); libSpin(4)
-    // The reminder flow (owner, 2026-12-09): turned on, its hours and weekends rows show. And the folder question after Change.
-    rig.model.setReminder(minutes: 60); _ = rig.model.setReminderHours(start: 9, end: 18); libSpin(8); snap("30-settings-reminder-on")
+    // The nudge switched on (PRD 5.20). And the folder question after Change.
+    rig.model.setNudge(true); libSpin(8); snap("30-settings-nudge-on")
     // The question sits in the Access card, below the fold at the usual height, so this shot uses a tall window.
-    rig.model.setReminder(minutes: 0); w.setContentSize(NSSize(width: 1180, height: 1500)); libSpin(8)
+    rig.model.setNudge(false); w.setContentSize(NSSize(width: 1180, height: 1500)); libSpin(8)
     st.settings.pendingMove = URL(fileURLWithPath: "/Users/someone/Documents/Design logs"); libSpin(8); snap("31-settings-folder-question")
     st.settings.pendingMove = nil; w.setContentSize(NSSize(width: 1180, height: 760)); libSpin(6)
     // The page scrolls, so a second picture in a tall window shows every card at once.

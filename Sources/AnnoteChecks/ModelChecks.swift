@@ -161,7 +161,7 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         let r = Rig(); defer { r.cleanup() }
         r.model.hotkeyPressed(); await r.settle(); r.model.draft = "oops"
         r.model.deleteCardItem()
-        check("delete removes the item and its number is not reused", r.model.items.isEmpty && r.model.view == .confirm(Words.deleted))
+        check("delete removes the item and its number is not reused", r.model.items.isEmpty && r.model.view == .undo(Words.deleted))
         check("the Library's Undo bar can bring it back", r.model.deletedItems.last?.item.id == 101)
         check("delete is not a save: the card's close hook does not fire", r.model.cardItemID == nil)
         r.sched.fire("toast"); r.model.hotkeyPressed(); await r.settle()
@@ -260,6 +260,62 @@ let figmaURL = "https://www.figma.com/design/AbCdEfGhIjKl/Onboarding-flow?node-i
         check("choosing a project in the Library does not change the active one", r.model.activeProject == "harbor")
         r.model.setActive("nope")
         check("an unknown project is ignored", r.model.activeProject == "harbor")
+    }
+    // ---------- the island's project menu: New project (owner, 2026-12-17) ----------
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        let first = r.model.activeProject, count = r.model.projects.count
+        check("new project: the name field does not open while the island is collapsed", { r.model.beginNewProject(); return !r.model.namingProject }())
+        r.model.openPanel()
+        r.model.beginNewProject()
+        check("new project, panel: the entry opens an empty name field", r.model.namingProject && r.model.projectDraft.isEmpty && r.model.view == .panel)
+        check("new project, panel: Return on an empty name makes nothing and keeps the field", !r.model.submitNewProject() && r.model.namingProject && r.model.projects.count == count)
+        r.model.projectDraft = "   "
+        check("new project, panel: a name of spaces makes nothing", !r.model.submitNewProject() && r.model.projects.count == count)
+        r.model.cancelNewProject()
+        check("new project, panel: Esc closes the field and drops the name", !r.model.namingProject && r.model.projectDraft.isEmpty && r.model.view == .panel && r.model.projects.count == count)
+        r.model.beginNewProject(); r.model.projectDraft = "  Atlas  "
+        check("new project, panel: Return makes the project and it becomes the active one", r.model.submitNewProject() && r.model.projects.count == count + 1 && r.model.activeName == "Atlas" && r.model.activeProject != first)
+        check("new project, panel: the field closes and the panel stays open", !r.model.namingProject && r.model.projectDraft.isEmpty && r.model.view == .panel)
+        r.model.beginNewProject(); r.model.projectDraft = "half typed"
+        r.model.closePanel(keepText: false)
+        check("new project: leaving the panel drops the field and the name", !r.model.namingProject && r.model.projectDraft.isEmpty && r.model.projects.count == count + 1)
+    }
+    do {
+        let r = Rig(); defer { r.cleanup() }
+        r.model.hotkeyPressed(); await r.settle()
+        let from = r.model.items.first?.project, count = r.model.projects.count
+        r.model.beginNewProject()
+        check("new project, card: the entry opens the name field and the card keeps the keyboard", r.model.namingProject && r.model.view == .card && r.model.cardHasKeyboard)
+        r.model.draft = "Why this"
+        r.model.projectDraft = "Beacon"
+        check("new project, card: Return makes the project", r.model.submitNewProject() && r.model.projects.count == count + 1)
+        let beacon = r.model.projects.first { $0.name == "Beacon" }?.id
+        check("new project, card: the saved item moves into it and it becomes the active one", beacon != nil && r.model.items.first?.project == beacon && r.model.activeProject == beacon && beacon != from)
+        check("new project, card: the card stays open with its note", r.model.view == .card && r.model.draft == "Why this" && !r.model.namingProject)
+        r.model.beginNewProject()
+        r.model.hotkeyPressed(); await r.settle()
+        check("new project, card: a new save closes the field", !r.model.namingProject)
+    }
+    do {
+        // A card that has no keyboard (a corner save after typing): choosing the entry is the click that asks for it.
+        let r = Rig(); defer { r.cleanup() }
+        r.model.secondsSinceKey = { 0.5 }
+        r.model.cornerFired(); await r.settle()
+        check("new project, corner card: it opens without the keyboard", r.model.view == .card && !r.model.cardHasKeyboard)
+        r.model.beginNewProject()
+        check("new project, corner card: the entry takes the keyboard for the name field", r.model.namingProject && r.model.cardHasKeyboard)
+    }
+    do {
+        // An open name field is somewhere a person is typing, so an empty note behind it must not hand the keyboard back.
+        let r = Rig(); defer { r.cleanup() }
+        r.model.hotkeyPressed(); await r.settle()
+        r.model.beginNewProject()
+        r.sched.fire("idle")
+        check("new project, card: an open name field is not handed back as idle", r.model.cardHasKeyboard && r.model.namingProject)
+        r.model.cancelNewProject()
+        r.sched.fire("idle")
+        check("new project, card: once the field is closed the idle rule is back", !r.model.cardHasKeyboard)
     }
     // ---------- panel ----------
     do {

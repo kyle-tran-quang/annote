@@ -10,6 +10,9 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
+# The version must be the last release with its third number plus one (owner, 2026-12-17). Checked again here, because dist/ may be older than VERSION.
+"$root/scripts/check-version.sh"
+
 repo="kyle-tran-quang/annote"
 version="$(tr -d '[:space:]' < VERSION)"
 tag="v$version"
