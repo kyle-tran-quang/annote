@@ -832,7 +832,10 @@ mod tests {
             let o = col.oklch();
             let e = &c["expected"];
             assert!(near(o.l, num(&e["L"]), TOL) && near(o.c, num(&e["C"]), TOL), "{}: {o:?}", name(&c));
-            assert!(near(o.h, num(&e["H"]), TOL), "{}: hue {o:?}", name(&c));
+            // Hue means nothing at near-zero chroma, and cbrt/powf differ in the last digits between platforms.
+            if num(&e["C"]) > 1e-6 {
+                assert!(near(o.h, num(&e["H"]), TOL), "{}: hue {o:?}", name(&c));
+            }
             assert!(near(col.luma(), num(&e["luma"]), TOL), "{}: luma", name(&c));
         }
     }

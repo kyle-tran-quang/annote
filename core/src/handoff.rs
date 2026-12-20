@@ -413,7 +413,7 @@ mod tests {
                 assert_eq!(json!(b.folder_name(s)), c["expected"]["names"][s.as_str()], "{} {}", name(&c), s.as_str());
                 for project in ["harbor", "my-project-2"] {
                     let key = format!("{project}/{}", s.as_str());
-                    assert_eq!(json!(b.folder_url(project, s).to_string_lossy()), c["expected"]["folders"][&key], "{} {key}", name(&c));
+                    assert_eq!(json!(b.folder_url(project, s).to_string_lossy().replace('\\', "/")), c["expected"]["folders"][&key], "{} {key}", name(&c));
                 }
             }
         }
@@ -495,9 +495,11 @@ mod tests {
                 (Err(Error::NothingToShare), Some("nothingToShare")) => assert!(!root.join(project).join("handoff").exists(), "{n}: no folder"),
                 (Ok(built), None) => {
                     let want = &e["result"];
-                    assert_eq!(built.folder.to_string_lossy(), want["folder"].as_str().unwrap().replace(FIXED, &root_s), "{n}: folder");
+                    // Windows joins with a backslash, the fixture is written with slashes.
+                    let slashes = |s: &str| s.replace('\\', "/");
+                    assert_eq!(slashes(&built.folder.to_string_lossy()), slashes(&want["folder"].as_str().unwrap().replace(FIXED, &root_s)), "{n}: folder");
                     assert_eq!(built.count as u64, want["count"], "{n}: count");
-                    assert_eq!(built.prompt, want["prompt"].as_str().unwrap().replace(FIXED, &root_s), "{n}: prompt");
+                    assert_eq!(slashes(&built.prompt), slashes(&want["prompt"].as_str().unwrap().replace(FIXED, &root_s)), "{n}: prompt");
                 }
                 (other, want) => panic!("{n}: got {other:?}, wanted error {want:?}"),
             }
@@ -514,7 +516,7 @@ mod tests {
             for w in e["files"].as_array().unwrap() {
                 let got = fs::read(base.join(w["path"].as_str().unwrap())).unwrap();
                 match w.get("text") {
-                    Some(t) => assert_eq!(String::from_utf8(got).unwrap(), t.as_str().unwrap().replace(FIXED, &root_s), "{n}: {}", w["path"]),
+                    Some(t) => assert_eq!(String::from_utf8(got).unwrap().replace('\\', "/"), t.as_str().unwrap().replace(FIXED, &root_s).replace('\\', "/"), "{n}: {}", w["path"]),
                     None => assert_eq!(hex(&got), w["hex"].as_str().unwrap(), "{n}: {}", w["path"]),
                 }
             }

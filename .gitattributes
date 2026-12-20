@@ -1,0 +1,2 @@
+# Golden fixtures are compared byte for byte, so they must stay LF on every platform.
+core/fixtures/** -text
