@@ -1,1 +1,1 @@
-{}
+{"annote-default":{"identifier":"annote-default","description":"Permissions for the island, library and main windows. App-defined commands (app_command, app_state, island_size_report, library_command, library_state, proto_run, proto_catalogue) are allowed by default for local pages in Tauri 2 when no AppManifest is set, so they are not listed here. Only plugin commands need an explicit capability entry.","local":true,"windows":["island","main","library"],"permissions":["core:event:default"]}}

@@ -1,0 +1,149 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "fraction" : -1
+      },
+      "name" : "fraction -1.0"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "fraction" : -0.0001
+      },
+      "name" : "fraction -0.0001"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "fraction" : 0
+      },
+      "name" : "fraction 0.0"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "fraction" : 0.10000000000000001
+      },
+      "name" : "fraction 0.1"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "fraction" : 0.16666666666666666
+      },
+      "name" : "fraction 0.16666666666666666"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "fraction" : 0.20000000000000001
+      },
+      "name" : "fraction 0.2"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "fraction" : 0.33333333333333331
+      },
+      "name" : "fraction 0.3333333333333333"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "fraction" : 0.34000000000000002
+      },
+      "name" : "fraction 0.34"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "fraction" : 0.5
+      },
+      "name" : "fraction 0.5"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "fraction" : 0.66666666666666663
+      },
+      "name" : "fraction 0.6666666666666666"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "fraction" : 0.67000000000000004
+      },
+      "name" : "fraction 0.67"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "fraction" : 0.83333333333333337
+      },
+      "name" : "fraction 0.8333333333333334"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "fraction" : 0.90000000000000002
+      },
+      "name" : "fraction 0.9"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "fraction" : 1
+      },
+      "name" : "fraction 1.0"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "fraction" : 1.0001
+      },
+      "name" : "fraction 1.0001"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "fraction" : 3
+      },
+      "name" : "fraction 3.0"
+    }
+  ],
+  "note" : "`ZoomStop.nearest(toFraction:)`: the bar's position, clamped to 0...1, to the nearest stop. Halves round away from zero."
+}

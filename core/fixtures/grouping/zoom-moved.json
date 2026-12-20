@@ -1,0 +1,285 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -5,
+        "stop" : 1
+      },
+      "name" : "stop 1 by -5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -2,
+        "stop" : 1
+      },
+      "name" : "stop 1 by -2"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -1,
+        "stop" : 1
+      },
+      "name" : "stop 1 by -1"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : 0,
+        "stop" : 1
+      },
+      "name" : "stop 1 by 0"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "steps" : 1,
+        "stop" : 1
+      },
+      "name" : "stop 1 by 1"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "steps" : 2,
+        "stop" : 1
+      },
+      "name" : "stop 1 by 2"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 5,
+        "stop" : 1
+      },
+      "name" : "stop 1 by 5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -5,
+        "stop" : 2
+      },
+      "name" : "stop 2 by -5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -2,
+        "stop" : 2
+      },
+      "name" : "stop 2 by -2"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -1,
+        "stop" : 2
+      },
+      "name" : "stop 2 by -1"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "steps" : 0,
+        "stop" : 2
+      },
+      "name" : "stop 2 by 0"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "steps" : 1,
+        "stop" : 2
+      },
+      "name" : "stop 2 by 1"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 2,
+        "stop" : 2
+      },
+      "name" : "stop 2 by 2"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 5,
+        "stop" : 2
+      },
+      "name" : "stop 2 by 5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -5,
+        "stop" : 3
+      },
+      "name" : "stop 3 by -5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -2,
+        "stop" : 3
+      },
+      "name" : "stop 3 by -2"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "steps" : -1,
+        "stop" : 3
+      },
+      "name" : "stop 3 by -1"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "steps" : 0,
+        "stop" : 3
+      },
+      "name" : "stop 3 by 0"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 1,
+        "stop" : 3
+      },
+      "name" : "stop 3 by 1"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 2,
+        "stop" : 3
+      },
+      "name" : "stop 3 by 2"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 5,
+        "stop" : 3
+      },
+      "name" : "stop 3 by 5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "steps" : -5,
+        "stop" : 4
+      },
+      "name" : "stop 4 by -5"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "steps" : -2,
+        "stop" : 4
+      },
+      "name" : "stop 4 by -2"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "steps" : -1,
+        "stop" : 4
+      },
+      "name" : "stop 4 by -1"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 0,
+        "stop" : 4
+      },
+      "name" : "stop 4 by 0"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 1,
+        "stop" : 4
+      },
+      "name" : "stop 4 by 1"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 2,
+        "stop" : 4
+      },
+      "name" : "stop 4 by 2"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "steps" : 5,
+        "stop" : 4
+      },
+      "name" : "stop 4 by 5"
+    }
+  ],
+  "note" : "`ZoomStop.moved(by:)`: one step toward Big picture is +1. It stops at both ends."
+}

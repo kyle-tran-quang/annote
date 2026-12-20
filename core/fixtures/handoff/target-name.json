@@ -1,0 +1,47 @@
+{
+  "cases" : [
+    {
+      "expected" : "Terminal",
+      "input" : {
+        "url" : "file:///Applications/Utilities/Terminal.app"
+      },
+      "name" : "/Applications/Utilities/Terminal.app"
+    },
+    {
+      "expected" : "Some.Editor",
+      "input" : {
+        "url" : "file:///Applications/Some.Editor.app"
+      },
+      "name" : "/Applications/Some.Editor.app"
+    },
+    {
+      "expected" : "tool",
+      "input" : {
+        "url" : "file:///opt/tool"
+      },
+      "name" : "/opt/tool"
+    },
+    {
+      "expected" : "Name.with.dots",
+      "input" : {
+        "url" : "file:///x/Name.with.dots.app"
+      },
+      "name" : "/x/Name.with.dots.app"
+    },
+    {
+      "expected" : "Dir",
+      "input" : {
+        "url" : "file:///Applications/Dir.app/"
+      },
+      "name" : "/Applications/Dir.app/"
+    },
+    {
+      "expected" : ".hidden",
+      "input" : {
+        "url" : "file:///a/b/.hidden"
+      },
+      "name" : "/a/b/.hidden"
+    }
+  ],
+  "note" : "The label for an app: its file name without the last extension. A Windows path ending in .exe is read the same way by the Rust port, which also splits at a backslash (not in these cases)."
+}

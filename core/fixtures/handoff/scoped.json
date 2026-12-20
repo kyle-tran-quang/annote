@@ -1,0 +1,2530 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "ids" : [
+          109,
+          104,
+          101,
+          106,
+          103,
+          110,
+          102,
+          105,
+          107,
+          108
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "everything, no story"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          109,
+          104,
+          101,
+          106,
+          103,
+          110,
+          102,
+          105,
+          107,
+          108
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "everything",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Why"
+            },
+            {
+              "item" : 106
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Then"
+            },
+            {
+              "item" : 999
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "everything ignores a story"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          104,
+          106,
+          103,
+          110,
+          105,
+          108
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, no story"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          104,
+          106,
+          103,
+          110,
+          105,
+          108
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Why"
+            },
+            {
+              "item" : 106
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Then"
+            },
+            {
+              "item" : 999
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "this week ignores a story"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "story",
+        "story" : null
+      },
+      "name" : "story, none given"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          106,
+          101,
+          104
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Why"
+            },
+            {
+              "item" : 106
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Then"
+            },
+            {
+              "item" : 999
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story keeps the story's order and drops numbers that are gone"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Only a heading"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story with no items in it"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story with an empty entry list"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+            {
+              "item" : 900
+            },
+            {
+              "item" : 901
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story of numbers that are all gone"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          104,
+          106,
+          103,
+          110,
+          105,
+          108
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-13T23:59:59Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, the last second of Sunday is still week 50"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          109
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-14T00:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, Monday 00:00:00 starts week 51"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          107
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-12-06T23:59:59Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, the last second of Sunday before is week 49"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-14T00:00:00Z",
+            "edited" : null,
+            "fileName" : "item-109.md",
+            "id" : 109,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 51.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Monday"
+          },
+          {
+            "created" : "2026-12-08T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-104.md",
+            "id" : 104,
+            "image" : null,
+            "kind" : "Build",
+            "note" : "Single page.",
+            "project" : "harbor",
+            "props" : {
+              "branch" : "feat/x",
+              "files" : [
+                "A.swift"
+              ],
+              "repo" : "harbor-app"
+            },
+            "starred" : true,
+            "title" : "Build"
+          },
+          {
+            "created" : "2025-10-03T14:00:00Z",
+            "edited" : null,
+            "fileName" : "item-101.md",
+            "id" : 101,
+            "image" : "images/101.png",
+            "kind" : "Frame",
+            "note" : "Cut the extra step.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay",
+              "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+            },
+            "starred" : false,
+            "title" : "Checkout"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-106.md",
+            "id" : 106,
+            "image" : null,
+            "kind" : "Text",
+            "note" : "Matches our tone",
+            "project" : "harbor",
+            "props" : {
+              "quote" : "Skim, then decide",
+              "site" : "example.com"
+            },
+            "starred" : false,
+            "title" : "Quote"
+          },
+          {
+            "created" : "2026-12-07T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-103.md",
+            "id" : 103,
+            "image" : "images/103.jpg",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Notes",
+              "size" : "100 x 100",
+              "window" : "Crit"
+            },
+            "starred" : false,
+            "title" : "Screenshot"
+          },
+          {
+            "created" : "2026-12-09T11:30:00Z",
+            "edited" : null,
+            "fileName" : "item-110.md",
+            "id" : 110,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Tie broken by number.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Same minute"
+          },
+          {
+            "created" : "2026-11-20T10:00:00Z",
+            "edited" : null,
+            "fileName" : "item-102.md",
+            "id" : 102,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Save tested better than Capture.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Plain words"
+          },
+          {
+            "created" : "2026-12-09T08:00:00Z",
+            "edited" : "images/105-edit-0a1b2c3d.png",
+            "fileName" : "item-105.md",
+            "id" : 105,
+            "image" : "images/105.png",
+            "kind" : "Image",
+            "note" : "",
+            "project" : "harbor",
+            "props" : {
+              "app" : "Safari",
+              "size" : "10 x 10"
+            },
+            "starred" : true,
+            "title" : "Styled"
+          },
+          {
+            "created" : "2026-12-06T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-107.md",
+            "id" : 107,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Week 49.",
+            "project" : "harbor",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Late Sunday"
+          },
+          {
+            "created" : "2026-12-13T23:59:59Z",
+            "edited" : null,
+            "fileName" : "item-108.md",
+            "id" : 108,
+            "image" : "images/108.png",
+            "kind" : "Frame",
+            "note" : "Image file is missing.",
+            "project" : "harbor",
+            "props" : {
+              "file" : "Pay"
+            },
+            "starred" : false,
+            "title" : "Last second"
+          }
+        ],
+        "now" : "2026-03-02T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, a week with nothing in it"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          111,
+          112
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-28T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-111.md",
+            "id" : 111,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Last week of the year.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Year end"
+          },
+          {
+            "created" : "2027-01-01T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-112.md",
+            "id" : 112,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Still week 53.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "New Year's Day"
+          },
+          {
+            "created" : "2027-01-04T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-113.md",
+            "id" : 113,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "First Monday.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Week one"
+          }
+        ],
+        "now" : "2027-01-02T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, 2 Jan 2027 is in week 53 of 2026"
+    },
+    {
+      "expected" : {
+        "ids" : [
+          113
+        ]
+      },
+      "input" : {
+        "items" : [
+          {
+            "created" : "2026-12-28T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-111.md",
+            "id" : 111,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Last week of the year.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Year end"
+          },
+          {
+            "created" : "2027-01-01T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-112.md",
+            "id" : 112,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "Still week 53.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "New Year's Day"
+          },
+          {
+            "created" : "2027-01-04T09:00:00Z",
+            "edited" : null,
+            "fileName" : "item-113.md",
+            "id" : 113,
+            "image" : null,
+            "kind" : "Note",
+            "note" : "First Monday.",
+            "project" : "newyear",
+            "props" : {
+
+            },
+            "starred" : false,
+            "title" : "Week one"
+          }
+        ],
+        "now" : "2027-01-04T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, 4 Jan 2027 is week 1 of 2027"
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "items" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week, an empty list"
+    }
+  ],
+  "constants" : {
+    "promptMax" : 560
+  },
+  "note" : "Items, a scope, `now` and maybe a story in; the numbers of the items in scope out, in the order Swift answers. Everything and This week keep the order given. Story is the story's order, and a number with no item is dropped. This week is the ISO week that holds `now` (Monday first), decided in UTC here."
+}

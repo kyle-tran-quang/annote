@@ -16,6 +16,8 @@ if [ "${1:-}" = "--check" ]; then
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
     cp core/fixtures/README.md "$tmp/README.md" 2>/dev/null || true
+    # render/RESULTS.md is measured by the Rust test (tests_render.rs), not generated, so it is kept like the README.
+    mkdir -p "$tmp/render" && cp core/fixtures/render/RESULTS.md "$tmp/render/RESULTS.md" 2>/dev/null || true
     TZ=UTC "$bin" --fixtures "$tmp"
     diff -r "$tmp" core/fixtures && echo "Fixtures are up to date."
 else

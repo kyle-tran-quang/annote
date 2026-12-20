@@ -1,0 +1,563 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "ids" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : ""
+      },
+      "name" : "query \"\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "   "
+      },
+      "name" : "query \"   \""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          3,
+          6
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "cafe"
+      },
+      "name" : "query \"cafe\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          2
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "search"
+      },
+      "name" : "query \"search\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          1
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "button checkout"
+      },
+      "name" : "query \"button checkout\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          2
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "swift"
+      },
+      "name" : "query \"swift\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          6
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "café menu"
+      },
+      "name" : "query \"café menu\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          9
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "item"
+      },
+      "name" : "query \"item\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "zzz"
+      },
+      "name" : "query \"zzz\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "e"
+      },
+      "name" : "query \"e\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          4
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "strasse istanbul"
+      },
+      "name" : "query \"strasse istanbul\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          12
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "query" : "shout"
+      },
+      "name" : "query \"shout\""
+    },
+    {
+      "expected" : {
+        "ids" : [
+          12,
+          11,
+          10,
+          9,
+          8,
+          6,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "input" : {
+        "itemIds" : [
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "query" : "e"
+      },
+      "name" : "the order of the list is kept"
+    }
+  ],
+  "items" : [
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f1.md",
+      "id" : 1,
+      "image" : null,
+      "kind" : "Frame",
+      "note" : "Moved the Button higher",
+      "project" : "p",
+      "props" : {
+        "file" : "Payments UI",
+        "link" : "https://www.figma.com/design/X/Pay?node-id=1-3"
+      },
+      "starred" : false,
+      "title" : "Checkout, mobile"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f2.md",
+      "id" : 2,
+      "image" : null,
+      "kind" : "Build",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+        "branch" : "feat/search",
+        "files" : [
+          "Sources/Views/Search.swift",
+          "Sources/Views/Cart.swift"
+        ],
+        "repo" : "harbor-app"
+      },
+      "starred" : false,
+      "title" : "Build feat/search"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f3.md",
+      "id" : 3,
+      "image" : null,
+      "kind" : "Text",
+      "note" : "Café",
+      "project" : "p",
+      "props" : {
+        "quote" : "People skim.",
+        "site" : "example.com"
+      },
+      "starred" : false,
+      "title" : "Notes"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f4.md",
+      "id" : 4,
+      "image" : null,
+      "kind" : "Image",
+      "note" : "Straße und İstanbul",
+      "project" : "p",
+      "props" : {
+        "app" : "Safari",
+        "dropped" : "Mock up v2.png",
+        "size" : "1,586 x 1,026",
+        "window" : "Docs – Ångström"
+      },
+      "starred" : false,
+      "title" : "Screenshot of Safari"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f5.md",
+      "id" : 5,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "a b\tc",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Plain"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f6.md",
+      "id" : 6,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Café menu",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Decomposed"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f7.md",
+      "id" : 7,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "日本語のメモ",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "かな"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f8.md",
+      "id" : 8,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "naïve résumé ÀÉÎÕÜ",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Accents"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f9.md",
+      "id" : 9,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 9"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f10.md",
+      "id" : 10,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "ﬁnal ǅungla",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Ligature"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f11.md",
+      "id" : 11,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Ship it 🚀 now",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Emoji"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f12.md",
+      "id" : 12,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "SHOUT and Whisper",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Upper"
+    }
+  ],
+  "note" : "`LibraryGrouping.filter`: the items that match, in the order they were given. `items` is the list the cases draw from."
+}

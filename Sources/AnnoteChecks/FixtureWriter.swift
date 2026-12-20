@@ -63,8 +63,12 @@ final class FixtureWriter {
         self.root = root
         let fm = FileManager.default
         try? fm.createDirectory(at: root, withIntermediateDirectories: true)
-        // README.md is written by hand and kept. Everything else here is generated.
+        // README.md is written by hand and kept. Everything else here is generated, except render/RESULTS.md (measured by the Rust test, kept).
         for u in (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? [] where u.lastPathComponent != "README.md" {
+            if u.lastPathComponent == "render" {
+                for v in (try? fm.contentsOfDirectory(at: u, includingPropertiesForKeys: nil)) ?? [] where v.lastPathComponent != "RESULTS.md" { try? fm.removeItem(at: v) }
+                continue
+            }
             try? fm.removeItem(at: u)
         }
     }
@@ -107,6 +111,9 @@ func generateFixtures(into dir: URL) {
     fixtureCanvas(w)
     fixtureStory(w)
     fixturePicture(w)
+    fixtureRender(w)
     fixtureGeometry(w)
+    fixtureGrouping(w)
+    fixtureHandoff(w)
     print("Wrote fixtures to \(dir.path)")
 }

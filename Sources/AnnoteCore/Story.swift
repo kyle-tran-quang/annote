@@ -1,9 +1,42 @@
+import CAnnoteCore
 import Foundation
 
 /// Arrange (PRD 5.13): one ordered list of section lines and item numbers. The order is the output. No body text and no formatting.
 public enum StoryEntry: Equatable, Sendable {
     case section(String)
     case item(Int)
+}
+
+struct StoryEntryDTO: Codable {
+    var section: String?
+    var item: Int?
+
+    init(_ e: StoryEntry) {
+        switch e {
+        case .section(let s): section = s
+        case .item(let n): item = n
+        }
+    }
+
+    func toEntry() -> StoryEntry? {
+        if let section { return .section(section) }
+        if let item { return .item(item) }
+        return nil
+    }
+}
+
+struct StoryDTO: Codable {
+    var title: String
+    var entries: [StoryEntryDTO]
+
+    init(_ s: Story) {
+        title = s.title
+        entries = s.entries.map(StoryEntryDTO.init)
+    }
+
+    func toStory() -> Story {
+        Story(title: title, entries: entries.compactMap { $0.toEntry() })
+    }
 }
 
 public struct Story: Equatable, Sendable {
@@ -14,149 +47,179 @@ public struct Story: Equatable, Sendable {
     /// The longest section line (assumed). A section is a heading of one line, not a paragraph.
     public static let sectionMax = 60
 
-    public var itemIDs: [Int] { entries.compactMap { if case .item(let n) = $0 { n } else { nil } } }
-    public func contains(_ id: Int) -> Bool { itemIDs.contains(id) }
+    public var itemIDs: [Int] {
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_item_ids_json($0)) }
+        return FFIJSON.decode([Int].self, from: out) ?? []
+    }
+
+    public func contains(_ id: Int) -> Bool {
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        return sJson.withCString { annote_story_contains($0, Int64(id)) }
+    }
 
     /// Cleans one section line: one line, cut at `sectionMax`. nil when nothing is left.
     public static func cleanSection(_ raw: String) -> String? {
-        let t = raw.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-        return t.isEmpty ? nil : String(t.prefix(sectionMax)).trimmingCharacters(in: .whitespaces)
+        raw.withCString { RustBridge.takeString(annote_story_clean_section($0)) }
     }
 
     // MARK: edits. An item is in the story once.
 
     /// Puts an item in the story at `index` (the end by default). Moves it if it is already there.
     public mutating func place(_ id: Int, at index: Int? = nil) {
-        remove(id)
-        let i = min(max(0, index ?? entries.count), entries.count)
-        entries.insert(.item(id), at: i)
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString {
+            RustBridge.takeStringOrEmpty(annote_story_place($0, Int64(id), index != nil, Int64(index ?? 0)))
+        }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
     }
-    public mutating func remove(_ id: Int) { entries.removeAll { $0 == .item(id) } }
+
+    public mutating func remove(_ id: Int) {
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_remove($0, Int64(id))) }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
+    }
 
     /// +1 moves one place later, -1 one place earlier. A section moves like an item. Stops at both ends.
     public mutating func move(_ entry: StoryEntry, by steps: Int) {
-        guard let from = entries.firstIndex(of: entry) else { return }
-        let to = min(max(0, from + steps), entries.count - 1)
-        guard to != from else { return }
-        entries.remove(at: from); entries.insert(entry, at: to)
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let eJson = FFIJSON.encode(StoryEntryDTO(entry))
+        let out = sJson.withCString { sC in
+            eJson.withCString { eC in
+                RustBridge.takeStringOrEmpty(annote_story_move(sC, eC, Int64(steps)))
+            }
+        }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
     }
 
     @discardableResult
     public mutating func addSection(_ raw: String, at index: Int? = nil) -> Bool {
-        guard let t = Story.cleanSection(raw) else { return false }
-        entries.insert(.section(t), at: min(max(0, index ?? entries.count), entries.count))
-        return true
-    }
-    public mutating func removeSection(at index: Int) {
-        guard entries.indices.contains(index), case .section = entries[index] else { return }
-        entries.remove(at: index)
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        var outStory = AnnoteStr(ptr: nil)
+        let ok = sJson.withCString { sC in
+            raw.withCString { rC in
+                annote_story_add_section(sC, rC, index != nil, Int64(index ?? 0), &outStory)
+            }
+        }
+        let out = RustBridge.takeStringOrEmpty(outStory)
+        if ok, let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
+        return ok
     }
 
-    // MARK: headings own their items (UX review 2026-12-09, owner: "continue")
-    //
-    // The file is one flat list, and a heading owns the rows after it up to the next heading. The earlier code moved a heading as one line,
-    // so Move up on "Process" handed the row above it to "Process", and removing it dropped its items into the section above. These work on a
-    // heading's whole group. All of them go by ROW, because two headings can have the same words.
+    public mutating func removeSection(at index: Int) {
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_remove_section($0, Int64(index))) }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
+    }
+
+    // MARK: headings own their items
 
     /// The rows a heading owns: its own row, then the rows up to the next heading. nil when `row` is not a heading.
     public func group(at row: Int) -> Range<Int>? {
-        guard entries.indices.contains(row), case .section = entries[row] else { return nil }
-        var end = row + 1
-        while end < entries.count { if case .section = entries[end] { break }; end += 1 }
-        return row..<end
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        var start: Int64 = 0, end: Int64 = 0
+        let ok = sJson.withCString { annote_story_group($0, Int64(row), &start, &end) }
+        return ok ? Int(start)..<Int(end) : nil
     }
 
-    /// Move a heading and its items one heading earlier or later. They land before the previous heading, or after the next heading's group.
-    /// Rows above the first heading belong to no heading and do not move with anything. Stops at both ends. Returns where the heading is now.
+    /// Move a heading and its items one heading earlier or later.
     @discardableResult
     public mutating func moveGroup(at row: Int, by steps: Int) -> Int {
-        guard let g = group(at: row), steps != 0 else { return row }
-        let headings = entries.indices.filter { if case .section = entries[$0] { true } else { false } }
-        guard let pos = headings.firstIndex(of: row) else { return row }
-        let target = min(max(0, pos + steps), headings.count - 1)
-        guard target != pos else { return row }
-        let moved = Array(entries[g])
-        entries.removeSubrange(g)
-        // The headings that are left, by row. `target` indexed the old list, and the moved heading is gone from this one, so going up the
-        // heading it jumps over keeps its index, and going down the same heading has moved up by one.
-        let rest = entries.indices.filter { if case .section = entries[$0] { true } else { false } }
-        let insertAt: Int
-        if steps < 0 { insertAt = rest[target] }                                   // before the heading it jumps over
-        else { let over = rest[target - 1]; insertAt = group(at: over)!.upperBound }   // after the group of the heading it jumps over
-        entries.insert(contentsOf: moved, at: insertAt)
-        return insertAt
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        var outStory = AnnoteStr(ptr: nil)
+        let res = sJson.withCString { annote_story_move_group($0, Int64(row), Int64(steps), &outStory) }
+        let out = RustBridge.takeStringOrEmpty(outStory)
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
+        return Int(res)
     }
 
     /// Take a heading out and keep its items. They join the section above, or stand loose at the top when it was the first heading.
     public mutating func removeHeadingKeepingItems(at row: Int) {
-        guard entries.indices.contains(row), case .section = entries[row] else { return }
-        entries.remove(at: row)
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_remove_heading_keeping_items($0, Int64(row))) }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
     }
 
     /// Rename the heading on `row`. False when it is not a heading or the new text is empty (then nothing changes).
     @discardableResult
     public mutating func renameSection(at row: Int, to raw: String) -> Bool {
-        guard entries.indices.contains(row), case .section = entries[row], let t = Story.cleanSection(raw) else { return false }
-        entries[row] = .section(t); return true
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        var outStory = AnnoteStr(ptr: nil)
+        let ok = sJson.withCString { sC in
+            raw.withCString { rC in
+                annote_story_rename_section(sC, Int64(row), rC, &outStory)
+            }
+        }
+        let out = RustBridge.takeStringOrEmpty(outStory)
+        if ok, let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
+        return ok
     }
 
     /// Put an item at the END of the heading on `row`: just before the next heading, or at the end of the story for the last heading.
     /// Moves it if it is already in the story.
     public mutating func place(_ id: Int, underHeadingAt row: Int) {
-        guard entries.indices.contains(row), case .section = entries[row] else { return }
-        // Removing the item first can shift the heading's row up by one.
-        let headingBefore = entries.prefix(row)
-        let shift = headingBefore.contains(.item(id)) ? 1 : 0
-        remove(id)
-        let r = row - shift
-        guard let g = group(at: r) else { return }
-        entries.insert(.item(id), at: g.upperBound)
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_place_under_heading($0, Int64(id), Int64(row))) }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
     }
 
     /// The heading an item sits under, as its row. nil when it is above the first heading or not in the story.
     public func headingRow(ofItemAt row: Int) -> Int? {
-        guard entries.indices.contains(row) else { return nil }
-        var i = row
-        while i >= 0 { if case .section = entries[i] { return i }; i -= 1 }
-        return nil
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let r = sJson.withCString { annote_story_heading_row($0, Int64(row)) }
+        return r >= 0 ? Int(r) : nil
     }
 
     /// "Add theme": puts a theme's items under a section named for it, in date order. Items already in the story stay where they are.
     public mutating func add(theme name: String, items: [Item]) {
-        let fresh = items.filter { !contains($0.id) }.sorted { ($0.created, $0.id) < ($1.created, $1.id) }
-        guard !fresh.isEmpty else { return }
-        if let t = Story.cleanSection(name) { entries.append(.section(t)) }
-        entries += fresh.map { .item($0.id) }
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let iJson = FFIJSON.encode(items.map(ItemDTO.init))
+        let out = sJson.withCString { sC in
+            name.withCString { nC in
+                iJson.withCString { iC in
+                    RustBridge.takeStringOrEmpty(annote_story_add_theme(sC, nC, iC))
+                }
+            }
+        }
+        if let dto = FFIJSON.decode(StoryDTO.self, from: out) { self = dto.toStory() }
     }
 
     /// Items of the project that are not in the story, newest first (PRD 5.13 point 2).
     public func notPlaced(_ all: [Item]) -> [Item] {
-        let inStory = Set(itemIDs)
-        return all.filter { !inStory.contains($0.id) }.sorted { ($0.created, $0.id) > ($1.created, $1.id) }
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let iJson = FFIJSON.encode(all.map(ItemDTO.init))
+        let out = sJson.withCString { sC in
+            iJson.withCString { iC in
+                RustBridge.takeStringOrEmpty(annote_story_not_placed_json(sC, iC))
+            }
+        }
+        return (FFIJSON.decode([ItemDTO].self, from: out) ?? []).map { $0.toItem() }
     }
 
     /// Numbers of items that were deleted drop out when the story is read (PRD 5.17). The file keeps them until it is next edited,
     /// so Undo inside 6 seconds puts the item back in place.
     public func present(_ existing: Set<Int>) -> Story {
-        Story(title: title, entries: entries.filter { if case .item(let n) = $0 { existing.contains(n) } else { true } })
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let arr = existing.map { Int64($0) }
+        let out = sJson.withCString { sC in
+            arr.withUnsafeBufferPointer { buf in
+                RustBridge.takeStringOrEmpty(annote_story_present(sC, buf.baseAddress, buf.count))
+            }
+        }
+        return FFIJSON.decode(StoryDTO.self, from: out)?.toStory() ?? self
     }
 
     // MARK: outputs
 
     /// "Copy outline": each section line, then one line per item with its number, title and note. Notes are cut at 280, as in Copy.
     public func outline(_ items: [Int: Item]) -> String {
-        var out: [String] = []
-        for e in entries {
-            switch e {
-            case .section(let s): out.append((out.isEmpty ? "" : "\n") + s)
-            case .item(let n):
-                guard let it = items[n] else { continue }
-                let title = it.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? it.kind.rawValue : it.title
-                let note = Comment.oneLine(it.note, Comment.noteMax)
-                out.append("#\(n) \(Comment.oneLine(title, 80))" + (note.isEmpty ? "" : ": \(note)"))
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let iJson = FFIJSON.encode(items.values.map(ItemDTO.init))
+        return sJson.withCString { sC in
+            iJson.withCString { iC in
+                RustBridge.takeStringOrEmpty(annote_story_outline(sC, iC))
             }
         }
-        return out.joined(separator: "\n")
     }
 }
 
@@ -170,56 +233,31 @@ public struct StoryStore {
     public init(root: URL, fileManager: FileManager = .default) { self.root = root; fm = fileManager }
 
     public func url(_ project: String, slug: String = StoryStore.slug) -> URL {
-        root.appendingPathComponent(project, isDirectory: true).appendingPathComponent("stories", isDirectory: true).appendingPathComponent("\(slug).md")
-    }
-
-    static func js(_ s: String) -> String {
-        let d = try! JSONSerialization.data(withJSONObject: s, options: [.fragmentsAllowed, .withoutEscapingSlashes])
-        return String(decoding: d, as: UTF8.self)
+        let rel = project.withCString { pC in
+            slug.withCString { sC in
+                RustBridge.takeStringOrEmpty(annote_story_relative_path(pC, sC))
+            }
+        }
+        return root.appendingPathComponent(rel)
     }
 
     public func encode(_ s: Story) -> String {
-        var lines = ["---", "version: \(Self.version)", "title: \(Self.js(s.title))", "---"]
-        for e in s.entries {
-            switch e {
-            case .section(let t): lines.append("# \(Self.js(t))")
-            case .item(let n): lines.append("#\(n)")
-            }
-        }
-        return lines.joined(separator: "\n") + "\n"
+        let sJson = FFIJSON.encode(StoryDTO(s))
+        return sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_encode($0)) }
     }
 
     /// A missing or unreadable file is "no story". A newer version is not read and never rewritten (`readable` says so).
     /// A bad line is skipped. A repeated item is kept once. Numbers whose item is gone are NOT dropped here (see `Story.present`).
     public func load(project: String, slug: String = StoryStore.slug) -> Story? {
         guard let text = try? String(contentsOf: url(project, slug: slug), encoding: .utf8) else { return nil }
-        let lines = text.components(separatedBy: "\n")
-        guard lines.first == "---", let end = lines.dropFirst().firstIndex(of: "---") else { return nil }
-        var version = 0, title = "Story"
-        for l in lines[1..<end] {
-            guard let c = l.firstIndex(of: ":") else { continue }
-            let key = String(l[..<c]), val = l[l.index(after: c)...].trimmingCharacters(in: .whitespaces)
-            guard let d = val.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed]) else { continue }
-            if key == "version", let v = o as? Int { version = v }
-            if key == "title", let t = o as? String { title = t }
-        }
-        guard version >= 1, version <= Self.version else { return nil }
-        var story = Story(title: title), seen = Set<Int>()
-        for l in lines[(end + 1)...] where l.hasPrefix("#") {
-            if l.hasPrefix("# ") {
-                if let d = String(l.dropFirst(2)).data(using: .utf8), let t = (try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed])) as? String, let c = Story.cleanSection(t) { story.entries.append(.section(c)) }
-            } else if let n = Int(l.dropFirst()), seen.insert(n).inserted { story.entries.append(.item(n)) }
-        }
-        return story
+        guard let out = text.withCString({ RustBridge.takeString(annote_story_decode($0)) }) else { return nil }
+        return FFIJSON.decode(StoryDTO.self, from: out)?.toStory()
     }
 
     /// True when a file is there with a version this build does not know. It is left alone.
     public func isNewer(project: String, slug: String = StoryStore.slug) -> Bool {
         guard let text = try? String(contentsOf: url(project, slug: slug), encoding: .utf8) else { return false }
-        for l in text.components(separatedBy: "\n").prefix(6) where l.hasPrefix("version:") {
-            return (Int(l.dropFirst(8).trimmingCharacters(in: .whitespaces)) ?? 0) > Self.version
-        }
-        return false
+        return text.withCString { annote_story_is_newer($0) }
     }
 
     /// Atomic. Refuses to overwrite a file written by a newer build. An empty story removes the file.

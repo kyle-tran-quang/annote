@@ -1,0 +1,426 @@
+/* Editor CSS. Uses tokens from tokens.css. All class names start with lib-editor- */
+
+.lib-editor-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--lib-bg);
+  color: var(--lib-text);
+  font-family: var(--lib-font);
+}
+
+.lib-editor-preview-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: calc(var(--lib-space) * 3);
+  background: var(--lib-surface);
+  position: relative;
+}
+
+.lib-editor-preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--lib-radius-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+
+.lib-editor-panel {
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--lib-hairline);
+  background: var(--lib-bg);
+  overflow-y: auto;
+}
+
+.lib-editor-scroll {
+  flex: 1;
+  padding: calc(var(--lib-space) * 2) calc(var(--lib-space) * 3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lib-space) * 2.5);
+  overflow-y: auto;
+}
+
+.lib-editor-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  padding-top: var(--lib-space);
+}
+
+.lib-editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lib-space);
+}
+
+.lib-editor-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lib-text);
+  margin: 0;
+}
+
+/* Background Swatch Grid */
+.lib-editor-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--lib-space);
+  padding: calc(var(--lib-space) * 1.25);
+  background: var(--lib-surface);
+  border-radius: var(--lib-radius);
+}
+
+.lib-editor-swatch-btn {
+  aspect-ratio: 1.5;
+  border-radius: var(--lib-radius-sm);
+  border: 1px solid var(--lib-hairline);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lib-editor-swatch-btn:focus-visible {
+  outline: 2px solid var(--lib-focus);
+  outline-offset: 2px;
+}
+
+.lib-editor-swatch-selected {
+  outline: 2px solid var(--lib-text);
+  outline-offset: 1px;
+}
+
+.lib-editor-swatch-mist { background: linear-gradient(180deg, #f7f9fa 0%, #e6ebed 100%); }
+.lib-editor-swatch-paper { background: linear-gradient(180deg, #ffffff 0%, #f4f2ec 100%); }
+.lib-editor-swatch-sand { background: linear-gradient(135deg, #f8f1e5 0%, #e1d2be 100%); }
+.lib-editor-swatch-clay { background: linear-gradient(135deg, #e4c1b0 0%, #ba8e75 100%); }
+.lib-editor-swatch-sage { background: linear-gradient(135deg, #e1ebe2 0%, #adc4b1 100%); }
+.lib-editor-swatch-fog { background: linear-gradient(135deg, #e4eaf4 0%, #b3c2de 100%); }
+.lib-editor-swatch-graphite { background: linear-gradient(180deg, #434850 0%, #2b2e35 100%); }
+.lib-editor-swatch-midnight { background: linear-gradient(135deg, #324361 0%, #1c273a 100%); }
+.lib-editor-swatch-forest { background: linear-gradient(135deg, #324c3a 0%, #1c2e22 100%); }
+.lib-editor-swatch-umber { background: linear-gradient(135deg, #483b32 0%, #2a211b 100%); }
+.lib-editor-swatch-black { background: linear-gradient(180deg, #222222 0%, #141414 100%); }
+
+.lib-editor-custom-color-btn {
+  background: var(--lib-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.lib-editor-color-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lib-editor-color-wheel-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: conic-gradient(red, yellow, green, cyan, blue, magenta, red);
+  border: 1.5px solid var(--lib-bg);
+}
+
+.lib-editor-add-bg-btn {
+  background: var(--lib-surface-2);
+  border: 1px dashed var(--lib-hairline);
+  position: relative;
+}
+
+.lib-editor-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A plus and a cross drawn from two bars, so no glyph is in the text. */
+.lib-editor-plus-icon,
+.lib-editor-cross-icon {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  color: var(--lib-text-2);
+}
+.lib-editor-plus-icon::before,
+.lib-editor-plus-icon::after,
+.lib-editor-cross-icon::before,
+.lib-editor-cross-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.lib-editor-plus-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.lib-editor-cross-icon {
+  width: 8px;
+  height: 8px;
+  color: #ffffff;
+}
+.lib-editor-cross-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.lib-editor-cross-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.lib-editor-added-bg-tile {
+  background: var(--lib-surface-2);
+  position: relative;
+}
+
+.lib-editor-bg-remove-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lib-danger);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.lib-editor-error-msg {
+  font-size: 12px;
+  color: var(--lib-danger);
+  margin: 0;
+}
+
+/* Sliders Box */
+.lib-editor-sliders-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lib-space);
+  padding: calc(var(--lib-space) * 1.25);
+  background: var(--lib-surface);
+  border-radius: var(--lib-radius);
+}
+
+.lib-editor-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lib-space);
+}
+
+.lib-editor-slider-label {
+  font-size: 13px;
+  min-width: 64px;
+  color: var(--lib-text);
+}
+
+.lib-editor-slider-input {
+  flex: 1;
+  cursor: pointer;
+  accent-color: var(--lib-accent);
+}
+
+.lib-editor-slider-value {
+  font-size: 13px;
+  font-family: var(--lib-mono);
+  color: var(--lib-text-2);
+  min-width: 32px;
+  text-align: right;
+}
+
+.lib-editor-divider {
+  height: 1px;
+  background: var(--lib-hairline);
+  margin: calc(var(--lib-space) * 0.5) 0;
+}
+
+/* Size Buttons */
+.lib-editor-sizes-row {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--lib-surface);
+  border-radius: var(--lib-radius);
+}
+
+.lib-editor-size-btn {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--lib-radius-sm);
+  font-size: 13px;
+  color: var(--lib-text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lib-editor-size-btn.lib-editor-size-selected {
+  background: var(--lib-text);
+  color: var(--lib-bg);
+  font-weight: 600;
+}
+
+.lib-editor-custom-size-fields {
+  display: flex;
+  gap: calc(var(--lib-space) * 1.5);
+  margin-top: calc(var(--lib-space) * 0.5);
+}
+
+.lib-editor-custom-size-field {
+  display: flex;
+  align-items: center;
+  gap: var(--lib-space);
+  font-size: 12px;
+  color: var(--lib-text-2);
+}
+
+.lib-editor-custom-size-input {
+  width: 72px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  background: var(--lib-bg);
+  color: var(--lib-text);
+  font-family: var(--lib-mono);
+  text-align: right;
+}
+
+/* Footer */
+.lib-editor-footer {
+  padding: calc(var(--lib-space) * 2) calc(var(--lib-space) * 3);
+  border-top: 1px solid var(--lib-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lib-space) * 1.5);
+}
+
+.lib-editor-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lib-editor-reset-btn {
+  font-size: 13px;
+  color: var(--lib-accent);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+.lib-editor-reset-btn:disabled {
+  color: var(--lib-text-3);
+  cursor: default;
+}
+
+.lib-editor-readout {
+  font-size: 13px;
+  font-family: var(--lib-mono);
+  color: var(--lib-text-2);
+}
+
+.lib-editor-action-row {
+  display: flex;
+  gap: var(--lib-space);
+}
+
+.lib-editor-save-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--lib-radius);
+  background: var(--lib-text);
+  color: var(--lib-bg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lib-editor-save-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lib-editor-more-btn {
+  height: 44px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  border-radius: var(--lib-radius);
+  background: var(--lib-surface-2);
+  color: var(--lib-text);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lib-hairline);
+}
+
+.lib-editor-original-btn {
+  height: 44px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  border-radius: var(--lib-radius);
+  background: var(--lib-surface-2);
+  color: var(--lib-text);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lib-hairline);
+}
+
+.lib-editor-cancel-btn {
+  height: 44px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  border-radius: var(--lib-radius);
+  background: transparent;
+  color: var(--lib-text-2);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lib-hairline);
+}
+
+.lib-editor-status-text {
+  font-size: 12px;
+  color: var(--lib-text-2);
+}

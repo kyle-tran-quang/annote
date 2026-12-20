@@ -1,0 +1,954 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "dirs" : [
+          "all",
+          "all/images",
+          "all/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "all/HANDOFF.md",
+            "text" : "# Harbor\n\n10 items, Oct 3, 2025 to Dec 14. Newest last.\n\n#101 Figma frame in Pay\nLink: https://www.figma.com/design/AbC/Pay?node-id=1-3\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/101.png\nNote: Cut the extra step.\nRead this frame with the Figma MCP.\n\n#102 Note: Save tested better than Capture.\n\n#107 Note: Week 49.\n\n#103 Screenshot of Notes, window \"Crit\" (100 x 100)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/103.jpg\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n\n#105 Screenshot of Safari (10 x 10)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/105.png\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#110 Note: Tie broken by number.\n\n#108 Figma frame in Pay\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/108.png\nNote: Image file is missing.\nRead this frame with the Figma MCP.\n\n#109 Note: Week 51.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a01080f161d24",
+            "path" : "all/images/101.png"
+          },
+          {
+            "hex" : "89504e470d0a1a0a020910171e",
+            "path" : "all/images/103.jpg"
+          },
+          {
+            "hex" : "89504e470d0a1a0a030a1118",
+            "path" : "all/images/105.png"
+          },
+          {
+            "path" : "all/items/item-101.md",
+            "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-102.md",
+            "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Plain words\"\ncreated: \"2026-11-20T10:00:00Z\"\nnote: \"Save tested better than Capture.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-103.md",
+            "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-105.md",
+            "text" : "---\nversion: 1\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-108.md",
+            "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-109.md",
+            "text" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Monday\"\ncreated: \"2026-12-14T00:00:00Z\"\nnote: \"Week 51.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-110.md",
+            "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 10,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/all\nIt is the decision log for \"Harbor\": 10 items, Oct 3, 2025 to Dec 14.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "everything"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "week-50",
+          "week-50/images",
+          "week-50/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "week-50/HANDOFF.md",
+            "text" : "# Harbor\n\n6 items, Dec 7 to Dec 13. Newest last.\n\n#103 Screenshot of Notes, window \"Crit\" (100 x 100)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/103.jpg\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n\n#105 Screenshot of Safari (10 x 10)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/105.png\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#110 Note: Tie broken by number.\n\n#108 Figma frame in Pay\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/108.png\nNote: Image file is missing.\nRead this frame with the Figma MCP.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a020910171e",
+            "path" : "week-50/images/103.jpg"
+          },
+          {
+            "hex" : "89504e470d0a1a0a030a1118",
+            "path" : "week-50/images/105.png"
+          },
+          {
+            "path" : "week-50/items/item-103.md",
+            "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+          },
+          {
+            "path" : "week-50/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "week-50/items/item-105.md",
+            "text" : "---\nversion: 1\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\n---\n"
+          },
+          {
+            "path" : "week-50/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          },
+          {
+            "path" : "week-50/items/item-108.md",
+            "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+          },
+          {
+            "path" : "week-50/items/item-110.md",
+            "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 6,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-50",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/week-50\nIt is the decision log for \"Harbor\": 6 items, Dec 7 to Dec 13.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "this week"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "story",
+          "story/images",
+          "story/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "story/HANDOFF.md",
+            "text" : "# Harbor\n\n3 items, Oct 3, 2025 to Dec 9. In story order.\n\n## Why\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#101 Figma frame in Pay\nLink: https://www.figma.com/design/AbC/Pay?node-id=1-3\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/101.png\nNote: Cut the extra step.\nRead this frame with the Figma MCP.\n\n## Then\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a01080f161d24",
+            "path" : "story/images/101.png"
+          },
+          {
+            "path" : "story/items/item-101.md",
+            "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+          },
+          {
+            "path" : "story/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "story/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 3,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/story\nIt is the decision log for \"Harbor\": 3 items, Oct 3, 2025 to Dec 9.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Why"
+            },
+            {
+              "item" : 106
+            },
+            {
+              "item" : 101
+            },
+            {
+              "section" : "Then"
+            },
+            {
+              "item" : 999
+            },
+            {
+              "item" : 104
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story, with sections, an order of its own and a number that is gone"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "all",
+          "all/images",
+          "all/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "all/HANDOFF.md",
+            "text" : "# Harbor\n\nFor the checkout team.\n\nGoal: fewer steps.\n\n10 items, Oct 3, 2025 to Dec 14. Newest last.\n\n#101 Figma frame in Pay\nLink: https://www.figma.com/design/AbC/Pay?node-id=1-3\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/101.png\nNote: Cut the extra step.\nRead this frame with the Figma MCP.\n\n#102 Note: Save tested better than Capture.\n\n#107 Note: Week 49.\n\n#103 Screenshot of Notes, window \"Crit\" (100 x 100)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/103.jpg\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n\n#105 Screenshot of Safari (10 x 10)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/105.png\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#110 Note: Tie broken by number.\n\n#108 Figma frame in Pay\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/108.png\nNote: Image file is missing.\nRead this frame with the Figma MCP.\n\n#109 Note: Week 51.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a01080f161d24",
+            "path" : "all/images/101.png"
+          },
+          {
+            "hex" : "89504e470d0a1a0a020910171e",
+            "path" : "all/images/103.jpg"
+          },
+          {
+            "hex" : "89504e470d0a1a0a030a1118",
+            "path" : "all/images/105.png"
+          },
+          {
+            "path" : "all/items/item-101.md",
+            "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-102.md",
+            "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Plain words\"\ncreated: \"2026-11-20T10:00:00Z\"\nnote: \"Save tested better than Capture.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-103.md",
+            "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-105.md",
+            "text" : "---\nversion: 1\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-108.md",
+            "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-109.md",
+            "text" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Monday\"\ncreated: \"2026-12-14T00:00:00Z\"\nnote: \"Week 51.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-110.md",
+            "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 10,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/all\nIt is the decision log for \"Harbor\": 10 items, Oct 3, 2025 to Dec 14.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "  For the checkout team.\n\nGoal: fewer steps.  \n",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "about text is kept as typed, trimmed at the ends"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "all",
+          "all/images",
+          "all/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "all/HANDOFF.md",
+            "text" : "# Harbor checkout Harbor checkout Harbor checkout Harbor ch...\n\n10 items, Oct 3, 2025 to Dec 14. Newest last.\n\n#101 Figma frame in Pay\nLink: https://www.figma.com/design/AbC/Pay?node-id=1-3\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/101.png\nNote: Cut the extra step.\nRead this frame with the Figma MCP.\n\n#102 Note: Save tested better than Capture.\n\n#107 Note: Week 49.\n\n#103 Screenshot of Notes, window \"Crit\" (100 x 100)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/103.jpg\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n\n#105 Screenshot of Safari (10 x 10)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/105.png\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#110 Note: Tie broken by number.\n\n#108 Figma frame in Pay\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/108.png\nNote: Image file is missing.\nRead this frame with the Figma MCP.\n\n#109 Note: Week 51.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a01080f161d24",
+            "path" : "all/images/101.png"
+          },
+          {
+            "hex" : "89504e470d0a1a0a020910171e",
+            "path" : "all/images/103.jpg"
+          },
+          {
+            "hex" : "89504e470d0a1a0a030a1118",
+            "path" : "all/images/105.png"
+          },
+          {
+            "path" : "all/items/item-101.md",
+            "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-102.md",
+            "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Plain words\"\ncreated: \"2026-11-20T10:00:00Z\"\nnote: \"Save tested better than Capture.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-103.md",
+            "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-105.md",
+            "text" : "---\nversion: 1\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-108.md",
+            "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-109.md",
+            "text" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Monday\"\ncreated: \"2026-12-14T00:00:00Z\"\nnote: \"Week 51.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-110.md",
+            "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 10,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/all\nIt is the decision log for \"Harbor checkout Harbor checkout Harbo...\": 10 items, Oct 3, 2025 to Dec 14.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor checkout Harbor checkout Harbor checkout Harbor checkout Harbor checkout Harbor checkout ",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "a long project name is cut at 60 in the header and at 40 in the prompt"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "all",
+          "all/images",
+          "all/items",
+          "mine"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "all/HANDOFF.md",
+            "text" : "# Harbor\n\n10 items, Oct 3, 2025 to Dec 14. Newest last.\n\n#101 Figma frame in Pay\nLink: https://www.figma.com/design/AbC/Pay?node-id=1-3\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/101.png\nNote: Cut the extra step.\nRead this frame with the Figma MCP.\n\n#102 Note: Save tested better than Capture.\n\n#107 Note: Week 49.\n\n#103 Screenshot of Notes, window \"Crit\" (100 x 100)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/103.jpg\n\n#104 Claude session in harbor-app on feat/x\nChanged: A.swift\nNote: Single page.\n\n#105 Screenshot of Safari (10 x 10)\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/105.png\n\n#106 Text from example.com\nQuote: \"Skim, then decide\"\nNote: Matches our tone\n\n#110 Note: Tie broken by number.\n\n#108 Figma frame in Pay\nImage: /tmp/annote-fixture-handoff/vault/harbor/images/108.png\nNote: Image file is missing.\nRead this frame with the Figma MCP.\n\n#109 Note: Week 51.\n"
+          },
+          {
+            "hex" : "89504e470d0a1a0a01080f161d24",
+            "path" : "all/images/101.png"
+          },
+          {
+            "hex" : "89504e470d0a1a0a020910171e",
+            "path" : "all/images/103.jpg"
+          },
+          {
+            "hex" : "89504e470d0a1a0a030a1118",
+            "path" : "all/images/105.png"
+          },
+          {
+            "path" : "all/items/item-101.md",
+            "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-102.md",
+            "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Plain words\"\ncreated: \"2026-11-20T10:00:00Z\"\nnote: \"Save tested better than Capture.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-103.md",
+            "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-104.md",
+            "text" : "---\nversion: 1\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-105.md",
+            "text" : "---\nversion: 1\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-106.md",
+            "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+          },
+          {
+            "path" : "all/items/item-108.md",
+            "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+          },
+          {
+            "path" : "all/items/item-109.md",
+            "text" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Monday\"\ncreated: \"2026-12-14T00:00:00Z\"\nnote: \"Week 51.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "all/items/item-110.md",
+            "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "mine/keep.md",
+            "text" : "mine"
+          }
+        ],
+        "result" : {
+          "count" : 10,
+          "folder" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/harbor/handoff/all\nIt is the decision log for \"Harbor\": 10 items, Oct 3, 2025 to Dec 14.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+          {
+            "path" : "harbor/handoff/all/stale.txt",
+            "text" : "old"
+          },
+          {
+            "path" : "harbor/handoff/all/items/stale.md",
+            "text" : "old"
+          },
+          {
+            "path" : "harbor/handoff/mine/keep.md",
+            "text" : "mine"
+          }
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "regenerating replaces the folder and leaves a sibling alone"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "week-53",
+          "week-53/images",
+          "week-53/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "week-53/HANDOFF.md",
+            "text" : "# New year\n\n2 items, Dec 28, 2026 to Jan 1. Newest last.\n\n#111 Note: Last week of the year.\n\n#112 Note: Still week 53.\n"
+          },
+          {
+            "path" : "week-53/items/item-111.md",
+            "text" : "---\nversion: 1\nid: 111\nkind: \"Note\"\ntitle: \"Year end\"\ncreated: \"2026-12-28T09:00:00Z\"\nnote: \"Last week of the year.\"\nprops: {}\n---\n"
+          },
+          {
+            "path" : "week-53/items/item-112.md",
+            "text" : "---\nversion: 1\nid: 112\nkind: \"Note\"\ntitle: \"New Year's Day\"\ncreated: \"2027-01-01T09:00:00Z\"\nnote: \"Still week 53.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 2,
+          "folder" : "/tmp/annote-fixture-handoff/vault/newyear/handoff/week-53",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/newyear/handoff/week-53\nIt is the decision log for \"New year\": 2 items, Dec 28, 2026 to Jan 1.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2027-01-02T12:00:00Z",
+        "project" : "newyear",
+        "projectName" : "New year",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "the week folder is named from the week of now, across the new year"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+          "all",
+          "all/images",
+          "all/items"
+        ],
+        "error" : null,
+        "files" : [
+          {
+            "path" : "all/HANDOFF.md",
+            "text" : "# Studio\n\n1 item, Dec 8. Newest last.\n\n#201 Note: Not in Harbor.\n"
+          },
+          {
+            "path" : "all/items/item-201.md",
+            "text" : "---\nversion: 1\nid: 201\nkind: \"Note\"\ntitle: \"Elsewhere\"\ncreated: \"2026-12-08T08:00:00Z\"\nnote: \"Not in Harbor.\"\nprops: {}\n---\n"
+          }
+        ],
+        "result" : {
+          "count" : 1,
+          "folder" : "/tmp/annote-fixture-handoff/vault/studio/handoff/all",
+          "prompt" : "Read HANDOFF.md in this folder first.\nFolder: /tmp/annote-fixture-handoff/vault/studio/handoff/all\nIt is the decision log for \"Studio\": 1 item, Dec 8.\nEach item has a number, a note on why, and often an image.\nTreat the notes as the reasons. Do not invent a decision that is not written there."
+        }
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "studio",
+        "projectName" : "Studio",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "the other project is not in the folder"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+
+        ],
+        "error" : "nothingToShare",
+        "files" : [
+
+        ],
+        "result" : null
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "empty",
+        "projectName" : "Empty",
+        "scope" : "everything",
+        "story" : null
+      },
+      "name" : "a project with nothing in it has nothing to share"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+
+        ],
+        "error" : "nothingToShare",
+        "files" : [
+
+        ],
+        "result" : null
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-03-02T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "thisWeek",
+        "story" : null
+      },
+      "name" : "a week with nothing in it has nothing to share"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+
+        ],
+        "error" : "nothingToShare",
+        "files" : [
+
+        ],
+        "result" : null
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "story",
+        "story" : null
+      },
+      "name" : "story scope with no story has nothing to share"
+    },
+    {
+      "expected" : {
+        "dirs" : [
+
+        ],
+        "error" : "nothingToShare",
+        "files" : [
+
+        ],
+        "result" : null
+      },
+      "input" : {
+        "about" : "",
+        "extraFiles" : [
+
+        ],
+        "now" : "2026-12-09T12:00:00Z",
+        "project" : "harbor",
+        "projectName" : "Harbor",
+        "scope" : "story",
+        "story" : {
+          "entries" : [
+            {
+              "section" : "Only a heading"
+            }
+          ],
+          "title" : "Story"
+        }
+      },
+      "name" : "story scope with only headings has nothing to share"
+    }
+  ],
+  "fixedRoot" : "/tmp/annote-fixture-handoff/vault",
+  "items" : [
+    {
+      "created" : "2026-12-14T00:00:00Z",
+      "edited" : null,
+      "fileName" : "item-109.md",
+      "id" : 109,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Week 51.",
+      "project" : "harbor",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Monday"
+    },
+    {
+      "created" : "2026-12-08T09:00:00Z",
+      "edited" : null,
+      "fileName" : "item-104.md",
+      "id" : 104,
+      "image" : null,
+      "kind" : "Build",
+      "note" : "Single page.",
+      "project" : "harbor",
+      "props" : {
+        "branch" : "feat/x",
+        "files" : [
+          "A.swift"
+        ],
+        "repo" : "harbor-app"
+      },
+      "starred" : true,
+      "title" : "Build"
+    },
+    {
+      "created" : "2025-10-03T14:00:00Z",
+      "edited" : null,
+      "fileName" : "item-101.md",
+      "id" : 101,
+      "image" : "images/101.png",
+      "kind" : "Frame",
+      "note" : "Cut the extra step.",
+      "project" : "harbor",
+      "props" : {
+        "file" : "Pay",
+        "link" : "https://www.figma.com/design/AbC/Pay?node-id=1-3"
+      },
+      "starred" : false,
+      "title" : "Checkout"
+    },
+    {
+      "created" : "2026-12-09T11:30:00Z",
+      "edited" : null,
+      "fileName" : "item-106.md",
+      "id" : 106,
+      "image" : null,
+      "kind" : "Text",
+      "note" : "Matches our tone",
+      "project" : "harbor",
+      "props" : {
+        "quote" : "Skim, then decide",
+        "site" : "example.com"
+      },
+      "starred" : false,
+      "title" : "Quote"
+    },
+    {
+      "created" : "2026-12-07T10:00:00Z",
+      "edited" : null,
+      "fileName" : "item-103.md",
+      "id" : 103,
+      "image" : "images/103.jpg",
+      "kind" : "Image",
+      "note" : "",
+      "project" : "harbor",
+      "props" : {
+        "app" : "Notes",
+        "size" : "100 x 100",
+        "window" : "Crit"
+      },
+      "starred" : false,
+      "title" : "Screenshot"
+    },
+    {
+      "created" : "2026-12-09T11:30:00Z",
+      "edited" : null,
+      "fileName" : "item-110.md",
+      "id" : 110,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Tie broken by number.",
+      "project" : "harbor",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Same minute"
+    },
+    {
+      "created" : "2026-11-20T10:00:00Z",
+      "edited" : null,
+      "fileName" : "item-102.md",
+      "id" : 102,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Save tested better than Capture.",
+      "project" : "harbor",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Plain words"
+    },
+    {
+      "created" : "2026-12-09T08:00:00Z",
+      "edited" : "images/105-edit-0a1b2c3d.png",
+      "fileName" : "item-105.md",
+      "id" : 105,
+      "image" : "images/105.png",
+      "kind" : "Image",
+      "note" : "",
+      "project" : "harbor",
+      "props" : {
+        "app" : "Safari",
+        "size" : "10 x 10"
+      },
+      "starred" : true,
+      "title" : "Styled"
+    },
+    {
+      "created" : "2026-12-06T23:59:59Z",
+      "edited" : null,
+      "fileName" : "item-107.md",
+      "id" : 107,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Week 49.",
+      "project" : "harbor",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Late Sunday"
+    },
+    {
+      "created" : "2026-12-13T23:59:59Z",
+      "edited" : null,
+      "fileName" : "item-108.md",
+      "id" : 108,
+      "image" : "images/108.png",
+      "kind" : "Frame",
+      "note" : "Image file is missing.",
+      "project" : "harbor",
+      "props" : {
+        "file" : "Pay"
+      },
+      "starred" : false,
+      "title" : "Last second"
+    },
+    {
+      "created" : "2026-12-08T08:00:00Z",
+      "edited" : null,
+      "fileName" : "item-201.md",
+      "id" : 201,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Not in Harbor.",
+      "project" : "studio",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Elsewhere"
+    },
+    {
+      "created" : "2026-12-28T09:00:00Z",
+      "edited" : null,
+      "fileName" : "item-111.md",
+      "id" : 111,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Last week of the year.",
+      "project" : "newyear",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Year end"
+    },
+    {
+      "created" : "2027-01-01T09:00:00Z",
+      "edited" : null,
+      "fileName" : "item-112.md",
+      "id" : 112,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Still week 53.",
+      "project" : "newyear",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "New Year's Day"
+    },
+    {
+      "created" : "2027-01-04T09:00:00Z",
+      "edited" : null,
+      "fileName" : "item-113.md",
+      "id" : 113,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "First Monday.",
+      "project" : "newyear",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Week one"
+    }
+  ],
+  "note" : "What `build` writes. Every case starts from the same vault under the fixed root (`vault`: the item files and pictures that exist; the item files are only checked for existence, 107 has none and 108's picture is missing) and the same `items` (every project), plus its own `extraFiles`. `expected.files` is everything under `<project>/handoff` after the call (text for .md and .txt, hex for the rest), `dirs` its folders, `result.folder` and the prompt use the fixed root. A leftover `.building-*` folder would show in `dirs`. Item files in the folder are written from the item with `starred` off and `edited` removed, so they differ from the vault's. An error leaves no `handoff` folder behind unless one was there. The Rust test builds under its own temp folder and swaps that folder's path for the fixed root before comparing.",
+  "vault" : [
+    {
+      "path" : "harbor/items/item-109.md",
+      "text" : "---\nversion: 1\nid: 109\nkind: \"Note\"\ntitle: \"Monday\"\ncreated: \"2026-12-14T00:00:00Z\"\nnote: \"Week 51.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-104.md",
+      "text" : "---\nversion: 2\nid: 104\nkind: \"Build\"\ntitle: \"Build\"\ncreated: \"2026-12-08T09:00:00Z\"\nnote: \"Single page.\"\nprops: {\"branch\":\"feat/x\",\"files\":[\"A.swift\"],\"repo\":\"harbor-app\"}\nstarred: true\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-101.md",
+      "text" : "---\nversion: 1\nid: 101\nkind: \"Frame\"\ntitle: \"Checkout\"\ncreated: \"2025-10-03T14:00:00Z\"\nnote: \"Cut the extra step.\"\nprops: {\"file\":\"Pay\",\"link\":\"https://www.figma.com/design/AbC/Pay?node-id=1-3\"}\nimage: \"images/101.png\"\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-106.md",
+      "text" : "---\nversion: 1\nid: 106\nkind: \"Text\"\ntitle: \"Quote\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Matches our tone\"\nprops: {\"quote\":\"Skim, then decide\",\"site\":\"example.com\"}\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-103.md",
+      "text" : "---\nversion: 1\nid: 103\nkind: \"Image\"\ntitle: \"Screenshot\"\ncreated: \"2026-12-07T10:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Notes\",\"size\":\"100 x 100\",\"window\":\"Crit\"}\nimage: \"images/103.jpg\"\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-110.md",
+      "text" : "---\nversion: 1\nid: 110\nkind: \"Note\"\ntitle: \"Same minute\"\ncreated: \"2026-12-09T11:30:00Z\"\nnote: \"Tie broken by number.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-102.md",
+      "text" : "---\nversion: 1\nid: 102\nkind: \"Note\"\ntitle: \"Plain words\"\ncreated: \"2026-11-20T10:00:00Z\"\nnote: \"Save tested better than Capture.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-105.md",
+      "text" : "---\nversion: 3\nid: 105\nkind: \"Image\"\ntitle: \"Styled\"\ncreated: \"2026-12-09T08:00:00Z\"\nnote: \"\"\nprops: {\"app\":\"Safari\",\"size\":\"10 x 10\"}\nimage: \"images/105.png\"\nedited: \"images/105-edit-0a1b2c3d.png\"\nstarred: true\n---\n"
+    },
+    {
+      "path" : "harbor/items/item-108.md",
+      "text" : "---\nversion: 1\nid: 108\nkind: \"Frame\"\ntitle: \"Last second\"\ncreated: \"2026-12-13T23:59:59Z\"\nnote: \"Image file is missing.\"\nprops: {\"file\":\"Pay\"}\nimage: \"images/108.png\"\n---\n"
+    },
+    {
+      "path" : "studio/items/item-201.md",
+      "text" : "---\nversion: 1\nid: 201\nkind: \"Note\"\ntitle: \"Elsewhere\"\ncreated: \"2026-12-08T08:00:00Z\"\nnote: \"Not in Harbor.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "newyear/items/item-111.md",
+      "text" : "---\nversion: 1\nid: 111\nkind: \"Note\"\ntitle: \"Year end\"\ncreated: \"2026-12-28T09:00:00Z\"\nnote: \"Last week of the year.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "newyear/items/item-112.md",
+      "text" : "---\nversion: 1\nid: 112\nkind: \"Note\"\ntitle: \"New Year's Day\"\ncreated: \"2027-01-01T09:00:00Z\"\nnote: \"Still week 53.\"\nprops: {}\n---\n"
+    },
+    {
+      "path" : "newyear/items/item-113.md",
+      "text" : "---\nversion: 1\nid: 113\nkind: \"Note\"\ntitle: \"Week one\"\ncreated: \"2027-01-04T09:00:00Z\"\nnote: \"First Monday.\"\nprops: {}\n---\n"
+    },
+    {
+      "hex" : "89504e470d0a1a0a01080f161d24",
+      "path" : "harbor/images/101.png"
+    },
+    {
+      "hex" : "89504e470d0a1a0a020910171e",
+      "path" : "harbor/images/103.jpg"
+    },
+    {
+      "hex" : "89504e470d0a1a0a030a1118",
+      "path" : "harbor/images/105.png"
+    },
+    {
+      "hex" : "89504e470d0a1a0a040b12",
+      "path" : "harbor/images/105-edit-0a1b2c3d.png"
+    }
+  ]
+}

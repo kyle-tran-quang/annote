@@ -2,19 +2,23 @@
 
 Never lose your design decisions and materials.
 
-Annote is a free, open source Mac app that lives in your notch, or as a small pill on Macs without one. Press one key to save what you are looking at, then add a line on why. Your notes roll up into a weekly Summary you can edit into a case study.
+Annote is a free, open source app that lives in your notch, or as a small pill on Macs without one and on Windows. Press one key to save what you are looking at, then add a line on why. Your notes roll up into a weekly Summary you can edit into a case study.
 
-Annote is in beta. Things are not perfect, and [your feedback](https://github.com/kyle-tran-quang/annote/issues) helps.
+Annote is in beta. Things are not perfect, and [your feedback](https://github.com/kyle-tran-quang/annote/issues) helps. The Windows version is newer than the Mac one and has had less testing.
 
 ![The Annote note card](assets/note-card.png)
 
 ## Download
 
-Get the latest version from the [Releases page](https://github.com/kyle-tran-quang/annote/releases/latest). Download the `.dmg`, open it, and drag Annote to Applications.
+Get the latest version from the [Releases page](https://github.com/kyle-tran-quang/annote/releases/latest).
+
+### Mac
+
+Download the `.dmg`, open it, and drag Annote to Applications.
 
 Requires macOS 14 or later.
 
-### If macOS says it can't verify Annote
+#### If macOS says it can't verify Annote
 
 Annote is not signed by Apple yet, because I don't have an Apple Developer account. Signing and notarizing an app costs $99 a year. Until then, macOS may show "Annote can't be opened because Apple cannot check it for malicious software", or "Annote can't be verified", the first time you open it.
 
@@ -32,6 +36,39 @@ The code is open source in this repository, so you can read what it does before 
 This removes the quarantine flag macOS puts on files downloaded from the internet. It only affects Annote.
 
 You can also do it without Terminal. Try to open Annote, then open System Settings, go to Privacy & Security, scroll down, and choose Open Anyway.
+
+### Windows
+
+Download `Annote-<version>-windows-x64-setup.exe` from the same Releases page and run it. It installs Annote for your user only, so it does not ask for an administrator password.
+
+Requires Windows 10 or later, 64-bit. Annote uses Microsoft Edge WebView2, which comes with Windows 11 and with Windows 10 from the April 2018 update. If it is missing, the installer is set to download it, so you would need an internet connection for that step. That part has not been tested on a Windows 10 machine without WebView2.
+
+On Windows the default save shortcut is `Ctrl+Alt+Space`, and `Ctrl+Return` replaces `Command+Return`.
+
+#### If Windows says "Windows protected your PC"
+
+Annote is not signed with a Windows certificate, because I don't have one. A certificate that Windows trusts costs money and needs identity checks. Until then, Windows SmartScreen shows "Windows protected your PC" the first time you run the installer.
+
+The code is open source in this repository, so you can read what it does before you run it. To go on:
+
+1. Click More info.
+2. Click Run anyway.
+
+This is a warning about who made the file, not a finding that something is wrong with it. Installing takes these two extra clicks.
+
+#### Check the download (optional)
+
+Each release has a file named `Annote-<version>-windows-x64.sha256` with the SHA-256 of the installer. To compare it, open PowerShell in the folder with both files and run:
+
+```
+Get-FileHash .\Annote-<version>-windows-x64-setup.exe -Algorithm SHA256
+```
+
+The `Hash` it prints should match the text in the `.sha256` file. PowerShell prints it in capital letters and the file uses lowercase, which is the same value.
+
+#### Updating on Windows
+
+In Settings, About, press Check for updates. If there is a newer version, press Update, then Restart. Annote downloads the new installer from GitHub, checks it, and runs it. Nothing downloads until you press Update. If Annote is not installed in its usual folder, or the install fails, the button says Download and opens the release page. You can always run the new installer from the Releases page yourself. This has not been tried on Windows yet.
 
 ## How it works
 

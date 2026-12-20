@@ -1,0 +1,498 @@
+/* Owner: the projects agent. The sidebar, the project grid, the project settings page and the Add menu. Only --lib-* tokens, no colours of its own.
+   Plus signs, chevrons and crosses are drawn here, never typed as characters. */
+
+/* Shapes */
+.lib-projects-plus {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.lib-projects-plus::before,
+.lib-projects-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.lib-projects-plus::before {
+  top: 5px;
+  left: 0;
+  width: 12px;
+  height: 2px;
+}
+.lib-projects-plus::after {
+  top: 0;
+  left: 5px;
+  width: 2px;
+  height: 12px;
+}
+.lib-projects-plus-large {
+  width: 24px;
+  height: 24px;
+}
+.lib-projects-plus-large::before {
+  top: 11px;
+  width: 24px;
+}
+.lib-projects-plus-large::after {
+  left: 11px;
+  height: 24px;
+}
+.lib-projects-plus-on-accent {
+  color: var(--lib-accent-text);
+  width: 16px;
+  height: 16px;
+}
+.lib-projects-plus-on-accent::before {
+  top: 7px;
+  width: 16px;
+}
+.lib-projects-plus-on-accent::after {
+  left: 7px;
+  height: 16px;
+}
+.lib-projects-chevron {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.lib-projects-cross {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+.lib-projects-cross::before,
+.lib-projects-cross::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: currentColor;
+}
+.lib-projects-cross::before {
+  transform: rotate(45deg);
+}
+.lib-projects-cross::after {
+  transform: rotate(-45deg);
+}
+
+/* Tile: a picture or the first letter */
+.lib-projects-tile {
+  flex: none;
+  display: block;
+  box-sizing: border-box;
+  border-radius: var(--lib-radius-sm);
+  object-fit: cover;
+  background: var(--lib-surface-2);
+}
+.lib-projects-tile-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--lib-text-2);
+}
+
+/* Fields */
+.lib-projects-field {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  background: var(--lib-bg);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+}
+.lib-projects-field::placeholder {
+  color: var(--lib-text-3);
+}
+
+/* Sidebar */
+.lib-projects-sidebar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--lib-space) 0;
+  box-sizing: border-box;
+}
+.lib-projects-sidebar-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  padding: 0 var(--lib-space);
+  overflow-y: auto;
+}
+.lib-projects-sidebar-foot {
+  flex: none;
+  padding: var(--lib-space) var(--lib-space) 0;
+  border-top: 1px solid var(--lib-hairline);
+}
+.lib-projects-heading {
+  margin: var(--lib-space) 0 2px;
+  padding: 0 var(--lib-space);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--lib-text-2);
+}
+.lib-projects-row {
+  display: flex;
+  align-items: center;
+  gap: var(--lib-space);
+  width: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 4px var(--lib-space);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+  text-align: left;
+  transition: background var(--lib-motion);
+}
+button.lib-projects-row:hover {
+  background: var(--lib-surface-2);
+}
+.lib-projects-row[aria-current="page"] {
+  background: var(--lib-surface-2);
+}
+.lib-projects-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.lib-projects-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lib-projects-row-text > .lib-projects-row-name {
+  flex: none;
+}
+.lib-projects-row-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--lib-text-2);
+}
+.lib-projects-row-count {
+  flex: none;
+  color: var(--lib-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid */
+.lib-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: calc(var(--lib-space) * 2);
+  padding: calc(var(--lib-space) * 2);
+  align-content: start;
+}
+.lib-projects-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 160px;
+  box-sizing: border-box;
+  padding: calc(var(--lib-space) * 1.5);
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius);
+  color: var(--lib-text);
+  text-align: left;
+  transition: background var(--lib-motion);
+}
+button.lib-projects-card:hover {
+  background: var(--lib-surface-2);
+}
+.lib-projects-card .lib-projects-tile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 4px;
+}
+.lib-projects-card-new {
+  align-items: center;
+  justify-content: center;
+  gap: var(--lib-space);
+  border-style: dashed;
+  background: transparent;
+  color: var(--lib-text-2);
+}
+.lib-projects-card-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.lib-projects-card-facts {
+  color: var(--lib-text-2);
+  font-size: 13px;
+}
+
+/* Undo of a deleted project, over the bottom of the window like the item Undo bar */
+.lib-projects-undo {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lib-space) * 2);
+  padding: 10px 16px;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius);
+  color: var(--lib-text);
+  z-index: 1000;
+}
+.lib-projects-undo-button {
+  padding: 4px 10px;
+  border-radius: var(--lib-radius-sm);
+  background: var(--lib-accent);
+  color: var(--lib-accent-text);
+  font-weight: 600;
+}
+.lib-projects-undo-dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text-3);
+}
+.lib-projects-undo-dismiss:hover {
+  color: var(--lib-text);
+  background: var(--lib-surface-2);
+}
+
+/* Project settings page */
+.lib-projects-page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lib-space) * 2);
+  max-width: 640px;
+  padding: calc(var(--lib-space) * 2);
+  box-sizing: border-box;
+}
+.lib-projects-page-top {
+  display: flex;
+}
+.lib-projects-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lib-space);
+  padding-bottom: calc(var(--lib-space) * 2);
+  border-bottom: 1px solid var(--lib-hairline);
+}
+.lib-projects-identity {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--lib-space) * 2);
+}
+.lib-projects-identity-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.lib-projects-name {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2px 4px;
+  margin-left: -4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lib-radius-sm);
+  font-size: 17px;
+  font-weight: 600;
+}
+.lib-projects-name:hover,
+.lib-projects-name:focus {
+  border-color: var(--lib-hairline);
+}
+.lib-projects-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lib-text);
+}
+.lib-projects-about {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  resize: vertical;
+  background: var(--lib-bg);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+}
+.lib-projects-about::placeholder {
+  color: var(--lib-text-3);
+}
+.lib-projects-muted {
+  margin: 0;
+  color: var(--lib-text-2);
+  font-size: 13px;
+}
+.lib-projects-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lib-space);
+}
+.lib-projects-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+  white-space: nowrap;
+  transition: background var(--lib-motion);
+}
+.lib-projects-button:hover:not(:disabled) {
+  background: var(--lib-surface-2);
+}
+.lib-projects-button:disabled,
+.lib-projects-menuitem:disabled {
+  color: var(--lib-text-3);
+  opacity: 0.6;
+}
+.lib-projects-button[aria-expanded="true"] {
+  background: var(--lib-surface-2);
+}
+.lib-projects-danger {
+  color: var(--lib-danger);
+}
+.lib-projects-active {
+  color: var(--lib-text-2);
+  font-size: 13px;
+}
+.lib-projects-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px calc(var(--lib-space) * 2);
+  margin: 0;
+}
+.lib-projects-facts dt {
+  color: var(--lib-text);
+}
+.lib-projects-facts dd {
+  margin: 0;
+  color: var(--lib-text-2);
+}
+.lib-projects-pictures {
+  display: flex;
+  gap: var(--lib-space);
+  padding: 4px;
+  overflow-x: auto;
+}
+.lib-projects-picture {
+  flex: none;
+  width: 96px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--lib-radius-sm);
+  background: var(--lib-surface-2);
+}
+.lib-projects-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lib-projects-picture[aria-pressed="true"] {
+  border-color: var(--lib-accent);
+}
+.lib-projects-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lib-space);
+  padding: calc(var(--lib-space) * 1.5);
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-danger);
+  border-radius: var(--lib-radius);
+}
+.lib-projects-confirm-ask {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Add menu: bottom right of the main column */
+.lib-projects-add {
+  position: absolute;
+  right: calc(var(--lib-space) * 2);
+  bottom: calc(var(--lib-space) * 2);
+  z-index: 20;
+}
+.lib-projects-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--lib-accent);
+  color: var(--lib-accent-text);
+}
+.lib-projects-add-button:hover {
+  opacity: 0.9;
+}
+.lib-projects-menu {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--lib-bg);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius);
+}
+.lib-projects-menuitem {
+  min-height: 30px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+  text-align: left;
+}
+.lib-projects-menuitem:hover:not(:disabled),
+.lib-projects-menuitem:focus-visible {
+  background: var(--lib-surface-2);
+}
+/* A file drag over the window: the body gets an outline so the person sees the drop will land. */
+.lib-projects-add[data-dragging="true"]::before {
+  content: "";
+  position: fixed;
+  inset: 4px;
+  border: 2px dashed var(--lib-accent);
+  border-radius: var(--lib-radius);
+  pointer-events: none;
+  z-index: 10;
+}

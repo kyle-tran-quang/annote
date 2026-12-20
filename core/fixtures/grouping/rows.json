@@ -1,0 +1,5858 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 1,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, 1 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, 2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 3,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, 3 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 5,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, 5 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 0,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, 0 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : -2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "stop 1, -2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 1,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, 1 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, 2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 3,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, 3 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 5,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, 5 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 0,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, 0 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01-03",
+            "id" : "2027-01-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01-01",
+            "id" : "2027-01-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12-31",
+            "id" : "2026-12-31#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12-29",
+            "id" : "2026-12-29#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12-08",
+            "id" : "2026-12-08#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12-01",
+            "id" : "2026-12-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11-30",
+            "id" : "2026-11-30#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11-27",
+            "id" : "2026-11-27#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11-26",
+            "id" : "2026-11-26#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11-25",
+            "id" : "2026-11-25#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11-08",
+            "id" : "2026-11-08#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11-03",
+            "id" : "2026-11-03#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11-01",
+            "id" : "2026-11-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10-05",
+            "id" : "2026-10-05#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10-02",
+            "id" : "2026-10-02#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10-01",
+            "id" : "2026-10-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03-16",
+            "id" : "2025-03-16#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03-15",
+            "id" : "2025-03-15#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : -2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 2
+      },
+      "name" : "stop 2, -2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 1,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, 1 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130,
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124,
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122,
+              121
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114,
+              113
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102,
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, 2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131,
+              130
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124,
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122,
+              121,
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114,
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 3,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, 3 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124,
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122,
+              121,
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114,
+              113,
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 5,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, 5 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 0,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, 0 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-W53",
+            "id" : "2026-W53#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-W50",
+            "id" : "2026-W50#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-W49",
+            "id" : "2026-W49#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-W48",
+            "id" : "2026-W48#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-W45",
+            "id" : "2026-W45#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-W44",
+            "id" : "2026-W44#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-W41",
+            "id" : "2026-W41#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-W40",
+            "id" : "2026-W40#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-W11",
+            "id" : "2025-W11#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : -2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 3
+      },
+      "name" : "stop 3, -2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#6",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#7",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 1,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, 1 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130,
+              129
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128,
+              136
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135,
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123,
+              122
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121,
+              120
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114,
+              113
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112,
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105,
+              104
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103,
+              102
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, 2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130,
+              129,
+              128
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136,
+              135,
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123,
+              122,
+              121
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120,
+              114,
+              113
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112,
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105,
+              104,
+              103
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102,
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 3,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, 3 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132,
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              114
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113,
+              112,
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105,
+              104,
+              103,
+              102,
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              134,
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 5,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, 5 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#6",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#7",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : 0,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, 0 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : true,
+            "items" : [
+              132
+            ]
+          },
+          {
+            "group" : "2027-01",
+            "id" : "2027-01#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              131
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              130
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              129
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              128
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              136
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              135
+            ]
+          },
+          {
+            "group" : "2026-12",
+            "id" : "2026-12#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              124
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              123
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              122
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              121
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              120
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              114
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#5",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              113
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#6",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              112
+            ]
+          },
+          {
+            "group" : "2026-11",
+            "id" : "2026-11#7",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              111
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              105
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#1",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              104
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#2",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              103
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#3",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              102
+            ]
+          },
+          {
+            "group" : "2026-10",
+            "id" : "2026-10#4",
+            "isFirst" : false,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              101
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#0",
+            "isFirst" : true,
+            "isLast" : false,
+            "isTop" : false,
+            "items" : [
+              134
+            ]
+          },
+          {
+            "group" : "2025-03",
+            "id" : "2025-03#1",
+            "isFirst" : false,
+            "isLast" : true,
+            "isTop" : false,
+            "items" : [
+              133
+            ]
+          }
+        ]
+      },
+      "input" : {
+        "columns" : -2,
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          111,
+          112,
+          113,
+          114,
+          120,
+          121,
+          122,
+          123,
+          124,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 4
+      },
+      "name" : "stop 4, -2 columns"
+    },
+    {
+      "expected" : {
+        "rows" : [
+
+        ]
+      },
+      "input" : {
+        "columns" : 3,
+        "itemIds" : [
+
+        ],
+        "now" : "2026-12-08T12:00:00Z",
+        "stop" : 1
+      },
+      "name" : "no items"
+    }
+  ],
+  "items" : [
+    {
+      "created" : "2026-10-01T10:07:00Z",
+      "edited" : null,
+      "fileName" : "f101.md",
+      "id" : 101,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 101"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f102.md",
+      "id" : 102,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 102"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f103.md",
+      "id" : 103,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 103"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f104.md",
+      "id" : 104,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 104"
+    },
+    {
+      "created" : "2026-10-05T14:00:00Z",
+      "edited" : null,
+      "fileName" : "f105.md",
+      "id" : 105,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 105"
+    },
+    {
+      "created" : "2026-11-01T11:11:00Z",
+      "edited" : null,
+      "fileName" : "f111.md",
+      "id" : 111,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 111"
+    },
+    {
+      "created" : "2026-11-03T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f112.md",
+      "id" : 112,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 112"
+    },
+    {
+      "created" : "2026-11-03T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f113.md",
+      "id" : 113,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 113"
+    },
+    {
+      "created" : "2026-11-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f114.md",
+      "id" : 114,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 8 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 114"
+    },
+    {
+      "created" : "2026-11-25T11:11:00Z",
+      "edited" : null,
+      "fileName" : "f120.md",
+      "id" : 120,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 120"
+    },
+    {
+      "created" : "2026-11-26T12:22:00Z",
+      "edited" : null,
+      "fileName" : "f121.md",
+      "id" : 121,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 26 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 121"
+    },
+    {
+      "created" : "2026-11-27T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f122.md",
+      "id" : 122,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 122"
+    },
+    {
+      "created" : "2026-11-30T10:22:00Z",
+      "edited" : null,
+      "fileName" : "f123.md",
+      "id" : 123,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 30 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 123"
+    },
+    {
+      "created" : "2026-12-01T09:00:00Z",
+      "edited" : null,
+      "fileName" : "f124.md",
+      "id" : 124,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 124"
+    },
+    {
+      "created" : "2026-12-29T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f129.md",
+      "id" : 129,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 129"
+    },
+    {
+      "created" : "2026-12-31T23:59:59Z",
+      "edited" : null,
+      "fileName" : "f130.md",
+      "id" : 130,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 130"
+    },
+    {
+      "created" : "2027-01-01T00:00:00Z",
+      "edited" : null,
+      "fileName" : "f131.md",
+      "id" : 131,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 131"
+    },
+    {
+      "created" : "2027-01-03T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f132.md",
+      "id" : 132,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 132"
+    },
+    {
+      "created" : "2025-03-15T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f133.md",
+      "id" : 133,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 133"
+    },
+    {
+      "created" : "2025-03-16T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f134.md",
+      "id" : 134,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 134"
+    },
+    {
+      "created" : "2026-12-08T16:00:00Z",
+      "edited" : null,
+      "fileName" : "f128.md",
+      "id" : 128,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 128"
+    },
+    {
+      "created" : "2026-12-08T13:00:00Z",
+      "edited" : null,
+      "fileName" : "f135.md",
+      "id" : 135,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 135"
+    },
+    {
+      "created" : "2026-12-08T13:00:00Z",
+      "edited" : null,
+      "fileName" : "f136.md",
+      "id" : 136,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 136"
+    }
+  ],
+  "note" : "`LibraryLayout.rows`: the groups of the stop cut into rows of at most `columns` cards (fewer than 1 counts as 1). A group's first row carries `isFirst`, the first row of all `isTop`, the last row of all `isLast`. A row's id is the group key, `#`, and its number in the group. `items` is the list the cases draw from."
+}

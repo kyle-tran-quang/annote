@@ -41,7 +41,7 @@ jobs:
       - name: cargo test (core only)
         run: cargo test -p annote-core --verbose
 
-  # ── 2. Tauri app build (Windows, no product features yet) ────────────────────
+  # ── 2. Tauri app build and NSIS installer (unsigned) ─────────────────────────
   tauri-build:
     name: windows — tauri build
     runs-on: windows-latest
@@ -76,11 +76,14 @@ jobs:
         working-directory: windows/ui
         run: npm run build
 
-      - name: cargo tauri build
+      - name: cargo tauri build (NSIS installer)
         working-directory: windows
-        # --no-bundle: compile only, skip MSI/NSIS packaging (no signing key in CI).
-        # Remove --no-bundle once a signing certificate is available (sub-task 10).
-        run: cargo tauri build -- --no-bundle
-        env:
-          TAURI_SIGNING_PRIVATE_KEY: ""
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: cargo tauri build --bundles nsis
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: annote-windows-nsis
+          path: target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 14

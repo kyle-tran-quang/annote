@@ -1,0 +1,181 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-50",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-50"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-50"
+        }
+      },
+      "input" : {
+        "now" : "2026-12-09T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "Wednesday of week 50"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-01",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-01"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-01"
+        }
+      },
+      "input" : {
+        "now" : "2026-01-01T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "1 Jan 2026, week 1"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-01",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-01"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-01"
+        }
+      },
+      "input" : {
+        "now" : "2026-01-04T23:59:59Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "Sunday 4 Jan 2026, still week 1"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-01",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-01"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-01"
+        }
+      },
+      "input" : {
+        "now" : "2025-12-29T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "Monday 29 Dec 2025 is week 1 of 2026"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-53",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-53"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-53"
+        }
+      },
+      "input" : {
+        "now" : "2021-01-03T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "3 Jan 2021 is week 53 of 2020"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-53",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-53"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-53"
+        }
+      },
+      "input" : {
+        "now" : "2026-12-31T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "31 Dec 2026, week 53"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-10",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-10"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-10"
+        }
+      },
+      "input" : {
+        "now" : "2026-03-02T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "2 Mar 2026, week 10"
+    },
+    {
+      "expected" : {
+        "folders" : {
+          "harbor/everything" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/all",
+          "harbor/story" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/story",
+          "harbor/thisWeek" : "/tmp/annote-fixture-handoff/vault/harbor/handoff/week-09",
+          "my-project-2/everything" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/all",
+          "my-project-2/story" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/story",
+          "my-project-2/thisWeek" : "/tmp/annote-fixture-handoff/vault/my-project-2/handoff/week-09"
+        },
+        "names" : {
+          "everything" : "all",
+          "story" : "story",
+          "thisWeek" : "week-09"
+        }
+      },
+      "input" : {
+        "now" : "2024-02-29T12:00:00Z",
+        "vaultRoot" : "/tmp/annote-fixture-handoff/vault"
+      },
+      "name" : "29 Feb 2024, week 9"
+    }
+  ],
+  "note" : "`folderName` is `all`, `week-NN` (two digits, from the ISO week of `now`) or `story`. `folders` is `folderURL(project:scope:)` as a path, under the fixed vault root, keyed `<project>/<scope>`."
+}

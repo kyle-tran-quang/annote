@@ -1,0 +1,69 @@
+/* Island tokens. Dark only: the island is always dark, as on the Mac (IslandTokens.swift `Ink`).
+   The window is transparent, so the page draws the island shape itself. */
+:root {
+  --ink-primary: rgba(255, 255, 255, 0.92);
+  --ink-secondary: rgba(255, 255, 255, 0.64);
+  --ink-muted: rgba(255, 255, 255, 0.52);
+  --ink-well: rgba(255, 255, 255, 0.09);
+  --ink-well-hover: rgba(255, 255, 255, 0.13);
+  --ink-well-pressed: rgba(255, 255, 255, 0.17);
+  --ink-word-hover: rgba(255, 255, 255, 0.06);
+  --ink-hairline: rgba(255, 255, 255, 0.1);
+  --ink-cap-stroke: rgba(255, 255, 255, 0.3);
+  --ink-danger: #ff625c;
+  --island-bg: #000;
+  --island-radius: 22px;
+  --font-ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --focus-ring: 2px solid #78a9ff;
+  --motion: 260ms;
+}
+
+html.island,
+html.island body,
+html.island #root {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  color: var(--ink-primary);
+  font: 13px/1.35 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html.island button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: default;
+}
+
+html.island :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The shape the views draw inside. One per view, filling the window width. */
+.island-shape {
+  background: var(--island-bg);
+  border-radius: 0 0 var(--island-radius) var(--island-radius);
+  box-sizing: border-box;
+}
+
+.keycap {
+  font: 500 11px var(--font-mono);
+  color: var(--ink-secondary);
+  background: var(--ink-well);
+  border: 1px solid var(--ink-cap-stroke);
+  border-radius: 5px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.island * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

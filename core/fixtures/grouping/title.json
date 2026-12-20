@@ -1,0 +1,173 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "title" : "Cut the tour"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "Cut the tour"
+      },
+      "name" : "plain"
+    },
+    {
+      "expected" : {
+        "title" : "Checkout"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "  Checkout  "
+      },
+      "name" : "padded"
+    },
+    {
+      "expected" : {
+        "title" : "Frame"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Frame",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : ""
+      },
+      "name" : "empty"
+    },
+    {
+      "expected" : {
+        "title" : "Text"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Text",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "   "
+      },
+      "name" : "spaces"
+    },
+    {
+      "expected" : {
+        "title" : "Build"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Build",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "\n\t "
+      },
+      "name" : "newline and tab"
+    },
+    {
+      "expected" : {
+        "title" : "Image"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Image",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : " "
+      },
+      "name" : "no break space"
+    },
+    {
+      "expected" : {
+        "title" : "a  b"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : " a  b "
+      },
+      "name" : "inner space kept"
+    },
+    {
+      "expected" : {
+        "title" : "Été"
+      },
+      "input" : {
+        "created" : "2026-12-08T12:00:00Z",
+        "edited" : null,
+        "fileName" : "f.md",
+        "id" : 1,
+        "image" : null,
+        "kind" : "Note",
+        "note" : "",
+        "project" : "p",
+        "props" : {
+
+        },
+        "starred" : false,
+        "title" : "Été"
+      },
+      "name" : "accents"
+    }
+  ],
+  "note" : "`LibraryGrouping.title`: the item's title trimmed of spaces and newlines, or its kind's name when nothing is left."
+}

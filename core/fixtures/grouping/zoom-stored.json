@@ -1,0 +1,86 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : -1
+      },
+      "name" : "stored -1"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : 0
+      },
+      "name" : "stored 0"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : 1
+      },
+      "name" : "stored 1"
+    },
+    {
+      "expected" : {
+        "stop" : 2
+      },
+      "input" : {
+        "value" : 2
+      },
+      "name" : "stored 2"
+    },
+    {
+      "expected" : {
+        "stop" : 3
+      },
+      "input" : {
+        "value" : 3
+      },
+      "name" : "stored 3"
+    },
+    {
+      "expected" : {
+        "stop" : 4
+      },
+      "input" : {
+        "value" : 4
+      },
+      "name" : "stored 4"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : 5
+      },
+      "name" : "stored 5"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : 99
+      },
+      "name" : "stored 99"
+    },
+    {
+      "expected" : {
+        "stop" : 1
+      },
+      "input" : {
+        "value" : 2147483647
+      },
+      "name" : "stored 2147483647"
+    }
+  ],
+  "note" : "`ZoomStop.stored`: a number from the preferences. Anything outside 1 to 4 means Close-up."
+}

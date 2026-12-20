@@ -1,0 +1,4284 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31"
+          },
+          {
+            "heading" : "Dec 29",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29"
+          },
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          },
+          {
+            "heading" : "Dec 7",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7"
+          },
+          {
+            "heading" : "Dec 4",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4"
+          },
+          {
+            "heading" : "Dec 3",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3"
+          },
+          {
+            "heading" : "Dec 1",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1"
+          },
+          {
+            "heading" : "Nov 30",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30"
+          },
+          {
+            "heading" : "Nov 27",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27"
+          },
+          {
+            "heading" : "Nov 26",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26"
+          },
+          {
+            "heading" : "Nov 25",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25"
+          },
+          {
+            "heading" : "Nov 24",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17"
+          },
+          {
+            "heading" : "Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8"
+          },
+          {
+            "heading" : "Nov 3",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3"
+          },
+          {
+            "heading" : "Nov 1",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1"
+          },
+          {
+            "heading" : "Oct 30",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14"
+          },
+          {
+            "heading" : "Oct 9",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9"
+          },
+          {
+            "heading" : "Oct 5",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5"
+          },
+          {
+            "heading" : "Oct 2",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2"
+          },
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "day, no headings"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29 to Jan 3, 2027",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          },
+          {
+            "heading" : "Dec 7 to Dec 8",
+            "items" : [
+              128,
+              136,
+              135,
+              127
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          },
+          {
+            "heading" : "Nov 30 to Dec 4",
+            "items" : [
+              126,
+              125,
+              124,
+              123
+            ],
+            "key" : "2026-W49",
+            "label" : "Week 49"
+          },
+          {
+            "heading" : "Nov 24 to Nov 27",
+            "items" : [
+              122,
+              121,
+              120,
+              119
+            ],
+            "key" : "2026-W48",
+            "label" : "Week 48"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-W47",
+            "label" : "Week 47"
+          },
+          {
+            "heading" : "Nov 3 to Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114,
+              113,
+              112
+            ],
+            "key" : "2026-W45",
+            "label" : "Week 45"
+          },
+          {
+            "heading" : "Oct 30 to Nov 1",
+            "items" : [
+              111,
+              110
+            ],
+            "key" : "2026-W44",
+            "label" : "Week 44"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-W43",
+            "label" : "Week 43"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-W42",
+            "label" : "Week 42"
+          },
+          {
+            "heading" : "Oct 5 to Oct 9",
+            "items" : [
+              106,
+              105
+            ],
+            "key" : "2026-W41",
+            "label" : "Week 41"
+          },
+          {
+            "heading" : "Oct 1 to Oct 2",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-W11",
+            "label" : "Week 11"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "week, no headings"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1, 2027 to Jan 3, 2027",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January 2027"
+          },
+          {
+            "heading" : "Dec 1 to Dec 31",
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135,
+              127,
+              126,
+              125,
+              124
+            ],
+            "key" : "2026-12",
+            "label" : "December"
+          },
+          {
+            "heading" : "Nov 1 to Nov 30",
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111
+            ],
+            "key" : "2026-11",
+            "label" : "November"
+          },
+          {
+            "heading" : "Oct 1 to Oct 30",
+            "items" : [
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-03",
+            "label" : "March 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "month, no headings"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31"
+          },
+          {
+            "heading" : "Dec 29",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29"
+          },
+          {
+            "heading" : "Launch day",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          },
+          {
+            "heading" : "Dec 7",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7"
+          },
+          {
+            "heading" : "Dec 4",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4"
+          },
+          {
+            "heading" : "Dec 3",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3"
+          },
+          {
+            "heading" : "Dec 1",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1"
+          },
+          {
+            "heading" : "Nov 30",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30"
+          },
+          {
+            "heading" : "Nov 27",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27"
+          },
+          {
+            "heading" : "Nov 26",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26"
+          },
+          {
+            "heading" : "Nov 25",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25"
+          },
+          {
+            "heading" : "Nov 24",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17"
+          },
+          {
+            "heading" : "Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8"
+          },
+          {
+            "heading" : "Nov 3",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3"
+          },
+          {
+            "heading" : "Nov 1",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1"
+          },
+          {
+            "heading" : "Oct 30",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14"
+          },
+          {
+            "heading" : "Oct 9",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9"
+          },
+          {
+            "heading" : "Oct 5",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5"
+          },
+          {
+            "heading" : "Kickoff and more",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2"
+          },
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+          "2026-10-02" : "Kickoff and more",
+          "2026-11-08" : "",
+          "2026-12-08" : "Launch day",
+          "2099-01-01" : "No such day"
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "day, custom headings, an empty one is ignored"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29 to Jan 3, 2027",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          },
+          {
+            "heading" : "Dec 7 to Dec 8",
+            "items" : [
+              128,
+              136,
+              135,
+              127
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          },
+          {
+            "heading" : "Sprint three",
+            "items" : [
+              126,
+              125,
+              124,
+              123
+            ],
+            "key" : "2026-W49",
+            "label" : "Week 49"
+          },
+          {
+            "heading" : "Nov 24 to Nov 27",
+            "items" : [
+              122,
+              121,
+              120,
+              119
+            ],
+            "key" : "2026-W48",
+            "label" : "Week 48"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-W47",
+            "label" : "Week 47"
+          },
+          {
+            "heading" : "Nov 3 to Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114,
+              113,
+              112
+            ],
+            "key" : "2026-W45",
+            "label" : "Week 45"
+          },
+          {
+            "heading" : "Oct 30 to Nov 1",
+            "items" : [
+              111,
+              110
+            ],
+            "key" : "2026-W44",
+            "label" : "Week 44"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-W43",
+            "label" : "Week 43"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-W42",
+            "label" : "Week 42"
+          },
+          {
+            "heading" : "Oct 5 to Oct 9",
+            "items" : [
+              106,
+              105
+            ],
+            "key" : "2026-W41",
+            "label" : "Week 41"
+          },
+          {
+            "heading" : "Oct 1 to Oct 2",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          },
+          {
+            "heading" : "Spring",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-W11",
+            "label" : "Week 11"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+          "2025-W11" : "Spring",
+          "2026-W49" : "Sprint three",
+          "2026-W53" : ""
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "week, custom heading"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1, 2027 to Jan 3, 2027",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January 2027"
+          },
+          {
+            "heading" : "Dec 1 to Dec 31",
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135,
+              127,
+              126,
+              125,
+              124
+            ],
+            "key" : "2026-12",
+            "label" : "December"
+          },
+          {
+            "heading" : "Nov 1 to Nov 30",
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111
+            ],
+            "key" : "2026-11",
+            "label" : "November"
+          },
+          {
+            "heading" : "October work",
+            "items" : [
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-03",
+            "label" : "March 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+          "2026-10" : "October work",
+          "2026-11" : ""
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "month, custom heading"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31"
+          },
+          {
+            "heading" : "Dec 29",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29"
+          },
+          {
+            "heading" : "Café 😀 naïve",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          },
+          {
+            "heading" : "Dec 7",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7"
+          },
+          {
+            "heading" : "Dec 4",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4"
+          },
+          {
+            "heading" : "Dec 3",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3"
+          },
+          {
+            "heading" : "Dec 1",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1"
+          },
+          {
+            "heading" : "Nov 30",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30"
+          },
+          {
+            "heading" : "Nov 27",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27"
+          },
+          {
+            "heading" : "Nov 26",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26"
+          },
+          {
+            "heading" : "Nov 25",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25"
+          },
+          {
+            "heading" : "Nov 24",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17"
+          },
+          {
+            "heading" : "Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8"
+          },
+          {
+            "heading" : "Nov 3",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3"
+          },
+          {
+            "heading" : "Nov 1",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1"
+          },
+          {
+            "heading" : "Oct 30",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14"
+          },
+          {
+            "heading" : "Oct 9",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9"
+          },
+          {
+            "heading" : "Oct 5",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5"
+          },
+          {
+            "heading" : "Oct 2",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2"
+          },
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+          "2026-12-08" : "Café 😀 naïve"
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "day, heading with accents and an emoji"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31"
+          },
+          {
+            "heading" : "Dec 29",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29"
+          },
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          },
+          {
+            "heading" : "Dec 7",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7"
+          },
+          {
+            "heading" : "Dec 4",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4"
+          },
+          {
+            "heading" : "Dec 3",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3"
+          },
+          {
+            "heading" : "Dec 1",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1"
+          },
+          {
+            "heading" : "Nov 30",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30"
+          },
+          {
+            "heading" : "Nov 27",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27"
+          },
+          {
+            "heading" : "Nov 26",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26"
+          },
+          {
+            "heading" : "Nov 25",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25"
+          },
+          {
+            "heading" : "Nov 24",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17"
+          },
+          {
+            "heading" : "Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8"
+          },
+          {
+            "heading" : "Nov 3",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3"
+          },
+          {
+            "heading" : "Nov 1",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1"
+          },
+          {
+            "heading" : "Oct 30",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14"
+          },
+          {
+            "heading" : "Oct 9",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9"
+          },
+          {
+            "heading" : "Oct 5",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5"
+          },
+          {
+            "heading" : "Oct 2",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2"
+          },
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+          "2026-12" : "Month only",
+          "2026-W49" : "Week only"
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "a heading for another zoom stop does not apply"
+    },
+    {
+      "expected" : {
+        "groups" : [
+
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "day, no items"
+    },
+    {
+      "expected" : {
+        "groups" : [
+
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "week, no items"
+    },
+    {
+      "expected" : {
+        "groups" : [
+
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "month, no items"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31"
+          },
+          {
+            "heading" : "Dec 29",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29"
+          },
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          },
+          {
+            "heading" : "Dec 7",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7"
+          },
+          {
+            "heading" : "Dec 4",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4"
+          },
+          {
+            "heading" : "Dec 3",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3"
+          },
+          {
+            "heading" : "Dec 1",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1"
+          },
+          {
+            "heading" : "Nov 30",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30"
+          },
+          {
+            "heading" : "Nov 27",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27"
+          },
+          {
+            "heading" : "Nov 26",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26"
+          },
+          {
+            "heading" : "Nov 25",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25"
+          },
+          {
+            "heading" : "Nov 24",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17"
+          },
+          {
+            "heading" : "Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8"
+          },
+          {
+            "heading" : "Nov 3",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3"
+          },
+          {
+            "heading" : "Nov 1",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1"
+          },
+          {
+            "heading" : "Oct 30",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14"
+          },
+          {
+            "heading" : "Oct 9",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9"
+          },
+          {
+            "heading" : "Oct 5",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5"
+          },
+          {
+            "heading" : "Oct 2",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2"
+          },
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          136,
+          135,
+          134,
+          133,
+          132,
+          131,
+          130,
+          129,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          121,
+          120,
+          119,
+          118,
+          117,
+          116,
+          115,
+          114,
+          113,
+          112,
+          111,
+          110,
+          109,
+          108,
+          107,
+          106,
+          105,
+          104,
+          103,
+          102,
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "day, items given oldest first"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29 to Jan 3, 2027",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          },
+          {
+            "heading" : "Dec 7 to Dec 8",
+            "items" : [
+              128,
+              136,
+              135,
+              127
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          },
+          {
+            "heading" : "Nov 30 to Dec 4",
+            "items" : [
+              126,
+              125,
+              124,
+              123
+            ],
+            "key" : "2026-W49",
+            "label" : "Week 49"
+          },
+          {
+            "heading" : "Nov 24 to Nov 27",
+            "items" : [
+              122,
+              121,
+              120,
+              119
+            ],
+            "key" : "2026-W48",
+            "label" : "Week 48"
+          },
+          {
+            "heading" : "Nov 17",
+            "items" : [
+              118
+            ],
+            "key" : "2026-W47",
+            "label" : "Week 47"
+          },
+          {
+            "heading" : "Nov 3 to Nov 8",
+            "items" : [
+              117,
+              116,
+              115,
+              114,
+              113,
+              112
+            ],
+            "key" : "2026-W45",
+            "label" : "Week 45"
+          },
+          {
+            "heading" : "Oct 30 to Nov 1",
+            "items" : [
+              111,
+              110
+            ],
+            "key" : "2026-W44",
+            "label" : "Week 44"
+          },
+          {
+            "heading" : "Oct 20",
+            "items" : [
+              109
+            ],
+            "key" : "2026-W43",
+            "label" : "Week 43"
+          },
+          {
+            "heading" : "Oct 14",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-W42",
+            "label" : "Week 42"
+          },
+          {
+            "heading" : "Oct 5 to Oct 9",
+            "items" : [
+              106,
+              105
+            ],
+            "key" : "2026-W41",
+            "label" : "Week 41"
+          },
+          {
+            "heading" : "Oct 1 to Oct 2",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-W11",
+            "label" : "Week 11"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          136,
+          135,
+          134,
+          133,
+          132,
+          131,
+          130,
+          129,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          121,
+          120,
+          119,
+          118,
+          117,
+          116,
+          115,
+          114,
+          113,
+          112,
+          111,
+          110,
+          109,
+          108,
+          107,
+          106,
+          105,
+          104,
+          103,
+          102,
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "week, items given oldest first"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1, 2027 to Jan 3, 2027",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January 2027"
+          },
+          {
+            "heading" : "Dec 1 to Dec 31",
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135,
+              127,
+              126,
+              125,
+              124
+            ],
+            "key" : "2026-12",
+            "label" : "December"
+          },
+          {
+            "heading" : "Nov 1 to Nov 30",
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111
+            ],
+            "key" : "2026-11",
+            "label" : "November"
+          },
+          {
+            "heading" : "Oct 1 to Oct 30",
+            "items" : [
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-03",
+            "label" : "March 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          136,
+          135,
+          134,
+          133,
+          132,
+          131,
+          130,
+          129,
+          128,
+          127,
+          126,
+          125,
+          124,
+          123,
+          122,
+          121,
+          120,
+          119,
+          118,
+          117,
+          116,
+          115,
+          114,
+          113,
+          112,
+          111,
+          110,
+          109,
+          108,
+          107,
+          106,
+          105,
+          104,
+          103,
+          102,
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "month, items given oldest first"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "one item, day"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "one item, week"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Oct 1",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "one item, month"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "same second, higher number first (day)"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "same second, higher number first (week)"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 8",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12",
+            "label" : "December"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          128,
+          135,
+          136
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "same second, higher number first (month)"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Oct 1 to Oct 2",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "a week and a month on one day show that day, not a range"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29 to Jan 3, 2027",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          129,
+          130,
+          131,
+          132
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "the week that runs across the new year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1, 2027 to Jan 3, 2027",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January 2027"
+          },
+          {
+            "heading" : "Dec 29 to Dec 31",
+            "items" : [
+              130,
+              129
+            ],
+            "key" : "2026-12",
+            "label" : "December"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          129,
+          130,
+          131,
+          132
+        ],
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "the month across the year end"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3"
+          },
+          {
+            "heading" : "Jan 1",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1"
+          },
+          {
+            "heading" : "Dec 31, 2026",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31, 2026"
+          },
+          {
+            "heading" : "Dec 29, 2026",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29, 2026"
+          },
+          {
+            "heading" : "Dec 8, 2026",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8, 2026"
+          },
+          {
+            "heading" : "Dec 7, 2026",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7, 2026"
+          },
+          {
+            "heading" : "Dec 4, 2026",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4, 2026"
+          },
+          {
+            "heading" : "Dec 3, 2026",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3, 2026"
+          },
+          {
+            "heading" : "Dec 1, 2026",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1, 2026"
+          },
+          {
+            "heading" : "Nov 30, 2026",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30, 2026"
+          },
+          {
+            "heading" : "Nov 27, 2026",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27, 2026"
+          },
+          {
+            "heading" : "Nov 26, 2026",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26, 2026"
+          },
+          {
+            "heading" : "Nov 25, 2026",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25, 2026"
+          },
+          {
+            "heading" : "Nov 24, 2026",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24, 2026"
+          },
+          {
+            "heading" : "Nov 17, 2026",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17, 2026"
+          },
+          {
+            "heading" : "Nov 8, 2026",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8, 2026"
+          },
+          {
+            "heading" : "Nov 3, 2026",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3, 2026"
+          },
+          {
+            "heading" : "Nov 1, 2026",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1, 2026"
+          },
+          {
+            "heading" : "Oct 30, 2026",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30, 2026"
+          },
+          {
+            "heading" : "Oct 20, 2026",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20, 2026"
+          },
+          {
+            "heading" : "Oct 14, 2026",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14, 2026"
+          },
+          {
+            "heading" : "Oct 9, 2026",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9, 2026"
+          },
+          {
+            "heading" : "Oct 5, 2026",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5, 2026"
+          },
+          {
+            "heading" : "Oct 2, 2026",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2, 2026"
+          },
+          {
+            "heading" : "Oct 1, 2026",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1, 2026"
+          },
+          {
+            "heading" : "Mar 16, 2025",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16, 2025"
+          },
+          {
+            "heading" : "Mar 15, 2025",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15, 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "day, now is in 2027 so 2026 carries its year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29, 2026 to Jan 3",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          },
+          {
+            "heading" : "Dec 7, 2026 to Dec 8, 2026",
+            "items" : [
+              128,
+              136,
+              135,
+              127
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          },
+          {
+            "heading" : "Nov 30, 2026 to Dec 4, 2026",
+            "items" : [
+              126,
+              125,
+              124,
+              123
+            ],
+            "key" : "2026-W49",
+            "label" : "Week 49"
+          },
+          {
+            "heading" : "Nov 24, 2026 to Nov 27, 2026",
+            "items" : [
+              122,
+              121,
+              120,
+              119
+            ],
+            "key" : "2026-W48",
+            "label" : "Week 48"
+          },
+          {
+            "heading" : "Nov 17, 2026",
+            "items" : [
+              118
+            ],
+            "key" : "2026-W47",
+            "label" : "Week 47"
+          },
+          {
+            "heading" : "Nov 3, 2026 to Nov 8, 2026",
+            "items" : [
+              117,
+              116,
+              115,
+              114,
+              113,
+              112
+            ],
+            "key" : "2026-W45",
+            "label" : "Week 45"
+          },
+          {
+            "heading" : "Oct 30, 2026 to Nov 1, 2026",
+            "items" : [
+              111,
+              110
+            ],
+            "key" : "2026-W44",
+            "label" : "Week 44"
+          },
+          {
+            "heading" : "Oct 20, 2026",
+            "items" : [
+              109
+            ],
+            "key" : "2026-W43",
+            "label" : "Week 43"
+          },
+          {
+            "heading" : "Oct 14, 2026",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-W42",
+            "label" : "Week 42"
+          },
+          {
+            "heading" : "Oct 5, 2026 to Oct 9, 2026",
+            "items" : [
+              106,
+              105
+            ],
+            "key" : "2026-W41",
+            "label" : "Week 41"
+          },
+          {
+            "heading" : "Oct 1, 2026 to Oct 2, 2026",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-W11",
+            "label" : "Week 11"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "week, now is in 2027 so 2026 carries its year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1 to Jan 3",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January"
+          },
+          {
+            "heading" : "Dec 1, 2026 to Dec 31, 2026",
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135,
+              127,
+              126,
+              125,
+              124
+            ],
+            "key" : "2026-12",
+            "label" : "December 2026"
+          },
+          {
+            "heading" : "Nov 1, 2026 to Nov 30, 2026",
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111
+            ],
+            "key" : "2026-11",
+            "label" : "November 2026"
+          },
+          {
+            "heading" : "Oct 1, 2026 to Oct 30, 2026",
+            "items" : [
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October 2026"
+          },
+          {
+            "heading" : "Mar 15, 2025 to Mar 16, 2025",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-03",
+            "label" : "March 2025"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "month, now is in 2027 so 2026 carries its year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 3, 2027",
+            "items" : [
+              132
+            ],
+            "key" : "2027-01-03",
+            "label" : "Jan 3, 2027"
+          },
+          {
+            "heading" : "Jan 1, 2027",
+            "items" : [
+              131
+            ],
+            "key" : "2027-01-01",
+            "label" : "Jan 1, 2027"
+          },
+          {
+            "heading" : "Dec 31, 2026",
+            "items" : [
+              130
+            ],
+            "key" : "2026-12-31",
+            "label" : "Dec 31, 2026"
+          },
+          {
+            "heading" : "Dec 29, 2026",
+            "items" : [
+              129
+            ],
+            "key" : "2026-12-29",
+            "label" : "Dec 29, 2026"
+          },
+          {
+            "heading" : "Dec 8, 2026",
+            "items" : [
+              128,
+              136,
+              135
+            ],
+            "key" : "2026-12-08",
+            "label" : "Dec 8, 2026"
+          },
+          {
+            "heading" : "Dec 7, 2026",
+            "items" : [
+              127
+            ],
+            "key" : "2026-12-07",
+            "label" : "Dec 7, 2026"
+          },
+          {
+            "heading" : "Dec 4, 2026",
+            "items" : [
+              126
+            ],
+            "key" : "2026-12-04",
+            "label" : "Dec 4, 2026"
+          },
+          {
+            "heading" : "Dec 3, 2026",
+            "items" : [
+              125
+            ],
+            "key" : "2026-12-03",
+            "label" : "Dec 3, 2026"
+          },
+          {
+            "heading" : "Dec 1, 2026",
+            "items" : [
+              124
+            ],
+            "key" : "2026-12-01",
+            "label" : "Dec 1, 2026"
+          },
+          {
+            "heading" : "Nov 30, 2026",
+            "items" : [
+              123
+            ],
+            "key" : "2026-11-30",
+            "label" : "Nov 30, 2026"
+          },
+          {
+            "heading" : "Nov 27, 2026",
+            "items" : [
+              122
+            ],
+            "key" : "2026-11-27",
+            "label" : "Nov 27, 2026"
+          },
+          {
+            "heading" : "Nov 26, 2026",
+            "items" : [
+              121
+            ],
+            "key" : "2026-11-26",
+            "label" : "Nov 26, 2026"
+          },
+          {
+            "heading" : "Nov 25, 2026",
+            "items" : [
+              120
+            ],
+            "key" : "2026-11-25",
+            "label" : "Nov 25, 2026"
+          },
+          {
+            "heading" : "Nov 24, 2026",
+            "items" : [
+              119
+            ],
+            "key" : "2026-11-24",
+            "label" : "Nov 24, 2026"
+          },
+          {
+            "heading" : "Nov 17, 2026",
+            "items" : [
+              118
+            ],
+            "key" : "2026-11-17",
+            "label" : "Nov 17, 2026"
+          },
+          {
+            "heading" : "Nov 8, 2026",
+            "items" : [
+              117,
+              116,
+              115,
+              114
+            ],
+            "key" : "2026-11-08",
+            "label" : "Nov 8, 2026"
+          },
+          {
+            "heading" : "Nov 3, 2026",
+            "items" : [
+              113,
+              112
+            ],
+            "key" : "2026-11-03",
+            "label" : "Nov 3, 2026"
+          },
+          {
+            "heading" : "Nov 1, 2026",
+            "items" : [
+              111
+            ],
+            "key" : "2026-11-01",
+            "label" : "Nov 1, 2026"
+          },
+          {
+            "heading" : "Oct 30, 2026",
+            "items" : [
+              110
+            ],
+            "key" : "2026-10-30",
+            "label" : "Oct 30, 2026"
+          },
+          {
+            "heading" : "Oct 20, 2026",
+            "items" : [
+              109
+            ],
+            "key" : "2026-10-20",
+            "label" : "Oct 20, 2026"
+          },
+          {
+            "heading" : "Oct 14, 2026",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-10-14",
+            "label" : "Oct 14, 2026"
+          },
+          {
+            "heading" : "Oct 9, 2026",
+            "items" : [
+              106
+            ],
+            "key" : "2026-10-09",
+            "label" : "Oct 9, 2026"
+          },
+          {
+            "heading" : "Oct 5, 2026",
+            "items" : [
+              105
+            ],
+            "key" : "2026-10-05",
+            "label" : "Oct 5, 2026"
+          },
+          {
+            "heading" : "Oct 2, 2026",
+            "items" : [
+              104,
+              103,
+              102
+            ],
+            "key" : "2026-10-02",
+            "label" : "Oct 2, 2026"
+          },
+          {
+            "heading" : "Oct 1, 2026",
+            "items" : [
+              101
+            ],
+            "key" : "2026-10-01",
+            "label" : "Oct 1, 2026"
+          },
+          {
+            "heading" : "Mar 16",
+            "items" : [
+              134
+            ],
+            "key" : "2025-03-16",
+            "label" : "Mar 16"
+          },
+          {
+            "heading" : "Mar 15",
+            "items" : [
+              133
+            ],
+            "key" : "2025-03-15",
+            "label" : "Mar 15"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "day",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2025-06-01T12:00:00Z"
+      },
+      "name" : "day, now is in 2025 so 2026 carries its year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Dec 29, 2026 to Jan 3, 2027",
+            "items" : [
+              132,
+              131,
+              130,
+              129
+            ],
+            "key" : "2026-W53",
+            "label" : "Week 53"
+          },
+          {
+            "heading" : "Dec 7, 2026 to Dec 8, 2026",
+            "items" : [
+              128,
+              136,
+              135,
+              127
+            ],
+            "key" : "2026-W50",
+            "label" : "Week 50"
+          },
+          {
+            "heading" : "Nov 30, 2026 to Dec 4, 2026",
+            "items" : [
+              126,
+              125,
+              124,
+              123
+            ],
+            "key" : "2026-W49",
+            "label" : "Week 49"
+          },
+          {
+            "heading" : "Nov 24, 2026 to Nov 27, 2026",
+            "items" : [
+              122,
+              121,
+              120,
+              119
+            ],
+            "key" : "2026-W48",
+            "label" : "Week 48"
+          },
+          {
+            "heading" : "Nov 17, 2026",
+            "items" : [
+              118
+            ],
+            "key" : "2026-W47",
+            "label" : "Week 47"
+          },
+          {
+            "heading" : "Nov 3, 2026 to Nov 8, 2026",
+            "items" : [
+              117,
+              116,
+              115,
+              114,
+              113,
+              112
+            ],
+            "key" : "2026-W45",
+            "label" : "Week 45"
+          },
+          {
+            "heading" : "Oct 30, 2026 to Nov 1, 2026",
+            "items" : [
+              111,
+              110
+            ],
+            "key" : "2026-W44",
+            "label" : "Week 44"
+          },
+          {
+            "heading" : "Oct 20, 2026",
+            "items" : [
+              109
+            ],
+            "key" : "2026-W43",
+            "label" : "Week 43"
+          },
+          {
+            "heading" : "Oct 14, 2026",
+            "items" : [
+              108,
+              107
+            ],
+            "key" : "2026-W42",
+            "label" : "Week 42"
+          },
+          {
+            "heading" : "Oct 5, 2026 to Oct 9, 2026",
+            "items" : [
+              106,
+              105
+            ],
+            "key" : "2026-W41",
+            "label" : "Week 41"
+          },
+          {
+            "heading" : "Oct 1, 2026 to Oct 2, 2026",
+            "items" : [
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-W40",
+            "label" : "Week 40"
+          },
+          {
+            "heading" : "Mar 15 to Mar 16",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-W11",
+            "label" : "Week 11"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "week",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2025-06-01T12:00:00Z"
+      },
+      "name" : "week, now is in 2025 so 2026 carries its year"
+    },
+    {
+      "expected" : {
+        "groups" : [
+          {
+            "heading" : "Jan 1, 2027 to Jan 3, 2027",
+            "items" : [
+              132,
+              131
+            ],
+            "key" : "2027-01",
+            "label" : "January 2027"
+          },
+          {
+            "heading" : "Dec 1, 2026 to Dec 31, 2026",
+            "items" : [
+              130,
+              129,
+              128,
+              136,
+              135,
+              127,
+              126,
+              125,
+              124
+            ],
+            "key" : "2026-12",
+            "label" : "December 2026"
+          },
+          {
+            "heading" : "Nov 1, 2026 to Nov 30, 2026",
+            "items" : [
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111
+            ],
+            "key" : "2026-11",
+            "label" : "November 2026"
+          },
+          {
+            "heading" : "Oct 1, 2026 to Oct 30, 2026",
+            "items" : [
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101
+            ],
+            "key" : "2026-10",
+            "label" : "October 2026"
+          },
+          {
+            "heading" : "Mar 15 to Mar 16",
+            "items" : [
+              134,
+              133
+            ],
+            "key" : "2025-03",
+            "label" : "March"
+          }
+        ]
+      },
+      "input" : {
+        "by" : "month",
+        "headings" : {
+
+        },
+        "itemIds" : [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "now" : "2025-06-01T12:00:00Z"
+      },
+      "name" : "month, now is in 2025 so 2026 carries its year"
+    }
+  ],
+  "items" : [
+    {
+      "created" : "2026-10-01T10:07:00Z",
+      "edited" : null,
+      "fileName" : "f101.md",
+      "id" : 101,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 101"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f102.md",
+      "id" : 102,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 102"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f103.md",
+      "id" : 103,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 103"
+    },
+    {
+      "created" : "2026-10-02T11:14:00Z",
+      "edited" : null,
+      "fileName" : "f104.md",
+      "id" : 104,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 104"
+    },
+    {
+      "created" : "2026-10-05T14:00:00Z",
+      "edited" : null,
+      "fileName" : "f105.md",
+      "id" : 105,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 105"
+    },
+    {
+      "created" : "2026-10-09T10:28:00Z",
+      "edited" : null,
+      "fileName" : "f106.md",
+      "id" : 106,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 106"
+    },
+    {
+      "created" : "2026-10-14T15:28:00Z",
+      "edited" : null,
+      "fileName" : "f107.md",
+      "id" : 107,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 107"
+    },
+    {
+      "created" : "2026-10-14T15:28:00Z",
+      "edited" : null,
+      "fileName" : "f108.md",
+      "id" : 108,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 108"
+    },
+    {
+      "created" : "2026-10-20T13:00:00Z",
+      "edited" : null,
+      "fileName" : "f109.md",
+      "id" : 109,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 109"
+    },
+    {
+      "created" : "2026-10-30T15:00:00Z",
+      "edited" : null,
+      "fileName" : "f110.md",
+      "id" : 110,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 110"
+    },
+    {
+      "created" : "2026-11-01T11:11:00Z",
+      "edited" : null,
+      "fileName" : "f111.md",
+      "id" : 111,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 111"
+    },
+    {
+      "created" : "2026-11-03T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f112.md",
+      "id" : 112,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 112"
+    },
+    {
+      "created" : "2026-11-03T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f113.md",
+      "id" : 113,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 113"
+    },
+    {
+      "created" : "2026-11-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f114.md",
+      "id" : 114,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 8 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 114"
+    },
+    {
+      "created" : "2026-11-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f115.md",
+      "id" : 115,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 8 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 115"
+    },
+    {
+      "created" : "2026-11-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f116.md",
+      "id" : 116,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 8 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 116"
+    },
+    {
+      "created" : "2026-11-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f117.md",
+      "id" : 117,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 8 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 117"
+    },
+    {
+      "created" : "2026-11-17T15:11:00Z",
+      "edited" : null,
+      "fileName" : "f118.md",
+      "id" : 118,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 118"
+    },
+    {
+      "created" : "2026-11-24T10:00:00Z",
+      "edited" : null,
+      "fileName" : "f119.md",
+      "id" : 119,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 24 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 119"
+    },
+    {
+      "created" : "2026-11-25T11:11:00Z",
+      "edited" : null,
+      "fileName" : "f120.md",
+      "id" : 120,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 120"
+    },
+    {
+      "created" : "2026-11-26T12:22:00Z",
+      "edited" : null,
+      "fileName" : "f121.md",
+      "id" : 121,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 26 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 121"
+    },
+    {
+      "created" : "2026-11-27T13:33:00Z",
+      "edited" : null,
+      "fileName" : "f122.md",
+      "id" : 122,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 122"
+    },
+    {
+      "created" : "2026-11-30T10:22:00Z",
+      "edited" : null,
+      "fileName" : "f123.md",
+      "id" : 123,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Nov 30 note",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 123"
+    },
+    {
+      "created" : "2026-12-01T09:00:00Z",
+      "edited" : null,
+      "fileName" : "f124.md",
+      "id" : 124,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 124"
+    },
+    {
+      "created" : "2026-12-03T11:00:00Z",
+      "edited" : null,
+      "fileName" : "f125.md",
+      "id" : 125,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 125"
+    },
+    {
+      "created" : "2026-12-04T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f126.md",
+      "id" : 126,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 126"
+    },
+    {
+      "created" : "2026-12-07T15:00:00Z",
+      "edited" : null,
+      "fileName" : "f127.md",
+      "id" : 127,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 127"
+    },
+    {
+      "created" : "2026-12-08T16:00:00Z",
+      "edited" : null,
+      "fileName" : "f128.md",
+      "id" : 128,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 128"
+    },
+    {
+      "created" : "2026-12-29T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f129.md",
+      "id" : 129,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 129"
+    },
+    {
+      "created" : "2026-12-31T23:59:59Z",
+      "edited" : null,
+      "fileName" : "f130.md",
+      "id" : 130,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 130"
+    },
+    {
+      "created" : "2027-01-01T00:00:00Z",
+      "edited" : null,
+      "fileName" : "f131.md",
+      "id" : 131,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 131"
+    },
+    {
+      "created" : "2027-01-03T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f132.md",
+      "id" : 132,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 132"
+    },
+    {
+      "created" : "2025-03-15T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f133.md",
+      "id" : 133,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 133"
+    },
+    {
+      "created" : "2025-03-16T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f134.md",
+      "id" : 134,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 134"
+    },
+    {
+      "created" : "2026-12-08T13:00:00Z",
+      "edited" : null,
+      "fileName" : "f135.md",
+      "id" : 135,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 135"
+    },
+    {
+      "created" : "2026-12-08T13:00:00Z",
+      "edited" : null,
+      "fileName" : "f136.md",
+      "id" : 136,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 136"
+    }
+  ],
+  "note" : "Items in, groups out (`LibraryGrouping.groups`). `items` is the list every case draws from, `itemIds` is the order the case passes them in. `by` is day, week or month. `headings` is the project's custom headings by group key. `now` decides which dates carry a year. Every item is in exactly one group, groups are newest first, and items inside a group are newest first with the higher number first on a tie."
+}

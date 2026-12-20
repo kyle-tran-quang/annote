@@ -19,8 +19,54 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
 tauri-plugin-shell = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 annote-core = { path = "../../core" }
+
+# Approved by the owner on 2026-12-19 (sub-task 5). Windows only, this crate only. Features are the APIs the prototypes use.
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61"
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Direct3D",
+  "Win32_Graphics_Direct3D11",
+  "Win32_System_Com",
+  "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_System_WinRT",
+  "Win32_System_WinRT_Graphics_Capture",
+  "Win32_System_WinRT_Direct3D11",
+  "Win32_UI_Accessibility",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Storage_FileSystem",
+  "Foundation",
+  "Wdk_System_SystemServices",
+  "Win32_System_SystemInformation",
+  "Win32_UI_Controls",
+  "Win32_Security", "Win32_System_Variant", "Win32_Storage_Xps", # capture + frontmost: token elevation, UIA conditions, PrintWindow
+
+
+  "Graphics_Capture",
+  "Graphics_DirectX",
+  "Graphics_DirectX_Direct3D11",
+  "Graphics_Imaging",
+  "Media_SpeechRecognition",
+  "Storage_Streams",
+  "UI_ViewManagement",
+  "Globalization", "Foundation_Collections", "Storage_Search", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", # dictation: languages, TCP table before/after
+
+]

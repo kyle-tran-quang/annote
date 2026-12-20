@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
@@ -13,6 +14,9 @@ import CoreGraphics
 /// A file is named `bg-<8 hex>.png` and nothing else is ever read or written. The name is the only thing stored in a saved look
 /// (`PictureBackground.image`), so a hand edited default can never point outside this folder. Every added picture is converted to PNG on
 /// the way in, as for an Image item, and a very large one is brought down to `maxSide` so a background never costs more than a screenshot does.
+///
+/// The rules and the file work are in the Rust core (`annote_core::background_library`). Moving a file to the Trash stays a callback, and a
+/// HEIC picture is read with ImageIO (the core has no HEIC decoder), so those are the Mac-only parts.
 public struct BackgroundLibrary: Sendable {
     public let folder: URL
     public init(folder: URL) { self.folder = folder }
@@ -28,28 +32,17 @@ public struct BackgroundLibrary: Sendable {
 
     /// The only shape of name this library makes or reads: `bg-` and eight lower case hex digits, then `.png`.
     public static func isValid(_ name: String) -> Bool {
-        guard name.hasPrefix("bg-"), name.hasSuffix(".png"), name.count == 15 else { return false }
-        return name.dropFirst(3).dropLast(4).allSatisfy { $0.isASCII && ($0.isNumber || ("a"..."f").contains($0)) }
+        annote_background_is_valid(name)
     }
 
     /// The file for a name, or nil when the name is not one of ours (it could be a path), or the file is gone.
     public func url(for name: String) -> URL? {
-        guard Self.isValid(name) else { return nil }
-        let u = folder.appendingPathComponent(name)
-        return FileManager.default.fileExists(atPath: u.path) ? u : nil
+        RustBridge.takeString(annote_background_path_for(folder.path, name)).map { URL(fileURLWithPath: $0) }
     }
 
     /// Every added picture, oldest first, so a new one lands at the end of the row and nothing already there moves.
     public func names() -> [String] {
-        let fm = FileManager.default
-        let files = (try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.creationDateKey, .contentModificationDateKey])) ?? []
-        return files.filter { Self.isValid($0.lastPathComponent) }
-            .sorted { a, b in
-                let da = (try? a.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
-                let db = (try? b.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
-                return da == db ? a.lastPathComponent < b.lastPathComponent : da < db
-            }
-            .map(\.lastPathComponent)
+        RustBridge.takeStringOrEmpty(annote_background_names(folder.path)).split(separator: "\n").map(String.init)
     }
 
     public enum AddError: Error, Equatable { case notAnImage, cannotWrite }
@@ -65,42 +58,58 @@ public struct BackgroundLibrary: Sendable {
 
     @discardableResult
     public func add(png: Data) throws -> String {
-        let fm = FileManager.default
-        for existing in names() {
-            if let d = try? Data(contentsOf: folder.appendingPathComponent(existing)), d == png { return existing }
+        var out = AnnoteStr(ptr: nil)
+        let code = png.withUnsafeBytes { raw in
+            annote_background_add_png(folder.path, raw.baseAddress?.assumingMemoryBound(to: UInt8.self), raw.count, &out)
         }
-        do { try fm.createDirectory(at: folder, withIntermediateDirectories: true) } catch { throw AddError.cannotWrite }
-        var name = Self.newName()
-        while fm.fileExists(atPath: folder.appendingPathComponent(name).path) { name = Self.newName() }
-        do { try png.write(to: folder.appendingPathComponent(name), options: .atomic) } catch { throw AddError.cannotWrite }
-        return name
+        switch code {
+        case 0:
+            guard let name = RustBridge.takeString(out) else { throw AddError.cannotWrite }
+            return name
+        case 1: throw AddError.notAnImage
+        default: throw AddError.cannotWrite
+        }
     }
 
     /// Deletes one added picture. It goes to `trash` (the macOS Trash in the app), so a mistake can be undone from Finder. False when the
     /// name is not one of ours or the file is not there. Nothing outside this folder is ever touched.
     @discardableResult
     public func remove(_ name: String, trash: (URL) throws -> Void) -> Bool {
-        guard let u = url(for: name) else { return false }
-        do { try trash(u); return true } catch { return false }
+        withoutActuallyEscaping(trash) { escaping in
+            let box = TrashBox(escaping)
+            return withExtendedLifetime(box) {
+                annote_background_remove(folder.path, name, { ctx, path in
+                    guard let ctx, let path else { return false }
+                    let box = Unmanaged<TrashBox>.fromOpaque(ctx).takeUnretainedValue()
+                    do { try box.trash(URL(fileURLWithPath: String(cString: path))); return true } catch { return false }
+                }, Unmanaged.passUnretained(box).toOpaque())
+            }
+        }
     }
 
-    static func newName() -> String { "bg-" + UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(8).lowercased() + ".png" }
+    private final class TrashBox {
+        let trash: (URL) throws -> Void
+        init(_ trash: @escaping (URL) throws -> Void) { self.trash = trash }
+    }
 
     /// PNG bytes for a picture file: read as a whole image (frame 0, upright), brought down to `maxSide` on its long side, never enlarged.
     /// Judged by content, not by file extension. nil for anything that is not a whole image.
     public static func normalised(_ url: URL) -> Data? {
-        guard ImageImport.png(from: url) != nil,
-              let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+        guard url.isFileURL else { return nil }
+        let out = RustBridge.takeData(annote_background_normalised(url.path))
+        if !out.isEmpty { return out }
+        // The core has no HEIC decoder. ImageImport converts it, and ImageIO brings it down to `maxSide` in one decode.
+        guard let png = ImageImport.png(from: url),
+              let src = CGImageSourceCreateWithData(png as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
               let size = pixelSize(src) else { return nil }
-        // Orientation is applied and a large picture is shrunk in one decode, so a big photo never sits in memory at full size.
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
                                      kCGImageSourceShouldCacheImmediately: true,
                                      kCGImageSourceThumbnailMaxPixelSize: min(max(Int(size.width), Int(size.height)), maxSide)]
         guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
-        let out = NSMutableData()
-        guard let dest = CGImageDestinationCreateWithData(out, UTType.png.identifier as CFString, 1, nil) else { return nil }
+        let data = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else { return nil }
         CGImageDestinationAddImage(dest, cg, nil)
-        return CGImageDestinationFinalize(dest) ? out as Data : nil
+        return CGImageDestinationFinalize(dest) ? data as Data : nil
     }
 
     private static func pixelSize(_ src: CGImageSource) -> CGSize? {

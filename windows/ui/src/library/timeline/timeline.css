@@ -1,0 +1,401 @@
+/* Owner: the timeline agent. The Timeline and its zoom control. Only --lib-* tokens. Classes start with lib-timeline-. */
+
+/* Zoom control and Starred toggle (in the toolbar) */
+.lib-timeline-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--lib-space);
+}
+.lib-timeline-zoom-btn,
+.lib-timeline-starred {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  min-width: 28px;
+  justify-content: center;
+  padding: 0 var(--lib-space);
+  font: inherit;
+  color: var(--lib-text);
+  background: transparent;
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  cursor: pointer;
+}
+.lib-timeline-zoom-btn:hover:not(:disabled),
+.lib-timeline-starred:hover {
+  background: var(--lib-surface-2);
+}
+.lib-timeline-zoom-btn:disabled,
+.lib-timeline-zoom-bar:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lib-timeline-starred[aria-pressed="true"] {
+  background: var(--lib-accent);
+  color: var(--lib-accent-text);
+  border-color: var(--lib-accent);
+}
+.lib-timeline-zoom-bar {
+  width: 96px;
+  accent-color: var(--lib-accent);
+}
+.lib-timeline-zoom-name {
+  min-width: 5.5em;
+  color: var(--lib-text-2);
+  font-size: 12px;
+}
+.lib-timeline-zoom-minus,
+.lib-timeline-zoom-plus {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+.lib-timeline-zoom-minus::before,
+.lib-timeline-zoom-plus::before,
+.lib-timeline-zoom-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.lib-timeline-zoom-minus::before,
+.lib-timeline-zoom-plus::before {
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+}
+.lib-timeline-zoom-plus::after {
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+}
+
+/* A star drawn with a clip path, in the colour of the text around it */
+.lib-timeline-star {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.lib-timeline-starred .lib-timeline-star {
+  opacity: 0.8;
+}
+
+/* The page */
+.lib-timeline {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 18px 44px 130px 24px;
+  color: var(--lib-text);
+}
+.lib-timeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 18px;
+  text-align: center;
+}
+.lib-timeline-empty-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.lib-timeline-empty-sub {
+  margin: 0;
+  color: var(--lib-text-2);
+}
+
+/* A group: the date column, the rail, then the heading and the cards */
+.lib-timeline-group {
+  display: grid;
+  grid-template-columns: 112px 28px minmax(0, 1fr);
+  column-gap: 6px;
+  margin-bottom: calc(var(--tl-gap) * 2.5);
+}
+.lib-timeline-date {
+  text-align: right;
+  padding-top: 4px;
+}
+.lib-timeline-label {
+  display: block;
+  font-weight: 600;
+}
+.lib-timeline-count {
+  display: block;
+  color: var(--lib-text-3);
+  font-size: 12px;
+}
+.lib-timeline-rail {
+  position: relative;
+}
+.lib-timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--tl-gap) * -2.5);
+  left: 50%;
+  width: 1px;
+  background: var(--lib-hairline);
+}
+.lib-timeline-dot {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--lib-accent);
+}
+.lib-timeline-body {
+  min-width: 0;
+}
+.lib-timeline-heading {
+  display: block;
+  min-height: 26px;
+  margin: 0 0 14px;
+  padding: 0;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--lib-text);
+  background: transparent;
+  border: 0;
+}
+.lib-timeline[data-zoom="2"] .lib-timeline-heading {
+  font-size: 20px;
+}
+.lib-timeline[data-zoom="3"] .lib-timeline-heading,
+.lib-timeline[data-zoom="4"] .lib-timeline-heading {
+  font-size: 18px;
+}
+.lib-timeline-heading-btn {
+  cursor: text;
+  border-radius: var(--lib-radius-sm);
+}
+.lib-timeline-heading-btn:hover {
+  background: var(--lib-surface);
+}
+.lib-timeline-field {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--lib-text);
+  background: var(--lib-bg);
+  border: 1px solid var(--lib-accent);
+  border-radius: var(--lib-radius-sm);
+}
+.lib-timeline-heading-field {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Cards */
+.lib-timeline-cards {
+  display: grid;
+  gap: var(--tl-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-timeline-card {
+  min-width: 0;
+}
+.lib-timeline-frame {
+  position: relative;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--lib-surface);
+  outline: 1px solid var(--lib-hairline);
+  outline-offset: -1px;
+}
+.lib-timeline-card[data-picked="true"] .lib-timeline-frame,
+.lib-timeline-card[data-selected="true"] .lib-timeline-frame {
+  outline: 3px solid var(--lib-accent);
+  outline-offset: -3px;
+}
+.lib-timeline-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.lib-timeline-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lib-timeline-words {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--lib-text-2);
+  word-break: break-word;
+}
+.lib-timeline-strip {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  left: 6px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+}
+.lib-timeline-card:hover .lib-timeline-strip,
+.lib-timeline-card:focus-within .lib-timeline-strip,
+.lib-timeline-strip[data-always="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lib-timeline-tool,
+.lib-timeline-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--lib-text);
+  background: var(--lib-bg);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  cursor: pointer;
+}
+.lib-timeline-tool:hover,
+.lib-timeline-box:hover {
+  background: var(--lib-surface-2);
+}
+/* The star stays on a starred card even when the strip is otherwise hidden. */
+.lib-timeline-starbtn[data-on="true"] {
+  color: var(--lib-star);
+}
+.lib-timeline-strip:not([data-always="true"]) .lib-timeline-starbtn[data-on="true"] {
+  opacity: 1;
+}
+.lib-timeline-box {
+  margin-right: auto;
+  padding: 0;
+  width: 24px;
+}
+.lib-timeline-box[aria-pressed="true"] {
+  background: var(--lib-accent);
+  border-color: var(--lib-accent);
+  color: var(--lib-accent-text);
+}
+.lib-timeline-tick {
+  display: none;
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.lib-timeline-box[aria-pressed="true"] .lib-timeline-tick {
+  display: block;
+}
+.lib-timeline-pencil {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.lib-timeline-pencil::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  border-left: 3px solid currentColor;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+/* Captions, at Close-up and Medium */
+.lib-timeline-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  min-width: 0;
+}
+.lib-timeline-note {
+  font-weight: 600;
+  word-break: break-word;
+}
+.lib-timeline[data-zoom="1"] .lib-timeline-note {
+  font-size: 15px;
+}
+.lib-timeline[data-zoom="2"] .lib-timeline-note {
+  font-size: 12px;
+}
+.lib-timeline-stamp {
+  color: var(--lib-text-3);
+  font-size: 12px;
+}
+.lib-timeline-meta-line {
+  overflow: hidden;
+  font-family: var(--lib-mono);
+  font-size: 11px;
+  color: var(--lib-text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The bar at the bottom while something is picked */
+.lib-timeline-selection {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 8px 12px;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius);
+}
+.lib-timeline-clear {
+  min-height: 28px;
+  padding: 0 var(--lib-space);
+  font: inherit;
+  color: var(--lib-text);
+  background: transparent;
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  cursor: pointer;
+}
+.lib-timeline-clear:hover {
+  background: var(--lib-surface-2);
+}

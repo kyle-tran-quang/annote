@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 
 /// A stable identity for one row of the story, so the Arrange list can slide a row to its new place and not redraw every row in place
@@ -10,22 +11,23 @@ public enum StoryRowID: Hashable, Sendable {
     case section(String, Int)
 }
 
+private struct StoryRowIDDTO: Codable {
+    var item: Int?
+    var section: String?
+    var occurrence: Int?
+
+    func toRowID() -> StoryRowID? {
+        if let item { return .item(item) }
+        if let section, let occurrence { return .section(section, occurrence) }
+        return nil
+    }
+}
+
 extension Story {
     /// One identity per entry, in the same order as `entries`.
     public var rowIDs: [StoryRowID] {
-        var seen: [String: Int] = [:]
-        var ids: [StoryRowID] = []
-        ids.reserveCapacity(entries.count)
-        for entry in entries {
-            switch entry {
-            case .item(let n):
-                ids.append(.item(n))
-            case .section(let t):
-                let k = seen[t, default: 0]
-                seen[t] = k + 1
-                ids.append(.section(t, k))
-            }
-        }
-        return ids
+        let sJson = FFIJSON.encode(StoryDTO(self))
+        let out = sJson.withCString { RustBridge.takeStringOrEmpty(annote_story_row_ids_json($0)) }
+        return (FFIJSON.decode([StoryRowIDDTO].self, from: out) ?? []).compactMap { $0.toRowID() }
     }
 }

@@ -1,0 +1,71 @@
+/* Library tokens. Lead-owned. Light and dark follow the system (`prefers-color-scheme`), as the Mac window follows the appearance.
+   Areas use these names and add none of their own colours. Text on --lib-bg and --lib-surface is at least 4.5:1 in both. */
+:root {
+  --lib-bg: #ffffff;
+  --lib-surface: #f4f4f4;
+  --lib-surface-2: #e8e8e8;
+  --lib-sidebar: #f4f4f4;
+  --lib-hairline: #d0d0d0;
+  --lib-text: #161616;
+  --lib-text-2: #525252;
+  --lib-text-3: #6f6f6f;
+  --lib-accent: #0f62fe;
+  --lib-accent-text: #ffffff;
+  --lib-danger: #da1e28;
+  --lib-star: #b28600;
+  --lib-focus: #0f62fe;
+  --lib-radius: 8px;
+  --lib-radius-sm: 5px;
+  --lib-space: 8px;
+  --lib-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --lib-mono: "Cascadia Mono", Consolas, monospace;
+  --lib-motion: 160ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lib-bg: #161616;
+    --lib-surface: #262626;
+    --lib-surface-2: #393939;
+    --lib-sidebar: #1c1c1c;
+    --lib-hairline: #393939;
+    --lib-text: #f4f4f4;
+    --lib-text-2: #c6c6c6;
+    --lib-text-3: #a8a8a8;
+    --lib-accent: #78a9ff;
+    --lib-accent-text: #161616;
+    --lib-danger: #ff8389;
+    --lib-star: #f1c21b;
+    --lib-focus: #78a9ff;
+  }
+}
+html.library,
+html.library body,
+html.library #root {
+  margin: 0;
+  height: 100%;
+  background: var(--lib-bg);
+  color: var(--lib-text);
+  font: 14px/1.4 var(--lib-font);
+  -webkit-font-smoothing: antialiased;
+}
+html.library button,
+html.library input,
+html.library textarea {
+  font: inherit;
+  color: inherit;
+}
+html.library button {
+  background: none;
+  border: 0;
+  cursor: default;
+}
+html.library :focus-visible {
+  outline: 2px solid var(--lib-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.library * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

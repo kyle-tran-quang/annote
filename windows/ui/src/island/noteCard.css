@@ -1,0 +1,351 @@
+/* The note card. Sizes follow IslandLayout.swift: 440 wide, 24 header, 150 picture, 28 action row. Colors and focus ring come from tokens.css. */
+.note-card {
+  position: relative;
+  width: 440px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* An open project menu needs room under the header, so the card never gets shorter than this while it is open. */
+.note-card[data-project-menu="open"] {
+  min-height: 228px;
+}
+
+.note-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  font-size: 13px;
+}
+
+.note-card-saved {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.note-card-menu-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.note-card-project-root {
+  min-width: 0;
+}
+
+.note-card-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 180px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.note-card-project:hover,
+.note-card-project[aria-expanded="true"] {
+  background: var(--ink-word-hover);
+}
+
+.note-card-project-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chevron is two borders, not a character. */
+.note-card-chevron {
+  flex: none;
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.note-card-project .note-card-chevron {
+  color: var(--ink-secondary);
+}
+
+.note-card-name-field {
+  box-sizing: border-box;
+  width: 194px;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ink-well);
+  color: var(--ink-primary);
+  font: 600 13px var(--font-ui);
+  caret-color: #4d84ff;
+  user-select: text;
+}
+
+.note-card-name-field::placeholder,
+.note-card-note::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+/* The picture, fitted into a fixed height so the card does not change size when the file is large or missing. */
+.note-card-picture {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 150px;
+  margin-top: 12px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-hairline);
+  border-radius: 8px;
+  background: var(--ink-word-hover);
+}
+
+.note-card-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.note-card-picture-label {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--ink-primary);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0;
+}
+
+.note-card-picture:hover .note-card-picture-label,
+.note-card-picture:focus-visible .note-card-picture-label {
+  opacity: 1;
+}
+
+.note-card-note-box {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.note-card-note {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 8px 32px 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink-well);
+  color: var(--ink-primary);
+  font: 15px/1.35 var(--font-ui);
+  caret-color: #4d84ff;
+  resize: none;
+  user-select: text;
+}
+
+.note-card-mic {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-card-mic:hover {
+  background: var(--ink-word-hover);
+  color: var(--ink-primary);
+}
+
+.note-card-mic.listening {
+  color: var(--ink-danger);
+  background: rgba(255, 69, 58, 0.18);
+}
+
+.note-card-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.note-card-status {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.note-card-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-secondary);
+}
+
+.note-card-hint-button {
+  padding: 1px 4px;
+  margin-left: -4px;
+  border-radius: 6px;
+}
+
+.note-card-hint-button:hover {
+  background: var(--ink-word-hover);
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin-top: 8px;
+}
+
+.note-card-delete {
+  height: 28px;
+  padding: 0 10px;
+  margin-left: -10px;
+  border-radius: 7px;
+  color: var(--ink-danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.note-card-delete:hover {
+  background: rgba(255, 98, 92, 0.14);
+}
+
+/* Save, with a menu beside it: one bright pill split by a hairline. */
+.note-card-split {
+  display: flex;
+  align-items: center;
+}
+
+.note-card-save,
+.note-card-save-menu {
+  height: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.note-card-save:hover,
+.note-card-save-menu:hover,
+.note-card-save-menu[aria-expanded="true"] {
+  background: #fff;
+}
+
+.note-card-save {
+  padding: 0 10px 0 14px;
+  border-radius: 7px 0 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note-card-split-rule {
+  position: relative;
+  align-self: stretch;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.note-card-split-rule::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.note-card-save-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  padding: 0;
+  border-radius: 0 7px 7px 0;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.note-card-popup {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  min-width: 148px;
+  padding: 4px;
+  border: 1px solid var(--ink-hairline);
+  border-radius: 10px;
+  background: #1c1c1e;
+}
+
+.note-card-popup-save {
+  right: 0;
+  bottom: calc(100% + 6px);
+}
+
+.note-card-popup-project {
+  left: -6px;
+  top: calc(100% + 4px);
+  max-width: 240px;
+}
+
+.note-card-popup-list {
+  max-height: 112px;
+  overflow-y: auto;
+}
+
+.note-card-popup-rule {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--ink-hairline);
+}
+
+.note-card-menu-item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--ink-primary);
+  font-size: 12px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card-menu-item:hover,
+.note-card-menu-item:focus-visible {
+  background: var(--ink-well-hover);
+}
+
+.note-card-menu-item[aria-checked="true"] {
+  font-weight: 600;
+}
+
+.note-card-menu-item:focus-visible {
+  outline-offset: -2px;
+}

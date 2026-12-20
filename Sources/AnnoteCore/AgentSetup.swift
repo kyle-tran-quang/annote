@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 
 /// PRD 5.15, "Agent setup", reading A (open #16): Annote shows the config for an MCP the user already uses and puts it on the clipboard.
@@ -24,89 +25,55 @@ public struct AgentSetupEntry: Equatable, Identifiable, Sendable {
     public var id: String { name }
 }
 
+/// The list and the texts live in `annote_core::agent_setup`.
 public enum AgentSetup {
+    private static func const(_ name: String) -> String { RustBridge.takeStringOrEmpty(annote_agent_setup_const(name)) }
+
     /// Figma's hosted server. The one address every Figma entry uses.
-    public static let remoteURL = "https://mcp.figma.com/mcp"
+    public static let remoteURL = const("remote_url")
 
     /// One entry per agent whose setup Figma's page spells out, then "Other" for any client that takes a URL.
     /// The shapes differ (a command, a command, JSON, different JSON, a bare URL), which is why this is a list and not one snippet.
-    public static let entries: [AgentSetupEntry] = [
-        AgentSetupEntry(name: "Claude Code", text: "claude mcp add --transport http figma \(remoteURL)", whereToPaste: "Terminal"),
-        AgentSetupEntry(name: "Codex", text: "codex mcp add figma --url \(remoteURL)", whereToPaste: "Terminal"),
-        // Cursor and VS Code both use JSON, with different keys. Do not merge them.
-        AgentSetupEntry(name: "Cursor", text: """
-            {
-              "mcpServers": {
-                "figma": {
-                  "url": "\(remoteURL)"
-                }
-              }
-            }
-            """, whereToPaste: nil),                  // Figma's page names no file for Cursor, and Cursor's own docs were not read.
-        AgentSetupEntry(name: "VS Code", text: """
-            {
-              "inputs": [],
-              "servers": {
-                "figma": {
-                  "url": "\(remoteURL)",
-                  "type": "http"
-                }
-              }
-            }
-            """, whereToPaste: "mcp.json"),            // Figma's page: "MCP: Open User Configuration", which edits mcp.json.
-        // Figma's page: "Add an MCP server over HTTP transport using this URL, then sign in to Figma."
-        AgentSetupEntry(name: "Other", text: remoteURL, whereToPaste: nil),
-    ]
+    public static let entries: [AgentSetupEntry] = {
+        guard let json = RustBridge.takeString(annote_agent_setup_entries_json()),
+              let list = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [[String: Any]] else { return [] }
+        return list.compactMap { e in
+            guard let name = e["name"] as? String, let text = e["text"] as? String else { return nil }
+            return AgentSetupEntry(name: name, text: text, whereToPaste: e["whereToPaste"] as? String)
+        }
+    }()
 
     public static func entry(named name: String) -> AgentSetupEntry? { entries.first { $0.name == name } }
 
     /// The step after pasting, in plain words. Figma's page and Claude Code's page both end with signing in: Figma says to sign in to Figma,
     /// and Claude Code says to run `/mcp` and follow the browser steps. One fixed line, for every agent.
-    public static let afterPaste = "Then sign in to Figma."
+    public static let afterPaste = const("after_paste")
 
     // MARK: any other MCP server
 
     /// A server the person names. The text is built in the shape the source documents for each agent, and nothing else is offered.
     public enum Custom {
         /// The agents for which a generic shape is documented in a source read for this guide. Codex is NOT here: its generic syntax was not read.
-        public static let agents = ["Claude Code", "Cursor", "VS Code"]
+        public static let agents: [String] = {
+            guard let json = RustBridge.takeString(annote_agent_setup_custom_agents_json()),
+                  let list = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String] else { return [] }
+            return list
+        }()
 
         /// A name that is safe to put in a command and in JSON: letters, digits, dash and underscore. Anything else is cleaned to a dash.
         public static func cleanName(_ raw: String) -> String? {
-            let t = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            let mapped = t.unicodeScalars.map { ("a"..."z").contains(Character($0)) || ("0"..."9").contains(Character($0)) || $0 == "-" || $0 == "_" ? Character($0) : "-" }
-            let out = String(mapped).split(separator: "-", omittingEmptySubsequences: true).joined(separator: "-")
-            return out.isEmpty ? nil : String(out.prefix(40))
+            RustBridge.takeString(annote_agent_setup_clean_name(raw))
         }
 
         /// An address Annote will write into a command: https only, a host, no spaces, no quotes, no shell characters. Local addresses are
         /// allowed over http (a server on this Mac), nothing else is. nil means refuse.
         public static func cleanURL(_ raw: String) -> String? {
-            let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !t.isEmpty, t.count <= 300, let u = URL(string: t), let scheme = u.scheme?.lowercased(), let host = u.host, !host.isEmpty else { return nil }
-            let local = host == "127.0.0.1" || host == "localhost"
-            guard scheme == "https" || (scheme == "http" && local) else { return nil }
-            // Nothing that could end a quote or start a second command when pasted into a terminal or a JSON string.
-            let banned = CharacterSet(charactersIn: " \t\r\n\"'`\\$;&|<>(){}*!#")
-            guard t.rangeOfCharacter(from: banned) == nil else { return nil }
-            return t
+            RustBridge.takeString(annote_agent_setup_clean_url(raw))
         }
 
         /// The text for one agent, or nil when the name or address is refused or the agent has no documented shape here.
         public static func text(agent: String, name rawName: String, url rawURL: String) -> String? {
-            guard agents.contains(agent), let name = cleanName(rawName), let url = cleanURL(rawURL) else { return nil }
-            switch agent {
-            case "Claude Code":
-                // `claude mcp add --transport http <name> <url>`, from Claude Code's own page.
-                return "claude mcp add --transport http \(name) \(url)"
-            case "Cursor":
-                // Figma's page shows this shape for Cursor.
-                return "{\n  \"mcpServers\": {\n    \"\(name)\": {\n      \"url\": \"\(url)\"\n    }\n  }\n}"
-            case "VS Code":
-                // Figma's page shows this shape for VS Code.
-                return "{\n  \"inputs\": [],\n  \"servers\": {\n    \"\(name)\": {\n      \"url\": \"\(url)\",\n      \"type\": \"http\"\n    }\n  }\n}"
-            default: return nil
-            }
+            RustBridge.takeString(annote_agent_setup_custom_text(agent, rawName, rawURL))
         }
     }
 }

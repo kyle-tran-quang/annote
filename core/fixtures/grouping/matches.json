@@ -1,0 +1,967 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "button"
+      },
+      "name" : "item 1, query \"button\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "BUTTON"
+      },
+      "name" : "item 1, query \"BUTTON\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "checkout"
+      },
+      "name" : "item 1, query \"checkout\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "payments"
+      },
+      "name" : "item 1, query \"payments\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "figma.com"
+      },
+      "name" : "item 1, query \"figma.com\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "node-id"
+      },
+      "name" : "item 1, query \"node-id\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "checkout button"
+      },
+      "name" : "item 1, query \"checkout button\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "checkout banana"
+      },
+      "name" : "item 1, query \"checkout banana\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : ""
+      },
+      "name" : "item 1, query \"\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "   "
+      },
+      "name" : "item 1, query \"   \""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "\t\n"
+      },
+      "name" : "item 1, query \"\\t\\n\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "mobile  higher"
+      },
+      "name" : "item 1, query \"mobile  higher\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "mobile,"
+      },
+      "name" : "item 1, query \"mobile,\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "moved the"
+      },
+      "name" : "item 1, query \"moved the\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : " button "
+      },
+      "name" : "item 1, query \" button \""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 1,
+        "query" : "Item"
+      },
+      "name" : "item 1, query \"Item\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "harbor-app"
+      },
+      "name" : "item 2, query \"harbor-app\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "feat/search"
+      },
+      "name" : "item 2, query \"feat/search\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "Search.swift"
+      },
+      "name" : "item 2, query \"Search.swift\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "cart"
+      },
+      "name" : "item 2, query \"cart\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "harbor swift"
+      },
+      "name" : "item 2, query \"harbor swift\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "build"
+      },
+      "name" : "item 2, query \"build\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "views/cart"
+      },
+      "name" : "item 2, query \"views/cart\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 2,
+        "query" : "repo"
+      },
+      "name" : "item 2, query \"repo\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "example.com"
+      },
+      "name" : "item 3, query \"example.com\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "skim"
+      },
+      "name" : "item 3, query \"skim\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "cafe"
+      },
+      "name" : "item 3, query \"cafe\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "CAFE"
+      },
+      "name" : "item 3, query \"CAFE\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "café"
+      },
+      "name" : "item 3, query \"café\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "CAFÉ"
+      },
+      "name" : "item 3, query \"CAFÉ\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "people notes"
+      },
+      "name" : "item 3, query \"people notes\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "cafes"
+      },
+      "name" : "item 3, query \"cafes\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "strasse"
+      },
+      "name" : "item 4, query \"strasse\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "straße"
+      },
+      "name" : "item 4, query \"straße\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "istanbul"
+      },
+      "name" : "item 4, query \"istanbul\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "İstanbul"
+      },
+      "name" : "item 4, query \"İstanbul\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "angstrom"
+      },
+      "name" : "item 4, query \"angstrom\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "ANGSTROM"
+      },
+      "name" : "item 4, query \"ANGSTROM\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "safari docs"
+      },
+      "name" : "item 4, query \"safari docs\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "1,586"
+      },
+      "name" : "item 4, query \"1,586\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "mock"
+      },
+      "name" : "item 4, query \"mock\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "v2.png"
+      },
+      "name" : "item 4, query \"v2.png\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 4,
+        "query" : "–"
+      },
+      "name" : "item 4, query \"–\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 5,
+        "query" : "a b c"
+      },
+      "name" : "item 5, query \"a b c\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 5,
+        "query" : "b\tc"
+      },
+      "name" : "item 5, query \"b\\tc\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 5,
+        "query" : "plain a"
+      },
+      "name" : "item 5, query \"plain a\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 5,
+        "query" : "ab"
+      },
+      "name" : "item 5, query \"ab\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 6,
+        "query" : "cafe"
+      },
+      "name" : "item 6, query \"cafe\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 6,
+        "query" : "café"
+      },
+      "name" : "item 6, query \"café\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 6,
+        "query" : "café"
+      },
+      "name" : "item 6, query \"café\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 6,
+        "query" : "menu cafe"
+      },
+      "name" : "item 6, query \"menu cafe\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 3,
+        "query" : "café"
+      },
+      "name" : "item 3, query \"café\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 7,
+        "query" : "かな"
+      },
+      "name" : "item 7, query \"かな\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 7,
+        "query" : "日本"
+      },
+      "name" : "item 7, query \"日本\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 7,
+        "query" : "カナ"
+      },
+      "name" : "item 7, query \"カナ\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 7,
+        "query" : "メモ"
+      },
+      "name" : "item 7, query \"メモ\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "naive"
+      },
+      "name" : "item 8, query \"naive\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "resume"
+      },
+      "name" : "item 8, query \"resume\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "RESUME"
+      },
+      "name" : "item 8, query \"RESUME\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "aeiou"
+      },
+      "name" : "item 8, query \"aeiou\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "àéîõü"
+      },
+      "name" : "item 8, query \"àéîõü\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 8,
+        "query" : "naïve resume"
+      },
+      "name" : "item 8, query \"naïve resume\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 9,
+        "query" : "item"
+      },
+      "name" : "item 9, query \"item\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 9,
+        "query" : "9"
+      },
+      "name" : "item 9, query \"9\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 9,
+        "query" : "note"
+      },
+      "name" : "item 9, query \"note\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 9,
+        "query" : "kind"
+      },
+      "name" : "item 9, query \"kind\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 10,
+        "query" : "final"
+      },
+      "name" : "item 10, query \"final\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 10,
+        "query" : "ﬁnal"
+      },
+      "name" : "item 10, query \"ﬁnal\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 10,
+        "query" : "fi"
+      },
+      "name" : "item 10, query \"fi\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 10,
+        "query" : "ungla"
+      },
+      "name" : "item 10, query \"ungla\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 11,
+        "query" : "🚀"
+      },
+      "name" : "item 11, query \"🚀\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 11,
+        "query" : "ship 🚀"
+      },
+      "name" : "item 11, query \"ship 🚀\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 11,
+        "query" : "ship it"
+      },
+      "name" : "item 11, query \"ship it\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 12,
+        "query" : "shout"
+      },
+      "name" : "item 12, query \"shout\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 12,
+        "query" : "SHOUT whisper"
+      },
+      "name" : "item 12, query \"SHOUT whisper\""
+    },
+    {
+      "expected" : {
+        "matches" : true
+      },
+      "input" : {
+        "itemId" : 12,
+        "query" : "whisper shout"
+      },
+      "name" : "item 12, query \"whisper shout\""
+    },
+    {
+      "expected" : {
+        "matches" : false
+      },
+      "input" : {
+        "itemId" : 12,
+        "query" : "SHOUTING"
+      },
+      "name" : "item 12, query \"SHOUTING\""
+    }
+  ],
+  "items" : [
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f1.md",
+      "id" : 1,
+      "image" : null,
+      "kind" : "Frame",
+      "note" : "Moved the Button higher",
+      "project" : "p",
+      "props" : {
+        "file" : "Payments UI",
+        "link" : "https://www.figma.com/design/X/Pay?node-id=1-3"
+      },
+      "starred" : false,
+      "title" : "Checkout, mobile"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f2.md",
+      "id" : 2,
+      "image" : null,
+      "kind" : "Build",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+        "branch" : "feat/search",
+        "files" : [
+          "Sources/Views/Search.swift",
+          "Sources/Views/Cart.swift"
+        ],
+        "repo" : "harbor-app"
+      },
+      "starred" : false,
+      "title" : "Build feat/search"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f3.md",
+      "id" : 3,
+      "image" : null,
+      "kind" : "Text",
+      "note" : "Café",
+      "project" : "p",
+      "props" : {
+        "quote" : "People skim.",
+        "site" : "example.com"
+      },
+      "starred" : false,
+      "title" : "Notes"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f4.md",
+      "id" : 4,
+      "image" : null,
+      "kind" : "Image",
+      "note" : "Straße und İstanbul",
+      "project" : "p",
+      "props" : {
+        "app" : "Safari",
+        "dropped" : "Mock up v2.png",
+        "size" : "1,586 x 1,026",
+        "window" : "Docs – Ångström"
+      },
+      "starred" : false,
+      "title" : "Screenshot of Safari"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f5.md",
+      "id" : 5,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "a b\tc",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Plain"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f6.md",
+      "id" : 6,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Café menu",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Decomposed"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f7.md",
+      "id" : 7,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "日本語のメモ",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "かな"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f8.md",
+      "id" : 8,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "naïve résumé ÀÉÎÕÜ",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Accents"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f9.md",
+      "id" : 9,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Item 9"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f10.md",
+      "id" : 10,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "ﬁnal ǅungla",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Ligature"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f11.md",
+      "id" : 11,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "Ship it 🚀 now",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Emoji"
+    },
+    {
+      "created" : "2026-12-08T12:00:00Z",
+      "edited" : null,
+      "fileName" : "f12.md",
+      "id" : 12,
+      "image" : null,
+      "kind" : "Note",
+      "note" : "SHOUT and Whisper",
+      "project" : "p",
+      "props" : {
+
+      },
+      "starred" : false,
+      "title" : "Upper"
+    }
+  ],
+  "note" : "`LibraryGrouping.matches`: every word of the query (split on white space) has to be found in the note, title, props text or changed files. Case and accents are ignored. A query with no words matches everything. `items` is the list the cases draw from."
+}

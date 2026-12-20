@@ -29,5 +29,7 @@ git push origin HEAD
 GH_HOST=github.com gh release create "$tag" "dist/$base.dmg" "dist/$base.zip" "dist/$base.sha256" \
   --repo "$repo" --title "Annote $version" --notes "$notes
 
-First open: right-click Annote, then Open. The app is not notarized."
+Mac: right-click Annote, then Open the first time. The app is not notarized.
+
+Windows: the installer is attached a few minutes after this release by the Windows release workflow. It is not signed, so Windows shows \"Windows protected your PC\". Choose More info, then Run anyway."
 echo "Released $tag"

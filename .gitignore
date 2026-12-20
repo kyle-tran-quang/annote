@@ -23,3 +23,6 @@ windows/ui/dist/
 
 # The fast local app build (scripts/bundle.sh)
 .build-fast/
+
+# Built by scripts/build-core.sh
+bindings/swift/lib/

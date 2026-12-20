@@ -1,0 +1,195 @@
+/* The small island states (Pill.tsx). Colours and sizes come from tokens.css. Metrics follow IslandLayout.swift. */
+
+.island-shape.pill {
+  display: block;
+  box-sizing: border-box;
+  border-radius: 22px;
+  color: var(--ink-primary);
+  font: 13px/1.35 var(--font-ui);
+  text-align: left;
+}
+
+/* tokens.css resets every island button with `html.island button` (specificity 0,1,2), so button rules here carry `html.island` too. */
+
+/* A state that is one big button (collapsed with gestures on, peek). No default button chrome. */
+html.island button.island-shape {
+  background: var(--island-bg);
+}
+
+html.island button.pill-whole {
+  display: block;
+  border: 0;
+  margin: 0;
+}
+
+/* The focus ring is drawn inside the shape: the window is exactly the shape's size, so a ring outside would be cut. */
+html.island .pill-whole:focus-visible {
+  outline-offset: -4px;
+}
+
+/* collapsed */
+.pill-collapsed {
+  min-width: 96px;
+  max-width: 220px;
+  height: 36px;
+  border-radius: 18px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill-name {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* peek */
+.pill-peek {
+  width: 460px;
+  max-width: 460px;
+  padding: 14px 16px;
+  border-radius: 24px;
+}
+
+.pill-peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 20px;
+}
+
+.pill-project {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.pill-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.pill-peek-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin-top: 8px;
+}
+
+.pill-does {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-left: 4px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* selecting, confirm, undo */
+.pill-toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 28px;
+  border-radius: 20px;
+}
+
+.pill-selecting {
+  min-width: 280px;
+}
+
+.pill-confirm {
+  min-width: 200px;
+}
+
+.pill-undo {
+  min-width: 240px;
+  gap: 12px;
+  padding: 0 16px 0 28px;
+  justify-content: space-between;
+}
+
+.pill-line {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* error and nudge */
+.pill-card {
+  width: 380px;
+  padding: 14px 16px 16px;
+  border-radius: 24px;
+}
+
+.pill-text {
+  margin: 0;
+  font-size: 13px;
+  user-select: text;
+}
+
+.pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin-top: 12px;
+}
+
+.pill-actions-nudge {
+  gap: 4px;
+}
+
+.pill-actions-nudge .pill-does {
+  flex: 1;
+  white-space: normal;
+  overflow: visible;
+}
+
+.pill-actions-nudge .pill-button {
+  margin-left: auto;
+  flex: none;
+}
+
+/* buttons */
+html.island .pill-button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--ink-well);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+html.island .pill-button:hover {
+  background: var(--ink-well-hover);
+}
+
+html.island .pill-button:active {
+  background: var(--ink-well-pressed);
+}
+
+html.island .pill-button.pill-button-prominent {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+}
+
+html.island .pill-button.pill-button-prominent:hover,
+html.island .pill-button.pill-button-prominent:active {
+  background: #fff;
+}

@@ -1,0 +1,153 @@
+.firstrun-page {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  background: #1c1c1e;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.firstrun-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.firstrun-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.firstrun-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.firstrun-examples-heading {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.5px;
+}
+
+.firstrun-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.firstrun-example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.firstrun-example-head {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.firstrun-example-body {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.35;
+}
+
+.firstrun-private-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.firstrun-private-head {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.firstrun-private-body {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+.firstrun-perm-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.firstrun-perm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  gap: 12px;
+}
+
+.firstrun-perm-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.firstrun-perm-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.firstrun-perm-why {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.firstrun-try-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 0;
+}
+
+.firstrun-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+.firstrun-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: 0.15s;
+}
+
+.firstrun-btn.primary {
+  background: var(--lib-accent, #007aff);
+}
+
+.firstrun-btn:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,160 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "targets" : [
+
+        ]
+      },
+      "input" : {
+        "stored" : [
+
+        ]
+      },
+      "name" : "nothing stored"
+    },
+    {
+      "expected" : {
+        "targets" : [
+          {
+            "name" : "Ok",
+            "url" : "file:///Applications/Ok.app"
+          }
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "Ok",
+            "url" : "file:///Applications/Ok.app"
+          }
+        ]
+      },
+      "name" : "one good entry"
+    },
+    {
+      "expected" : {
+        "targets" : [
+          {
+            "name" : "Padded",
+            "url" : "file:///a/Padded.app"
+          }
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "  Padded \n",
+            "url" : "file:///a/Padded.app"
+          }
+        ]
+      },
+      "name" : "the name is trimmed"
+    },
+    {
+      "expected" : {
+        "targets" : [
+
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "",
+            "url" : "file:///x.app"
+          },
+          {
+            "name" : "   ",
+            "url" : "file:///y.app"
+          }
+        ]
+      },
+      "name" : "an empty or blank name is skipped"
+    },
+    {
+      "expected" : {
+        "targets" : [
+
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "Web",
+            "url" : "https://example.com/x"
+          }
+        ]
+      },
+      "name" : "a url that is not a file is skipped"
+    },
+    {
+      "expected" : {
+        "targets" : [
+
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "url" : "file:///y.app"
+          },
+          {
+            "name" : "No url"
+          }
+        ]
+      },
+      "name" : "an entry with no name or no url is skipped"
+    },
+    {
+      "expected" : {
+        "targets" : [
+          {
+            "name" : "Ok",
+            "url" : "file:///Applications/Ok.app"
+          }
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "Ok",
+            "url" : "file:///Applications/Ok.app"
+          },
+          {
+            "name" : "Ok again",
+            "url" : "file:///Applications/Ok.app"
+          }
+        ]
+      },
+      "name" : "the same url twice keeps the first"
+    },
+    {
+      "expected" : {
+        "targets" : [
+          {
+            "name" : "B",
+            "url" : "file:///b.app"
+          },
+          {
+            "name" : "A",
+            "url" : "file:///a.app"
+          }
+        ]
+      },
+      "input" : {
+        "stored" : [
+          {
+            "name" : "B",
+            "url" : "file:///b.app"
+          },
+          {
+            "name" : "A",
+            "url" : "file:///a.app"
+          }
+        ]
+      },
+      "name" : "order is kept"
+    }
+  ],
+  "note" : "What is stored (a list of name and url) in, the list that is kept out. A damaged entry is skipped, never fatal. Only file URLs are kept. On Windows the Rust port stores a name and a path, and reads `file://` followed by the path as the same thing, and refuses a path that is not absolute."
+}

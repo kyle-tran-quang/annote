@@ -23,6 +23,30 @@ Updated 2026-12-08, after the first build was tried. The earlier version of this
 | Looking at the UI | `AnnoteChecks --shots <folder>` draws the Library and Settings to PNG. `Annote --render-previews <folder>` draws the island. This shell cannot take screenshots |
 | Git | Remote `kyle-tran-quang/annote` on github.com |
 | Signing identities | 1 (Apple Development, valid to 2027-12-08). `bundle.sh` uses it. `package.sh` stays ad hoc. `xcode-select` points at Xcode |
+| Windows | Tauri 2 and React over the shared Rust core, sub-tasks 1 to 10 of `windows-port-plan.md`. Unsigned NSIS installer on the GitHub release. **Never run on Windows from the sessions that built it.** In-app updater and feedback are built (2026-12-20) but untried on Windows. See "Changed 2026-12-20" below |
+
+## Changed 2026-12-20 (Windows packaging, sub-task 10)
+
+Sub-task 10 of `windows-port-plan.md` is done and awaits owner sign-off. Windows is now distributed as an unsigned NSIS installer, per user, named `Annote-<version>-windows-x64-setup.exe`, with `Annote-<version>-windows-x64.sha256` beside it, both on the same GitHub release as the Mac files. `.github/workflows/windows-release.yml` builds them when the release is published. `.github/workflows/windows.yml` builds the installer on every push as a workflow artifact. The version for both platforms is the repo-root `VERSION` file, and CI passes it to Tauri. The Windows file is not named `Annote-<version>.zip`, because the Mac updater looks for that exact name. README has a Windows install section and DEVELOPING has the Windows requirements, commands and release steps.
+
+**Verified (on macOS only):**
+- `cargo test --workspace` and `npm test` in `windows/ui` passed on the Mac when sub-tasks 8 and 9 were done (plan: 190 core and 468 Windows tests at sub-task 8, 666 Rust tests and 141 UI tests at sub-task 9). `cargo clippy --workspace --all-targets -- -D warnings` was clean at sub-task 8.
+- `cargo check --target x86_64-pc-windows-msvc` type-checks the Windows code (with a stand-in `llvm-rc`). That is a type check, not a build or a run.
+- The core is checked against the Swift code by the fixtures (`scripts/fixtures.sh --check`).
+- The Tauri docs say the default WebView2 mode is `downloadBootstrapper` and that the NSIS installer is per user by default (https://v2.tauri.app/distribute/windows-installer/, read 2026-12-20).
+
+**Not verified on Windows:**
+- The installer. Nobody has built, installed, run or uninstalled it, on a real machine or on a runner from this session. Neither workflow has run on a Windows runner from this session.
+- That the installer fetches WebView2 on a Windows 10 machine without it.
+- Everything behind `#[cfg(windows)]`: the non-activating island, `RegisterHotKey`, double tap, hot corner, capture, clipboard formats, tray, taskbar, the `library` window, file drops, Show in folder, Mica or solid backdrop. The plan's sub-tasks 5 to 8 list each one. The Proto Lab checklists in `windows/prototypes/` have not been run by a person.
+- Dictation on device, and whether it needs a network. This is the open risk to the local-first rule.
+- HEIC import (needs the HEIF Image Extensions from the Store) and that items written on Windows open in the Mac app (rests on fixture parity, never tried).
+- SmartScreen behavior with this installer. The README says what to click, and that text has not been checked against a real warning.
+
+**Not done (open work):**
+- **Windows updater and feedback: built 2026-12-20, never run.** Both go through the `Net` service (`win/net.rs`), which runs `curl.exe` from System32. **Verified on the Mac:** the state machine (check, Update, Restart, failures, late events, button-press-only), the curl argument lists, the redirect and host rules, the size and SHA-256 check, the installer path guard, and the SHA-256 against published vectors. **Unverified, needs Windows and a real release:** every curl flag on a real `curl.exe`, `%{http_code}` and `-o NUL` quoting, GitHub's real redirect headers, the installer starting detached, the NSIS flags `/P /UPDATE /R` (read from Tauri's installer script, not run), the installer closing the running app through the Restart Manager, SmartScreen on a downloaded installer, and `ShellExecuteW` opening the release page. The first real update needs a release newer than the installed one. The release workflow has to upload `Annote-<v>-windows-x64-setup.exe` with the digest GitHub adds.
+- Delete is permanent on Windows (no Recycle Bin), and a deleted project cannot be undone. Screenshot from the Library's Add menu and Ask are not built. See sub-tasks 6 and 8 in the plan.
+- Code signing. See Windows signing in `DEVELOPING.md`.
 
 ## Changed 2026-12-18, last (pinch to zoom and two-finger swipe on the item page)
 

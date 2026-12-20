@@ -1,0 +1,122 @@
+/* Owner: the handoff agent. The Hand off section of the project settings page. Only --lib-* tokens, no colours of its own. */
+.lib-handoff {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lib-space) * 1.5);
+  padding-top: calc(var(--lib-space) * 2);
+  border-top: 1px solid var(--lib-hairline);
+}
+.lib-handoff-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.lib-handoff-text,
+.lib-handoff-status,
+.lib-handoff-result {
+  margin: 0;
+  color: var(--lib-text-2);
+  overflow-wrap: anywhere;
+}
+.lib-handoff-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lib-text-3);
+}
+.lib-handoff-scopes,
+.lib-handoff-actions,
+.lib-handoff-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lib-space);
+}
+.lib-handoff-scope,
+.lib-handoff-button,
+.lib-handoff-target-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lib-space);
+  min-height: 32px;
+  padding: 0 calc(var(--lib-space) * 1.5);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  background: var(--lib-surface);
+  color: var(--lib-text);
+  transition: background var(--lib-motion);
+}
+.lib-handoff-scope-count {
+  color: var(--lib-text-3);
+}
+.lib-handoff-scope:hover:not(:disabled),
+.lib-handoff-button:hover:not(:disabled),
+.lib-handoff-target-pick:hover {
+  background: var(--lib-surface-2);
+}
+.lib-handoff-scope[aria-pressed="true"],
+.lib-handoff-target-pick[aria-pressed="true"],
+.lib-handoff-primary {
+  border-color: var(--lib-accent);
+  background: var(--lib-accent);
+  color: var(--lib-accent-text);
+}
+.lib-handoff-scope[aria-pressed="true"] .lib-handoff-scope-count {
+  color: var(--lib-accent-text);
+}
+.lib-handoff-scope:disabled,
+.lib-handoff-button:disabled {
+  opacity: 0.5;
+}
+.lib-handoff-prompt {
+  margin: 0;
+  padding: calc(var(--lib-space) * 1.5);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius);
+  background: var(--lib-surface);
+  color: var(--lib-text);
+  font: 13px/1.5 var(--lib-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lib-handoff-error {
+  color: var(--lib-danger);
+}
+.lib-handoff-targets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lib-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-handoff-target {
+  display: flex;
+  gap: var(--lib-space);
+}
+.lib-handoff-field {
+  flex: 1;
+  min-width: 200px;
+  min-height: 32px;
+  padding: 0 var(--lib-space);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  background: var(--lib-bg);
+}
+.lib-handoff-details {
+  color: var(--lib-text-2);
+}
+.lib-handoff-summary {
+  cursor: default;
+}
+.lib-handoff-file {
+  color: var(--lib-text);
+  font-family: var(--lib-mono);
+  font-size: 12px;
+}
+.lib-handoff-path {
+  margin: 0;
+  color: var(--lib-text-2);
+  font: 12px/1.4 var(--lib-mono);
+  overflow-wrap: anywhere;
+  user-select: text;
+}

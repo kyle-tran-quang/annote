@@ -1,0 +1,848 @@
+{
+  "cases" : [
+    {
+      "backdrop_image" : null,
+      "name" : "preset-mist",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-mist.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-paper",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-paper.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "paper"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-sand",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-sand.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "sand"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-clay",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-clay.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "clay"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-sage",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-sage.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "sage"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-fog",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-fog.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "fog"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-graphite",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-graphite.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "graphite"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-midnight",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-midnight.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "midnight"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-forest",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-forest.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "forest"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-umber",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-umber.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "umber"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preset-black",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preset-black.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "black"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "colour",
+      "output" : {
+        "height" : 132,
+        "png" : "out/colour.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "b" : 0.59999999999999998,
+          "g" : 0.40000000000000002,
+          "kind" : "color",
+          "r" : 0.20000000000000001
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "size-wide",
+      "output" : {
+        "height" : 132,
+        "png" : "out/size-wide.png",
+        "width" : 235
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "wide",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "size-standard",
+      "output" : {
+        "height" : 144,
+        "png" : "out/size-standard.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "sand"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "standard",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "size-square",
+      "output" : {
+        "height" : 192,
+        "png" : "out/size-square.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "sage"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "square",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "size-custom-wide",
+      "output" : {
+        "height" : 180,
+        "png" : "out/size-custom-wide.png",
+        "width" : 300
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "fog"
+        },
+        "corners" : 30,
+        "custom_height" : 180,
+        "custom_width" : 300,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "size-custom-tall",
+      "output" : {
+        "height" : 260,
+        "png" : "out/size-custom-tall.png",
+        "width" : 140
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "paper"
+        },
+        "corners" : 30,
+        "custom_height" : 260,
+        "custom_width" : 140,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "custom",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "padding-0-corners-0",
+      "output" : {
+        "height" : 100,
+        "png" : "out/padding-0-corners-0.png",
+        "width" : 160
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 0,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 0,
+        "shadow" : 0,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "padding-100-corners-100",
+      "output" : {
+        "height" : 180,
+        "png" : "out/padding-100-corners-100.png",
+        "width" : 240
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "graphite"
+        },
+        "corners" : 100,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 100,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "shadow-0",
+      "output" : {
+        "height" : 132,
+        "png" : "out/shadow-0.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 0,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "shadow-max",
+      "output" : {
+        "height" : 156,
+        "png" : "out/shadow-max.png",
+        "width" : 216
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 100,
+        "padding" : 70,
+        "shadow" : 100,
+        "size" : "auto",
+        "softness" : 100
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "scale-0.5",
+      "output" : {
+        "height" : 66,
+        "png" : "out/scale-0.5.png",
+        "width" : 96
+      },
+      "scale" : 0.5,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "scale-0.25",
+      "output" : {
+        "height" : 33,
+        "png" : "out/scale-0.25.png",
+        "width" : 48
+      },
+      "scale" : 0.25,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "preview-decode",
+      "output" : {
+        "height" : 132,
+        "png" : "out/preview-decode.png",
+        "width" : 192
+      },
+      "scale" : 0.25,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "midnight"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        640,
+        400
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "true-size-larger",
+      "output" : {
+        "height" : 132,
+        "png" : "out/true-size-larger.png",
+        "width" : 192
+      },
+      "scale" : 0.5,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        320,
+        200
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "transparent-source",
+      "output" : {
+        "height" : 144,
+        "png" : "out/transparent-source.png",
+        "width" : 144
+      },
+      "scale" : 1,
+      "source" : "gradient",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "mist"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        120,
+        120
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "checker-source",
+      "output" : {
+        "height" : 52,
+        "png" : "out/checker-source.png",
+        "width" : 76
+      },
+      "scale" : 1,
+      "source" : "checker",
+      "style" : {
+        "background" : {
+          "kind" : "preset",
+          "preset" : "clay"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        64,
+        40
+      ]
+    },
+    {
+      "backdrop_image" : "bg",
+      "name" : "image-backdrop",
+      "output" : {
+        "height" : 132,
+        "png" : "out/image-backdrop.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "image",
+          "name" : "bg-0a1b2c3d.png"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    },
+    {
+      "backdrop_image" : null,
+      "name" : "image-backdrop-missing",
+      "output" : {
+        "height" : 132,
+        "png" : "out/image-backdrop-missing.png",
+        "width" : 192
+      },
+      "scale" : 1,
+      "source" : "redblue",
+      "style" : {
+        "background" : {
+          "kind" : "image",
+          "name" : "bg-0a1b2c3d.png"
+        },
+        "corners" : 30,
+        "custom_height" : 1000,
+        "custom_width" : 1600,
+        "distance" : 50,
+        "padding" : 40,
+        "shadow" : 50,
+        "size" : "auto",
+        "softness" : 50
+      },
+      "true_size" : [
+        160,
+        100
+      ]
+    }
+  ],
+  "note" : "Real PictureRenderer output on a Mac. `source` and `backdrop_image` name files in src/ (src/<name>.png). `output.png` is in out/, and width and height are exact. The Rust renderer draws with a different rasteriser, so its pixels are compared with a tolerance (core/src/tests_render.rs), not byte for byte. `style` writes every PictureStyle field: background kind (preset, color with r g b 0 to 1, or image with the library name), padding, corners, shadow, softness, distance, size (auto, wide, standard, square, custom), custom_width, custom_height."
+}

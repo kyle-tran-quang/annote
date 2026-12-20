@@ -1,0 +1,13 @@
+[package]
+name = "annote-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "C ABI static library exposing annote-core to Swift on macOS."
+license = "MIT"
+
+[lib]
+name = "annote_core"
+crate-type = ["staticlib"]
+
+[dependencies]
+annote-core = { path = "../../core" }

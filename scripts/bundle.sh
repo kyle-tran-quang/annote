@@ -61,6 +61,8 @@ downloads="$(usage NSDownloadsFolderUsageDescription)"
 #   RELEASE=1  the real release build (-O, whole module). scripts/package.sh sets it, and a release is checked below.
 # Why its own scratch folder: scripts/check.sh builds plain debug in .build. Changing the flags in one folder makes SwiftPM rebuild
 # everything each time (measured: 6 to 12 s each way), so the two builds would undo each other's work.
+"$root/scripts/build-core.sh"
+
 if [ "${RELEASE:-}" = "1" ]; then
   config=release; scratch=(); extra=()
   echo "Building release"

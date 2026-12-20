@@ -1,0 +1,376 @@
+/* The panel. Uses the island tokens (tokens.css). Mac sizes: IslandLayout.panelWidth 500, panelBodyHeight 430.
+   Every rule is under .panel so it beats `html.island button` in tokens.css. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  max-height: 430px;
+  padding: 14px 16px 12px;
+  /* Secondary ink for small text, so it stays above 4.5:1 on the hover wells too. */
+  --panel-muted: var(--ink-secondary);
+}
+
+.panel-muted {
+  color: var(--panel-muted);
+}
+
+/* buttons */
+.panel-button,
+.panel-text-button {
+  flex: none;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-button {
+  background: var(--ink-well);
+}
+.panel-text-button {
+  color: var(--ink-secondary);
+}
+.panel-button:hover:not(:disabled) {
+  background: var(--ink-well-hover);
+}
+.panel-text-button:hover:not(:disabled) {
+  background: var(--ink-word-hover);
+  color: var(--ink-primary);
+}
+.panel-button:active:not(:disabled) {
+  background: var(--ink-well-pressed);
+}
+.panel-text-button[data-active="true"] {
+  color: var(--ink-primary);
+  background: var(--ink-well);
+}
+.panel-prominent {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+}
+.panel-prominent:hover:not(:disabled) {
+  background: #fff;
+}
+.panel-button:disabled,
+.panel-text-button:disabled {
+  opacity: 0.4;
+}
+
+/* header */
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-height: 28px;
+}
+.panel-project {
+  display: contents;
+}
+.panel-project-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  min-height: 28px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-project-button:hover {
+  background: var(--ink-word-hover);
+}
+.panel-project-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink-secondary);
+  border-bottom: 1.5px solid var(--ink-secondary);
+  transform: translateY(-2px) rotate(45deg);
+}
+.panel-project-button[aria-expanded="true"] .panel-chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+.panel-project-input {
+  flex: 0 1 180px;
+  height: 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/* the project list opens in the flow, under the header, so the window grows to hold it */
+.panel-menu {
+  order: 3;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding: 4px;
+  background: var(--ink-well);
+  border-radius: 10px;
+}
+.panel-menu-item {
+  display: block;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-menu-item:hover {
+  background: var(--ink-well-hover);
+}
+.panel-menu-item[aria-checked="true"] {
+  font-weight: 600;
+  background: var(--ink-word-hover);
+}
+.panel-menu-new {
+  margin-top: 2px;
+  border-top: 1px solid var(--ink-hairline);
+  border-radius: 0 0 7px 7px;
+  color: var(--ink-secondary);
+}
+
+/* fields */
+.panel-field {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  margin-top: 10px;
+  padding: 0 12px;
+  background: var(--ink-well);
+  border-radius: 9px;
+  flex: none;
+}
+.panel-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  user-select: text;
+}
+.panel-input::placeholder {
+  color: var(--panel-muted);
+}
+.panel-input:focus {
+  outline: none;
+}
+.panel-input:focus-visible {
+  outline: none;
+}
+.panel-mic {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.panel-mic:hover {
+  background: var(--ink-word-hover);
+  color: var(--ink-primary);
+}
+.panel-mic.listening {
+  color: var(--ink-danger);
+  background: rgba(255, 69, 58, 0.18);
+}
+.panel-field:focus-within,
+.panel-edit-input:focus,
+.panel-project-input:focus {
+  box-shadow: 0 0 0 2px #78a9ff;
+}
+.panel-field:focus-within {
+  border-radius: 9px;
+}
+.panel-edit-input {
+  height: 28px;
+  padding: 0 8px;
+  background: var(--ink-well);
+  border-radius: 7px;
+}
+.panel-project-input {
+  padding: 0 8px;
+  margin-left: -8px;
+  background: var(--ink-well);
+  border-radius: 8px;
+}
+
+/* body */
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 10px;
+}
+.panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* room for the focus ring and the hover wells, which are wider than the rows */
+  margin: 0 -6px;
+  padding: 2px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-cap-stroke) transparent;
+}
+.panel-empty {
+  margin: 4px 0 0;
+  color: var(--panel-muted);
+}
+
+/* timeline */
+.panel-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ink-hairline);
+}
+.panel-row-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 8px;
+  text-align: left;
+}
+.panel-row-open:hover {
+  background: var(--ink-well);
+}
+.panel-row-note {
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.panel-row-note.panel-muted {
+  font-weight: 400;
+}
+.panel-row-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+}
+.panel-row-what {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-row-meta time {
+  flex: none;
+}
+.panel-row-edit-column {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* summary */
+.panel-week {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.panel-week-label {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+.panel-week .panel-button {
+  margin-left: 6px;
+}
+.panel-summary-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.panel-heading {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--panel-muted);
+}
+.panel-heading:first-child {
+  margin-top: 0;
+}
+.panel-summary-item {
+  align-self: stretch;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.panel-summary-item:hover {
+  background: var(--ink-well);
+}
+.panel-summary-nonote,
+.panel-summary-text {
+  margin: 0;
+  font-size: 12px;
+}
+.panel-summary-nonote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+.panel-id {
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--ink-primary);
+}
+.panel-id:hover {
+  background: var(--ink-well);
+}
+
+/* footer */
+.panel-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  margin-top: 8px;
+}

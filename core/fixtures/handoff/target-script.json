@@ -1,0 +1,405 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "steps" : [
+
+        ]
+      },
+      "input" : {
+        "ops" : [
+
+        ]
+      },
+      "name" : "nothing ships in the list"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///Applications/Terminal.app",
+            "targets" : [
+              {
+                "name" : "Terminal",
+                "url" : "file:///Applications/Terminal.app"
+              }
+            ],
+            "url" : "file:///Applications/Terminal.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///Applications/Editor.app",
+            "targets" : [
+              {
+                "name" : "Terminal",
+                "url" : "file:///Applications/Terminal.app"
+              },
+              {
+                "name" : "Editor",
+                "url" : "file:///Applications/Editor.app"
+              }
+            ],
+            "url" : "file:///Applications/Editor.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///Applications/Terminal.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///Applications/Editor.app"
+          }
+        ]
+      },
+      "name" : "add chooses the app and names it from the file, a second is chosen too"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///Applications/Terminal.app",
+            "targets" : [
+              {
+                "name" : "Terminal",
+                "url" : "file:///Applications/Terminal.app"
+              }
+            ],
+            "url" : "file:///Applications/Terminal.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///Applications/Editor.app",
+            "targets" : [
+              {
+                "name" : "Terminal",
+                "url" : "file:///Applications/Terminal.app"
+              },
+              {
+                "name" : "Editor",
+                "url" : "file:///Applications/Editor.app"
+              }
+            ],
+            "url" : "file:///Applications/Editor.app"
+          },
+          {
+            "added" : false,
+            "op" : "addAgain",
+            "selected" : "file:///Applications/Terminal.app",
+            "targets" : [
+              {
+                "name" : "Terminal",
+                "url" : "file:///Applications/Terminal.app"
+              },
+              {
+                "name" : "Editor",
+                "url" : "file:///Applications/Editor.app"
+              }
+            ],
+            "url" : "file:///Applications/Terminal.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///Applications/Terminal.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///Applications/Editor.app"
+          },
+          {
+            "op" : "addAgain",
+            "url" : "file:///Applications/Terminal.app"
+          }
+        ]
+      },
+      "name" : "the same app twice is refused and then chosen"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///b/B.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///b/B.app"
+          },
+          {
+            "added" : null,
+            "op" : "select",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///a/A.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///b/B.app"
+          },
+          {
+            "op" : "select",
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "name" : "select moves the choice"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///b/B.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///b/B.app"
+          },
+          {
+            "added" : null,
+            "op" : "select",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///zzz/Gone.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///a/A.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///b/B.app"
+          },
+          {
+            "op" : "select",
+            "url" : "file:///zzz/Gone.app"
+          }
+        ]
+      },
+      "name" : "a choice that is not in the list falls back to the first"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///b/B.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///b/B.app"
+          },
+          {
+            "added" : null,
+            "op" : "remove",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              }
+            ],
+            "url" : "file:///b/B.app"
+          },
+          {
+            "added" : null,
+            "op" : "remove",
+            "selected" : null,
+            "targets" : [
+
+            ],
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///a/A.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///b/B.app"
+          },
+          {
+            "op" : "remove",
+            "url" : "file:///b/B.app"
+          },
+          {
+            "op" : "remove",
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "name" : "remove drops it and the choice falls back to the first, then to none"
+    },
+    {
+      "expected" : {
+        "steps" : [
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///a/A.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          },
+          {
+            "added" : true,
+            "op" : "add",
+            "selected" : "file:///b/B.app",
+            "targets" : [
+              {
+                "name" : "A",
+                "url" : "file:///a/A.app"
+              },
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///b/B.app"
+          },
+          {
+            "added" : null,
+            "op" : "remove",
+            "selected" : "file:///b/B.app",
+            "targets" : [
+              {
+                "name" : "B",
+                "url" : "file:///b/B.app"
+              }
+            ],
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "input" : {
+        "ops" : [
+          {
+            "op" : "add",
+            "url" : "file:///a/A.app"
+          },
+          {
+            "op" : "add",
+            "url" : "file:///b/B.app"
+          },
+          {
+            "op" : "remove",
+            "url" : "file:///a/A.app"
+          }
+        ]
+      },
+      "name" : "removing the app that is not chosen keeps the choice"
+    }
+  ],
+  "note" : "Operations on a fresh list and the list and the chosen app after each. `add` answers true when the app was new and chooses it. `addAgain` is what the sheet does with an app already in the list: add is refused (false), then the app is chosen. `selected` is the chosen app if it is still in the list, otherwise the first, otherwise null."
+}

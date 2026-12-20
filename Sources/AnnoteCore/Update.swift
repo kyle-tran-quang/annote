@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 
 // Update check. The only network call besides Figma (AGENTS.md "Non-negotiables"). It runs only when the person presses
@@ -12,26 +13,18 @@ import Foundation
 // for 1.1.1, 1.1.2 and 1.2. Not verified: the Settings button in a running app, and unauthenticated rate limits (60 an hour per IP).
 // Parsed defensively.
 
-/// A dotted version such as "0.1", "1.2.3" or "v0.2". Anything after a "-" (a pre-release label) is ignored.
+/// A dotted version such as "0.1", "1.2.3" or "v0.2". Anything after a "-" (a pre-release label) is ignored. The rules live in `annote_core::update`.
 public struct AppVersion: Comparable, Equatable, Sendable {
     public let parts: [Int]
     public init?(_ text: String) {
-        var s = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if s.hasPrefix("v") || s.hasPrefix("V") { s.removeFirst() }
-        s = String(s.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
-        let nums = s.split(separator: ".", omittingEmptySubsequences: false).map { Int($0) }
-        guard !nums.isEmpty, nums.allSatisfy({ $0 != nil && $0! >= 0 }) else { return nil }
-        parts = nums.map { $0! }
+        guard let json = RustBridge.takeString(annote_app_version_parse(text)),
+              let o = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+              let nums = o["parts"] as? [NSNumber] else { return nil }
+        parts = nums.map(\.intValue)
     }
     /// "0.1" equals "0.1.0".
-    public static func < (a: AppVersion, b: AppVersion) -> Bool {
-        for i in 0..<max(a.parts.count, b.parts.count) {
-            let x = i < a.parts.count ? a.parts[i] : 0, y = i < b.parts.count ? b.parts[i] : 0
-            if x != y { return x < y }
-        }
-        return false
-    }
-    public static func == (a: AppVersion, b: AppVersion) -> Bool { !(a < b) && !(b < a) }
+    public static func < (a: AppVersion, b: AppVersion) -> Bool { annote_app_version_compare(a.text, b.text) < 0 }
+    public static func == (a: AppVersion, b: AppVersion) -> Bool { annote_app_version_compare(a.text, b.text) == 0 }
     public var text: String { parts.map(String.init).joined(separator: ".") }
 }
 
@@ -46,9 +39,11 @@ public enum UpdateResult: Equatable, Sendable {
 public typealias UpdateTransport = @Sendable (URL) async throws -> Data
 
 public enum UpdateCheck {
-    public static let owner = "kyle-tran-quang", repo = "annote"
-    public static let releasesPage = URL(string: "https://github.com/\(owner)/\(repo)/releases")!
-    public static let latestURL = URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases/latest")!
+    private static func const(_ name: String) -> String { RustBridge.takeStringOrEmpty(annote_update_const(name)) }
+    public static let owner = const("owner")
+    public static let repo = const("repo")
+    public static let releasesPage = URL(string: const("releases_page"))!
+    public static let latestURL = URL(string: const("latest_url"))!
 
     /// The real transport. Refuses any address that is not api.github.com over https.
     public static func githubTransport(session: URLSession = .shared, timeout: TimeInterval = 10) -> UpdateTransport {
@@ -70,11 +65,21 @@ public enum UpdateCheck {
     }
 
     public static func result(current: String, data: Data) -> UpdateResult {
-        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let tag = obj["tag_name"] as? String, let latest = AppVersion(tag) else { return .failed }
-        let have = AppVersion(current) ?? AppVersion("0")!
-        guard have < latest else { return .upToDate }
-        let page = (obj["html_url"] as? String).flatMap(URL.init(string:)).flatMap { $0.scheme == "https" && $0.host == "github.com" ? $0 : nil } ?? releasesPage
-        return .available(version: latest.text, page: page, package: UpdateInstall.installable(release: obj, tag: tag, version: latest))
+        guard let body = String(data: data, encoding: .utf8),
+              let json = RustBridge.takeString(annote_update_result(current, body)),
+              let o = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+              let kind = o["kind"] as? String else { return .failed }
+        switch kind {
+        case "upToDate": return .upToDate
+        case "available":
+            guard let version = o["version"] as? String, let page = (o["page"] as? String).flatMap(URL.init(string:)) else { return .failed }
+            var package: UpdatePackage?
+            if let p = o["package"] as? [String: Any], let url = (p["url"] as? String).flatMap(URL.init(string:)),
+               let bytes = (p["bytes"] as? NSNumber)?.intValue, let sha256 = p["sha256"] as? String {
+                package = UpdatePackage(url: url, bytes: bytes, sha256: sha256)
+            }
+            return .available(version: version, page: page, package: package)
+        default: return .failed
+        }
     }
 }

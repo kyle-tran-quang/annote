@@ -5,6 +5,7 @@ export default function App() {
   return (
     <div style={{ fontFamily: "Segoe UI Variable, Segoe UI, system-ui, sans-serif", padding: 24 }}>
       <p>Annote</p>
+      <p><a href="#lab">Open the Proto Lab</a></p>
     </div>
   );
 }

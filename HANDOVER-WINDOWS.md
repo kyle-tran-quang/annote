@@ -156,7 +156,7 @@ The core has a trait boundary for OS services so tests run with fakes. The UI ho
 - Never poll the clipboard.
 - Plain files are the source of truth.
 - Word budgets and banned words apply to the Windows UI too. The existing checks run against templates; add browser-driver UI checks for Windows in sub-task 7.
-- Until sub-task 11 (Mac switched to core), every rule change is made in both Swift and Rust. The fixtures catch drift.
+- Shared rules live in `core/` (Rust) and are used by both the Mac app (via `bindings/ffi` and `CAnnoteCore`) and the Windows app.
 
 ---
 

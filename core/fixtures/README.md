@@ -53,11 +53,37 @@ Each `*.json` file is `{ "note": "...", "cases": [ { "name", "input", "expected"
 | `canvas/` | Card sizes, the layout, titles, links, zoom and pan | `ThemeCanvasLayout`, `CanvasView` |
 | `story/` | Arrange edits, outline, the story file | `Story`, `StoryStore` |
 | `picture/` | Colour maths, presets, layout, clamp, zoom, swipe, export name | picture editor numbers |
+| `render/` | Real `PictureRenderer` output: 29 cases (PNG), their sources, the grain numbers | the Rust renderer (`render`, `render_backdrop`, `render_picture`) |
 | `geometry/` | Notch width, window snapping, drag rule, selection rectangle | geometry |
+| `grouping/` | Library timeline: groups by day, week and month with custom headings, short dates, capture stamps, keys, search (accents, case, several words), zoom stops, columns, card width, rows. 449 cases in 12 files, all UTC with a fixed `now` | `LibraryGrouping`, `ZoomStop`, `LibraryLayout` (`core/src/grouping.rs`) |
+| `handoff/` | Scopes (everything, this week, story), folder names, the prompt (560 cap, tilde, long names), what `build` writes (file names and bytes in a temp folder), the list of programs. 79 cases in 7 files, all UTC with a fixed `now` and a fixed vault root | `HandoffBuilder`, `HandoffTargets` (`core/src/handoff.rs`) |
+
+## Image work (`render/`)
+
+`render/` is a small review set so the Rust renderer is judged against real Mac output. `FixtureRender.swift` runs the real `PictureRenderer` over 29 cases (every preset, a custom colour, fixed and custom size ratios, padding, corner and shadow extremes, scale 0.5 and 0.25 previews, a true size larger than the source, a transparent source, an added picture as backdrop, and that picture missing) on four small synthetic sources made from plain numbers.
+
+- `render/cases.json`: for each case the full style (every `PictureStyle` field), the true size, the scale, the source and backdrop file names, and the Mac output file with its exact width and height.
+- `render/src/*.png`: the generated inputs. `render/out/*.png`: what the Mac renderer drew.
+- `render/grain.json`: what `addGrain` adds to a flat mid grey bitmap (64 x 3, at strength 0.25 and 1.0).
+- `render/RESULTS.md`: the measured difference per case. Written by the Rust test (`ANNOTE_WRITE_RESULTS=1 cargo test -p annote-core --lib tests_render -- --nocapture`), not by `scripts/fixtures.sh`, which keeps it.
+
+How `core/src/tests_render.rs` compares:
+
+| What | Rule |
+|---|---|
+| Output width and height | Exact. |
+| Grain (`grain.json`) | Bit for bit. The noise is an integer hash of the position, so there is no rasteriser in it. |
+| Picture pixels (`out/*.png`) | **Tolerance.** Mean absolute difference per channel and the share of pixels off by more than 24 levels, with a limit per kind of case. |
+
+The picture is compared with a tolerance because the Mac draws with Core Graphics and the Rust renderer draws its own gradients, shadows and rounded clip. They anti-alias, interpolate and blur differently, so no two pixels are expected to be equal. The limits are set just above the measured differences, so a real change in the drawing fails and a last bit of rounding does not.
+
+The generated PNGs themselves are byte for byte repeatable: two runs of the generator give identical files, and `scripts/fixtures.sh --check` compares them like every other fixture (ImageIO's PNG encoder is deterministic on one machine and OS; if a later macOS changes the encoder, regenerate and review the Rust numbers).
+
+Format conversion (`ImageImport`: HEIC, TIFF, JPEG and so on) is not here. It is tested per platform: the Rust unit tests in `image_import.rs` use synthetic files, and the Swift side has its own checks. HEIC is converted by the Windows shell with the system codec before the core is called.
 
 ## Not covered, on purpose
 
-- **Image work.** Format conversion (`ImageImport`), the picture renderer, Vision text reading, and screenshots. They need pixels and are tested on each platform (plan, sub-task 6).
+- **Other image work.** Vision text reading and screenshots. They need the OS and are tested on each platform (plan, sub-task 6).
 - **Anything that talks to the OS.** Windows and displays, hotkey registration, permissions, login item, clipboard, Keychain, the updater's download and code-signature checks. Only their pure rules are here.
 - **The Ask pane** (models, plans, sources, chain). Out of scope for the Windows port (plan, "Out of scope").
 - **The `Models` and `Library` view state.** They are AppKit and SwiftUI types.

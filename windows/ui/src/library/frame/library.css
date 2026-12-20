@@ -1,0 +1,156 @@
+/* Owner: the frame agent. The window frame: sidebar, toolbar, body. Only --lib-* tokens. The toolbar and the sidebar never scroll, the body does. */
+.lib-root {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+/* The sidebar's own column. It is as tall as the window and does not scroll with the body: the projects area scrolls inside it if it needs to. */
+.lib-frame-sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 220px;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--lib-sidebar);
+  border-right: 1px solid var(--lib-hairline);
+}
+.lib-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.lib-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+
+/* Toolbar */
+.lib-frame-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lib-space);
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: calc(var(--lib-space) * 0.5) calc(var(--lib-space) * 1.5);
+  box-sizing: border-box;
+  background: var(--lib-bg);
+  border-bottom: 1px solid var(--lib-hairline);
+}
+.lib-frame-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lib-space) * 0.5);
+  min-height: 28px;
+  padding: 0 var(--lib-space);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+  white-space: nowrap;
+  transition: background var(--lib-motion);
+}
+.lib-frame-btn:hover {
+  background: var(--lib-surface);
+}
+.lib-frame-btn[aria-pressed="true"] {
+  background: var(--lib-surface-2);
+}
+.lib-frame-icon-btn {
+  width: 28px;
+  justify-content: center;
+  padding: 0;
+}
+/* A panel with a rail on its left, drawn in CSS. */
+.lib-frame-sidebar-icon {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 12px;
+  border: 1.5px solid var(--lib-text-2);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.lib-frame-sidebar-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1.5px;
+  background: var(--lib-text-2);
+}
+.lib-frame-chevron {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.lib-frame-modes {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: calc(var(--lib-radius) * 2);
+}
+.lib-frame-mode {
+  border-radius: calc(var(--lib-radius) * 2);
+  color: var(--lib-text-2);
+}
+.lib-frame-mode[aria-pressed="true"] {
+  background: var(--lib-surface-2);
+  color: var(--lib-text);
+}
+.lib-frame-zoom {
+  display: flex;
+  align-items: center;
+}
+.lib-frame-notice {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--lib-text-2);
+}
+.lib-frame-search {
+  flex: none;
+  width: 220px;
+  min-width: 120px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 var(--lib-space);
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
+  border-radius: var(--lib-radius-sm);
+  color: var(--lib-text);
+}
+.lib-frame-search::placeholder {
+  color: var(--lib-text-3);
+}
+
+/* Settings placeholder */
+.lib-frame-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lib-space);
+  padding: calc(var(--lib-space) * 2);
+}
+.lib-frame-settings-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--lib-text);
+}

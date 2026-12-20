@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 
 /// PRD section 7. `Video` is a later phase.
@@ -52,7 +53,9 @@ public struct Item: Equatable, Identifiable, Sendable {
         self.props = props; self.image = image; self.project = project; self.fileName = fileName; self.starred = starred; self.edited = edited
     }
 
-    public var hasNote: Bool { !note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    public var hasNote: Bool {
+        note.withCString { annote_item_has_note($0) }
+    }
 }
 
 public struct Project: Equatable, Identifiable, Hashable, Sendable {
@@ -67,5 +70,83 @@ public struct Project: Equatable, Identifiable, Hashable, Sendable {
     public var timelineHeadings: [String: String]
     public init(id: String, name: String, about: String = "", cover: String? = nil, timelineHeadings: [String: String] = [:]) {
         self.id = id; self.name = name; self.about = about; self.cover = cover; self.timelineHeadings = timelineHeadings
+    }
+}
+
+// MARK: internal FFI JSON DTOs
+
+struct ItemDTO: Codable {
+    var id: Int
+    var kind: Kind
+    var title: String
+    var created: Int64
+    var note: String
+    var props: Props
+    var image: String?
+    var project: String
+    var fileName: String
+    var starred: Bool
+    var edited: String?
+
+    init(_ i: Item) {
+        id = i.id
+        kind = i.kind
+        title = i.title
+        created = Int64(i.created.timeIntervalSince1970)
+        note = i.note
+        props = i.props
+        image = i.image
+        project = i.project
+        fileName = i.fileName
+        starred = i.starred
+        edited = i.edited
+    }
+
+    func toItem() -> Item {
+        Item(
+            id: id,
+            kind: kind,
+            title: title,
+            created: Date(timeIntervalSince1970: TimeInterval(created)),
+            note: note,
+            props: props,
+            image: image,
+            project: project,
+            fileName: fileName,
+            starred: starred,
+            edited: edited
+        )
+    }
+}
+
+struct ProjectDTO: Codable {
+    var id: String
+    var name: String
+    var about: String
+    var cover: String?
+    var timelineHeadings: [String: String]
+
+    init(_ p: Project) {
+        id = p.id
+        name = p.name
+        about = p.about
+        cover = p.cover
+        timelineHeadings = p.timelineHeadings
+    }
+
+    func toProject() -> Project {
+        Project(id: id, name: name, about: about, cover: cover, timelineHeadings: timelineHeadings)
+    }
+}
+
+enum FFIJSON {
+    static func encode<T: Encodable>(_ value: T) -> String {
+        let data = try! JSONEncoder().encode(value)
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    static func decode<T: Decodable>(_ type: T.Type, from json: String) -> T? {
+        guard let data = json.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(type, from: data)
     }
 }

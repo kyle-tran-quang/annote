@@ -1,3 +1,4 @@
+import CAnnoteCore
 import Foundation
 
 // A name for a saved picture, read from the picture (owner, 2026-12-18: "item tile ... the tile itself can be derived from the content of the
@@ -73,18 +74,9 @@ public enum PictureTitle {
     public static func user(evidence: String) -> String { "Evidence:\n\(evidence)\n\nTitle:" }
 
     /// A model's reply as one clean line: the first non-empty line, without a leading "Title:", quotes, markdown marks or final full stops.
+    /// The rule is in the Rust core (`annote_core::picture::title::clean`).
     public static func clean(_ raw: String) -> String {
-        // "\r\n" is one Character in Swift, so it is turned into a plain newline first or a CRLF reply would not split at all.
-        var s = raw.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
-            .split(separator: "\n").map { String($0).trimmingCharacters(in: .whitespaces) }.first { !$0.isEmpty } ?? ""
-        if s.lowercased().hasPrefix("title:") { s = String(s.dropFirst(6)).trimmingCharacters(in: .whitespaces) }
-        // Quotes, marks and a final stop come off in any order (`"Title".` and `"Title."` both occur), until nothing more comes off.
-        var before = ""
-        while before != s { before = s; s = s.trimmingCharacters(in: CharacterSet(charactersIn: "\"'`*# \u{201C}\u{201D}\u{2018}\u{2019}")); while s.hasSuffix(".") { s.removeLast() } }
-        // A quote around only the first or last word ("Northwind" pricing plans) is still inside after the ends are trimmed. Straight and curly
-        // double quotes and backticks are never part of a name, so they come out of the middle too. An apostrophe can be (Priya's), so it stays.
-        s = s.filter { !"\"`\u{201C}\u{201D}".contains($0) }
-        return s.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        RustBridge.takeStringOrEmpty(annote_picture_title_clean(raw))
     }
 
     /// The title to show, or nil to keep the template. Every line is one of the study's rules:

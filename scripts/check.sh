@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+./scripts/build-core.sh
 swift build --product AnnoteChecks
 bin_dir="$(swift build --show-bin-path)"
 "$bin_dir/AnnoteChecks"

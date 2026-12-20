@@ -1,0 +1,65 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "by" : "day",
+        "cellWidth" : null,
+        "fraction" : 0,
+        "gap" : 20,
+        "name" : "Close-up",
+        "pixels" : 720,
+        "spoken" : "Close-up, by day"
+      },
+      "input" : {
+        "stop" : 1
+      },
+      "name" : "stop 1"
+    },
+    {
+      "expected" : {
+        "by" : "day",
+        "cellWidth" : 150,
+        "fraction" : 0.33333333333333331,
+        "gap" : 14,
+        "name" : "Medium",
+        "pixels" : 320,
+        "spoken" : "Medium, by day"
+      },
+      "input" : {
+        "stop" : 2
+      },
+      "name" : "stop 2"
+    },
+    {
+      "expected" : {
+        "by" : "week",
+        "cellWidth" : 100,
+        "fraction" : 0.66666666666666663,
+        "gap" : 10,
+        "name" : "Small",
+        "pixels" : 224,
+        "spoken" : "Small, by week"
+      },
+      "input" : {
+        "stop" : 3
+      },
+      "name" : "stop 3"
+    },
+    {
+      "expected" : {
+        "by" : "month",
+        "cellWidth" : 60,
+        "fraction" : 1,
+        "gap" : 6,
+        "name" : "Big picture",
+        "pixels" : 128,
+        "spoken" : "Big picture, by month"
+      },
+      "input" : {
+        "stop" : 4
+      },
+      "name" : "stop 4"
+    }
+  ],
+  "note" : "The four zoom stops (1 Close-up, 2 Medium, 3 Small, 4 Big picture): what each groups by, its name and spoken form, where it sits on the bar, and its layout numbers. `cellWidth` is null at Close-up, where the cells share the width."
+}

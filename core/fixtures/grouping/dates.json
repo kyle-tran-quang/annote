@@ -1,0 +1,565 @@
+{
+  "cases" : [
+    {
+      "expected" : {
+        "captureStamp" : "Jan 1, 00:00",
+        "keyDay" : "2026-01-01",
+        "keyMonth" : "2026-01",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Jan 1"
+      },
+      "input" : {
+        "date" : "2026-01-01T00:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-01-01T00:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 07:05",
+        "keyDay" : "2026-01-03",
+        "keyMonth" : "2026-01",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Jan 3"
+      },
+      "input" : {
+        "date" : "2026-01-03T07:05:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-01-03T07:05:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Feb 28, 23:59",
+        "keyDay" : "2026-02-28",
+        "keyMonth" : "2026-02",
+        "keyWeek" : "2026-W09",
+        "shortDate" : "Feb 28"
+      },
+      "input" : {
+        "date" : "2026-02-28T23:59:59Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-02-28T23:59:59Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Feb 29, 2024, 12:00",
+        "keyDay" : "2024-02-29",
+        "keyMonth" : "2024-02",
+        "keyWeek" : "2024-W09",
+        "shortDate" : "Feb 29, 2024"
+      },
+      "input" : {
+        "date" : "2024-02-29T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2024-02-29T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jun 12, 23:45",
+        "keyDay" : "2026-06-12",
+        "keyMonth" : "2026-06",
+        "keyWeek" : "2026-W24",
+        "shortDate" : "Jun 12"
+      },
+      "input" : {
+        "date" : "2026-06-12T23:45:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-06-12T23:45:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Mar 9, 00:00",
+        "keyDay" : "2026-03-09",
+        "keyMonth" : "2026-03",
+        "keyWeek" : "2026-W11",
+        "shortDate" : "Mar 9"
+      },
+      "input" : {
+        "date" : "2026-03-09T00:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-03-09T00:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 8, 12:00",
+        "keyDay" : "2026-12-08",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W50",
+        "shortDate" : "Dec 8"
+      },
+      "input" : {
+        "date" : "2026-12-08T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-12-08T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 28, 00:00",
+        "keyDay" : "2026-12-28",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Dec 28"
+      },
+      "input" : {
+        "date" : "2026-12-28T00:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-12-28T00:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 23:59",
+        "keyDay" : "2026-12-31",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Dec 31"
+      },
+      "input" : {
+        "date" : "2026-12-31T23:59:59Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-12-31T23:59:59Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 1, 2027, 00:00",
+        "keyDay" : "2027-01-01",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Jan 1, 2027"
+      },
+      "input" : {
+        "date" : "2027-01-01T00:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2027-01-01T00:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 2027, 23:59",
+        "keyDay" : "2027-01-03",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Jan 3, 2027"
+      },
+      "input" : {
+        "date" : "2027-01-03T23:59:59Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2027-01-03T23:59:59Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 4, 2027, 00:00",
+        "keyDay" : "2027-01-04",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2027-W01",
+        "shortDate" : "Jan 4, 2027"
+      },
+      "input" : {
+        "date" : "2027-01-04T00:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2027-01-04T00:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 2020, 12:00",
+        "keyDay" : "2020-12-31",
+        "keyMonth" : "2020-12",
+        "keyWeek" : "2020-W53",
+        "shortDate" : "Dec 31, 2020"
+      },
+      "input" : {
+        "date" : "2020-12-31T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2020-12-31T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 2021, 12:00",
+        "keyDay" : "2021-01-03",
+        "keyMonth" : "2021-01",
+        "keyWeek" : "2020-W53",
+        "shortDate" : "Jan 3, 2021"
+      },
+      "input" : {
+        "date" : "2021-01-03T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2021-01-03T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 29, 2025, 12:00",
+        "keyDay" : "2025-12-29",
+        "keyMonth" : "2025-12",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Dec 29, 2025"
+      },
+      "input" : {
+        "date" : "2025-12-29T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2025-12-29T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 30, 2024, 12:00",
+        "keyDay" : "2024-12-30",
+        "keyMonth" : "2024-12",
+        "keyWeek" : "2025-W01",
+        "shortDate" : "Dec 30, 2024"
+      },
+      "input" : {
+        "date" : "2024-12-30T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2024-12-30T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jul 4, 15:30",
+        "keyDay" : "2026-07-04",
+        "keyMonth" : "2026-07",
+        "keyWeek" : "2026-W27",
+        "shortDate" : "Jul 4"
+      },
+      "input" : {
+        "date" : "2026-07-04T15:30:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-07-04T15:30:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Mar 16, 2025, 12:00",
+        "keyDay" : "2025-03-16",
+        "keyMonth" : "2025-03",
+        "keyWeek" : "2025-W11",
+        "shortDate" : "Mar 16, 2025"
+      },
+      "input" : {
+        "date" : "2025-03-16T12:00:00Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2025-03-16T12:00:00Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 1999, 23:59",
+        "keyDay" : "1999-12-31",
+        "keyMonth" : "1999-12",
+        "keyWeek" : "1999-W52",
+        "shortDate" : "Dec 31, 1999"
+      },
+      "input" : {
+        "date" : "1999-12-31T23:59:59Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "1999-12-31T23:59:59Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Sep 9, 09:09",
+        "keyDay" : "2026-09-09",
+        "keyMonth" : "2026-09",
+        "keyWeek" : "2026-W37",
+        "shortDate" : "Sep 9"
+      },
+      "input" : {
+        "date" : "2026-09-09T09:09:09Z",
+        "now" : "2026-12-08T12:00:00Z"
+      },
+      "name" : "2026-09-09T09:09:09Z with now 2026-12-08T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 1, 2026, 00:00",
+        "keyDay" : "2026-01-01",
+        "keyMonth" : "2026-01",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Jan 1, 2026"
+      },
+      "input" : {
+        "date" : "2026-01-01T00:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-01-01T00:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 2026, 07:05",
+        "keyDay" : "2026-01-03",
+        "keyMonth" : "2026-01",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Jan 3, 2026"
+      },
+      "input" : {
+        "date" : "2026-01-03T07:05:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-01-03T07:05:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Feb 28, 2026, 23:59",
+        "keyDay" : "2026-02-28",
+        "keyMonth" : "2026-02",
+        "keyWeek" : "2026-W09",
+        "shortDate" : "Feb 28, 2026"
+      },
+      "input" : {
+        "date" : "2026-02-28T23:59:59Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-02-28T23:59:59Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Feb 29, 2024, 12:00",
+        "keyDay" : "2024-02-29",
+        "keyMonth" : "2024-02",
+        "keyWeek" : "2024-W09",
+        "shortDate" : "Feb 29, 2024"
+      },
+      "input" : {
+        "date" : "2024-02-29T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2024-02-29T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jun 12, 2026, 23:45",
+        "keyDay" : "2026-06-12",
+        "keyMonth" : "2026-06",
+        "keyWeek" : "2026-W24",
+        "shortDate" : "Jun 12, 2026"
+      },
+      "input" : {
+        "date" : "2026-06-12T23:45:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-06-12T23:45:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Mar 9, 2026, 00:00",
+        "keyDay" : "2026-03-09",
+        "keyMonth" : "2026-03",
+        "keyWeek" : "2026-W11",
+        "shortDate" : "Mar 9, 2026"
+      },
+      "input" : {
+        "date" : "2026-03-09T00:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-03-09T00:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 8, 2026, 12:00",
+        "keyDay" : "2026-12-08",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W50",
+        "shortDate" : "Dec 8, 2026"
+      },
+      "input" : {
+        "date" : "2026-12-08T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-12-08T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 28, 2026, 00:00",
+        "keyDay" : "2026-12-28",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Dec 28, 2026"
+      },
+      "input" : {
+        "date" : "2026-12-28T00:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-12-28T00:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 2026, 23:59",
+        "keyDay" : "2026-12-31",
+        "keyMonth" : "2026-12",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Dec 31, 2026"
+      },
+      "input" : {
+        "date" : "2026-12-31T23:59:59Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-12-31T23:59:59Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 1, 00:00",
+        "keyDay" : "2027-01-01",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Jan 1"
+      },
+      "input" : {
+        "date" : "2027-01-01T00:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2027-01-01T00:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 23:59",
+        "keyDay" : "2027-01-03",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2026-W53",
+        "shortDate" : "Jan 3"
+      },
+      "input" : {
+        "date" : "2027-01-03T23:59:59Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2027-01-03T23:59:59Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 4, 00:00",
+        "keyDay" : "2027-01-04",
+        "keyMonth" : "2027-01",
+        "keyWeek" : "2027-W01",
+        "shortDate" : "Jan 4"
+      },
+      "input" : {
+        "date" : "2027-01-04T00:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2027-01-04T00:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 2020, 12:00",
+        "keyDay" : "2020-12-31",
+        "keyMonth" : "2020-12",
+        "keyWeek" : "2020-W53",
+        "shortDate" : "Dec 31, 2020"
+      },
+      "input" : {
+        "date" : "2020-12-31T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2020-12-31T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jan 3, 2021, 12:00",
+        "keyDay" : "2021-01-03",
+        "keyMonth" : "2021-01",
+        "keyWeek" : "2020-W53",
+        "shortDate" : "Jan 3, 2021"
+      },
+      "input" : {
+        "date" : "2021-01-03T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2021-01-03T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 29, 2025, 12:00",
+        "keyDay" : "2025-12-29",
+        "keyMonth" : "2025-12",
+        "keyWeek" : "2026-W01",
+        "shortDate" : "Dec 29, 2025"
+      },
+      "input" : {
+        "date" : "2025-12-29T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2025-12-29T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 30, 2024, 12:00",
+        "keyDay" : "2024-12-30",
+        "keyMonth" : "2024-12",
+        "keyWeek" : "2025-W01",
+        "shortDate" : "Dec 30, 2024"
+      },
+      "input" : {
+        "date" : "2024-12-30T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2024-12-30T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Jul 4, 2026, 15:30",
+        "keyDay" : "2026-07-04",
+        "keyMonth" : "2026-07",
+        "keyWeek" : "2026-W27",
+        "shortDate" : "Jul 4, 2026"
+      },
+      "input" : {
+        "date" : "2026-07-04T15:30:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-07-04T15:30:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Mar 16, 2025, 12:00",
+        "keyDay" : "2025-03-16",
+        "keyMonth" : "2025-03",
+        "keyWeek" : "2025-W11",
+        "shortDate" : "Mar 16, 2025"
+      },
+      "input" : {
+        "date" : "2025-03-16T12:00:00Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2025-03-16T12:00:00Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Dec 31, 1999, 23:59",
+        "keyDay" : "1999-12-31",
+        "keyMonth" : "1999-12",
+        "keyWeek" : "1999-W52",
+        "shortDate" : "Dec 31, 1999"
+      },
+      "input" : {
+        "date" : "1999-12-31T23:59:59Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "1999-12-31T23:59:59Z with now 2027-01-02T12:00:00Z"
+    },
+    {
+      "expected" : {
+        "captureStamp" : "Sep 9, 2026, 09:09",
+        "keyDay" : "2026-09-09",
+        "keyMonth" : "2026-09",
+        "keyWeek" : "2026-W37",
+        "shortDate" : "Sep 9, 2026"
+      },
+      "input" : {
+        "date" : "2026-09-09T09:09:09Z",
+        "now" : "2027-01-02T12:00:00Z"
+      },
+      "name" : "2026-09-09T09:09:09Z with now 2027-01-02T12:00:00Z"
+    }
+  ],
+  "note" : "A date and a `now` in, the short date (\"Dec 8\", with the year when it is not now's year), the capture stamp (\"Jun 12, 23:45\"), and the day, ISO week and month keys out. UTC."
+}

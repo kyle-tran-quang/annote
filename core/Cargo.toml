@@ -5,6 +5,14 @@ edition = "2021"
 description = "Shared logic for Annote: item model, vault I/O, Copy templates, Summary. No OS or UI code."
 license = "MIT"
 
+# Both crates approved by the owner on 2026-12-19 (windows-port-plan.md, sub-task 3).
 [dependencies]
+# Swift `Character` counts are grapheme clusters. Used for the Copy length caps.
+unicode-segmentation = "1"
+# Approved by the owner on 2026-12-19 (sub-task 4). Decode and encode only: no default features, only the formats Annote imports.
+# HEIC is not here. The Windows shell converts it with the system codec before calling the core.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "gif", "bmp"] }
 
 [dev-dependencies]
+# Reads core/fixtures/*.json in tests only. Not a runtime dependency.
+serde_json = "1"
