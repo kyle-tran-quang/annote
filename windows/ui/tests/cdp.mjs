@@ -8,7 +8,23 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname } from "node:path";
 
-const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+function resolveChromeExe() {
+  // 1. Explicit override — set by the browser-actions/setup-chrome step in CI.
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  // 2. Platform defaults.
+  switch (process.platform) {
+    case "win32":
+      return (
+        process.env["PROGRAMFILES(X86)"] + "\\Google\\Chrome\\Application\\chrome.exe" ||
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      );
+    case "linux":
+      return "/usr/bin/google-chrome";
+    default: // darwin
+      return "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  }
+}
+const CHROME_PATH = resolveChromeExe();
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
