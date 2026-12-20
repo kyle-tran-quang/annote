@@ -39,8 +39,16 @@ jobs:
         working-directory: windows/ui
         run: npm run build
 
+      - name: Set up Chrome for headless tests
+        uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
+        with:
+          chrome-version: stable
+
       - name: Run frontend tests
         working-directory: windows/ui
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: npm test
 
       - name: Set up Rust stable
