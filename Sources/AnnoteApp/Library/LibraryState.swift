@@ -656,6 +656,11 @@ public final class LibraryState {
         return await model.setThumbnail(of: project, fromFile: url)
     }
     public func showFolder(of id: String) { QuietWindows.open(model.vault.root.appendingPathComponent(id, isDirectory: true)) }
+    /// Shows the item in Finder: its picture if it has one on disk, else its note file. The same rule as the Windows build's reveal.
+    public func showInFinder(_ item: Item) {
+        if let pic = model.vault.shownImageURL(item), FileManager.default.fileExists(atPath: pic.path) { QuietWindows.reveal(pic); return }
+        QuietWindows.reveal(model.vault.root.appendingPathComponent(item.project, isDirectory: true).appendingPathComponent("items").appendingPathComponent(item.fileName))
+    }
 
     // MARK: project settings page (PRD 5.18)
 

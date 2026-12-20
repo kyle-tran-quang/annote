@@ -31,6 +31,9 @@ import AnnoteCore
     public convenience override init() { self.init(vaultRoot: Vault.defaultRoot, defaults: .standard) }
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
+        // Tooltips (`.help`) show after 1.5 s by default. 300 ms makes the icon-only buttons readable at a glance. UNVERIFIED by eye: set
+        // through AppKit's own default, which only affects this app, so it needs a person hovering a real build to judge.
+        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 300])
         let s = Services.live()
         let model = AppModel(vault: Vault(root: vaultRoot), clipboard: s.clipboard, front: s.front, capture: s.capture, hotkeys: s.hotkeys,
                              systemShortcuts: s.systemShortcuts, corners: s.corners, scheduler: s.scheduler, defaults: defaults)

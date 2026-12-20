@@ -48,10 +48,10 @@ struct LibraryItemDetailBody: View {
     }
 
     /// The detail's actions are icons with a tooltip and a spoken name and no drawn word, the same rule as the card's hover strip (PRD 5.16).
-    /// Bare glyphs, no button chrome (the owner's reference): a quiet grey that darkens under the pointer.
-    private func iconLabel(_ symbol: String) -> some View { Image(systemName: symbol).font(.system(size: 15)).frame(width: 30, height: 28) }
+    /// Bare glyphs, no button chrome (the owner's reference): a quiet grey with the same hover fill as every other control.
+    private func iconLabel(_ symbol: String) -> some View { Image(systemName: symbol).font(.system(size: 15)).frame(width: 30, height: 28).foregroundStyle(.secondary) }
     private func iconButton(_ symbol: String, _ name: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
-        Button(role: role, action: action) { iconLabel(symbol) }.buttonStyle(.hoverLink).help(name).accessibilityLabel(name)
+        Button(role: role, action: action) { iconLabel(symbol) }.buttonStyle(.hoverFill(radius: 6)).help(name).accessibilityLabel(name)
     }
 
     private var image: some View {
@@ -151,8 +151,8 @@ struct LibraryItemDetailBody: View {
         let others = model.projects.filter { $0.id != item.project }
         return Menu {
             ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } }
-        } label: { iconLabel("folder").foregroundStyle(.secondary) }
-        .menuIndicator(.hidden).menuStyle(.button).buttonStyle(.plain).fixedSize().disabled(others.isEmpty)
+        } label: { iconLabel("arrow.right.square") }
+        .menuIndicator(.hidden).menuStyle(.button).buttonStyle(.hoverFill(radius: 6)).fixedSize().disabled(others.isEmpty)
         .help(Words.Library.moveTo).accessibilityLabel(Words.Library.moveTo)
     }
 
@@ -164,8 +164,9 @@ struct LibraryItemDetailBody: View {
             iconButton("sparkles", Words.Library.askAbout(1)) { state.askAbout([item.id]) }
             let star = item.starred ? Words.Library.unstar : Words.Library.star
             Button { state.toggleStar(item.id) } label: { iconLabel(item.starred ? "star.fill" : "star").foregroundStyle(item.starred ? Color.yellow : Color.secondary) }
-                .buttonStyle(.plain).help(star).accessibilityLabel(star)
+                .buttonStyle(.hoverFill(radius: 6)).help(star).accessibilityLabel(star)
             if fullPage && state.canEditPicture(item) { iconButton("pencil", Words.Library.editPicture) { state.beginEditing(item.id) } }
+            iconButton("folder", Words.Library.showInFinder) { state.showInFinder(item) }
             moveMenu
             iconButton("trash", Words.Library.delete, role: .destructive) { state.deleteItem(item.id) }
         }

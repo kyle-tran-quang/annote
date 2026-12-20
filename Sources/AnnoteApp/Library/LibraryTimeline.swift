@@ -371,7 +371,7 @@ struct LibraryHoverStrip: View {
             Menu {
                 ForEach(others) { p in Button(p.name) { state.moveItem(item.id, to: p.id) } }
             } label: {
-                Image(systemName: "folder").font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle())
+                Image(systemName: "arrow.right.square").font(.system(size: 11, weight: .medium)).frame(width: 24, height: 24).contentShape(Rectangle())
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().disabled(others.isEmpty)
             .hoverFill(radius: 12).help(Words.Library.moveTo).accessibilityLabel(Words.Library.moveTo)
