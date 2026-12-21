@@ -70,11 +70,23 @@ jobs:
 
       - name: npm install (UI)
         working-directory: windows/ui
-        run: npm install
+        run: npm ci
 
-      - name: npm run build (UI)
+      - name: Build frontend
         working-directory: windows/ui
         run: npm run build
+
+      - name: Set up Chrome for headless tests
+        uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
+        with:
+          chrome-version: stable
+
+      - name: Run frontend tests
+        working-directory: windows/ui
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: npm test
 
       - name: cargo tauri build (NSIS installer)
         working-directory: windows
@@ -84,6 +96,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: annote-windows-nsis
-          path: target/release/bundle/nsis/*-setup.exe
+          path: target/**/bundle/nsis/*-setup.exe
           if-no-files-found: error
           retention-days: 14

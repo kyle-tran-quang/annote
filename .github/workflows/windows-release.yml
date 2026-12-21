@@ -11,6 +11,9 @@ on:
         description: "Upload installer to the latest release (yes/no)"
         default: "no"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -24,7 +27,19 @@ jobs:
         shell: bash
         run: echo "version=$(cat VERSION | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
 
+      - name: Check for Windows source
+        id: check-windows
+        shell: bash
+        run: |
+          if [ -f "windows/ui/package-lock.json" ] && [ -f "windows/src-tauri/Cargo.toml" ]; then
+            echo "has_windows=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_windows=false" >> "$GITHUB_OUTPUT"
+            echo "Windows source not present in this ref; skipping Windows release build."
+          fi
+
       - name: Set up Node
+        if: steps.check-windows.outputs.has_windows == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -32,40 +47,48 @@ jobs:
           cache-dependency-path: windows/ui/package-lock.json
 
       - name: Install frontend deps
+        if: steps.check-windows.outputs.has_windows == 'true'
         working-directory: windows/ui
         run: npm ci
 
       - name: Build frontend
+        if: steps.check-windows.outputs.has_windows == 'true'
         working-directory: windows/ui
         run: npm run build
 
       - name: Set up Chrome for headless tests
+        if: steps.check-windows.outputs.has_windows == 'true'
         uses: browser-actions/setup-chrome@v1
         id: setup-chrome
         with:
           chrome-version: stable
 
       - name: Run frontend tests
+        if: steps.check-windows.outputs.has_windows == 'true'
         working-directory: windows/ui
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: npm test
 
       - name: Set up Rust stable
+        if: steps.check-windows.outputs.has_windows == 'true'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
 
       - name: Cache Rust build
+        if: steps.check-windows.outputs.has_windows == 'true'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: ". -> target"
 
       - name: Install Tauri CLI
+        if: steps.check-windows.outputs.has_windows == 'true'
         shell: bash
         run: cargo install tauri-cli --version "^2" --locked
 
       - name: Build Windows installer
+        if: steps.check-windows.outputs.has_windows == 'true'
         # Run from the workspace root so cargo resolves the core/ path dependency correctly.
         # No code-signing certificate exists; SmartScreen will warn on first run (AGENTS.md "Signing and license").
         run: cargo tauri build --config windows/src-tauri/tauri.conf.json --target x86_64-pc-windows-msvc
@@ -73,16 +96,21 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ""
 
       - name: Locate installer
+        if: steps.check-windows.outputs.has_windows == 'true'
         id: installer
         shell: bash
         run: |
-          exe=$(find target/x86_64-pc-windows-msvc/release/bundle/nsis \
-                -name "*.exe" | head -1)
+          exe=$(find target -path "*/bundle/nsis/*.exe" -type f | head -1)
+          if [ -z "$exe" ] || [ ! -f "$exe" ]; then
+            echo "Error: installer .exe not found in target/*/bundle/nsis/" >&2
+            exit 1
+          fi
           echo "path=$exe" >> "$GITHUB_OUTPUT"
           name="Annote-${{ steps.ver.outputs.version }}-windows-x64-setup.exe"
           echo "name=$name" >> "$GITHUB_OUTPUT"
 
       - name: Upload installer as workflow artifact
+        if: steps.check-windows.outputs.has_windows == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Annote-${{ steps.ver.outputs.version }}-windows-x64-setup
@@ -90,11 +118,12 @@ jobs:
           if-no-files-found: error
 
       - name: Attach installer to GitHub release
-        if: github.event_name == 'release' || github.event.inputs.upload_to_release == 'yes'
+        if: steps.check-windows.outputs.has_windows == 'true' && (github.event_name == 'release' || github.event.inputs.upload_to_release == 'yes')
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload "${{ github.ref_name }}" \
+          tag="${{ github.event_name == 'release' && github.ref_name || format('v{0}', steps.ver.outputs.version) }}"
+          gh release upload "$tag" \
             "${{ steps.installer.outputs.path }}#${{ steps.installer.outputs.name }}" \
             --clobber
