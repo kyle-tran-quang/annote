@@ -49,11 +49,11 @@ struct LibraryItemPage: View {
     /// move the picture once it is zoomed in (`LibraryPictureStage`). Other kinds draw their card large, so a quote or a list of files has a
     /// face too, and they swipe but do not zoom. The stage is NOT keyed by the item: it keeps the swipe across items and starts each one whole.
     private var preview: some View {
-        LibraryPictureStage(state: state, item: item, url: hasPicture ? imageURL : nil) {
-            if hasPicture {
+        LibraryPictureStage(state: state, item: item, url: hasPicture ? imageURL : nil) { it in
+            if it.image != nil || it.kind == .frame {
                 Text(Words.Library.noImage).foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity).background(.quaternary)
             } else {
-                LibraryItemCard(item: item, vault: model.vault, maxPixel: 1200).frame(maxWidth: 720)
+                LibraryItemCard(item: it, vault: model.vault, maxPixel: 1200).frame(maxWidth: 720)
             }
         }
     }

@@ -121,6 +121,41 @@ import AnnoteCore
         libCheck("model: and the other way opens the previous one", swipe(m, dx: 8) && steps() == [1, -1])
     }
     do {
+        // The row of pictures follows the fingers, is half across at the distance where the swipe commits, and is let go when it does.
+        let (m, steps) = model()
+        now += 1
+        _ = swipe(m, dx: -4, n: 5)
+        libCheck("row: it follows the fingers, to the left for fingers going left", m.drag < 0 && steps().isEmpty && m.following, "\(m.drag)")
+        let part = m.drag
+        _ = m.scroll(dx: -4, dy: 0, fingerDX: -4, at: now + 0.1, began: false, momentum: false)
+        libCheck("row: and goes further as they go further", m.drag < part, "\(part) -> \(m.drag)")
+        _ = swipe(m, dx: -4, n: 30, began: false)
+        libCheck("row: the swipe commits once, and the row is let go in the same turn, to be animated to its new place", steps() == [1] && m.drag == 0 && m.settling && !m.following, "\(steps()) \(m.drag)")
+        now += 1
+        let (end, endSteps) = model()
+        end.canStep = { _ in false }
+        _ = swipe(end, dx: -4, n: 5)
+        let atEnd = end.drag
+        let (mid, _) = model(); _ = swipe(mid, dx: -4, n: 5)
+        libCheck("row: at the end of the strip it gives a third as far", atEnd < 0 && abs(atEnd) < abs(mid.drag) * 0.4, "\(atEnd) vs \(mid.drag)")
+        _ = swipe(end, dx: -4, n: 30, began: false)
+        libCheck("row: and no item opens, and the row springs back", endSteps().isEmpty && end.drag == 0 && end.settling, "\(endSteps()) \(end.drag)")
+        now += 1
+        let (lift, _) = model()
+        _ = swipe(lift, dx: -3, n: 4)
+        _ = lift.scroll(dx: 0, dy: 0, fingerDX: 0, at: now + 0.2, began: false, momentum: false, ended: true)
+        libCheck("row: fingers lifted after a short pull let it go", lift.drag == 0 && lift.settling)
+        now += 1
+        let (still, _) = model(); still.followsFingers = false
+        _ = swipe(still, dx: -4, n: 5)
+        libCheck("row: with Reduce Motion it stays put", still.drag == 0)
+        now += 1
+        let (zoomedIn, _) = model()
+        zoomedIn.pinch(1, about: .zero, at: now, began: true, ended: true); now += 1
+        _ = swipe(zoomedIn, dx: -4, n: 10)
+        libCheck("row: zoomed in, the picture is panned and the row does not move", zoomedIn.drag == 0)
+    }
+    do {
         let (m, steps) = model()
         now += 1
         m.pinch(1, about: .zero, at: now, began: true, ended: false); m.pinch(0, about: .zero, at: now + 0.01, began: false, ended: true)
@@ -218,7 +253,7 @@ import AnnoteCore
         // edge moves out of the box.
         let zoomer = PictureZoomModel()
         let size = CGSize(width: 800, height: 600)
-        let host = NSHostingView(rootView: LibraryPictureStage(state: st, item: pic, url: url, zoomer: zoomer) { Color.clear }.frame(width: size.width, height: size.height).background(Color.white))
+        let host = NSHostingView(rootView: LibraryPictureStage(state: st, item: pic, url: url, zoomer: zoomer) { _ in Color.clear }.frame(width: size.width, height: size.height).background(Color.white))
         let win = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
         win.appearance = NSAppearance(named: .aqua); win.contentView = host; win.isReleasedWhenClosed = false; host.frame = NSRect(origin: .zero, size: size)
         for _ in 0..<40 { libSpin(1); if zoomer.viewport == size, zoomer.pixelSize(of: url!) != nil { break } }

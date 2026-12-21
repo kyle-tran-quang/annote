@@ -27,6 +27,38 @@ import AnnoteCore
 
     /// What a swipe does. The page sets it to "open the neighbour". Never sees a step while the picture is zoomed in.
     var step: (Int) -> Void = { _ in }
+    /// Whether there is an item in that direction. With none, the picture gives only a little and springs back, and no step is counted.
+    var canStep: (Int) -> Bool = { _ in true }
+    /// How far the whole picture is held from rest while two fingers are down (owner, 2026-12-20): it follows the fingers up to the swipe
+    /// distance, where the step fires, or a third of that at an end with nowhere to go. It springs back when the fingers lift without a step.
+    @Published private(set) var drag: CGFloat = 0
+    /// True while `drag` is going back to rest: the page animates that move and nothing else, so following the fingers is never delayed.
+    @Published private(set) var settling = false
+    /// False under Reduce Motion: the picture then stays put and a swipe only steps.
+    var followsFingers = true
+    /// Whether each direction has an item, asked once per gesture and not once per event.
+    private var reach: [Int: Bool] = [:]
+    private func canStepCached(_ s: Int) -> Bool {
+        if let r = reach[s] { return r }
+        let r = canStep(s); reach[s] = r; return r
+    }
+    /// True while the row is held by the fingers: it is then moved with no animation of its own.
+    var following: Bool { drag != 0 && !settling }
+    private var net: CGFloat = 0
+    private var held = false
+    /// The fingers have lifted: the rest of a flick is momentum, so the row is let go sooner if no more of it arrives.
+    private var lifted = false
+    /// Pixel sizes of the neighbours' pictures, so drawing them while the row moves does not read a file header per event.
+    private var neighbourSizes: [URL: CGSize] = [:]
+    func neighbourSize(of url: URL) -> CGSize? {
+        if let s = neighbourSizes[url] { return s }
+        guard let s = LibraryThumbnailCache.pixelSize(of: url) else { return nil }
+        neighbourSizes[url] = s
+        return s
+    }
+    private var lastScroll: TimeInterval = -.infinity
+    private var lastWall: TimeInterval = 0
+    private var watchdog: Task<Void, Never>?
     private(set) var viewport: CGSize = .zero
     private var tracker = SwipeTracker()
     private var memo: (url: URL, size: CGSize?)?
@@ -52,7 +84,9 @@ import AnnoteCore
     func itemChanged(to id: Int) {
         // The remembered picture size stays: it is keyed by the file's URL, so another item's file reads its own, and clearing it here would
         // leave `content` at zero, and a pinch doing nothing, until the next draw.
-        forItem = id; zoom = PictureZoom(); sharp = false; pinchOn = false
+        forItem = id; zoom = PictureZoom(); sharp = false; pinchOn = false; reach = [:]
+        // A pull still in hand when the item changed another way (an arrow key) goes back to rest, animated.
+        settleDrag()
     }
     /// The item the zoom belongs to. The stage draws a zoom only for its own item, so the frame between an item changing and `itemChanged`
     /// running does not draw the new picture at the old one's zoom. nil until the first item is seen.
@@ -78,7 +112,7 @@ import AnnoteCore
     /// `magnification` is the event's own (0.1 is ten percent bigger). `about` is measured from the middle of the box. The fingers lifting
     /// settles a zoom that is nearly the whole picture back onto it.
     func pinch(_ magnification: CGFloat, about p: CGPoint, at time: TimeInterval, began: Bool, ended: Bool) {
-        if began { pinchOn = true }
+        if began { pinchOn = true; settling = false; drag = 0 }
         pinchAt = time
         if ended { pinchOn = false }
         guard content.width > 0 else { return }
@@ -102,60 +136,162 @@ import AnnoteCore
     /// One scroll event. `dx` and `dy` are the event's own, which follow the person's scroll direction setting: zoomed in the picture moves
     /// with them, as any scrolled view does. `fingerDX` is the same sideways move turned into the fingers' own direction, so a swipe means
     /// the same whichever way the setting is. True when the picture took the event, so it is not passed on.
+    /// `ended` is the fingers lifting (the event's ended or cancelled phase): a picture that was pulled and did not step springs back.
     @discardableResult
-    func scroll(dx: CGFloat, dy: CGFloat, fingerDX: CGFloat, at time: TimeInterval, began: Bool, momentum: Bool) -> Bool {
+    func scroll(dx: CGFloat, dy: CGFloat, fingerDX: CGFloat, at time: TimeInterval, began: Bool, momentum: Bool, ended: Bool = false) -> Bool {
         guard !pinching(at: time) else { return false }
         if zoom.isZoomed {
             tracker.reset()
+            if drag != 0 { settleDrag() }
             zoom = zoom.panned(by: CGSize(width: dx, height: dy), content: content, in: viewport)
             return true
         }
-        if let s = tracker.feed(dx: fingerDX, dy: dy, at: time, began: began, momentum: momentum) { step(s); return true }
+        if began || time - lastScroll > SwipeTracker.pause { net = 0; held = false; lifted = false; reach = [:] }
+        lastScroll = time; lastWall = ProcessInfo.processInfo.systemUptime
+        if let s = tracker.feed(dx: fingerDX, dy: dy, at: time, began: began, momentum: momentum) {
+            held = true
+            // The pull is let go in the same turn as the item changes. The row is laid out by item, so the pictures carry on from where the
+            // fingers left them to their new places as one motion. With no item that way it only springs back.
+            settleDrag()
+            if canStepCached(s) { step(s) }
+            return true
+        }
+        // Momentum goes on a gesture that is in hand (`net` is not zero) and never starts one: the tail of an old swipe must not pull the row.
+        if followsFingers, tracker.isSideways, !held, fingerDX != 0, !momentum || net != 0 { follow(fingerDX) }
+        if ended {
+            lifted = true
+            // A short pull with no flick behind it is let go at once. A longer one may still be carried over the line by momentum.
+            if abs(net) < 25 { settleDrag() }
+        }
         return tracker.isSideways
+    }
+
+    private func follow(_ fingerDX: CGFloat) {
+        net += fingerDX
+        let limit = SwipeTracker.distance
+        let v = max(-limit, min(limit, net))
+        // At the distance where the swipe commits the row is half way across, as with photos on a phone. With no item that way it gives a third.
+        let value = (canStepCached(net < 0 ? 1 : -1) ? v : v * 0.3) / limit * max(viewport.width, 1) * 0.5
+        if settling { settling = false }
+        drag = value
+        // A last event that never came (the fingers lifted outside the stage) cannot leave the picture off to one side: it lets go after a pause.
+        if watchdog == nil {
+            watchdog = Task { @MainActor [weak self] in
+                while let self, self.drag != 0 {
+                    try? await Task.sleep(nanoseconds: 100_000_000)
+                    if ProcessInfo.processInfo.systemUptime - self.lastWall > (self.lifted ? 0.15 : 0.6) { self.settleDrag() }
+                }
+                self?.watchdog = nil
+            }
+        }
+    }
+    private func settleDrag() {
+        net = 0
+        guard drag != 0 else { return }
+        settling = true; drag = 0
     }
 }
 
 /// The picture on the item page, on a stage: fitted whole, zoomable with a pinch, and the two finger swipe between items. A kind with no
 /// picture (a quote, a list of files, a note) is drawn by `plain` and only swipes.
+///
+/// Motion (owner, 2026-12-20): like paging through photos on a phone. The previous, current and next items sit side by side in one row. Two
+/// fingers move the whole row with them, so the next picture is seen coming in under the fingers. When the swipe commits, or an arrow key is
+/// pressed, the item changes and every picture goes on to its new place from where it is, in one spring: nothing is cut, nothing fades. A pull
+/// that does not commit springs back. Each picture is keyed by its item, so the one that is the neighbour is the same view when it becomes
+/// the current one. UNVERIFIED: the feel, as above. Not driven by a trackpad.
 struct LibraryPictureStage<Plain: View>: View {
     let state: LibraryState
     let item: Item
     /// The picture to draw and zoom. nil for a kind with no picture, or one whose file is gone.
     let url: URL?
-    private let plain: () -> Plain
+    private let plain: (Item) -> Plain
     @StateObject private var zoomer: PictureZoomModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The space between two pictures in the row.
+    private static var gap: CGFloat { 24 }
+    private struct Slot: Identifiable { let item: Item; let rel: Int; var id: Int { item.id } }
+    private struct Motion: Equatable { var id: Int; var drag: CGFloat }
+    /// Following the fingers is never animated, so the row is never behind them. Everything else (a step, an arrow key, a spring back) is.
+    private var animation: Animation? {
+        reduceMotion || zoomer.following ? nil : .spring(response: 0.4, dampingFraction: 0.88)
+    }
+
+    /// The picture file of an item, or nil for a kind with no picture or one whose file is gone.
+    private func pictureURL(_ it: Item) -> URL? {
+        guard it.image != nil || it.kind == .frame, let u = state.model.vault.shownImageURL(it), FileManager.default.fileExists(atPath: u.path) else { return nil }
+        return u
+    }
+    /// Decodes the pictures a step or two either side of this one at the size the page draws, so the next item is there when it slides in.
+    private func prefetch() {
+        for n in [-2, -1, 1, 2] {
+            guard let id = state.neighbour(of: item.id, n), let next = state.model.items.first(where: { $0.id == id }), let u = pictureURL(next) else { continue }
+            Task { _ = await LibraryThumbnailCache.shared.image(u, maxPixel: 1800) }
+        }
+    }
 
     /// `zoomer` is for AnnoteChecks, which hands in a model so it can set the zoom and look at what is drawn. The page passes nothing.
-    init(state: LibraryState, item: Item, url: URL?, zoomer: PictureZoomModel? = nil, @ViewBuilder plain: @escaping () -> Plain) {
+    init(state: LibraryState, item: Item, url: URL?, zoomer: PictureZoomModel? = nil, @ViewBuilder plain: @escaping (Item) -> Plain) {
         self.state = state; self.item = item; self.url = url; self.plain = plain
         _zoomer = StateObject(wrappedValue: zoomer ?? PictureZoomModel())
     }
 
+    /// One item's face. The same view for an item whether it is the current one or a neighbour, so it is not rebuilt when it becomes the
+    /// current one, and its move to the middle is one animation. Only the current one is zoomed.
+    @ViewBuilder private func face(_ it: Item, in box: CGSize) -> some View {
+        let current = it.id == item.id
+        if let u = current ? url : pictureURL(it) {
+            let px = current ? zoomer.pixelSize(of: u) : zoomer.neighbourSize(of: u)
+            let fit = px.flatMap { s in s.height > 0 ? PictureZoom.fitted(aspect: s.width / s.height, in: box) : nil }
+            let z = current ? zoomer.zoom(for: it.id) : PictureZoom()
+            LibraryItemImage(url: u, maxPixel: current ? zoomer.decodePixels(base: 1800) : 1800, contentMode: .fit, backdrop: false)
+                .frame(width: fit?.width, height: fit?.height)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
+                .scaleEffect(z.scale)
+                .offset(x: z.offset.x, y: z.offset.y)
+        } else {
+            plain(it)
+        }
+    }
+
     var body: some View {
         GeometryReader { g in
+            let strip = state.carousel(for: item)
+            let k = strip.firstIndex { $0.id == item.id }
+            let slots: [Slot] = k.map { k in
+                (-1...1).compactMap { r in strip.indices.contains(k + r) ? Slot(item: r == 0 ? item : strip[k + r], rel: r) : nil }
+            } ?? [Slot(item: item, rel: 0)]
+            let pitch = g.size.width + Self.gap
             ZStack {
-                if let url {
-                    let fit = zoomer.pixelSize(of: url).flatMap { s in s.height > 0 ? PictureZoom.fitted(aspect: s.width / s.height, in: g.size) : nil }
-                    let z = zoomer.zoom(for: item.id)
-                    LibraryItemImage(url: url, maxPixel: zoomer.decodePixels(base: 1800), contentMode: .fit, backdrop: false)
-                        .frame(width: fit?.width, height: fit?.height)
-                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Color(nsColor: .separatorColor), lineWidth: 0.5))
-                        .scaleEffect(z.scale)
-                        .offset(x: z.offset.x, y: z.offset.y)
-                } else {
-                    plain()
+                ForEach(slots) { slot in
+                    face(slot.item, in: g.size)
+                        .frame(width: g.size.width, height: g.size.height)
+                        .offset(x: CGFloat(slot.rel) * pitch + zoomer.drag)
+                        .accessibilityHidden(slot.rel != 0)
+                        .transition(.identity)
                 }
             }
+            .animation(animation, value: Motion(id: item.id, drag: zoomer.drag))
             .frame(width: g.size.width, height: g.size.height)
             .clipped()
             // The right-click menu is on the stage and not on the picture, so its "Copied" note stays the same size and in view however far the
             // picture is zoomed. The cost: a right-click on the empty space round the picture opens it too.
             .contentShape(Rectangle())
             .modifier(ItemImageCopyMenu(state: state, item: item))
-            .onAppear { zoomer.step = { [weak state = state] n in _ = state?.openNeighbour(n) }; zoomer.resized(to: g.size); zoomer.itemChanged(to: item.id) }
+            .onAppear {
+                zoomer.step = { [weak state = state] n in _ = state?.openNeighbour(n) }
+                zoomer.canStep = { [weak state = state] n in
+                    guard let state, let id = state.selectedID else { return false }
+                    return state.neighbour(of: id, n) != nil
+                }
+                zoomer.followsFingers = !reduceMotion
+                zoomer.resized(to: g.size); zoomer.itemChanged(to: item.id); prefetch()
+            }
             .onChange(of: g.size) { _, s in zoomer.resized(to: s) }
-            .onChange(of: item.id) { _, id in zoomer.itemChanged(to: id) }
+            .onChange(of: item.id) { _, id in zoomer.itemChanged(to: id); prefetch() }
+            .onChange(of: reduceMotion) { _, r in zoomer.followsFingers = !r }
         }
         .background(PictureEvents(model: zoomer))
     }
@@ -203,7 +339,8 @@ private struct PictureEvents: NSViewRepresentable {
                 // The deltas follow the scroll direction setting. For a swipe the fingers' own direction is wanted, so turn it back when the setting is off.
                 let finger = e.isDirectionInvertedFromDevice ? e.scrollingDeltaX : -e.scrollingDeltaX
                 return model.scroll(dx: e.scrollingDeltaX, dy: e.scrollingDeltaY, fingerDX: finger, at: e.timestamp,
-                                    began: e.phase.contains(.began) || e.phase.contains(.mayBegin), momentum: !e.momentumPhase.isEmpty)
+                                    began: e.phase.contains(.began) || e.phase.contains(.mayBegin), momentum: !e.momentumPhase.isEmpty,
+                                    ended: e.phase.contains(.ended) || e.phase.contains(.cancelled))
             default:
                 return false
             }

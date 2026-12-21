@@ -1,12 +1,24 @@
 # AGENTS.md: Annote
 
-Annote is a lightweight app that lives at the top of the screen, in the notch on notched MacBooks and as a floating "dynamic island" pill everywhere else. It keeps a decision log for designers so they can tell honest stories about their work (weekly updates, case studies, meeting decks, moodboards) without breaking flow. The Mac app is native SwiftUI. A Windows port using a shared Rust core and Tauri + React is in progress (see `windows-port-plan.md`).
+Annote is a lightweight app that lives at the top of the screen, in the notch on notched MacBooks and as a floating "dynamic island" pill everywhere else and on Windows. It keeps a decision log for designers so they can tell honest stories about their work (weekly updates, case studies, meeting decks, moodboards) without breaking flow.
+
+## Architecture
+
+Annote is a dual-platform desktop application built on a shared domain core:
+
+1. **Shared Rust Core (`core/`):** The single source of truth for all pure domain logic, data models, vault storage, Markdown + YAML frontmatter I/O, Copy templates, weekly Summary rollup, Note rules, picture geometry and styling, updater verification, and UI words/budgets. It contains no operating system or UI framework code.
+2. **Mac Target (`Sources/`):** Native SwiftUI + AppKit menu bar and non-activating panel application (`Sources/AnnoteApp/`, `Sources/AnnoteCore/`). It links to the Rust core as a universal static library (`libannote_core.a`) via a C FFI layer (`bindings/ffi/`, `Sources/CAnnoteCore/`).
+3. **Windows Target (`windows/`):** Tauri 2 desktop application with a Rust backend (`windows/src-tauri/`) linking directly to `core/` and a React 18 UI (`windows/ui/`) running in WebView2.
 
 ## Status
 
-**Mac:** Built as a SwiftPM prototype (`Package.swift`, `Sources/`, checks in `scripts/check.sh`). No Xcode project yet. `HANDOVER.md` has the current state. Sections marked *(planned)* describe intended structure, not always what is on disk.
+**Rust Core:** Fully implemented in `core/` with golden parity fixtures in `core/fixtures/` and C FFI exports in `bindings/ffi/`.
 
-**Windows:** Sub-task 1 of `windows-port-plan.md` is in progress. The Cargo workspace (`core/`) and Tauri skeleton (`windows/`) exist but contain no product features yet. All Windows platform behavior is **unverified** unless noted otherwise.
+**Mac:** Built as a SwiftPM project (`Package.swift`, `Sources/`, `scripts/bundle.sh`, checks in `scripts/check.sh`).
+
+**Windows:** Tauri 2 shell and React UI (`windows/`, `windows/src-tauri/`, `windows/ui/`). Built and tested on macOS against headless browser and mocked platform layers; native Windows-specific subsystem behaviors are documented in `windows/prototypes/`.
+
+**Dual-Platform Releases:** Releases publish artifacts for both platforms (`Annote-<version>.dmg` / `Annote-<version>.zip` for Mac, `Annote-<version>-windows-x64-setup.exe` for Windows) from the single `VERSION` file.
 
 Decided in the wireframe: the note field on save, Copy as the only agent interaction, hot corners read from macOS, minimal copy. Not decided: nothing the wireframe asks about. What is unproven is listed under **Unverified** below.
 
@@ -93,35 +105,50 @@ Plain words, short sentences. Say what a control does.
 - Plain files are the source of truth. The in-memory index must be rebuildable from disk.
 - No third-party runtime dependencies without discussion. **Exception approved by owner (2026-12-19, `windows-port-plan.md`):** Rust (core logic and Tauri backend), Tauri (Windows shell), and React (Windows UI) are accepted for the Windows port. All three use permissive licenses compatible with MIT. **Also approved by owner (2026-12-19, sub-task 3):** the Rust crate `unicode-segmentation` in `core/` (Swift counts a `Character` as a grapheme cluster, and the Copy length caps need the same count), and `serde_json` as a dev-dependency of `core/` only, to read the fixtures in tests. Both are MIT or Apache-2.0. **Also approved by owner (2026-12-19, sub-task 4):** the Rust crate `image` in `core/` (decode and encode of PNG, JPEG, TIFF, GIF and BMP only, default features off; MIT or Apache-2.0). HEIC is not in the core: the Windows shell converts it with the system codec. **Also approved by owner (2026-12-19, sub-task 5):** the `windows` crate (windows-rs, MIT or Apache-2.0) in `windows/src-tauri` only, on the Windows target only, with the feature list limited to the APIs the prototypes use. No further runtime dependencies may be added without a new discussion.
 
-## Stack *(planned)*
+## Multi-Platform Parity Contract
+
+When modifying logic, data models, file formats, UI copy, or rules, **both Mac and Windows builds must be updated and kept in sync**. Never allow the Mac and Windows applications to diverge in data representation, markdown structure, templates, or behavior.
+
+### Change propagation workflow:
+1. **Shared Logic & Models:** Edit `core/src/` (items, vault, comment templates, summary, rules, picture style/render, updater, words).
+2. **C FFI Interface (if ABI changes):** Update `bindings/ffi/src/` and C header files in `Sources/CAnnoteCore/include/annote_*.h`.
+3. **Rebuild Mac Static Library:** Run `scripts/build-core.sh` to update `bindings/swift/lib/libannote_core.a`.
+4. **Swift Bindings & App:** Update Swift bridge adapters in `Sources/AnnoteCore/` and Mac UI in `Sources/AnnoteApp/`.
+5. **Windows Tauri Backend & UI:** Update the Windows state machine in `windows/src-tauri/src/app/` and React UI in `windows/ui/`.
+6. **Golden Parity Fixtures:** When format or output rules change, regenerate fixtures with `scripts/fixtures.sh` and verify with `scripts/fixtures.sh --check`.
+
+## Stack
+
+**Shared Core:**
+- Rust 2021 edition (`core/`, `bindings/ffi/`).
+- External runtime crates strictly limited to owner-approved list (`unicode-segmentation`, `image` with default features off).
 
 **Mac:**
-- Swift + SwiftUI, AppKit for the panel. Minimum macOS 14. Async/await and actors. UI types are `@MainActor`.
-- Project generated from `project.yml` (XcodeGen), so the repo stays diffable. Confirm XcodeGen is available at M0. Never hand-edit a generated `.xcodeproj`.
+- Swift 6 + SwiftUI, AppKit for the non-activating panel. Minimum macOS 14.
+- C interop via `Sources/CAnnoteCore/` bridging to `libannote_core.a`.
+- SwiftPM package (`Package.swift`).
 
-**Windows (approved, owner 2026-12-19):**
-- Shared Rust core (`core/`): item model, vault I/O, Copy templates, Summary, rules. No OS or UI code.
-- Tauri shell (`windows/src-tauri/`): window control, hotkeys, capture, tray, clipboard, updater.
-- React UI (`windows/ui/`): island, note card, panel, Library, Settings, first-run.
-- Minimum Windows 10. WebView2 for the UI layer. Mica/Acrylic backdrop on Windows 11, solid fallback on Windows 10. **Unverified:** backdrop availability, non-activating always-on-top window behavior, dictation on device.
+**Windows:**
+- Tauri 2 (`windows/src-tauri/`), Rust 2021 edition.
+- React 18 + TypeScript + Vite (`windows/ui/`), WebView2.
+- Windows API interop via `windows` crate (windows-rs). Minimum Windows 10.
 
-## Layout *(planned)*
+## Layout
 
 ```
-Annote/App/        app lifecycle
-Annote/Island/     NSPanel, notch geometry, hover/expand, drop target, hot corner, the nudge
-Annote/Vault/      item model, markdown + frontmatter I/O
-Annote/Comment/    the Copy templates (one per kind)
-Annote/Sources/    Figma/, Git/, ClaudeCode/, Manual/  (each yields items)
-Annote/Summary/    weekly Summary, export
-AnnoteTests/
-wireframes/             clickable wireframe (exists today)
-core/              Rust crate: shared logic (no OS or UI code)
-core/fixtures/     golden inputs and outputs for parity tests (sub-task 2)
-bindings/swift/    (later) Swift package wrapping core for the Mac app
-windows/           Tauri app
-windows/src-tauri/ Rust: window control, hotkeys, capture, tray, clipboard, updater
-windows/ui/        React UI
+core/                   Shared Rust domain core (items, vault, templates, summary, picture, rules, words)
+core/fixtures/          Golden input/output fixtures for Mac/Windows cross-language parity
+bindings/ffi/           Rust crate exporting C FFI functions (annote-ffi -> libannote_core.a)
+bindings/swift/lib/     Universal macOS static library (aarch64 + x86_64 libannote_core.a)
+Sources/CAnnoteCore/    C headers and module shim for SwiftPM
+Sources/AnnoteCore/     Swift pure logic and Rust FFI bridge adapters
+Sources/AnnoteApp/      Mac native SwiftUI + AppKit application (island, library, capture, settings)
+Sources/Annote/         Mac application entry point
+Sources/AnnoteChecks/   Mac check suite and visual regression screenshot renderer
+windows/src-tauri/      Windows Tauri 2 backend (window management, hotkeys, capture, tray, system interop)
+windows/ui/             Windows React 18 UI (island, note card, panel, library, settings, first-run)
+scripts/                Build, check, fixture generation, packaging, and release automation scripts
+wireframes/             Clickable prototype wireframe (index.html)
 ```
 
 ## Data format *(planned)*
@@ -161,17 +188,59 @@ Vault: `~/Annote/<project>/`
 - The path to removing the warning is an EV (Extended Validation) code-signing certificate from a trusted CA. That requires a paid membership and identity verification. It is out of scope for now.
 - Document the SmartScreen situation clearly in release notes and in `DEVELOPING.md`. Do not hide it.
 
-## Testing
+## Testing & Verification Checks
 
-- Unit-test pure logic: item file I/O, the Copy templates (per kind, length caps, determinism), transcript parsing (synthetic fixtures only, never real transcripts), Figma link parsing, the corner-availability rule.
-- Manual: notch and non-notch display, drop target, no focus theft, permission persistence across rebuilds, hot corner on a display with and without macOS corners set.
-- The wireframe was checked by a throwaway script that drives headless Chrome with real key and mouse events: 45 checks covering the note on save, Copy output per kind, length caps, corners following the simulated macOS settings, removed features staying removed, word budgets, banned words, and escaping. The script lives in `/tmp` and is not in the repo. Re-create equivalent UI tests for the Swift app.
+Every change must be validated using the appropriate automated check commands before declaring work complete.
+
+### Mandatory Verification Commands:
+
+1. **Rust Core & Windows Workspace Tests:**
+   ```bash
+   export PATH="$HOME/.cargo/bin:$PATH"
+   cargo test --workspace
+   ```
+   Runs all unit and integration tests across `core/`, `bindings/ffi/`, and `windows/src-tauri/`.
+
+2. **Mac Swift Checks:**
+   ```bash
+   export PATH="$HOME/.cargo/bin:$PATH"
+   scripts/check.sh
+   ```
+   Builds the universal Rust static library via `scripts/build-core.sh`, compiles the `AnnoteChecks` executable, and runs all Mac checks.
+
+3. **Cross-Platform Parity Fixture Check:**
+   ```bash
+   export PATH="$HOME/.cargo/bin:$PATH"
+   scripts/fixtures.sh --check
+   ```
+   Ensures that Swift and Rust core produce bit-for-bit identical outputs for item serialization, comment templates, summary rollups, and word budgets.
+
+4. **Windows React UI Tests:**
+   ```bash
+   npm test --prefix windows/ui
+   ```
+   Executes headless Chrome verification for the Windows UI (island views, note card keys, panel interactions, library, and settings).
+
+5. **Rust Lint & Clippy:**
+   ```bash
+   export PATH="$HOME/.cargo/bin:$PATH"
+   cargo clippy --workspace --all-targets -- -D warnings
+   ```
+
+6. **Fast Mac Local Build:**
+   ```bash
+   export PATH="$HOME/.cargo/bin:$PATH"
+   scripts/bundle.sh
+   ```
+   Verifies that the Mac app bundle (`build/Annote.app`) compiles and links cleanly.
 
 ## Working agreements for agents
 
+- **Dual-platform synchronization:** Whenever changing domain models, item storage, frontmatter, copy templates, summary calculations, note rules, or picture styling, update both the shared Rust core (`core/`), the Mac Swift code (`Sources/`), and the Windows Tauri/React code (`windows/`). Do not leave one platform behind.
+- **Run verification checks:** Always run `cargo test --workspace`, `scripts/check.sh`, `scripts/fixtures.sh --check`, and `npm test --prefix windows/ui` when making changes that touch shared logic, bindings, or UI.
 - Make the smallest change that satisfies the task. Don't add settings, sources or kinds without a stated user need.
-- **Version rule** (owner, 2026-12-17). Each release is the last one with its third number plus one: 1.3.0, then 1.3.1, then 1.3.2, and from 1.2.x it is 1.2.(x+1). Always three numbers. Never bump the first or second number on your own: only the owner picks that. `scripts/check-version.sh` enforces it, and `package.sh` and `release.sh` both run it.
-- **Two builds.** `scripts/bundle.sh` is the fast local build (debug with `-O`, in `.build-fast`) and carries developer-only code, so it is never shipped. `scripts/package.sh` builds the real release. Do not set `RELEASE=1` for a test build, and do not copy `build/Annote.app` into a release.
+- **Version rule** (owner, 2026-12-17). The repo-root `VERSION` file is the single source of truth for both platforms. Each release is the last one with its third number plus one: 1.3.0, then 1.3.1, then 1.3.2, and from 1.2.x it is 1.2.(x+1). Always three numbers. Never bump the first or second number on your own: only the owner picks that. `scripts/check-version.sh` enforces it, and `package.sh` and `release.sh` both run it.
+- **Two Mac builds.** `scripts/bundle.sh` is the fast local build (debug with `-O`, in `.build-fast`) and carries developer-only code, so it is never shipped. `scripts/package.sh` builds the real release. Do not set `RELEASE=1` for a test build, and do not copy `build/Annote.app` into a release.
 - The Summary cites item numbers (#112). Never invent a decision the user didn't record.
 - Keep the UI copy inside the word budgets. Run the checks before saying a copy change is done.
 - State what you verified and what you didn't. If a platform API behavior is assumed, say so in a code comment or PR.
