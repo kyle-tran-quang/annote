@@ -1,6 +1,5 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import ProtoLab from "./ProtoLab";
 import IslandApp from "./island/IslandApp";
 import LibraryApp from "./library/LibraryApp";
 import FirstRunApp from "./firstrun/FirstRunApp";
@@ -105,7 +104,10 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { fai
   }
 }
 
-// The Proto Lab (sub-task 5) is shown when the address ends in #lab. The island window loads #island, the Library window #library. Everything else shows the app.
+// The Proto Lab (sub-task 5) is shown when the address ends in #lab, in a dev or test build only. A release build drops it.
+// The island window loads #island, the Library window #library. Everything else shows the app.
+const ProtoLab = import.meta.env.MODE !== "production" ? React.lazy(() => import("./ProtoLab")) : null;
+
 function Root() {
   const [hash, setHash] = React.useState(window.location.hash);
 
@@ -115,7 +117,13 @@ function Root() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  if (hash === "#lab") return <ProtoLab />;
+  if (ProtoLab && hash === "#lab") {
+    return (
+      <React.Suspense fallback={null}>
+        <ProtoLab />
+      </React.Suspense>
+    );
+  }
   if (hash === "#island") return <IslandApp />;
   if (hash === "#library") return <LibraryApp />;
   if (hash === "#firstrun") return <FirstRunApp />;

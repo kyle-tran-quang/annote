@@ -15,7 +15,7 @@ import Panel from "./Panel.tsx";
  *   Panel.tsx     panel
  */
 export default function IslandApp() {
-  const { state, send } = useAppState();
+  const { state, send, ready } = useAppState();
   const shape = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,16 +29,18 @@ export default function IslandApp() {
   const kind = state.view.kind;
   useEffect(() => {
     const el = shape.current;
-    if (!el || hidden) return;
+    if (!el || hidden || !ready) return;
     const report = () => {
-      if (el.offsetWidth > 0 && el.offsetHeight > 0) reportIslandSize(el.offsetWidth, el.offsetHeight);
+      if (el.offsetWidth > 0 && el.offsetHeight > 0) reportIslandSize(el.offsetWidth, el.offsetHeight, kind);
     };
     report();
     const ro = new ResizeObserver(report);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [hidden, kind]);
+  }, [hidden, kind, ready]);
 
+  // Nothing is drawn until the backend has sent its first state, so the empty starting state never flashes.
+  if (!ready) return null;
   if (hidden) return <div ref={shape} data-testid="island-hidden" />;
 
   return (

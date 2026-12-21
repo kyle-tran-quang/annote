@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:test": "vite build --mode test",
     "preview": "vite preview",
     "test:ui": "node --experimental-websocket tests/ui.check.mjs",
     "test:library": "node --experimental-websocket tests/library.check.mjs",

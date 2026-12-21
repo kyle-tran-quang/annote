@@ -149,11 +149,11 @@ async function main() {
     await open(SURFACES[4]);
     await session.evaluate(`window.__closed = 0; window.close = () => { window.__closed++; }; window.__opened = []; window.open = (u) => { window.__opened.push(u); }`);
     await session.click('[data-testid="notice-btn-close"]');
-    await session.click('[data-testid="notice-btn-settings-ms"]');
+    // The old button called window.open("ms-settings:keyboard"), which a Tauri webview does not hand to Windows. A shortcut another app holds gets no settings button (AGENTS.md), so it was removed.
+    if (await session.evaluate(`!!document.querySelector('[data-testid="notice-btn-settings-ms"]')`)) report("P2", "notice", "a Keyboard Shortcuts button is back: Windows has no page for another app's shortcut");
     const nb = await session.evaluate(`({ closed: window.__closed, sent: window.__annote.sent.map((c) => c.type), opened: window.__opened })`);
     if (nb.closed !== 1 || nb.sent.filter((t) => t === "closeHotkeyNotice").length !== 1) report("P2", "notice", `Close: closed ${nb.closed} times, sent ${nb.sent}`);
-    if (!nb.opened.length || !nb.opened[0].startsWith("ms-settings")) report("P2", "notice", "Keyboard Shortcuts button does not open ms-settings");
-    else report("P3", "notice", "button uses window.open('ms-settings:keyboard'): a Tauri webview does not hand custom schemes to Windows, and Windows has no ms-settings:keyboard page for app hotkeys; needs a backend open command");
+    if (nb.opened.length) report("P2", "notice", `the notice opened ${nb.opened} from the page`);
     // ---- Routing ----
     for (const [hash, expect] of [["#island", "island"], ["#library", "lib"], ["#firstrun", "firstrun-page"], ["#notice", "notice-page"], ["", "lib"], ["#nonsense", "lib"], ["#lab", "lab"]]) {
       await load(hash);
@@ -190,6 +190,7 @@ async function main() {
           if (c === "app_command" && window.__mode === "fail") return Promise.reject("boom");
           if (c === "app_command" && window.__mode === "hold") return new Promise((res) => window.__held.push(res));
           if (c === "app_state" && window.__mode === "fail") return Promise.reject("boom");
+          if (c === "app_state" && window.__stateDelay) return new Promise((res) => setTimeout(() => res(JSON.stringify(window.__st)), window.__stateDelay));
           return Promise.resolve(JSON.stringify(window.__st)); } }; })()`;
     const hookId = (await session.send("Page.addScriptToEvaluateOnNewDocument", { source: FAKE })).identifier;
     const tauriLoad = async (hash) => { await session.send("Page.navigate", { url: `${server.url}/?t=${++n}${hash}` }); await sleep(400); };
@@ -205,11 +206,17 @@ async function main() {
     const view = await session.evaluate(`document.querySelector('[data-testid="island"]')?.getAttribute("data-view") ?? "none"`);
     if (view !== "panel") report("P1", "useAppState.ts", `a late reply to an older command overwrote a newer pushed state (view ${view}, expected panel)`);
     await session.evaluate(`location.hash = "#notice"`); await sleep(150);
+    // The notice page is still mounted and listens to app://state itself, so exactly one listener is alive. The island's must be gone.
     const lc = await session.evaluate(`({ listen: window.__calls.filter((x) => x.c === "plugin:event|listen").length, unlisten: window.__calls.filter((x) => x.c === "plugin:event|unlisten").length, unreg: window.__unreg })`);
-    if (lc.listen !== lc.unlisten || lc.unreg < lc.listen) report("P2", "appBridge.ts", `listeners leak on unmount: ${JSON.stringify(lc)}`);
+    if (lc.listen - lc.unlisten !== 1 || lc.unreg < lc.unlisten) report("P2", "appBridge.ts", `listeners leak on unmount: ${JSON.stringify(lc)}`);
+    // Startup: with the backend state held back, the island draws nothing. When it arrives, the island is drawn.
+    await session.send("Page.addScriptToEvaluateOnNewDocument", { source: "window.__stateDelay = 700;" });
     await tauriLoad("#island");
-    const early = await session.evaluate(`document.querySelector('[data-testid="island"]') ? "island shown before backend state" : "none"`);
-    report("P3", "useAppState.ts", `startup: ${early} (initial state is emptyUiState; backend state arrives one invoke later)`);
+    const early = await session.evaluate(`document.querySelector('[data-testid="island"], [data-testid="island-hidden"]') ? "island shown before backend state" : "none"`);
+    if (early !== "none") report("P3", "useAppState.ts", `startup: ${early} (initial state is emptyUiState; backend state arrives one invoke later)`);
+    await sleep(900);
+    const late = await session.evaluate(`document.querySelector('[data-testid="island"], [data-testid="island-hidden"]') ? "shown" : "none"`);
+    if (late !== "shown") report("P1", "useAppState.ts", "island never drawn after the backend state arrived");
     await session.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: hookId });
   } finally {
     mkdirSync(OUT, { recursive: true });

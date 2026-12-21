@@ -25,7 +25,7 @@ mkdirSync(AUDIT_DIR, { recursive: true });
 
 if (!existsSync(join(DIST_DIR, "index.html"))) {
   console.log("dist not found, building...");
-  execSync("npm run build", { cwd: UI_ROOT, stdio: "inherit" });
+  execSync("npm run build:test", { cwd: UI_ROOT, stdio: "inherit" });
 }
 
 const WORDS_JSON = JSON.parse(await readFile(resolve(UI_ROOT, "src/words.json"), "utf-8"));

@@ -20,7 +20,7 @@ function setMock(s: LibState): void {
   for (const l of listeners) l(mock);
 }
 
-if (typeof window !== "undefined" && !insideTauri()) {
+if (typeof window !== "undefined" && !insideTauri() && import.meta.env.MODE !== "production") {
   window.__annoteLib = { sent: [], setState: setMock, getState: () => mock };
 }
 
@@ -41,7 +41,7 @@ export async function getLibState(): Promise<LibState> {
 /** Sends one command and returns the new state. */
 export async function sendLib(cmd: LibCommand): Promise<LibState> {
   if (!insideTauri()) {
-    window.__annoteLib?.sent.push(cmd);
+    if (import.meta.env.MODE !== "production") window.__annoteLib?.sent.push(cmd);
     return mock;
   }
   return parse(await invokeTauri("library_command", { json: JSON.stringify(cmd) }));

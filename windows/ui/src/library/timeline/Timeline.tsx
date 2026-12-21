@@ -104,7 +104,9 @@ export default function Timeline({ state, send }: LibProps) {
   const showCaption = stop.stop <= 2;
 
   const saveHeading = () => {
-    if (heading && !done.current) send({ area: "timeline", op: "setHeading", key: heading.key, text: heading.draft });
+    // An unchanged heading is not sent: the vault would store the default one as a custom heading.
+    const group = heading ? view.groups.find((g) => g.key === heading.key) : undefined;
+    if (heading && !done.current && heading.draft !== group?.heading) send({ area: "timeline", op: "setHeading", key: heading.key, text: heading.draft });
     done.current = true;
     setHeading(null);
   };

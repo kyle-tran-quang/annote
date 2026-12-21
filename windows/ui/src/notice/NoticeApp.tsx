@@ -2,10 +2,12 @@ import { useEffect, useRef } from "react";
 import { w } from "../words.ts";
 import { send as sendApp } from "../appBridge.ts";
 import { sendLib } from "../library/libBridge.ts";
+import { useAppState } from "../useAppState.ts";
 import "./notice.css";
 
 export default function NoticeApp() {
   const primary = useRef<HTMLButtonElement>(null);
+  const { state } = useAppState();
   // The window opens with the keyboard on its main button, so Enter or Space works at once.
   useEffect(() => primary.current?.focus(), []);
 
@@ -25,9 +27,9 @@ export default function NoticeApp() {
     <div className="notice-page" data-testid="notice-page">
       <div className="notice-content">
         <div className="lib-settings-keycaps" style={{ gap: "6px" }}>
-          <span className="lib-settings-cap large">Ctrl</span>
-          <span className="lib-settings-cap large">Alt</span>
-          <span className="lib-settings-cap large">Space</span>
+          {state.hotkeyCaps.map((c, i) => (
+            <span key={i} className="lib-settings-cap large">{c}</span>
+          ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           <h1 className="notice-title">{w("notice_title")}</h1>
@@ -35,17 +37,8 @@ export default function NoticeApp() {
         </div>
         <p className="notice-fix">{w("notice_fix")}</p>
       </div>
+      {/* A shortcut another app holds has no settings button: it is changed in that app (AGENTS.md), and Windows has no page for it. */}
       <div className="notice-footer">
-        <button
-          type="button"
-          className="notice-btn"
-          data-testid="notice-btn-settings-ms"
-          onClick={() => {
-            window.open("ms-settings:keyboard");
-          }}
-        >
-          {w("open_keyboard_shortcuts")}
-        </button>
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             type="button"

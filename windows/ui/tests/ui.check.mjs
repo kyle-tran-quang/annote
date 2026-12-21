@@ -18,7 +18,7 @@ const CORE_WORDS_RS = resolve(UI_ROOT, "../../core/src/words.rs");
 // Ensure build exists
 if (!existsSync(DIST_DIR) || !existsSync(join(DIST_DIR, "index.html"))) {
   console.log("Building UI for tests (npm run build)...");
-  execSync("npm run build", { cwd: UI_ROOT, stdio: "inherit" });
+  execSync("npm run build:test", { cwd: UI_ROOT, stdio: "inherit" });
 }
 
 // Banned words copied from core/src/words.rs
@@ -803,11 +803,11 @@ async function main() {
       assert.match(hintText, /esc/i);
       assert.match(hintText, /to dismiss/i);
 
-      // Typing in note field -> switches to "return to save"
+      // Typing in note field -> switches to "enter to save"
       await session.click('[data-testid="card-note"]');
       await session.type("A");
       hintText = await session.evaluate(`document.querySelector('[data-testid="card-hint"]')?.textContent`);
-      assert.match(hintText, /return/i);
+      assert.match(hintText, /enter/i);
       assert.match(hintText, /to save/i);
 
       // No keyboard -> "Click the note to type."

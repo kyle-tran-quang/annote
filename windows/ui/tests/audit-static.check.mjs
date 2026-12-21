@@ -1,4 +1,4 @@
-﻿// Static audit of windows/ui: pure Node, no browser. Scans src/**, src/words.json and a fresh vite build.
+// Static audit of windows/ui: pure Node, no browser. Scans src/**, src/words.json and a fresh vite build.
 // Run: node tests/audit-static.check.mjs [--no-build] [--verbose]. Writes .audit/e/findings.json, exits 1 on any HIGH.
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname, relative, extname } from "node:path";

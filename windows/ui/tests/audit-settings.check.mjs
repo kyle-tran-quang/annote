@@ -20,7 +20,7 @@ mkdirSync(AUDIT_DIR, { recursive: true });
 
 if (!existsSync(join(DIST_DIR, "index.html"))) {
   console.log("dist not found, building...");
-  execSync("npx vite build --outDir dist-d1 --emptyOutDir", { cwd: UI_ROOT, stdio: "inherit" });
+  execSync("npx vite build --mode test --outDir dist-d1 --emptyOutDir", { cwd: UI_ROOT, stdio: "inherit" });
 }
 
 const WORDS_JSON = JSON.parse(await readFile(resolve(UI_ROOT, "src/words.json"), "utf-8"));
@@ -151,11 +151,21 @@ async function main() {
     sent = await getSent();
     assert.deepEqual(sent, [{ area: "settings", op: "assignHotkey", keyCode: 14, modifiers: 0x1000 | 0x800, key: "E", doubleTap: false }]);
 
-    // Numpad key (Ctrl+Numpad5)
+    // Numpad key (Ctrl+Numpad5): ignored. The shell maps a key by its name, so "5" would register the main-row 5, not the numpad.
     await clearSent();
     await session.evaluate(`document.querySelector('[data-testid="lib-frame-settings"]').dispatchEvent(new KeyboardEvent('keydown', { key: '5', code: 'Numpad5', ctrlKey: true, bubbles: true }))`);
-    sent = await getSent();
-    assert.deepEqual(sent, [{ area: "settings", op: "assignHotkey", keyCode: 87, modifiers: 0x1000, key: "5", doubleTap: false }]);
+    assert.equal((await getSent()).length, 0, "Numpad keys cannot be registered by the shell and must be ignored");
+
+    // A plain letter without a modifier is ignored (core validate would refuse it)
+    await clearSent();
+    await session.evaluate(`document.querySelector('[data-testid="lib-frame-settings"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', bubbles: true }))`);
+    assert.equal((await getSent()).length, 0, "A plain key without a modifier must not send assignHotkey");
+
+    // Recording works with focus on the page body (the Change button is gone while recording)
+    await clearSent();
+    await session.evaluate(`document.activeElement && document.activeElement.blur()`);
+    await session.evaluate(`document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: true, bubbles: true }))`);
+    assert.equal((await getSent()).length, 1, "Keys must be heard with focus on the body");
 
     // F-key without modifiers (F5)
     await clearSent();
@@ -300,10 +310,19 @@ async function main() {
     let menuOpen = await session.evaluate(`document.querySelector('[data-testid="lib-settings-agent-menu"]') !== null`);
     assert.ok(menuOpen, "Menu opens on click");
 
-    // Close on Esc
-    await session.evaluate(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    // Close on Esc, keyboard goes back to the button
+    await session.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    await new Promise((r) => setTimeout(r, 40));
     menuOpen = await session.evaluate(`document.querySelector('[data-testid="lib-settings-agent-menu"]') !== null`);
     assert.equal(menuOpen, false, "Menu closes on Esc");
+    assert.equal(await session.evaluate(`document.activeElement?.getAttribute('data-testid')`), "lib-settings-copy-setup-btn", "Focus returns to the button");
+
+    // Close on a click outside
+    await session.click('[data-testid="lib-settings-copy-setup-btn"]');
+    assert.ok(await session.evaluate(`document.querySelector('[data-testid="lib-settings-agent-menu"]') !== null`));
+    await session.click('[data-testid="lib-settings-row-version"]');
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(await session.evaluate(`document.querySelector('[data-testid="lib-settings-agent-menu"]') !== null`), false, "Menu closes on an outside click");
 
     // Reopen and select Claude Code
     await session.click('[data-testid="lib-settings-copy-setup-btn"]');
@@ -364,6 +383,32 @@ async function main() {
     }
   });
 
+  // D1.10: guide dialog, feedback double submit, accessible names
+  await runCheck("D1.10", "medium", "Settings/A11y", "Guide dialog closes on Esc, feedback sends once, every control has a name", async () => {
+    await session.send("Emulation.clearDeviceMetricsOverride");
+    await seed({ guideAgent: "Figma" });
+    assert.equal(await session.evaluate(`document.querySelector('.lib-settings-guide-dialog')?.getAttribute('role')`), "dialog");
+    await clearSent();
+    await session.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    assert.deepEqual(await getSent(), [{ area: "settings", op: "closeGuide" }]);
+
+    await seed();
+    await session.evaluate(`(() => {
+      const ta = document.querySelector('[data-testid="lib-settings-feedback-text"]');
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      set.call(ta, 'hello'); ta.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+    await new Promise((r) => setTimeout(r, 40));
+    await clearSent();
+    await session.click('[data-testid="lib-settings-feedback-send"]');
+    const sent = await getSent();
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].op, "sendFeedback");
+
+    const unnamed = await session.evaluate(`Array.from(document.querySelectorAll('[data-testid="lib-frame-settings"] select, [data-testid="lib-frame-settings"] textarea, [data-testid="lib-frame-settings"] input')).filter(e => !e.getAttribute('aria-label')).length`);
+    assert.equal(unnamed, 0, "select, textarea and input must carry an aria-label");
+  });
+
   // Write findings
   writeFileSync(join(AUDIT_DIR, "findings.json"), JSON.stringify({ results, findings }, null, 2));
 
@@ -372,9 +417,13 @@ async function main() {
     console.error(`Total findings: ${findings.length}`);
     process.exitCode = 1;
   }
+  await chrome.close();
+  await server.close();
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+main()
+  .catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  })
+  .finally(() => setTimeout(() => process.exit(process.exitCode ?? 0), 300));

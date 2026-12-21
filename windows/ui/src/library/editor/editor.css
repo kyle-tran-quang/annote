@@ -112,7 +112,7 @@ html.library .lib-editor-swatch-selected {
 .lib-editor-swatch-umber { background: linear-gradient(135deg, #483b32 0%, #2a211b 100%); }
 .lib-editor-swatch-black { background: linear-gradient(180deg, #222222 0%, #141414 100%); }
 
-.lib-editor-custom-color-btn {
+html.library .lib-editor-custom-color-btn {
   background: var(--lib-surface-2);
   display: flex;
   align-items: center;
@@ -138,7 +138,7 @@ html.library .lib-editor-swatch-selected {
   border: 1.5px solid var(--lib-bg);
 }
 
-.lib-editor-add-bg-btn {
+html.library .lib-editor-add-bg-btn {
   background: var(--lib-surface-2);
   border: 1px dashed var(--lib-hairline);
   position: relative;
@@ -423,4 +423,14 @@ html.library .lib-editor-cancel-btn {
 html.library .lib-editor-status-text {
   font-size: 12px;
   color: var(--lib-text-2);
+}
+
+@media (forced-colors: active) {
+  .lib-editor-plus-icon::before,
+  .lib-editor-plus-icon::after,
+  .lib-editor-cross-icon::before,
+  .lib-editor-cross-icon::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
 }

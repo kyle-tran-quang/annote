@@ -170,7 +170,7 @@
 }
 
 .note-card-note:focus {
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow: 0 0 0 2px #78a9ff;
 }
 
@@ -390,4 +390,14 @@ html.island .note-card-save-menu {
 
 .note-card-menu-item:focus-visible {
   outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .note-card-split-rule {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  .note-card-split-rule::after {
+    background: ButtonFace;
+  }
 }

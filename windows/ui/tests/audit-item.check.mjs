@@ -17,7 +17,7 @@ const UI_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST_DIR = process.env.DIST_DIR ? resolve(UI_ROOT, process.env.DIST_DIR) : join(UI_ROOT, "dist");
 const AUDIT_DIR = join(UI_ROOT, ".audit", "c1");
 mkdirSync(AUDIT_DIR, { recursive: true });
-if (!existsSync(join(DIST_DIR, "index.html"))) execSync("npm run build", { cwd: UI_ROOT, stdio: "inherit" });
+if (!existsSync(join(DIST_DIR, "index.html"))) execSync("npm run build:test", { cwd: UI_ROOT, stdio: "inherit" });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const BANNED = ["\u2014", "\u2013", "\u00b7", "\u2713", "\u2715", "\u25cf", "\u25cb", "\uff0b", "\u25be", "!", "Cmd", "Option", "Finder", "Dock", "\u2318", "\u2325", "MacBook"];

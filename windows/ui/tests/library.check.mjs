@@ -17,7 +17,7 @@ const DIST_DIR = process.env.DIST_DIR ? resolve(process.env.DIST_DIR) : join(UI_
 // Rebuild if dist is missing
 if (!existsSync(join(DIST_DIR, "index.html"))) {
   console.log("dist/ not found, building...");
-  execSync("npm run build", { cwd: UI_ROOT, stdio: "inherit" });
+  execSync("npm run build:test", { cwd: UI_ROOT, stdio: "inherit" });
 }
 
 // Read words.json directly: never hardcode expected UI strings

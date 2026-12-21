@@ -83,7 +83,7 @@
   flex-shrink: 0;
 }
 
-.lib-btn {
+html.library .lib-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,30 +100,30 @@
   line-height: 1.2;
 }
 
-.lib-btn:hover {
+html.library .lib-btn:hover {
   background: var(--lib-surface-2, rgba(255, 255, 255, 0.14));
   border-color: rgba(255, 255, 255, 0.2);
   color: var(--lib-text, #fff);
 }
 
-.lib-btn:active {
+html.library .lib-btn:active {
   background: var(--lib-surface-2, rgba(255, 255, 255, 0.2));
   transform: scale(0.98);
 }
 
-.lib-btn.primary,
-.lib-btn.active {
+html.library .lib-btn.primary,
+html.library .lib-btn.active {
   background: var(--lib-accent, #0f62fe);
   color: var(--lib-accent-text, #ffffff);
   border-color: transparent;
 }
 
-.lib-btn.primary:hover,
-.lib-btn.active:hover {
+html.library .lib-btn.primary:hover,
+html.library .lib-btn.active:hover {
   filter: brightness(1.1);
 }
 
-.lib-btn.is-danger {
+html.library .lib-btn.is-danger {
   color: var(--lib-danger, #ff8389);
 }
 
@@ -221,7 +221,7 @@
   gap: 2px;
 }
 
-.lib-settings-segment-btn {
+html.library .lib-settings-segment-btn {
   padding: 4px 12px;
   font-size: 12px;
   background: transparent;
@@ -231,7 +231,7 @@
   cursor: pointer;
 }
 
-.lib-settings-segment-btn.active {
+html.library .lib-settings-segment-btn.active {
   background: var(--lib-accent, #007aff);
   color: #fff;
   font-weight: 500;
@@ -358,4 +358,32 @@
   word-break: break-all;
   max-height: 180px;
   overflow-y: auto;
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  .lib-settings-guide-modal {
+    background: rgba(0, 0, 0, 0.85);
+  }
+}
+
+@media (forced-colors: active) {
+  .lib-settings-slider {
+    background-color: ButtonFace;
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  .lib-settings-slider:before {
+    background-color: ButtonText;
+  }
+  .lib-settings-switch input:checked + .lib-settings-slider {
+    background-color: Highlight;
+  }
+  .lib-settings-switch input:checked + .lib-settings-slider:before {
+    background-color: HighlightText;
+  }
+  .lib-settings-segment-btn.active {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
 }

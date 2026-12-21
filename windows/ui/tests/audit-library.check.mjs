@@ -39,7 +39,7 @@ mkdirSync(AUDIT_DIR, { recursive: true });
 
 if (!existsSync(join(DIST_DIR, "index.html"))) {
   console.log("dist not found, building...");
-  execSync("npm run build", { cwd: UI_ROOT, stdio: "inherit" });
+  execSync("npm run build:test", { cwd: UI_ROOT, stdio: "inherit" });
 }
 
 const WORDS_JSON = JSON.parse(await readFile(resolve(UI_ROOT, "src/words.json"), "utf-8"));
@@ -602,13 +602,22 @@ async function main() {
       assert.equal(clears.length, 1, "Esc with picks must send clearPicks once");
     });
 
-    await runCheck("D.15", "P2", "Timeline", "Heading rename sends setHeading once on Enter", async () => {
+    await runCheck("D.15", "P2", "Timeline", "Heading rename sends setHeading once on Enter, and nothing when the text is unchanged", async () => {
       const items = [makeItem(1,"Image","p1")];
       const groups = [makeTlGroup("2024-01-01","Jan 1","My Heading",true,[1])];
       const cards = { "1": { stamp: "9:00", title: "t" } };
       await seedState({ frame: { project: "p1", page: "library", selected: null, showsProjectGrid: false, mode: "timeline" }, projects: [makeProject("p1","A",true,1)], items, timeline: { ...emptyLibState().timeline, zoom: 1, empty: null, groups, cards } });
+      // Unchanged: Enter sends nothing (the vault would store the default heading as a custom one).
       await session.click('[data-testid="lib-timeline-heading-2024-01-01"]');
       await new Promise(r => setTimeout(r, 60));
+      await clearSent();
+      await session.pressKey("Enter");
+      await new Promise(r => setTimeout(r, 80));
+      assert.equal((await sent()).filter(c => c.op === "setHeading").length, 0, "An unchanged heading must not be sent");
+      // Changed: Enter sends once.
+      await session.click('[data-testid="lib-timeline-heading-2024-01-01"]');
+      await new Promise(r => setTimeout(r, 60));
+      await session.type("X");
       await clearSent();
       await session.pressKey("Enter");
       await new Promise(r => setTimeout(r, 80));

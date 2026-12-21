@@ -449,9 +449,9 @@ fn quit_allowed(island_has_keyboard: bool) -> bool {
 pub type SizeReports = Arc<RwLock<HashMap<Discriminant<IslandView>, (f64, f64)>>>;
 
 /// Clamps a page-reported logical size to sane bounds so a bad page cannot make a huge window.
-/// Returns `None` if either dimension rounds to zero or less (treat as "not reported").
+/// Returns `None` if either dimension is zero or less (treat as "not reported"), so an unlaid-out page never stores a 1px size.
 pub fn clamp_reported_size(w: f64, h: f64) -> Option<(f64, f64)> {
-    if !w.is_finite() || !h.is_finite() {
+    if !w.is_finite() || !h.is_finite() || w <= 0.0 || h <= 0.0 {
         return None;
     }
     let cw = w.clamp(SIZE_MIN, SIZE_MAX);
@@ -940,21 +940,16 @@ pub async fn app_state(app: AppHandle) -> String {
 /// Called by the page with the measured logical size of its content. The controller uses this size in place of the
 /// static estimate in `island_size` for the current view, so the window is resized after the page lays out.
 ///
-/// The size is keyed by the view kind at the time of the report (via `Discriminant<IslandView>`), so a report for a
-/// `Card` view is not applied when the view is `Panel`. The island's `last` cache is not cleared here: the next
-/// `present` call from the controller re-evaluates the size and re-places the window if it changed.
-///
-/// Design note: view transitions are not gated here — a report that arrives while the view is changing will be stored
-/// under the outgoing view discriminant and ignored until that view is shown again. The estimate remains the first
-/// size for a fresh view, then the page-measured size takes over on the next layout. This is the simplest correct
-/// approach given the async command path.
+/// The size is keyed by the view kind the page says it measured (`view`, the `kind` of `UiState.view` it was drawing), via
+/// `Discriminant<IslandView>`, so a report for a `Card` is not applied when the view is `Panel`, even when it arrives after
+/// the view changed. Without `view` (an older page) the kind is read from the live state at arrival time. The island's `last`
+/// cache is not cleared here: the next `present` call from the controller re-evaluates the size and re-places the window if it changed.
 #[tauri::command]
-pub async fn island_size_report(app: AppHandle, width: f64, height: f64) {
+pub async fn island_size_report(app: AppHandle, width: f64, height: f64, view: Option<String>) {
     if let Some(state) = app.try_state::<SizeReports>() {
-        // Determine the current view kind from the live state JSON.
-        // We only need the discriminant, so a quick JSON parse is fine.
+        // An explicit kind from the page wins. Otherwise read the current one from the live state JSON.
         let inbox = app.try_state::<Inbox>().map(|s| s.inner().clone());
-        let view_kind: Option<Discriminant<IslandView>> = inbox.and_then(|ib| {
+        let view_kind: Option<Discriminant<IslandView>> = view.as_deref().and_then(known_view_kind).or_else(|| inbox.and_then(|ib| {
             let (tx, rx) = mpsc::channel::<String>();
             if ib.send(Msg::Snapshot(tx)).is_ok() {
                 rx.recv().ok().and_then(|json| {
@@ -966,13 +961,19 @@ pub async fn island_size_report(app: AppHandle, width: f64, height: f64) {
             } else {
                 None
             }
-        });
+        }));
         if let (Some(kind), Some(size)) = (view_kind, clamp_reported_size(width, height)) {
             if let Ok(mut map) = state.write() {
                 map.insert(kind, size);
             }
         }
     }
+}
+
+/// The kind a page names, or `None` when it is not one of the nine view kinds (so a bad name never lands in the Collapsed slot).
+fn known_view_kind(kind: &str) -> Option<Discriminant<IslandView>> {
+    const KINDS: [&str; 9] = ["collapsed", "peek", "selecting", "card", "panel", "error", "confirm", "nudge", "undo"];
+    KINDS.contains(&kind).then(|| view_kind_from_str(kind))
 }
 
 /// Maps the `kind` string from `UiState.view` to the `Discriminant<IslandView>` we key sizes by.
@@ -1521,10 +1522,23 @@ mod tests {
     }
 
     #[test]
-    fn clamp_raises_values_below_one() {
-        assert_eq!(clamp_reported_size(0.0, 50.0), Some((1.0, 50.0)));
-        assert_eq!(clamp_reported_size(50.0, 0.0), Some((50.0, 1.0)));
-        assert_eq!(clamp_reported_size(-10.0, -10.0), Some((1.0, 1.0)));
+    fn clamp_raises_values_between_zero_and_one() {
+        assert_eq!(clamp_reported_size(0.5, 50.0), Some((1.0, 50.0)));
+        assert_eq!(clamp_reported_size(50.0, 0.25), Some((50.0, 1.0)));
+    }
+
+    #[test]
+    fn clamp_ignores_zero_and_negative_sizes() {
+        assert_eq!(clamp_reported_size(0.0, 50.0), None);
+        assert_eq!(clamp_reported_size(50.0, 0.0), None);
+        assert_eq!(clamp_reported_size(-10.0, -10.0), None);
+    }
+
+    #[test]
+    fn known_view_kind_rejects_unknown_names() {
+        assert_eq!(known_view_kind("card"), Some(discriminant(&IslandView::Card)));
+        assert_eq!(known_view_kind("nonsense"), None);
+        assert_eq!(known_view_kind(""), None);
     }
 
     #[test]

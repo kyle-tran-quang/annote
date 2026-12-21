@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LibProps } from "../props.ts";
 import { w, t } from "../../words.ts";
 import { hotkeyFromEvent } from "./hotkeyKeys.ts";
@@ -24,29 +24,77 @@ export default function Settings({ state, send }: LibProps) {
   const [feedbackEmail, setFeedbackEmail] = useState("");
   const [selectedAgent, setSelectedAgent] = useState("Claude Code");
   const [mcpMenuOpen, setMcpMenuOpen] = useState(false);
+  const setupBtnRef = useRef<HTMLButtonElement>(null);
+  const agentMenuRef = useRef<HTMLDivElement>(null);
+  const latest = useRef({ s, send });
+  latest.current = { s, send };
 
   const handleSendFeedback = () => {
     if (!feedbackText.trim()) return;
     send({ area: "settings", op: "sendFeedback", message: feedbackText, email: feedbackEmail });
   };
 
-  const handleKeyRecord = (e: React.KeyboardEvent) => {
+  // While recording, listen on the window: the Change button is replaced by Cancel, so focus falls to the page body
+  // and a handler on the section would never see a key.
+  useEffect(() => {
     if (!s.hotkeyRecording) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.key === "Escape") {
-      send({ area: "settings", op: "setHotkeyRecording", recording: false });
-      return;
-    }
-    const h = hotkeyFromEvent(e);
-    if (!h || h.modifiers === 0) return;
-    send({ area: "settings", op: "assignHotkey", ...h, doubleTap: false });
-  };
+    const onKey = (e: KeyboardEvent) => {
+      const { send: out } = latest.current;
+      e.preventDefault();
+      e.stopPropagation();
+      // A held key, an input method in the middle of a word, and a dead key are not a shortcut.
+      if (e.repeat || e.isComposing || e.key === "Process" || e.key === "Dead") return;
+      if (e.key === "Escape") {
+        out({ area: "settings", op: "setHotkeyRecording", recording: false });
+        return;
+      }
+      const h = hotkeyFromEvent(e);
+      // A shortcut needs a modifier, except a function key (core/src/hotkey.rs validate).
+      if (!h || (h.modifiers === 0 && !/^F\d+$/.test(h.key))) return;
+      out({ area: "settings", op: "assignHotkey", ...h, doubleTap: false });
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [s.hotkeyRecording]);
+
+  // The agent menu closes on Esc and on a click outside, and gives the keyboard back to its button.
+  useEffect(() => {
+    if (!mcpMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setMcpMenuOpen(false);
+      setupBtnRef.current?.focus();
+    };
+    const onDown = (e: MouseEvent) => {
+      const n = e.target as Node;
+      if (agentMenuRef.current?.contains(n) || setupBtnRef.current?.contains(n)) return;
+      setMcpMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("mousedown", onDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("mousedown", onDown, true);
+    };
+  }, [mcpMenuOpen]);
+
+  // The setup guide closes on Esc.
+  useEffect(() => {
+    if (!s.guideAgent) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      latest.current.send({ area: "settings", op: "closeGuide" });
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [s.guideAgent]);
 
   const updateState = typeof s.updateState === "object" ? s.updateState : { type: s.updateState };
 
   return (
-    <section className="lib-settings-page" data-testid="lib-frame-settings" onKeyDown={handleKeyRecord}>
+    <section className="lib-settings-page" data-testid="lib-frame-settings">
       <header className="lib-settings-header">
         <button
           type="button"
@@ -128,6 +176,7 @@ export default function Settings({ state, send }: LibProps) {
             <div className="lib-settings-control">
               <select
                 className="lib-settings-select"
+                aria-label={w("set_corner")}
                 data-testid="lib-settings-corner-select"
                 value={s.corner ?? ""}
                 onChange={(e) =>
@@ -160,6 +209,7 @@ export default function Settings({ state, send }: LibProps) {
               <label className="lib-settings-switch" data-testid="lib-settings-nudge-switch">
                 <input
                   type="checkbox"
+                  aria-label={w("set_nudge")}
                   checked={s.nudgeOn}
                   onChange={(e) => send({ area: "settings", op: "setNudge", on: e.target.checked })}
                 />
@@ -186,6 +236,7 @@ export default function Settings({ state, send }: LibProps) {
                   <button
                     key={mode}
                     type="button"
+                    aria-pressed={s.display === mode}
                     className={`lib-settings-segment-btn ${s.display === mode ? "active" : ""}`}
                     onClick={() => send({ area: "settings", op: "setDisplay", display: mode })}
                   >
@@ -208,6 +259,7 @@ export default function Settings({ state, send }: LibProps) {
               <label className="lib-settings-switch" data-testid="lib-settings-autohide-switch">
                 <input
                   type="checkbox"
+                  aria-label={w("set_auto_hide")}
                   checked={s.hideWhenIdle}
                   onChange={(e) => send({ area: "settings", op: "setHideWhenIdle", on: e.target.checked })}
                 />
@@ -228,6 +280,7 @@ export default function Settings({ state, send }: LibProps) {
               <label className="lib-settings-switch" data-testid="lib-settings-login-switch">
                 <input
                   type="checkbox"
+                  aria-label={w("set_login")}
                   checked={s.openAtLogin}
                   onChange={(e) => send({ area: "settings", op: "setLogin", on: e.target.checked })}
                 />
@@ -248,6 +301,7 @@ export default function Settings({ state, send }: LibProps) {
               <label className="lib-settings-switch" data-testid="lib-settings-dock-switch">
                 <input
                   type="checkbox"
+                  aria-label={w("set_dock")}
                   checked={s.showInDock}
                   onChange={(e) => send({ area: "settings", op: "setDock", on: e.target.checked })}
                 />
@@ -389,7 +443,10 @@ export default function Settings({ state, send }: LibProps) {
             <div className="lib-settings-control">
               <button
                 type="button"
+                ref={setupBtnRef}
                 className="lib-btn"
+                aria-haspopup="true"
+                aria-expanded={mcpMenuOpen}
                 data-testid="lib-settings-copy-setup-btn"
                 onClick={() => setMcpMenuOpen(!mcpMenuOpen)}
               >
@@ -407,6 +464,7 @@ export default function Settings({ state, send }: LibProps) {
           </div>
           {mcpMenuOpen && (
             <div
+              ref={agentMenuRef}
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -441,6 +499,7 @@ export default function Settings({ state, send }: LibProps) {
           <div className="lib-settings-feedback-form">
             <textarea
               className="lib-settings-textarea"
+              aria-label={w("feedback_placeholder")}
               data-testid="lib-settings-feedback-text"
               placeholder={w("feedback_placeholder")}
               value={feedbackText}
@@ -451,6 +510,7 @@ export default function Settings({ state, send }: LibProps) {
             <input
               type="email"
               className="lib-settings-input"
+              aria-label={w("feedback_email_placeholder")}
               data-testid="lib-settings-feedback-email"
               placeholder={w("feedback_email_placeholder")}
               value={feedbackEmail}
@@ -606,12 +666,13 @@ export default function Settings({ state, send }: LibProps) {
       {/* MCP Guide Modal */}
       {s.guideAgent && (
         <div className="lib-settings-guide-modal" data-testid="lib-settings-guide-modal">
-          <div className="lib-settings-guide-dialog">
+          <div className="lib-settings-guide-dialog" role="dialog" aria-modal="true" aria-label={w("guide_title")}>
             <div className="lib-settings-guide-header">
               <h2>{w("guide_title")}</h2>
               <button
                 type="button"
                 className="lib-btn"
+                autoFocus
                 data-testid="lib-settings-guide-close"
                 onClick={() => send({ area: "settings", op: "closeGuide" })}
               >
@@ -624,6 +685,7 @@ export default function Settings({ state, send }: LibProps) {
                   key={agent}
                   type="button"
                   className={`lib-btn ${selectedAgent === agent ? "active" : ""}`}
+                  aria-pressed={selectedAgent === agent}
                   onClick={() => setSelectedAgent(agent)}
                 >
                   {agent}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { w } from "../words.ts";
 import { send } from "../appBridge.ts";
+import { useAppState } from "../useAppState.ts";
 import "./firstrun.css";
 
 export type FirstRunStep = "welcome" | "allow" | "model" | "tryIt";
@@ -10,6 +11,7 @@ export default function FirstRunApp() {
   const [screenGranted, setScreenGranted] = useState(true);
   const [voiceGranted, setVoiceGranted] = useState(true);
   const page = useRef<HTMLDivElement>(null);
+  const { state } = useAppState();
 
   // A step button unmounts when it is used, which drops focus to the page body. Put it on the new step's main button.
   useEffect(() => {
@@ -34,16 +36,16 @@ export default function FirstRunApp() {
             <div className="firstrun-examples-heading">{w("welcome_examples")}</div>
             <div className="firstrun-examples-grid">
               <div className="firstrun-example-card">
-                <span className="firstrun-example-head">Weekly updates</span>
-                <span className="firstrun-example-body">Notes roll up into a Summary.</span>
+                <span className="firstrun-example-head">{w("welcome_uses.0.head")}</span>
+                <span className="firstrun-example-body">{w("welcome_uses.0.line")}</span>
               </div>
               <div className="firstrun-example-card">
-                <span className="firstrun-example-head">Reviews and write-ups</span>
-                <span className="firstrun-example-body">Start from decisions you already saved.</span>
+                <span className="firstrun-example-head">{w("welcome_uses.1.head")}</span>
+                <span className="firstrun-example-body">{w("welcome_uses.1.line")}</span>
               </div>
               <div className="firstrun-example-card">
-                <span className="firstrun-example-head">Sharing context</span>
-                <span className="firstrun-example-body">Copy a short comment to paste anywhere.</span>
+                <span className="firstrun-example-head">{w("welcome_uses.2.head")}</span>
+                <span className="firstrun-example-body">{w("welcome_uses.2.line")}</span>
               </div>
             </div>
             <div className="firstrun-private-box">
@@ -160,9 +162,9 @@ export default function FirstRunApp() {
             <h1 className="firstrun-title">{w("first_run_try")}</h1>
             <div className="firstrun-try-box">
               <div className="lib-settings-keycaps" style={{ gap: "8px" }}>
-                <span className="lib-settings-cap large">Ctrl</span>
-                <span className="lib-settings-cap large">Alt</span>
-                <span className="lib-settings-cap large">Space</span>
+                {state.hotkeyCaps.map((c, i) => (
+                  <span key={i} className="lib-settings-cap large">{c}</span>
+                ))}
               </div>
               <span className="firstrun-subtitle">{w("first_run_line")}</span>
             </div>

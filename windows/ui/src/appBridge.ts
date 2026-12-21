@@ -43,7 +43,8 @@ export function insideTauri(): boolean {
 
 let mockState: UiState = emptyUiState();
 
-if (typeof window !== "undefined" && !insideTauri()) {
+// The test hooks are only in a build made with `--mode test` (npm run build:test). A release build leaves them out.
+if (typeof window !== "undefined" && !insideTauri() && import.meta.env.MODE !== "production") {
   window.__annote = {
     sent: [],
     setState(state: UiState) {
@@ -225,7 +226,7 @@ export async function getState(): Promise<UiState> {
 export async function send(cmd: Command): Promise<UiState> {
   const internals = getInternals();
   if (!internals || typeof internals.invoke !== "function") {
-    if (typeof window !== "undefined" && window.__annote) {
+    if (import.meta.env.MODE !== "production" && typeof window !== "undefined" && window.__annote) {
       window.__annote.sent.push(cmd);
     }
     const next = mockHandleCommand(cmd);
@@ -290,11 +291,11 @@ export function invokeTauri(command: string, args?: Record<string, unknown>): Pr
   return internals.invoke(command, args);
 }
 
-/** Tells the backend how big the island's content is, in logical pixels. Command `island_size_report(width, height)`. No-op in a browser. */
-export function reportIslandSize(width: number, height: number): void {
+/** Tells the backend how big the island's content is, in logical pixels, and which view kind it measured (a late report is still filed under the view it measured). Command `island_size_report(width, height, view)`. No-op in a browser. */
+export function reportIslandSize(width: number, height: number, view: string): void {
   const internals = getInternals();
   if (!internals || typeof internals.invoke !== "function") return;
-  internals.invoke("island_size_report", { width, height }).catch(() => {});
+  internals.invoke("island_size_report", { width, height, view }).catch(() => {});
 }
 
 /** The address the page can load a file from the vault with. Tauri builds the right form for the platform (`http://asset.localhost/..` on Windows). A plain path outside Tauri. */
