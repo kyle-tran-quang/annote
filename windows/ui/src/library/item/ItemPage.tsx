@@ -20,16 +20,29 @@ export default function ItemPage(props: LibProps) {
 
   const [noteDraft, setNoteDraft] = useState("");
   const [promptOpen, setPromptOpen] = useState(false);
-  const [copiedFlash, setCopiedFlash] = useState(false);
+  const [flash, setFlash] = useState<"prompt" | "image" | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const noteInputRef = useRef<HTMLTextAreaElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const hasFocusedRef = useRef<number | null>(null);
+  const sentNoteRef = useRef<string | null>(null);
 
   // Sync draft whenever selected item changes
   useEffect(() => {
     if (item) {
+      sentNoteRef.current = item.note;
       setNoteDraft(item.note);
     }
   }, [item?.id, item?.note]);
+
+  // One timer for the Copied feedback: a second click restarts it, leaving the page clears it.
+  useEffect(() => () => { if (flashTimer.current) clearTimeout(flashTimer.current); }, []);
+
+  // Keep the current picture visible in a long carousel
+  useEffect(() => {
+    carouselRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [item?.id]);
 
   // Focus note field once when frame.focusNote === item.id
   useEffect(() => {
@@ -44,8 +57,10 @@ export default function ItemPage(props: LibProps) {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       const active = document.activeElement;
+      if (state.editor.open || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
       const isInput =
         active instanceof HTMLInputElement ||
+        active instanceof HTMLSelectElement ||
         active instanceof HTMLTextAreaElement ||
         (active instanceof HTMLElement && active.isContentEditable);
       if (isInput) return;
@@ -58,7 +73,7 @@ export default function ItemPage(props: LibProps) {
         send({ area: "frame", op: "selectItem", id: state.item.neighbours.next });
       }
     },
-    [state.item.neighbours.prev, state.item.neighbours.next, send]
+    [state.item.neighbours.prev, state.item.neighbours.next, state.editor.open, send]
   );
 
   useEffect(() => {
@@ -75,17 +90,38 @@ export default function ItemPage(props: LibProps) {
   }
 
   const isEditingPicture = state.editor.open && state.editor.itemId === item.id;
-  const hasPicture = Boolean(item.imagePath || item.savedImagePath || item.kind === "frame" || item.kind === "image");
+  if (isEditingPicture) {
+    return (
+      <section className="lib-item-page" data-area="item" data-part="ItemPage" data-testid="lib-item-page">
+        <div className="lib-item-editor-container">
+          <PictureEditor {...props} />
+        </div>
+      </section>
+    );
+  }
+  const hasPicture = Boolean(item.imagePath || item.savedImagePath);
+  const wantsPicture = hasPicture || /^(frame|image)$/i.test(item.kind);
   const imgSrc = item.imagePath ? fileSrc(item.imagePath) : item.savedImagePath ? fileSrc(item.savedImagePath) : null;
 
+  // Only a changed note is sent, so Enter then blur, or a blur with no edit, sends nothing extra.
   const commitNote = () => {
+    if (noteDraft === sentNoteRef.current) return;
+    sentNoteRef.current = noteDraft;
     send({ area: "item", op: "setNote", id: item.id, text: noteDraft });
   };
 
+  const showFlash = (which: "prompt" | "image") => {
+    setFlash(which);
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+    flashTimer.current = setTimeout(() => setFlash(null), 2000);
+  };
   const handleCopy = () => {
     send({ area: "item", op: "copy", id: item.id });
-    setCopiedFlash(true);
-    setTimeout(() => setCopiedFlash(false), 2000);
+    showFlash("prompt");
+  };
+  const handleCopyImage = () => {
+    send({ area: "item", op: "copyImage", id: item.id });
+    showFlash("image");
   };
 
   // Facts computation
@@ -143,21 +179,18 @@ export default function ItemPage(props: LibProps) {
   return (
     <section className="lib-item-page" data-area="item" data-part="ItemPage" data-testid="lib-item-page">
       <div className="lib-item-stage">
-        {isEditingPicture ? (
-          <div className="lib-item-editor-container">
-            <PictureEditor {...props} />
-          </div>
-        ) : (
+        {(
           <div className="lib-item-preview-area">
             <div className="lib-item-image-wrapper">
-              {imgSrc ? (
+              {imgSrc && imgSrc !== failedSrc ? (
                 <img
                   src={imgSrc}
                   alt={item.title || w("library.picture_section")}
                   className="lib-item-image"
                   data-testid="lib-item-image"
+                  onError={() => setFailedSrc(imgSrc)}
                 />
-              ) : hasPicture ? (
+              ) : wantsPicture ? (
                 <div className="lib-item-no-image">{w("library.no_image")}</div>
               ) : (
                 <div className="lib-item-text-card">
@@ -185,7 +218,7 @@ export default function ItemPage(props: LibProps) {
                 type="button"
                 className="lib-item-nav-button lib-item-nav-prev"
                 data-testid="lib-item-prev-button"
-                aria-label={w("library.other_items")}
+                aria-label={state.item.neighbours.prev === null ? w("library.other_items") : `${w("library.other_items")} #${state.item.neighbours.prev}`}
                 disabled={state.item.neighbours.prev === null}
                 onClick={() => {
                   if (state.item.neighbours.prev !== null) {
@@ -196,7 +229,7 @@ export default function ItemPage(props: LibProps) {
                 <span className="lib-item-nav-chevron lib-item-nav-chevron-left" aria-hidden="true" />
               </button>
 
-              <div className="lib-item-carousel-items">
+              <div className="lib-item-carousel-items" ref={carouselRef}>
                 {projectItems.map((pi) => {
                   const isCurrent = pi.id === item.id;
                   const piImg = pi.imagePath ? fileSrc(pi.imagePath) : pi.savedImagePath ? fileSrc(pi.savedImagePath) : null;
@@ -211,7 +244,7 @@ export default function ItemPage(props: LibProps) {
                       onClick={() => send({ area: "frame", op: "selectItem", id: pi.id })}
                     >
                       {piImg ? (
-                        <img src={piImg} alt={`#${pi.id}`} className="lib-item-cell-thumb" />
+                        <img src={piImg} alt="" className="lib-item-cell-thumb" />
                       ) : (
                         <div className="lib-item-cell-placeholder">#{pi.id}</div>
                       )}
@@ -224,7 +257,7 @@ export default function ItemPage(props: LibProps) {
                 type="button"
                 className="lib-item-nav-button lib-item-nav-next"
                 data-testid="lib-item-next-button"
-                aria-label={w("library.other_items")}
+                aria-label={state.item.neighbours.next === null ? w("library.other_items") : `${w("library.other_items")} #${state.item.neighbours.next}`}
                 disabled={state.item.neighbours.next === null}
                 onClick={() => {
                   if (state.item.neighbours.next !== null) {
@@ -302,11 +335,11 @@ export default function ItemPage(props: LibProps) {
               type="button"
               className="lib-item-action-icon-button"
               data-testid="lib-item-copy-prompt-button"
-              aria-label={copiedFlash ? w("copied") : w("copy")}
-              title={copiedFlash ? w("copied") : w("copy")}
+              aria-label={w("copy")}
+              title={w("copy")}
               onClick={handleCopy}
             >
-              <span className="lib-item-btn-text">{copiedFlash ? w("copied") : w("copy")}</span>
+              <span className="lib-item-btn-text">{flash === "prompt" ? w("copied") : w("copy")}</span>
             </button>
           </div>
           {promptOpen && (
@@ -318,6 +351,10 @@ export default function ItemPage(props: LibProps) {
 
         {/* Action Buttons */}
         <div className="lib-item-actions-section" data-testid="lib-item-actions">
+          <span className="lib-item-sr" role="status">
+            {flash ? w("copied") : ""}
+          </span>
+
           {/* Star Button */}
           <button
             type="button"
@@ -352,9 +389,9 @@ export default function ItemPage(props: LibProps) {
               data-testid="lib-item-copy-image-button"
               aria-label={w("library.copy_image")}
               title={w("library.copy_image")}
-              onClick={() => send({ area: "item", op: "copyImage", id: item.id })}
+              onClick={handleCopyImage}
             >
-              {w("library.copy_image")}
+              {flash === "image" ? w("copied") : w("library.copy_image")}
             </button>
           )}
 
@@ -411,3 +448,4 @@ export default function ItemPage(props: LibProps) {
     </section>
   );
 }
+

@@ -12,7 +12,7 @@ import { launchChrome, startServer } from "./cdp.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const UI_ROOT = resolve(__dirname, "..");
-const DIST_DIR = join(UI_ROOT, "dist");
+const DIST_DIR = process.env.DIST_DIR ? resolve(process.env.DIST_DIR) : join(UI_ROOT, "dist");
 
 // Rebuild if dist is missing
 if (!existsSync(join(DIST_DIR, "index.html"))) {
@@ -961,6 +961,10 @@ async function main() {
 
       await clearSentCommands();
       await session.click('[data-testid="lib-item-note-input"]');
+      await session.evaluate(`(() => {
+        const el = document.querySelector('[data-testid="lib-item-note-input"]');
+        if (el) el.setSelectionRange(el.value.length, el.value.length);
+      })()`);
       await session.type(" Revised");
       await session.pressKey("Enter");
 

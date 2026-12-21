@@ -22,20 +22,27 @@ export default function IslandApp() {
     document.documentElement.classList.add("island");
   }, []);
 
+  // The hidden island and the visible one are different elements, and the backend keeps one size per view kind. So the
+  // observer is attached again whenever either changes, the size is sent at once (a view of the same size as the last
+  // one never resizes, so nothing else would send it), and an empty element is never reported (the backend would store 1px).
+  const hidden = state.hidden;
+  const kind = state.view.kind;
   useEffect(() => {
     const el = shape.current;
-    if (!el) return;
-    const report = () => reportIslandSize(el.offsetWidth, el.offsetHeight);
+    if (!el || hidden) return;
+    const report = () => {
+      if (el.offsetWidth > 0 && el.offsetHeight > 0) reportIslandSize(el.offsetWidth, el.offsetHeight);
+    };
     report();
     const ro = new ResizeObserver(report);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [hidden, kind]);
 
-  if (state.hidden) return <div ref={shape} data-testid="island-hidden" />;
+  if (hidden) return <div ref={shape} data-testid="island-hidden" />;
 
   return (
-    <div ref={shape} style={{ display: "inline-block", minWidth: 0 }} data-testid="island" data-view={state.view.kind}>
+    <div ref={shape} style={{ display: "flex", width: "fit-content", minWidth: 0 }} data-testid="island" data-view={kind}>
       {state.view.kind === "card" ? (
         <NoteCard state={state} send={send} />
       ) : state.view.kind === "panel" ? (

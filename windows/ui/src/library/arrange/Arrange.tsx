@@ -13,6 +13,16 @@ function itemTitle(it: LibItem): string {
   return it.title.trim() === "" ? it.kind : it.title;
 }
 
+/** The picture of a row, or its kind when it has none or fails to load. */
+function Pic({ item }: { item: LibItem }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  if (item.imagePath && failed !== item.imagePath) {
+    const path = item.imagePath;
+    return <img className="lib-arrange-pic" src={fileSrc(path)} alt="" loading="lazy" draggable={false} onError={() => setFailed(path)} />;
+  }
+  return <span className="lib-arrange-pic lib-arrange-pic-none">{item.kind}</span>;
+}
+
 /** What a drag was picked up from, and where it would land now. */
 type Drag = { from: { kind: "story"; index: number } | { kind: "unplaced"; id: number }; over: Over | null };
 type Over = { zone: "row"; index: number; after: boolean } | { zone: "empty" } | { zone: "notPlaced" };
@@ -202,12 +212,7 @@ export default function Arrange({ state, send }: LibProps) {
     </button>
   );
 
-  const picture = (it: LibItem) =>
-    it.imagePath ? (
-      <img className="lib-arrange-pic" src={fileSrc(it.imagePath)} alt="" loading="lazy" draggable={false} />
-    ) : (
-      <span className="lib-arrange-pic lib-arrange-pic-none">{it.kind}</span>
-    );
+  const picture = (it: LibItem) => <Pic item={it} />;
 
   const itemBody = (it: LibItem) => (
     <button

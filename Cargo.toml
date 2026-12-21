@@ -5,3 +5,35 @@ members = [
     "windows/src-tauri",
 ]
 resolver = "2"
+
+# The picture editor draws pixel by pixel in `annote-core` and decodes and encodes PNG through `image`.
+# Unoptimized, one 1600x1000 render took 27 s (measured 2026-12-20, `timing_sharp_render_1600x1000`), so the editor looked broken in `tauri dev`.
+# Optimize only these crates in dev builds. Tauri and the app crate keep fast debug builds.
+[profile.dev.package.annote-core]
+opt-level = 3
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.simd-adler32]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+[profile.dev.package.tiff]
+opt-level = 3
+[profile.dev.package.gif]
+opt-level = 3
+[profile.dev.package.weezl]
+opt-level = 3
+[profile.dev.package.moxcms]
+opt-level = 3

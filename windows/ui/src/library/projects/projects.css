@@ -2,57 +2,57 @@
    Plus signs, chevrons and crosses are drawn here, never typed as characters. */
 
 /* Shapes */
-.lib-projects-plus {
+html.library .lib-projects-plus {
   position: relative;
   display: block;
   flex: none;
   width: 12px;
   height: 12px;
 }
-.lib-projects-plus::before,
-.lib-projects-plus::after {
+html.library .lib-projects-plus::before,
+html.library .lib-projects-plus::after {
   content: "";
   position: absolute;
   background: currentColor;
 }
-.lib-projects-plus::before {
+html.library .lib-projects-plus::before {
   top: 5px;
   left: 0;
   width: 12px;
   height: 2px;
 }
-.lib-projects-plus::after {
+html.library .lib-projects-plus::after {
   top: 0;
   left: 5px;
   width: 2px;
   height: 12px;
 }
-.lib-projects-plus-large {
+html.library .lib-projects-plus-large {
   width: 24px;
   height: 24px;
 }
-.lib-projects-plus-large::before {
+html.library .lib-projects-plus-large::before {
   top: 11px;
   width: 24px;
 }
-.lib-projects-plus-large::after {
+html.library .lib-projects-plus-large::after {
   left: 11px;
   height: 24px;
 }
-.lib-projects-plus-on-accent {
+html.library .lib-projects-plus-on-accent {
   color: var(--lib-accent-text);
   width: 16px;
   height: 16px;
 }
-.lib-projects-plus-on-accent::before {
+html.library .lib-projects-plus-on-accent::before {
   top: 7px;
   width: 16px;
 }
-.lib-projects-plus-on-accent::after {
+html.library .lib-projects-plus-on-accent::after {
   left: 7px;
   height: 16px;
 }
-.lib-projects-chevron {
+html.library .lib-projects-chevron {
   display: block;
   width: 7px;
   height: 7px;
@@ -61,14 +61,14 @@
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
 }
-.lib-projects-cross {
+html.library .lib-projects-cross {
   position: relative;
   display: block;
   width: 10px;
   height: 10px;
 }
-.lib-projects-cross::before,
-.lib-projects-cross::after {
+html.library .lib-projects-cross::before,
+html.library .lib-projects-cross::after {
   content: "";
   position: absolute;
   top: 4px;
@@ -77,15 +77,15 @@
   height: 2px;
   background: currentColor;
 }
-.lib-projects-cross::before {
+html.library .lib-projects-cross::before {
   transform: rotate(45deg);
 }
-.lib-projects-cross::after {
+html.library .lib-projects-cross::after {
   transform: rotate(-45deg);
 }
 
 /* Tile: a picture or the first letter */
-.lib-projects-tile {
+html.library .lib-projects-tile {
   flex: none;
   display: block;
   box-sizing: border-box;
@@ -93,7 +93,7 @@
   object-fit: cover;
   background: var(--lib-surface-2);
 }
-.lib-projects-tile-letter {
+html.library .lib-projects-tile-letter {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -102,7 +102,7 @@
 }
 
 /* Fields */
-.lib-projects-field {
+html.library .lib-projects-field {
   flex: 1;
   min-width: 0;
   height: 24px;
@@ -113,12 +113,12 @@
   border-radius: var(--lib-radius-sm);
   color: var(--lib-text);
 }
-.lib-projects-field::placeholder {
+html.library .lib-projects-field::placeholder {
   color: var(--lib-text-3);
 }
 
 /* Sidebar */
-.lib-projects-sidebar {
+html.library .lib-projects-sidebar {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -126,7 +126,7 @@
   padding: var(--lib-space) 0;
   box-sizing: border-box;
 }
-.lib-projects-sidebar-list {
+html.library .lib-projects-sidebar-list {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -135,19 +135,19 @@
   padding: 0 var(--lib-space);
   overflow-y: auto;
 }
-.lib-projects-sidebar-foot {
+html.library .lib-projects-sidebar-foot {
   flex: none;
   padding: var(--lib-space) var(--lib-space) 0;
   border-top: 1px solid var(--lib-hairline);
 }
-.lib-projects-heading {
+html.library .lib-projects-heading {
   margin: var(--lib-space) 0 2px;
   padding: 0 var(--lib-space);
   font-size: 14px;
   font-weight: 400;
   color: var(--lib-text-2);
 }
-.lib-projects-row {
+html.library .lib-projects-row {
   display: flex;
   align-items: center;
   gap: var(--lib-space);
@@ -160,50 +160,50 @@
   text-align: left;
   transition: background var(--lib-motion);
 }
-button.lib-projects-row:hover {
+html.library button.lib-projects-row:hover {
   background: var(--lib-surface-2);
 }
-.lib-projects-row[aria-current="page"] {
+html.library .lib-projects-row[aria-current="page"] {
   background: var(--lib-surface-2);
 }
-.lib-projects-row-text {
+html.library .lib-projects-row-text {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
 }
-.lib-projects-row-name {
+html.library .lib-projects-row-name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.lib-projects-row-text > .lib-projects-row-name {
+html.library .lib-projects-row-text > .lib-projects-row-name {
   flex: none;
 }
-.lib-projects-row-sub {
+html.library .lib-projects-row-sub {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 12px;
   color: var(--lib-text-2);
 }
-.lib-projects-row-count {
+html.library .lib-projects-row-count {
   flex: none;
-  color: var(--lib-text-3);
+  color: var(--lib-text-2);
   font-variant-numeric: tabular-nums;
 }
 
 /* Grid */
-.lib-projects-grid {
+html.library .lib-projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: calc(var(--lib-space) * 2);
   padding: calc(var(--lib-space) * 2);
   align-content: start;
 }
-.lib-projects-card {
+html.library .lib-projects-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -216,18 +216,24 @@ button.lib-projects-row:hover {
   border-radius: var(--lib-radius);
   color: var(--lib-text);
   text-align: left;
-  transition: background var(--lib-motion);
+  cursor: pointer;
+  transition: background var(--lib-motion), transform 120ms ease, box-shadow var(--lib-motion);
 }
-button.lib-projects-card:hover {
+html.library button.lib-projects-card:hover {
   background: var(--lib-surface-2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-.lib-projects-card .lib-projects-tile {
+html.library button.lib-projects-card:active {
+  transform: translateY(0) scale(0.98);
+}
+html.library .lib-projects-card .lib-projects-tile {
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   margin-bottom: 4px;
 }
-.lib-projects-card-new {
+html.library .lib-projects-card-new {
   align-items: center;
   justify-content: center;
   gap: var(--lib-space);
@@ -235,21 +241,21 @@ button.lib-projects-card:hover {
   background: transparent;
   color: var(--lib-text-2);
 }
-.lib-projects-card-name {
+html.library .lib-projects-card-name {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 600;
 }
-.lib-projects-card-facts {
+html.library .lib-projects-card-facts {
   color: var(--lib-text-2);
   font-size: 13px;
 }
 
 /* Undo of a deleted project, over the bottom of the window like the item Undo bar */
-.lib-projects-undo {
-  position: fixed;
+html.library .lib-projects-undo {
+  position: absolute;
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
@@ -263,30 +269,30 @@ button.lib-projects-card:hover {
   color: var(--lib-text);
   z-index: 1000;
 }
-.lib-projects-undo-button {
+html.library .lib-projects-undo-button {
   padding: 4px 10px;
   border-radius: var(--lib-radius-sm);
   background: var(--lib-accent);
   color: var(--lib-accent-text);
   font-weight: 600;
 }
-.lib-projects-undo-dismiss {
+html.library .lib-projects-undo-dismiss {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border-radius: var(--lib-radius-sm);
   color: var(--lib-text-3);
 }
-.lib-projects-undo-dismiss:hover {
+html.library .lib-projects-undo-dismiss:hover {
   color: var(--lib-text);
   background: var(--lib-surface-2);
 }
 
 /* Project settings page */
-.lib-projects-page {
+html.library .lib-projects-page {
   display: flex;
   flex-direction: column;
   gap: calc(var(--lib-space) * 2);
@@ -294,29 +300,29 @@ button.lib-projects-card:hover {
   padding: calc(var(--lib-space) * 2);
   box-sizing: border-box;
 }
-.lib-projects-page-top {
+html.library .lib-projects-page-top {
   display: flex;
 }
-.lib-projects-block {
+html.library .lib-projects-block {
   display: flex;
   flex-direction: column;
   gap: var(--lib-space);
   padding-bottom: calc(var(--lib-space) * 2);
   border-bottom: 1px solid var(--lib-hairline);
 }
-.lib-projects-identity {
+html.library .lib-projects-identity {
   flex-direction: row;
   align-items: center;
   gap: calc(var(--lib-space) * 2);
 }
-.lib-projects-identity-text {
+html.library .lib-projects-identity-text {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
   gap: 2px;
 }
-.lib-projects-name {
+html.library .lib-projects-name {
   width: 100%;
   box-sizing: border-box;
   padding: 2px 4px;
@@ -327,17 +333,17 @@ button.lib-projects-card:hover {
   font-size: 17px;
   font-weight: 600;
 }
-.lib-projects-name:hover,
-.lib-projects-name:focus {
+html.library .lib-projects-name:hover,
+html.library .lib-projects-name:focus {
   border-color: var(--lib-hairline);
 }
-.lib-projects-label {
+html.library .lib-projects-label {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--lib-text);
 }
-.lib-projects-about {
+html.library .lib-projects-about {
   width: 100%;
   box-sizing: border-box;
   padding: 6px 8px;
@@ -347,21 +353,21 @@ button.lib-projects-card:hover {
   border-radius: var(--lib-radius-sm);
   color: var(--lib-text);
 }
-.lib-projects-about::placeholder {
+html.library .lib-projects-about::placeholder {
   color: var(--lib-text-3);
 }
-.lib-projects-muted {
+html.library .lib-projects-muted {
   margin: 0;
   color: var(--lib-text-2);
   font-size: 13px;
 }
-.lib-projects-actions {
+html.library .lib-projects-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--lib-space);
 }
-.lib-projects-button {
+html.library .lib-projects-button {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
@@ -373,44 +379,44 @@ button.lib-projects-card:hover {
   white-space: nowrap;
   transition: background var(--lib-motion);
 }
-.lib-projects-button:hover:not(:disabled) {
+html.library .lib-projects-button:hover:not(:disabled) {
   background: var(--lib-surface-2);
 }
-.lib-projects-button:disabled,
-.lib-projects-menuitem:disabled {
+html.library .lib-projects-button:disabled,
+html.library .lib-projects-menuitem:disabled {
   color: var(--lib-text-3);
   opacity: 0.6;
 }
-.lib-projects-button[aria-expanded="true"] {
+html.library .lib-projects-button[aria-expanded="true"] {
   background: var(--lib-surface-2);
 }
-.lib-projects-danger {
+html.library .lib-projects-danger {
   color: var(--lib-danger);
 }
-.lib-projects-active {
+html.library .lib-projects-active {
   color: var(--lib-text-2);
   font-size: 13px;
 }
-.lib-projects-facts {
+html.library .lib-projects-facts {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 4px calc(var(--lib-space) * 2);
   margin: 0;
 }
-.lib-projects-facts dt {
+html.library .lib-projects-facts dt {
   color: var(--lib-text);
 }
-.lib-projects-facts dd {
+html.library .lib-projects-facts dd {
   margin: 0;
   color: var(--lib-text-2);
 }
-.lib-projects-pictures {
+html.library .lib-projects-pictures {
   display: flex;
   gap: var(--lib-space);
   padding: 4px;
   overflow-x: auto;
 }
-.lib-projects-picture {
+html.library .lib-projects-picture {
   flex: none;
   width: 96px;
   height: 64px;
@@ -420,16 +426,16 @@ button.lib-projects-card:hover {
   border-radius: var(--lib-radius-sm);
   background: var(--lib-surface-2);
 }
-.lib-projects-picture img {
+html.library .lib-projects-picture img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.lib-projects-picture[aria-pressed="true"] {
+html.library .lib-projects-picture[aria-pressed="true"] {
   border-color: var(--lib-accent);
 }
-.lib-projects-confirm {
+html.library .lib-projects-confirm {
   display: flex;
   flex-direction: column;
   gap: var(--lib-space);
@@ -438,19 +444,19 @@ button.lib-projects-card:hover {
   border: 1px solid var(--lib-danger);
   border-radius: var(--lib-radius);
 }
-.lib-projects-confirm-ask {
+html.library .lib-projects-confirm-ask {
   margin: 0;
   font-weight: 600;
 }
 
 /* Add menu: bottom right of the main column */
-.lib-projects-add {
+html.library .lib-projects-add {
   position: absolute;
   right: calc(var(--lib-space) * 2);
   bottom: calc(var(--lib-space) * 2);
   z-index: 20;
 }
-.lib-projects-add-button {
+html.library .lib-projects-add-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -460,10 +466,10 @@ button.lib-projects-card:hover {
   background: var(--lib-accent);
   color: var(--lib-accent-text);
 }
-.lib-projects-add-button:hover {
+html.library .lib-projects-add-button:hover {
   opacity: 0.9;
 }
-.lib-projects-menu {
+html.library .lib-projects-menu {
   position: absolute;
   right: 0;
   bottom: 52px;
@@ -475,19 +481,19 @@ button.lib-projects-card:hover {
   border: 1px solid var(--lib-hairline);
   border-radius: var(--lib-radius);
 }
-.lib-projects-menuitem {
+html.library .lib-projects-menuitem {
   min-height: 30px;
   padding: 0 calc(var(--lib-space) * 1.5);
   border-radius: var(--lib-radius-sm);
   color: var(--lib-text);
   text-align: left;
 }
-.lib-projects-menuitem:hover:not(:disabled),
-.lib-projects-menuitem:focus-visible {
+html.library .lib-projects-menuitem:hover:not(:disabled),
+html.library .lib-projects-menuitem:focus-visible {
   background: var(--lib-surface-2);
 }
 /* A file drag over the window: the body gets an outline so the person sees the drop will land. */
-.lib-projects-add[data-dragging="true"]::before {
+html.library .lib-projects-add[data-dragging="true"]::before {
   content: "";
   position: fixed;
   inset: 4px;
@@ -495,4 +501,15 @@ button.lib-projects-card:hover {
   border-radius: var(--lib-radius);
   pointer-events: none;
   z-index: 10;
+}
+
+/* High contrast: see library.css. The plus and the cross are drawn as backgrounds. */
+@media (forced-colors: active) {
+  html.library .lib-projects-plus::before,
+  html.library .lib-projects-plus::after,
+  html.library .lib-projects-cross::before,
+  html.library .lib-projects-cross::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }

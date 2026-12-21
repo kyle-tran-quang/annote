@@ -111,6 +111,8 @@ pub struct State {
     pub source: Option<Bitmap>,
     pub source_size: Size,
     pub generation: u64,
+    /// The style and quality the current `preview` was drawn from. A render for the same pair is skipped.
+    pub rendered: Option<(PictureStyle, bool)>,
 }
 
 impl Default for State {
@@ -132,6 +134,7 @@ impl Default for State {
             source: None,
             source_size: Size::ZERO,
             generation: 0,
+            rendered: None,
         }
     }
 }
@@ -190,11 +193,11 @@ impl AppModel {
         match c {
             Cmd::Open { id } => self.editor_open(id),
             Cmd::Close => self.editor_close(),
+            // No render here: the page always follows with a `render` command (draft while dragging, sharp on release).
             Cmd::SetStyle { style } => {
                 if self.library.editor.open {
                     self.library.editor.style = style.to_picture_style();
                     self.library.editor.is_saved = false;
-                    self.editor_render_preview(false);
                 }
             }
             Cmd::SetPadding { value } => {
@@ -342,6 +345,7 @@ impl AppModel {
         self.library.editor.unreadable = false;
         self.library.editor.zoom = PictureZoom::default();
         self.library.editor.swipe = SwipeTracker::default();
+        self.library.editor.rendered = None;
 
         self.editor_render_preview(false);
     }
@@ -353,6 +357,7 @@ impl AppModel {
         self.library.editor.preview = None;
         self.library.editor.preview_is_draft = false;
         self.library.editor.is_saved = false;
+        self.library.editor.rendered = None;
     }
 
     fn editor_render_preview(&mut self, draft: bool) {
@@ -363,6 +368,9 @@ impl AppModel {
         let Some(ref source) = ed.source else { return };
         let true_size = ed.source_size;
         let style = ed.style.clone();
+        if ed.rendered.as_ref() == Some(&(style.clone(), draft)) && ed.preview.is_some() {
+            return;
+        }
         let layout = style.layout(true_size);
 
         let canvas = layout.canvas;
@@ -390,6 +398,7 @@ impl AppModel {
                 ed.preview_is_draft = draft;
                 ed.output_size = Some(annote_core::picture::readout(layout.canvas));
                 ed.generation += 1;
+                ed.rendered = Some((style, draft));
             }
         }
     }

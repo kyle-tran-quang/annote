@@ -62,13 +62,20 @@ export default function NoteCard({ state, send }: SurfaceProps) {
     }
   };
 
+  // Arrow keys move in the menu. Tab closes it and puts focus on its trigger first, so Tab goes on from the trigger.
+  const menuKeys = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Tab") closeMenu("trigger");
+    else moveInMenu(e);
+  };
+
   // The latest values for the listeners below, which are attached once.
   const live = useRef({ state, menu, closeMenu, send, focusNote });
   live.current = { state, menu, closeMenu, send, focusNote };
 
-  // A different item starts from the backend's draft.
+  // A different item starts from the backend's draft, with no menu left open from the last one.
   useEffect(() => {
     setText(state.draft);
+    setMenu(null);
   }, [item?.id]);
 
   // The note field takes the keyboard when the card has it and nothing else (the name field, a menu) is using it.
@@ -227,7 +234,7 @@ export default function NoteCard({ state, send }: SurfaceProps) {
               <span className="note-card-chevron" aria-hidden="true" />
             </button>
             {menu === "project" ? (
-              <div className="note-card-popup note-card-popup-project" role="menu" aria-label={w("saved_to_prefix")} onKeyDown={moveInMenu}>
+              <div className="note-card-popup note-card-popup-project" role="menu" aria-label={w("saved_to_prefix")} onKeyDown={menuKeys}>
                 <div className="note-card-popup-list">
                   {state.projects.map((p) => (
                     <button
@@ -303,7 +310,9 @@ export default function NoteCard({ state, send }: SurfaceProps) {
           aria-label={w("island_mic_idle")}
           title={w("island_mic_idle")}
           onClick={() => {
-            if (!hasKeyboard) send({ type: "cardClicked" });
+            // With the keyboard, the note field keeps it, so Return still saves. Without it, the click asks the backend for it.
+            if (hasKeyboard) focusNote();
+            else send({ type: "cardClicked" });
           }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -345,7 +354,7 @@ export default function NoteCard({ state, send }: SurfaceProps) {
               <span className="note-card-chevron" aria-hidden="true" />
             </button>
             {menu === "save" ? (
-              <div className="note-card-popup note-card-popup-save" role="menu" aria-label={w("save_options")} onKeyDown={moveInMenu}>
+              <div className="note-card-popup note-card-popup-save" role="menu" aria-label={w("save_options")} onKeyDown={menuKeys}>
                 <button
                   type="button"
                   role="menuitem"

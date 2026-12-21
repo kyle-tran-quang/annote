@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getLibState, onLibState, sendLib } from "./libBridge.ts";
 import { emptyLibState } from "./libTypes.ts";
 import type { LibCommand, LibState } from "./libTypes.ts";
@@ -15,5 +15,7 @@ export function useLibState(): { state: LibState; send: (cmd: LibCommand) => voi
       off();
     };
   }, []);
-  return { state, send: (cmd) => void sendLib(cmd).then((s) => setState(s)).catch(() => {}) };
+  // Stable: a component that lists `send` in an effect must not re-run it on every state update (timers restarted, observers rebuilt).
+  const send = useCallback((cmd: LibCommand) => void sendLib(cmd).then((s) => setState(s)).catch(() => {}), []);
+  return { state, send };
 }

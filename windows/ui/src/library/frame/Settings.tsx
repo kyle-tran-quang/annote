@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import type { LibProps } from "../props.ts";
 import { w, t } from "../../words.ts";
+import { hotkeyFromEvent } from "./hotkeyKeys.ts";
+import { invokeTauri, insideTauri } from "../../appBridge.ts";
+
 import "./settings.css";
 import {
   ShortcutDemo,
@@ -35,20 +38,9 @@ export default function Settings({ state, send }: LibProps) {
       send({ area: "settings", op: "setHotkeyRecording", recording: false });
       return;
     }
-    const ctrl = e.ctrlKey ? 1 : 0;
-    const shift = e.shiftKey ? 2 : 0;
-    const alt = e.altKey ? 4 : 0;
-    const win = e.metaKey ? 8 : 0;
-    const modifiers = ctrl | shift | alt | win;
-    if (modifiers === 0) return;
-    send({
-      area: "settings",
-      op: "assignHotkey",
-      keyCode: e.keyCode || 0,
-      modifiers,
-      key: e.key.toUpperCase(),
-      doubleTap: false,
-    });
+    const h = hotkeyFromEvent(e);
+    if (!h || h.modifiers === 0) return;
+    send({ area: "settings", op: "assignHotkey", ...h, doubleTap: false });
   };
 
   const updateState = typeof s.updateState === "object" ? s.updateState : { type: s.updateState };
@@ -307,7 +299,18 @@ export default function Settings({ state, send }: LibProps) {
                 type="button"
                 className="lib-btn"
                 data-testid="lib-settings-folder-change"
-                onClick={() => {
+                onClick={async () => {
+                  if (insideTauri()) {
+                    try {
+                      const target = (await invokeTauri("pick_folder")) as string | null;
+                      if (target) {
+                        send({ area: "settings", op: "chooseSaveFolder", path: target });
+                      }
+                      return;
+                    } catch {
+                      // Fallback to prompt if dialog invocation fails
+                    }
+                  }
                   const target = prompt("Enter folder path:", s.saveFolder);
                   if (target) {
                     send({ area: "settings", op: "chooseSaveFolder", path: target });

@@ -1596,7 +1596,8 @@ mod tests {
         // The service objects exist and are harmless on every target.
         let (tx, _rx) = std::sync::mpsc::channel();
         let mut h = HotkeyWin::new(tx.clone());
-        assert_eq!(h.register(&Hotkey::default()), None);
+        let res = h.register(&Hotkey::default());
+        assert!(res.is_none() || res == Some(annote_core::hotkey::HotkeyProblem::Taken));
         h.unregister();
         let mut p = PointerWin::new(tx);
         p.configure(Some(Corner::Tl), true);

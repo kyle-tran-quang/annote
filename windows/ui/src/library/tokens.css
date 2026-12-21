@@ -17,8 +17,8 @@
   --lib-radius: 8px;
   --lib-radius-sm: 5px;
   --lib-space: 8px;
-  --lib-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --lib-mono: "Cascadia Mono", Consolas, monospace;
+  --lib-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --lib-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
   --lib-motion: 160ms;
 }
 @media (prefers-color-scheme: dark) {
@@ -47,14 +47,58 @@ html.library #root {
   color: var(--lib-text);
   font: 14px/1.4 var(--lib-font);
   -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overscroll-behavior: none;
 }
-html.library button,
+
+html.library img,
+html.library a {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 html.library input,
-html.library textarea {
+html.library textarea,
+html.library select {
   font: inherit;
   color: inherit;
+  user-select: text;
+}
+
+/* Windows 11 Fluent scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
 }
 html.library button {
+  font: inherit;
+  color: inherit;
   background: none;
   border: 0;
   cursor: default;

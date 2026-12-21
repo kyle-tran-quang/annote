@@ -263,6 +263,10 @@ export default function Timeline({ state, send }: LibProps) {
 
 /** The picture of a card, or the words it holds when it has none. */
 function Picture({ item }: { item: LibItem }) {
-  if (item.imagePath) return <img className="lib-timeline-img" src={fileSrc(item.imagePath)} alt="" loading="lazy" decoding="async" draggable={false} />;
+  const [failed, setFailed] = useState<string | null>(null);
+  if (item.imagePath && failed !== item.imagePath) {
+    const path = item.imagePath;
+    return <img className="lib-timeline-img" src={fileSrc(path)} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setFailed(path)} />;
+  }
   return <span className="lib-timeline-words">{item.hasNote ? item.note : item.title}</span>;
 }

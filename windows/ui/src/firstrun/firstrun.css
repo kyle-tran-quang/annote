@@ -1,16 +1,23 @@
 .firstrun-page {
-  width: 100vw;
-  height: 100vh;
+  position: fixed;
+  inset: 0;
   box-sizing: border-box;
-  background: #1c1c1e;
-  color: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  background: var(--lib-bg);
+  color: var(--lib-text);
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 24px;
   overflow: hidden;
   user-select: none;
+}
+
+.firstrun-page button,
+.firstrun-page input,
+.firstrun-page select,
+.firstrun-page textarea {
+  font-family: inherit;
 }
 
 .firstrun-content {
@@ -28,7 +35,7 @@
 
 .firstrun-subtitle {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--lib-text-2);
   margin: 0;
   line-height: 1.4;
 }
@@ -37,7 +44,7 @@
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--lib-text-3);
   letter-spacing: 0.5px;
 }
 
@@ -60,7 +67,7 @@
 
 .firstrun-example-body {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--lib-text-2);
   line-height: 1.35;
 }
 
@@ -69,7 +76,7 @@
   flex-direction: column;
   gap: 4px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--lib-hairline);
 }
 
 .firstrun-private-head {
@@ -79,13 +86,13 @@
 
 .firstrun-private-body {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--lib-text-2);
   line-height: 1.4;
 }
 
 .firstrun-perm-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-hairline);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -113,7 +120,7 @@
 
 .firstrun-perm-why {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--lib-text-3);
 }
 
 .firstrun-try-box {
@@ -139,15 +146,27 @@
   border-radius: 8px;
   border: none;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  transition: 0.15s;
+  background: var(--lib-surface-2);
+  color: var(--lib-text);
+  
 }
 
 .firstrun-btn.primary {
-  background: var(--lib-accent, #007aff);
+  background: var(--lib-accent);
+  color: var(--lib-accent-text);
 }
 
 .firstrun-btn:hover {
   opacity: 0.9;
+}
+
+.firstrun-btn:focus-visible {
+  outline: 2px solid var(--lib-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .firstrun-btn {
+    border: 1px solid ButtonText;
+  }
 }

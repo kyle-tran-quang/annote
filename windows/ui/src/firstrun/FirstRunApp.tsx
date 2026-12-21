@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { w } from "../words.ts";
 import { send } from "../appBridge.ts";
 import "./firstrun.css";
@@ -9,6 +9,13 @@ export default function FirstRunApp() {
   const [step, setStep] = useState<FirstRunStep>("welcome");
   const [screenGranted, setScreenGranted] = useState(true);
   const [voiceGranted, setVoiceGranted] = useState(true);
+  const page = useRef<HTMLDivElement>(null);
+
+  // A step button unmounts when it is used, which drops focus to the page body. Put it on the new step's main button.
+  useEffect(() => {
+    const root = page.current;
+    (root?.querySelector<HTMLElement>("button.primary") ?? root?.querySelector<HTMLElement>("button"))?.focus();
+  }, [step]);
 
   const handleClose = () => {
     send({ type: "closeCard", mode: "idle" }).catch(() => {});
@@ -18,7 +25,7 @@ export default function FirstRunApp() {
   };
 
   return (
-    <div className="firstrun-page" data-testid="firstrun-page">
+    <div className="firstrun-page" data-testid="firstrun-page" ref={page}>
       {/* WELCOME */}
       {step === "welcome" && (
         <>
@@ -69,7 +76,7 @@ export default function FirstRunApp() {
                   <span className="firstrun-perm-why">{w("perm_screen_why")}</span>
                 </div>
                 {screenGranted ? (
-                  <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)" }}>{w("on")}</span>
+                  <span style={{ fontSize: "13px", color: "var(--lib-text-2)" }}>{w("on")}</span>
                 ) : (
                   <button
                     type="button"
@@ -81,14 +88,14 @@ export default function FirstRunApp() {
                   </button>
                 )}
               </div>
-              <div style={{ height: "1px", background: "rgba(255,255,255,0.06)", margin: "0 16px" }} />
+              <div style={{ height: "1px", background: "var(--lib-hairline)", margin: "0 16px" }} />
               <div className="firstrun-perm-row">
                 <div className="firstrun-perm-main">
                   <span className="firstrun-perm-name">{w("perm_voice")}</span>
                   <span className="firstrun-perm-why">{w("perm_voice_why")}</span>
                 </div>
                 {voiceGranted ? (
-                  <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)" }}>{w("on")}</span>
+                  <span style={{ fontSize: "13px", color: "var(--lib-text-2)" }}>{w("on")}</span>
                 ) : (
                   <button
                     type="button"

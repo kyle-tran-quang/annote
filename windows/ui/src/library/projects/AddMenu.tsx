@@ -105,6 +105,12 @@ export default function AddMenu({ state, send }: LibProps) {
       button.current?.focus();
       return;
     }
+    if (e.key === "Tab") {
+      // Tab leaves the menu: it closes and the Tab goes on from the Add button.
+      setOpen(false);
+      button.current?.focus();
+      return;
+    }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
     const items = Array.from(root.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? []);

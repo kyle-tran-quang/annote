@@ -1,7 +1,7 @@
 /* themes.css — Themes canvas area. Owner: the themes agent.
    Class names start lib-themes-. Colours from tokens.css only. */
 
-.lib-themes-root {
+html.library .lib-themes-root {
   position: relative;
   width: 100%;
   height: 100%;
@@ -12,7 +12,7 @@
 }
 
 /* Empty state */
-.lib-themes-empty {
+html.library .lib-themes-empty {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -23,7 +23,7 @@
 }
 
 /* The moving canvas layer */
-.lib-themes-canvas {
+html.library .lib-themes-canvas {
   position: absolute;
   top: 0;
   left: 0;
@@ -33,7 +33,7 @@
 }
 
 /* SVG link layer — full viewport, behind cards */
-.lib-themes-links {
+html.library .lib-themes-links {
   position: absolute;
   top: 0;
   left: 0;
@@ -41,7 +41,7 @@
   overflow: visible;
 }
 
-.lib-themes-link-line {
+html.library .lib-themes-link-line {
   stroke: var(--lib-text-3);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
@@ -49,7 +49,7 @@
 }
 
 /* A theme title label */
-.lib-themes-title {
+html.library .lib-themes-title {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -60,20 +60,20 @@
   gap: 0.18em;
 }
 
-.lib-themes-title-name {
+html.library .lib-themes-title-name {
   font-weight: 600;
   line-height: 1.2;
   color: var(--lib-text);
 }
 
-.lib-themes-title-count {
+html.library .lib-themes-title-count {
   font-variant-numeric: tabular-nums;
   color: var(--lib-text-3);
   font-family: var(--lib-mono);
 }
 
 /* A card: positioned absolutely in canvas space */
-.lib-themes-card {
+html.library .lib-themes-card {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: var(--lib-radius-sm);
@@ -85,18 +85,18 @@
   /* Focus ring follows the accessible outline */
 }
 
-.lib-themes-card:focus-visible {
+html.library .lib-themes-card:focus-visible {
   outline: 2px solid var(--lib-focus);
   outline-offset: 2px;
 }
 
 /* A tiny card (< 44px wide) — just fill, no content */
-.lib-themes-card-tiny {
+html.library .lib-themes-card-tiny {
   background: var(--lib-surface-2);
 }
 
 /* Card image */
-.lib-themes-card-image {
+html.library .lib-themes-card-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -104,7 +104,7 @@
 }
 
 /* Card text note (shown at >= 140px wide) */
-.lib-themes-card-note {
+html.library .lib-themes-card-note {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -122,7 +122,7 @@
 }
 
 /* Zoom controls pill */
-.lib-themes-zoom {
+html.library .lib-themes-zoom {
   position: absolute;
   bottom: 16px;
   right: 16px;
@@ -136,7 +136,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-.lib-themes-zoom-btn {
+html.library .lib-themes-zoom-btn {
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -149,38 +149,38 @@
   flex-shrink: 0;
 }
 
-.lib-themes-zoom-btn:hover {
+html.library .lib-themes-zoom-btn:hover {
   background: var(--lib-surface-2);
 }
 
-.lib-themes-zoom-btn:focus-visible {
+html.library .lib-themes-zoom-btn:focus-visible {
   outline: 2px solid var(--lib-focus);
   outline-offset: 2px;
 }
 
 /* Plus drawn with CSS pseudo-elements */
-.lib-themes-zoom-btn--in::before,
-.lib-themes-zoom-btn--in::after {
+html.library .lib-themes-zoom-btn--in::before,
+html.library .lib-themes-zoom-btn--in::after {
   content: "";
   display: block;
   position: absolute;
   background: currentColor;
   border-radius: 1px;
 }
-.lib-themes-zoom-btn--in::before {
+html.library .lib-themes-zoom-btn--in::before {
   width: 10px;
   height: 2px;
 }
-.lib-themes-zoom-btn--in::after {
+html.library .lib-themes-zoom-btn--in::after {
   width: 2px;
   height: 10px;
 }
-.lib-themes-zoom-btn--in {
+html.library .lib-themes-zoom-btn--in {
   position: relative;
 }
 
 /* Minus drawn with CSS */
-.lib-themes-zoom-btn--out::before {
+html.library .lib-themes-zoom-btn--out::before {
   content: "";
   display: block;
   position: absolute;
@@ -189,12 +189,12 @@
   height: 2px;
   border-radius: 1px;
 }
-.lib-themes-zoom-btn--out {
+html.library .lib-themes-zoom-btn--out {
   position: relative;
 }
 
 /* Stop name label */
-.lib-themes-zoom-label {
+html.library .lib-themes-zoom-label {
   font-size: 12px;
   color: var(--lib-text-2);
   min-width: 72px;
@@ -204,12 +204,22 @@
 }
 
 /* Active stop highlight */
-.lib-themes-zoom-btn--active {
+html.library .lib-themes-zoom-btn--active {
   color: var(--lib-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lib-themes-zoom-btn {
     transition: none;
+  }
+}
+
+/* High contrast: see library.css. The zoom plus and minus are drawn as backgrounds. */
+@media (forced-colors: active) {
+  html.library .lib-themes-zoom-btn--in::before,
+  html.library .lib-themes-zoom-btn--in::after,
+  html.library .lib-themes-zoom-btn--out::before {
+    forced-color-adjust: none;
+    background: ButtonText;
   }
 }

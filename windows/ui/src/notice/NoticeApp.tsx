@@ -1,9 +1,14 @@
+import { useEffect, useRef } from "react";
 import { w } from "../words.ts";
 import { send as sendApp } from "../appBridge.ts";
 import { sendLib } from "../library/libBridge.ts";
 import "./notice.css";
 
 export default function NoticeApp() {
+  const primary = useRef<HTMLButtonElement>(null);
+  // The window opens with the keyboard on its main button, so Enter or Space works at once.
+  useEffect(() => primary.current?.focus(), []);
+
   const handleClose = () => {
     sendApp({ type: "closeHotkeyNotice" }).catch(() => {});
     if (typeof window !== "undefined" && typeof window.close === "function") {
@@ -53,6 +58,7 @@ export default function NoticeApp() {
           <button
             type="button"
             className="notice-btn primary"
+            ref={primary}
             data-testid="notice-btn-open-settings"
             onClick={handleOpenSettings}
           >

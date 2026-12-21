@@ -1,12 +1,14 @@
 /* The small island states (Pill.tsx). Colours and sizes come from tokens.css. Metrics follow IslandLayout.swift. */
 
 .island-shape.pill {
-  display: block;
+  display: inline-flex;
   box-sizing: border-box;
-  border-radius: 22px;
+  border-radius: 999px;
   color: var(--ink-primary);
   font: 13px/1.35 var(--font-ui);
-  text-align: left;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }
 
 /* tokens.css resets every island button with `html.island button` (specificity 0,1,2), so button rules here carry `html.island` too. */
@@ -14,12 +16,18 @@
 /* A state that is one big button (collapsed with gestures on, peek). No default button chrome. */
 html.island button.island-shape {
   background: var(--island-bg);
+  transition: background 150ms ease, transform 120ms ease;
 }
 
 html.island button.pill-whole {
   display: block;
   border: 0;
   margin: 0;
+  cursor: pointer;
+}
+
+html.island button.pill-whole:active {
+  transform: scale(0.985);
 }
 
 /* The focus ring is drawn inside the shape: the window is exactly the shape's size, so a ring outside would be cut. */
@@ -29,31 +37,35 @@ html.island .pill-whole:focus-visible {
 
 /* collapsed */
 .pill-collapsed {
-  min-width: 96px;
+  min-width: 0;
   max-width: 220px;
-  height: 36px;
-  border-radius: 18px;
-  padding: 0 16px;
-  display: flex;
+  height: 32px;
+  border-radius: 999px;
+  padding: 0 14px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
+/* A block, not a flex box: text-overflow draws no ellipsis on a flex container, so a long name was cut mid-letter. */
 .pill-name {
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
+  display: block;
 }
 
 /* peek */
 .pill-peek {
   width: 460px;
   max-width: 460px;
-  padding: 14px 16px;
-  border-radius: 24px;
+  padding: 12px 18px 14px;
+  border-radius: 0 0 22px 22px;
 }
 
 .pill-peek-head {
@@ -67,6 +79,7 @@ html.island .pill-whole:focus-visible {
 .pill-project {
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -77,67 +90,77 @@ html.island .pill-whole:focus-visible {
   font-size: 12px;
   color: var(--ink-muted);
   white-space: nowrap;
+  line-height: 1.2;
 }
 
 .pill-peek-row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   height: 28px;
   margin-top: 8px;
 }
 
+/* A block for the same reason as .pill-name. The row is a flex box that centres it. */
 .pill-does {
   font-size: 12px;
   color: var(--ink-muted);
-  margin-left: 4px;
+  line-height: 1.2;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: block;
 }
 
 /* selecting, confirm, undo */
 .pill-toast {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding: 0 28px;
-  border-radius: 20px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-sizing: border-box;
 }
 
 .pill-selecting {
-  min-width: 280px;
+  min-width: 220px;
 }
 
 .pill-confirm {
-  min-width: 200px;
+  min-width: 0;
+  padding: 0 16px;
 }
 
 .pill-undo {
-  min-width: 240px;
+  min-width: 0;
   gap: 12px;
-  padding: 0 16px 0 28px;
+  padding: 0 8px 0 16px;
   justify-content: space-between;
 }
 
 .pill-line {
   font-size: 13px;
   font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* error and nudge */
 .pill-card {
   width: 380px;
-  padding: 14px 16px 16px;
-  border-radius: 24px;
+  padding: 14px 18px 16px;
+  border-radius: 0 0 22px 22px;
 }
 
 .pill-text {
   margin: 0;
   font-size: 13px;
+  line-height: 1.4;
   user-select: text;
 }
 
@@ -149,12 +172,14 @@ html.island .pill-whole:focus-visible {
   margin-top: 12px;
 }
 
+/* The keys and the text share the first line; Dismiss drops to its own line when they do not leave it room. */
 .pill-actions-nudge {
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 8px 6px;
 }
 
 .pill-actions-nudge .pill-does {
-  flex: 1;
+  flex: 1 1 auto;
   white-space: normal;
   overflow: visible;
 }
@@ -166,14 +191,25 @@ html.island .pill-whole:focus-visible {
 
 /* buttons */
 html.island .pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 28px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--ink-well);
   color: var(--ink-primary);
   font-size: 12px;
   font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, transform 100ms ease;
+}
+
+/* A toast is as tall as its button plus 4px, so a ring outside the button would be cut by the window. */
+html.island .pill-toast .pill-button:focus-visible {
+  outline-offset: -2px;
 }
 
 html.island .pill-button:hover {
@@ -182,14 +218,20 @@ html.island .pill-button:hover {
 
 html.island .pill-button:active {
   background: var(--ink-well-pressed);
+  transform: scale(0.96);
 }
 
 html.island .pill-button.pill-button-prominent {
   background: rgba(255, 255, 255, 0.92);
   color: #000;
+  font-weight: 600;
 }
 
-html.island .pill-button.pill-button-prominent:hover,
+html.island .pill-button.pill-button-prominent:hover {
+  background: #fff;
+}
+
 html.island .pill-button.pill-button-prominent:active {
   background: #fff;
+  transform: scale(0.96);
 }

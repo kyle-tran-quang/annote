@@ -117,8 +117,12 @@ export default function Themes({ state, send }: LibProps) {
   }, []);
 
   // --- wheel: pan or zoom ---
-  const onWheel = useCallback(
-    (e: React.WheelEvent) => {
+  // A native, non-passive listener: React's onWheel is passive, so preventDefault in it fails with a console error.
+  const hasCanvas = th.placed && th.groups.length > 0;
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !hasCanvas) return;
+    const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       if (e.ctrlKey || e.metaKey) {
         // Zoom: a positive deltaY means scroll down = zoom out = larger stop.
@@ -129,9 +133,10 @@ export default function Themes({ state, send }: LibProps) {
         const k = precise ? 1 : WHEEL_STEP;
         send({ area: "themes", op: "pan", dx: -e.deltaX * k, dy: -e.deltaY * k });
       }
-    },
-    [send],
-  );
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [send, hasCanvas]);
 
   // --- keyboard ---
   const onKeyDown = useCallback(
@@ -206,14 +211,12 @@ export default function Themes({ state, send }: LibProps) {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      onWheel={onWheel}
     >
       {/* The moving world layer */}
       <div
         className="lib-themes-canvas"
         ref={canvasRef}
         style={{ transform }}
-        aria-hidden="true"
       >
         {/* SVG link layer: drawn on card hover/focus */}
         <svg className="lib-themes-links" aria-hidden="true">
@@ -284,11 +287,12 @@ function ThemeCard({ card, state, justDragged, send, onHover }: {
   onHover: (id: number | null) => void;
 }) {
   const item = state.items.find((i) => i.id === card.id);
+  const [failed, setFailed] = useState<string | null>(null);
   const w_px = card.width;
   const h_px = card.height;
   const isTiny = w_px < IMAGE_MIN_W;
   const showNote = w_px >= NOTE_MIN_W;
-  const showImage = w_px >= IMAGE_MIN_W && item?.imagePath;
+  const showImage = w_px >= IMAGE_MIN_W && item?.imagePath && failed !== item.imagePath;
 
   const handleClick = () => {
     if (justDragged.current) return;
@@ -330,6 +334,7 @@ function ThemeCard({ card, state, justDragged, send, onHover }: {
           alt=""
           aria-hidden="true"
           draggable={false}
+          onError={() => setFailed(item!.imagePath)}
         />
       )}
       {showNote && item && (

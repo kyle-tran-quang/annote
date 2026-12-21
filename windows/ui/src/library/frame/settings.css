@@ -83,6 +83,50 @@
   flex-shrink: 0;
 }
 
+.lib-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lib-text, #fff);
+  background: var(--lib-surface, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--lib-hairline, rgba(255, 255, 255, 0.12));
+  border-radius: var(--lib-radius-sm, 6px);
+  cursor: pointer;
+  transition: background var(--lib-motion, 150ms), border-color var(--lib-motion, 150ms), color var(--lib-motion, 150ms);
+  user-select: none;
+  line-height: 1.2;
+}
+
+.lib-btn:hover {
+  background: var(--lib-surface-2, rgba(255, 255, 255, 0.14));
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--lib-text, #fff);
+}
+
+.lib-btn:active {
+  background: var(--lib-surface-2, rgba(255, 255, 255, 0.2));
+  transform: scale(0.98);
+}
+
+.lib-btn.primary,
+.lib-btn.active {
+  background: var(--lib-accent, #0f62fe);
+  color: var(--lib-accent-text, #ffffff);
+  border-color: transparent;
+}
+
+.lib-btn.primary:hover,
+.lib-btn.active:hover {
+  filter: brightness(1.1);
+}
+
+.lib-btn.is-danger {
+  color: var(--lib-danger, #ff8389);
+}
+
 .lib-settings-divider {
   height: 1px;
   background: var(--lib-card-border, rgba(255, 255, 255, 0.06));
@@ -308,7 +352,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 12px;
-  font-family: monospace;
+  font-family: var(--lib-mono);
   font-size: 12px;
   white-space: pre-wrap;
   word-break: break-all;

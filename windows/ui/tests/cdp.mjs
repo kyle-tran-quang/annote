@@ -2,6 +2,7 @@
 // No third-party packages or test frameworks.
 import { spawn } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import http from "node:http";
@@ -10,14 +11,22 @@ import { extname } from "node:path";
 
 function resolveChromeExe() {
   // 1. Explicit override — set by the browser-actions/setup-chrome step in CI.
-  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
   // 2. Platform defaults.
   switch (process.platform) {
-    case "win32":
-      return (
-        process.env["PROGRAMFILES(X86)"] + "\\Google\\Chrome\\Application\\chrome.exe" ||
-        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-      );
+    case "win32": {
+      const candidates = [
+        join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Google\\Chrome\\Application\\chrome.exe"),
+        join(process.env.PROGRAMFILES || "C:\\Program Files", "Google\\Chrome\\Application\\chrome.exe"),
+        join(process.env.LOCALAPPDATA || "", "Google\\Chrome\\Application\\chrome.exe"),
+        join(process.env["PROGRAMFILES(X86)"] || "C:\\Program Files (x86)", "Microsoft\\Edge\\Application\\msedge.exe"),
+        join(process.env.PROGRAMFILES || "C:\\Program Files", "Microsoft\\Edge\\Application\\msedge.exe"),
+      ];
+      for (const c of candidates) {
+        if (c && existsSync(c)) return c;
+      }
+      return "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+    }
     case "linux":
       return "/usr/bin/google-chrome";
     default: // darwin
@@ -141,7 +150,7 @@ export class CdpSession {
     const rect = await this.evaluate(`(() => {
       const el = document.querySelector(${JSON.stringify(selector)});
       if (!el) return null;
-      el.scrollIntoView({ block: 'center', inline: 'center' });
+      el.scrollIntoView({ block: 'center' });
       const r = el.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2, visible: r.width > 0 && r.height > 0 };
     })()`);
@@ -262,11 +271,41 @@ export class CdpSession {
     });
   }
 
-  async setWindowSize(width, height) {
+  /** Saves a PNG of the page (or of a clip rectangle) to `file`. */
+  async screenshot(file, clip) {
+    const { writeFile } = await import("node:fs/promises");
+    const params = { format: "png", captureBeyondViewport: false };
+    if (clip) params.clip = { ...clip, scale: 1 };
+    const res = await this.send("Page.captureScreenshot", params);
+    await writeFile(file, Buffer.from(res.data, "base64"));
+  }
+
+  /** Starts collecting console errors, warnings and uncaught exceptions. Returns the live array. */
+  collectProblems() {
+    const problems = [];
+    this.on("Runtime.exceptionThrown", (p) => {
+      const d = p.exceptionDetails;
+      problems.push({ kind: "exception", text: d?.exception?.description || d?.text || "unknown" });
+    });
+    this.on("Runtime.consoleAPICalled", (p) => {
+      if (p.type === "error" || p.type === "warning" || p.type === "assert") {
+        const text = (p.args || []).map((a) => a.value ?? a.description ?? "").join(" ");
+        problems.push({ kind: `console.${p.type}`, text });
+      }
+    });
+    this.on("Log.entryAdded", (p) => {
+      if (p.entry.level === "error" || p.entry.level === "warning") {
+        problems.push({ kind: `log.${p.entry.level}`, text: `${p.entry.text} ${p.entry.url || ""}` });
+      }
+    });
+    return problems;
+  }
+
+  async setWindowSize(width, height, deviceScaleFactor = 1) {
     await this.send("Emulation.setDeviceMetricsOverride", {
       width,
       height,
-      deviceScaleFactor: 1,
+      deviceScaleFactor,
       mobile: false,
     });
   }
@@ -374,6 +413,7 @@ export async function launchChrome({ port = 0 } = {}) {
   await session.send("Runtime.enable");
   await session.send("DOM.enable");
   await session.send("CSS.enable");
+  await session.send("Log.enable");
 
   return {
     session,

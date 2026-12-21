@@ -46,7 +46,8 @@ pub fn run() {
             win::shell::app_state,
             win::shell::island_size_report,
             win::shell::library_command,
-            win::shell::library_state
+            win::shell::library_state,
+            win::shell::pick_folder
         ])
         .setup(|app| {
             use tauri::Manager;
@@ -62,7 +63,8 @@ pub fn run() {
                 let (inbox, reported) = win::shell::spawn_controller(app.handle().clone());
                 app.manage(inbox.clone());
                 app.manage(reported);
-                win::shell::install_tray(app.handle(), inbox)?;
+                win::shell::install_tray(app.handle(), inbox.clone())?;
+                win::shell::show_library(app.handle(), inbox);
             }
             Ok(())
         })

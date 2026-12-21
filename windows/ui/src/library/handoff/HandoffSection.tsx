@@ -31,16 +31,19 @@ export default function HandoffSection({ state, send }: LibProps) {
       </h2>
       <p className="lib-handoff-text">{w("library.point_agent")}</p>
 
-      <div className="lib-handoff-scopes" role="group" aria-label={w("library.hand_off")}>
+      <div className="lib-handoff-scopes" role="radiogroup" aria-label={w("library.hand_off")}>
         {SCOPES.map(({ scope, word }) => {
           const n = h.counts[scope];
+          const isSelected = h.scope === scope;
           return (
             <button
               key={scope}
               type="button"
+              role="radio"
               className="lib-handoff-scope"
               data-testid={`lib-handoff-scope-${scope}`}
-              aria-pressed={h.scope === scope}
+              aria-checked={isSelected}
+              aria-pressed={isSelected}
               disabled={n === 0}
               onClick={() => send({ area: "handoff", op: "setScope", scope })}
             >
@@ -96,6 +99,7 @@ export default function HandoffSection({ state, send }: LibProps) {
         className={h.statusIsError ? "lib-handoff-status lib-handoff-error" : "lib-handoff-status"}
         data-testid="lib-handoff-status"
         role={h.statusIsError ? "alert" : "status"}
+        aria-live={h.statusIsError ? "assertive" : "polite"}
       >
         {h.status}
       </p>
@@ -106,29 +110,33 @@ export default function HandoffSection({ state, send }: LibProps) {
       )}
 
       <ul className="lib-handoff-targets" aria-label={w("library.open_folder_in")} data-testid="lib-handoff-targets">
-        {h.targets.map((t) => (
-          <li key={t.path} className="lib-handoff-target">
-            <button
-              type="button"
-              className="lib-handoff-target-pick"
-              data-testid="lib-handoff-target"
-              aria-pressed={h.selected === t.path}
-              title={t.path}
-              onClick={() => send({ area: "handoff", op: "selectTarget", path: t.path })}
-            >
-              {t.name}
-            </button>
-            <button
-              type="button"
-              className="lib-handoff-button"
-              data-testid="lib-handoff-target-remove"
-              aria-label={`${w("library.remove")} ${t.name}`}
-              onClick={() => send({ area: "handoff", op: "removeTarget", path: t.path })}
-            >
-              {w("library.remove")}
-            </button>
-          </li>
-        ))}
+        {h.targets.map((t) => {
+          const targetLabel = t.name.trim() || t.path;
+          return (
+            <li key={t.path} className="lib-handoff-target">
+              <button
+                type="button"
+                className="lib-handoff-target-pick"
+                data-testid="lib-handoff-target"
+                aria-pressed={h.selected === t.path}
+                aria-label={targetLabel}
+                title={t.path}
+                onClick={() => send({ area: "handoff", op: "selectTarget", path: t.path })}
+              >
+                {targetLabel}
+              </button>
+              <button
+                type="button"
+                className="lib-handoff-button"
+                data-testid="lib-handoff-target-remove"
+                aria-label={`${w("library.remove")} ${targetLabel}`}
+                onClick={() => send({ area: "handoff", op: "removeTarget", path: t.path })}
+              >
+                {w("library.remove")}
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="lib-handoff-add">
@@ -138,6 +146,7 @@ export default function HandoffSection({ state, send }: LibProps) {
           type="text"
           value={path}
           aria-label={w("library.add_app")}
+          placeholder={w("library.add_app")}
           onChange={(e) => setPath(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") add();

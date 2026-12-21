@@ -10,6 +10,7 @@
     "test:ui": "node tests/ui.check.mjs",
     "test:library": "node tests/library.check.mjs",
     "test:settings": "node tests/settings.check.mjs",
+    "audit:static": "node tests/audit-static.check.mjs",
     "test": "npm run test:ui && npm run test:library && npm run test:settings"
   },
   "dependencies": {

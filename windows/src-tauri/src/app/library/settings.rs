@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use annote_core::agent_setup;
 use annote_core::update::{self, PackageKind, UpdatePackage, UpdateResult};
 use annote_core::hot_corner::{self, Corner};
-use annote_core::hotkey::{Hotkey, HotkeyProblem};
+use annote_core::hotkey::Hotkey;
 use annote_core::vault::Vault;
 use serde::{Deserialize, Serialize};
 
@@ -122,9 +122,9 @@ impl AppModel {
             .collect();
 
         View {
-            hotkey: s.hotkey.display(),
-            hotkey_caps: s.hotkey.caps(),
-            hotkey_problem: s.hotkey_problem.as_ref().map(HotkeyProblem::message),
+            hotkey: crate::app::settings::win_display(&s.hotkey),
+            hotkey_caps: crate::app::settings::win_caps(&s.hotkey),
+            hotkey_problem: s.hotkey_problem.as_ref().map(crate::app::settings::win_problem_message),
             hotkey_recording: st.recording_hotkey,
             corner: s.corner.map(|c| c.raw().to_string()),
             corners,

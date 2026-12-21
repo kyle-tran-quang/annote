@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import type { LibProps } from "../props.ts";
 import { readFileAsBase64 } from "../libBridge.ts";
 import { w } from "../../words.ts";
@@ -23,33 +23,56 @@ export default function PictureEditor({ state, send }: LibProps) {
   const ed = state.editor;
   const isCustom = ed.style.size === "custom";
 
-  // Throttling for slider renders
-  const inFlightRef = useRef(false);
+  // Throttling for slider renders: at most one draft per 100ms window.
+  const lastDraftRef = useRef(0);
   const pendingDraftRef = useRef<StyleDto | null>(null);
+  const pendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const sendDraft = (newStyle: StyleDto) => {
-    if (inFlightRef.current) {
-      pendingDraftRef.current = newStyle;
-      return;
-    }
-    inFlightRef.current = true;
-    send({ area: "editor", op: "setStyle", style: newStyle });
-    send({ area: "editor", op: "render", quality: "draft" });
-    // Reset inFlight flag on next tick
-    setTimeout(() => {
-      inFlightRef.current = false;
-      if (pendingDraftRef.current) {
-        const next = pendingDraftRef.current;
-        pendingDraftRef.current = null;
-        sendDraft(next);
+    const now = Date.now();
+    const elapsed = now - lastDraftRef.current;
+    if (elapsed >= 100) {
+      // Enough time has passed: send immediately.
+      lastDraftRef.current = now;
+      pendingDraftRef.current = null;
+      if (pendingTimerRef.current !== null) {
+        clearTimeout(pendingTimerRef.current);
+        pendingTimerRef.current = null;
       }
-    }, 16);
+      send({ area: "editor", op: "setStyle", style: newStyle });
+      send({ area: "editor", op: "render", quality: "draft" });
+    } else {
+      // Too soon: queue and flush after the remaining window.
+      pendingDraftRef.current = newStyle;
+      if (pendingTimerRef.current === null) {
+        pendingTimerRef.current = setTimeout(() => {
+          pendingTimerRef.current = null;
+          const next = pendingDraftRef.current;
+          pendingDraftRef.current = null;
+          if (next) {
+            lastDraftRef.current = Date.now();
+            send({ area: "editor", op: "setStyle", style: next });
+            send({ area: "editor", op: "render", quality: "draft" });
+          }
+        }, 100 - elapsed);
+      }
+    }
   };
 
   const sendSharp = () => {
-    pendingDraftRef.current = null;
+    // Flush any pending draft before the sharp render so the last drag value is not lost.
+    if (pendingDraftRef.current) {
+      const next = pendingDraftRef.current;
+      pendingDraftRef.current = null;
+      send({ area: "editor", op: "setStyle", style: next });
+    }
     send({ area: "editor", op: "render", quality: "sharp" });
   };
+
+  // Cancel pending throttle timer on unmount to avoid stale sends.
+  useEffect(() => () => {
+    if (pendingTimerRef.current !== null) clearTimeout(pendingTimerRef.current);
+  }, []);
 
   const handleSliderChange = (key: keyof StyleDto, val: number) => {
     const nextStyle = { ...ed.style, [key]: val };
@@ -144,6 +167,7 @@ export default function PictureEditor({ state, send }: LibProps) {
                 }`}
                 title={w("library.custom_color")}
                 aria-label={w("library.custom_color")}
+                aria-pressed={ed.style.background.kind === "color"}
               >
                 <div className="lib-editor-color-wheel-dot" />
                 <input
@@ -178,8 +202,9 @@ export default function PictureEditor({ state, send }: LibProps) {
                 const isSelected =
                   ed.style.background.kind === "image" && ed.style.background.name === name;
                 return (
-                  <div
+                  <button
                     key={name}
+                    type="button"
                     className={`lib-editor-swatch-btn lib-editor-added-bg-tile ${
                       isSelected ? "lib-editor-swatch-selected" : ""
                     }`}
@@ -188,28 +213,29 @@ export default function PictureEditor({ state, send }: LibProps) {
                       sendSharp();
                     }}
                     title={w("library.your_background")}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        send({ area: "editor", op: "setBackgroundImage", name });
-                        sendSharp();
-                      }
-                    }}
+                    aria-label={w("library.your_background")}
+                    aria-pressed={isSelected}
                   >
-                    <button
-                      type="button"
+                    <span
+                      role="button"
+                      tabIndex={-1}
                       className="lib-editor-bg-remove-btn"
                       onClick={(e) => {
                         e.stopPropagation();
                         send({ area: "editor", op: "removeBackground", name });
                       }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.stopPropagation();
+                          send({ area: "editor", op: "removeBackground", name });
+                        }
+                      }}
                       title={w("library.remove_background")}
                       aria-label={w("library.remove_background")}
                     >
                       <span className="lib-editor-cross-icon" aria-hidden="true" />
-                    </button>
-                  </div>
+                    </span>
+                  </button>
                 );
               })}
             </div>

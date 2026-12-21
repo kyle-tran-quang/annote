@@ -12,7 +12,7 @@ import { launchChrome, startServer } from "./cdp.mjs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const UI_ROOT = resolve(__dirname, "..");
-const DIST_DIR = join(UI_ROOT, "dist");
+const DIST_DIR = process.env.DIST_DIR ? resolve(process.env.DIST_DIR) : join(UI_ROOT, "dist");
 const CORE_WORDS_RS = resolve(UI_ROOT, "../../core/src/words.rs");
 
 // Ensure build exists

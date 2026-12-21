@@ -23,7 +23,7 @@ pub const STEPS: &[&str] = &[
 
 pub const PILL_WIDTH_LOGICAL: f64 = 220.0;
 pub const PILL_HEIGHT_LOGICAL: f64 = 36.0;
-pub const PILL_TOP_MARGIN_LOGICAL: f64 = 6.0;
+pub const PILL_TOP_MARGIN_LOGICAL: f64 = 0.0;
 
 pub const WS_EX_TOPMOST_BIT: u32 = 0x0000_0008;
 pub const WS_EX_TOOLWINDOW_BIT: u32 = 0x0000_0080;
@@ -508,20 +508,20 @@ mod tests {
     #[test]
     fn top_centre_on_primary_at_100_percent() {
         let r = pill_rect(Rect::new(0, 0, 1920, 1080), 96);
-        assert_eq!(r, Rect::new(850, 6, 1070, 42));
+        assert_eq!(r, Rect::new(850, 0, 1070, 36));
     }
 
     #[test]
     fn top_centre_at_150_percent() {
         let r = pill_rect(Rect::new(0, 0, 2880, 1620), 144);
-        assert_eq!((r.width(), r.height(), r.top), (330, 54, 9));
+        assert_eq!((r.width(), r.height(), r.top), (330, 54, 0));
         assert_eq!(r.left, 1275);
     }
 
     #[test]
     fn top_centre_follows_negative_origin_monitor() {
         let r = pill_rect(Rect::new(-1920, -200, 0, 880), 96);
-        assert_eq!(r, Rect::new(-1070, -194, -850, -158));
+        assert_eq!(r, Rect::new(-1070, -200, -850, -164));
     }
 
     #[test]

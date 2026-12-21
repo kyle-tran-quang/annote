@@ -388,10 +388,10 @@ pub fn island_size(view: &IslandView) -> (f64, f64) {
         IslandView::Collapsed => (PILL_WIDTH_LOGICAL, PILL_HEIGHT_LOGICAL),
         IslandView::Peek => (460.0, 84.0),
         IslandView::Selecting => (280.0, 40.0),
-        IslandView::Card => (440.0, 330.0),
+        IslandView::Card => (440.0, 380.0),
         IslandView::Panel => (500.0, 430.0),
         IslandView::Error(_) | IslandView::Nudge(_) => (380.0, 120.0),
-        IslandView::Confirm(_) => (260.0, 40.0),
+        IslandView::Confirm(_) => (200.0, 36.0),
         IslandView::Undo(_) => (320.0, 40.0),
     }
 }
@@ -584,7 +584,7 @@ fn build_island(app: &AppHandle) -> tauri::Result<()> {
 /// Shows the Library, building it the first time. It is an ordinary window with a taskbar button. Closing it hides it (Annote lives in
 /// the tray) and tells the model, so a note being typed is settled and the editor ends. Built on its own thread: a synchronous build
 /// deadlocks on Windows.
-fn show_library(app: &AppHandle, inbox: Inbox) {
+pub(crate) fn show_library(app: &AppHandle, inbox: Inbox) {
     if let Some(win) = app.get_webview_window(LIBRARY_LABEL) {
         let app2 = app.clone();
         let _ = app.run_on_main_thread(move || {
@@ -625,6 +625,47 @@ fn build_library(app: &AppHandle, inbox: Inbox) -> tauri::Result<()> {
         }
     });
     Ok(())
+}
+
+/// Opens the native Windows folder picker dialog and returns the selected folder path, or None if cancelled.
+#[tauri::command]
+pub async fn pick_folder() -> Option<String> {
+    tauri::async_runtime::spawn_blocking(pick_folder_sync).await.ok().flatten()
+}
+
+#[cfg(windows)]
+fn pick_folder_sync() -> Option<String> {
+    use windows::Win32::System::Com::{
+        CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, CLSCTX_INPROC_SERVER,
+        COINIT_APARTMENTTHREADED,
+    };
+    use windows::Win32::UI::Shell::{
+        FileOpenDialog, IFileOpenDialog, FOS_PICKFOLDERS, SIGDN_FILESYSPATH,
+    };
+
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        let dialog: IFileOpenDialog =
+            CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER).ok()?;
+        if let Ok(options) = dialog.GetOptions() {
+            let _ = dialog.SetOptions(options | FOS_PICKFOLDERS);
+        }
+        if dialog.Show(None).is_err() {
+            CoUninitialize();
+            return None;
+        }
+        let item = dialog.GetResult().ok()?;
+        let path_pwstr = item.GetDisplayName(SIGDN_FILESYSPATH).ok()?;
+        let path_str = path_pwstr.to_string().ok()?;
+        CoTaskMemFree(Some(path_pwstr.as_ptr() as _));
+        CoUninitialize();
+        Some(path_str)
+    }
+}
+
+#[cfg(not(windows))]
+fn pick_folder_sync() -> Option<String> {
+    None
 }
 
 /// The JSON of a `LibCommand` in, the new `LibState` JSON out (`{"error": ".."}` when it does not parse).
@@ -792,7 +833,7 @@ fn win_trasher() -> annote_core::vault::Trasher {
             wFunc: FO_DELETE,
             pFrom: PCWSTR::from_raw(wide.as_ptr()),
             pTo: PCWSTR::null(),
-            fFlags: (FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI) as u16,
+            fFlags: (FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI).0 as u16,
             fAnyOperationsAborted: Default::default(),
             hNameMappings: Default::default(),
             lpszProgressTitle: PCWSTR::null(),
@@ -1412,7 +1453,7 @@ mod tests {
         let r = island_rect(monitor, 144, island_size(&IslandView::Card));
         assert_eq!(r.width(), 660);
         assert_eq!(r.left, -2560 + (2560 - 660) / 2);
-        assert_eq!(r.top, 9);
+        assert_eq!(r.top, 0);
     }
 
     #[test]

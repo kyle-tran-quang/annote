@@ -115,33 +115,47 @@ fn render_shadow_layer(bmp: &mut Bitmap, layer: &ShadowLayer) {
         }
     }
 
-    // Horizontal separable blur
+    // Horizontal separable blur. One row of sums at a time: each tap adds a shifted copy of the row, so every pixel still
+    // adds its taps in kernel order (same result as a per-pixel loop), and the inner loop is vectorizable.
     let mut temp = vec![0.0f32; w * h];
+    let mut sums = vec![0.0f64; w];
     for y in min_y..max_y {
-        let row_offset = y * w;
-        for x in min_x..max_x {
-            let mut val = 0.0;
-            for (ki, &kw) in kernel.iter().enumerate() {
-                let src_x = x as isize + ki as isize - r as isize;
-                if src_x >= 0 && (src_x as usize) < w {
-                    val += mask[row_offset + src_x as usize] as f64 * kw;
-                }
+        let row = &mask[y * w..(y + 1) * w];
+        let acc = &mut sums[min_x..max_x];
+        acc.fill(0.0);
+        for (ki, &kw) in kernel.iter().enumerate() {
+            // Pixel x reads column x + ki - r, which must be inside 0..w.
+            let x_lo = min_x.max(r.saturating_sub(ki));
+            let x_hi = max_x.min((w + r).saturating_sub(ki));
+            if x_lo >= x_hi {
+                continue;
             }
-            temp[row_offset + x] = val as f32;
+            let src = &row[x_lo + ki - r..x_hi + ki - r];
+            for (s, &m) in acc[x_lo - min_x..x_hi - min_x].iter_mut().zip(src) {
+                *s += m as f64 * kw;
+            }
+        }
+        for (o, &s) in temp[y * w + min_x..y * w + max_x].iter_mut().zip(acc.iter()) {
+            *o = s as f32;
         }
     }
 
-    // Vertical separable blur and composite
+    // Vertical separable blur and composite. One row of sums at a time, taps added in kernel order for each pixel.
     for y in min_y..max_y {
-        for x in min_x..max_x {
-            let mut val = 0.0;
-            for (ki, &kw) in kernel.iter().enumerate() {
-                let src_y = y as isize + ki as isize - r as isize;
-                if src_y >= 0 && (src_y as usize) < h {
-                    val += temp[src_y as usize * w + x] as f64 * kw;
-                }
+        let ki_lo = r.saturating_sub(y);
+        let ki_hi = (h + r - y).min(kernel.len());
+        let sums = &mut sums[min_x..max_x];
+        sums.fill(0.0);
+        for (ki, &kw) in kernel.iter().enumerate().take(ki_hi).skip(ki_lo) {
+            let src_y = y + ki - r;
+            let src = &temp[src_y * w + min_x..src_y * w + max_x];
+            for (s, &t) in sums.iter_mut().zip(src) {
+                *s += t as f64 * kw;
             }
+        }
 
+        for x in min_x..max_x {
+            let val = sums[x - min_x];
             if val <= 0.0001 {
                 continue;
             }

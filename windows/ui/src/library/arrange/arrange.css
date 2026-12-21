@@ -1,22 +1,22 @@
 /* Owner: the arrange agent. Arrange: the story and Not placed. Only --lib-* tokens. Motion is turned off by tokens.css under reduced motion. */
-.lib-arrange {
+html.library .lib-arrange {
   box-sizing: border-box;
   max-width: 720px;
   margin: 0 auto;
   padding: calc(var(--lib-space) * 2.5) calc(var(--lib-space) * 5) calc(var(--lib-space) * 12);
 }
-.lib-arrange-toolbar {
+html.library .lib-arrange-toolbar {
   display: flex;
   align-items: center;
   gap: var(--lib-space);
   min-height: 32px;
   margin-bottom: var(--lib-space);
 }
-.lib-arrange-spacer {
+html.library .lib-arrange-spacer {
   flex: 1;
 }
-.lib-arrange-btn,
-.lib-arrange-place {
+html.library .lib-arrange-btn,
+html.library .lib-arrange-place {
   min-height: 28px;
   padding: 0 calc(var(--lib-space) * 1.25);
   border-radius: var(--lib-radius-sm);
@@ -25,18 +25,18 @@
   white-space: nowrap;
   transition: background var(--lib-motion);
 }
-.lib-arrange-btn:hover:not(:disabled),
-.lib-arrange-place:hover:not(:disabled) {
+html.library .lib-arrange-btn:hover:not(:disabled),
+html.library .lib-arrange-place:hover:not(:disabled) {
   background: var(--lib-surface-2);
 }
-.lib-arrange-btn:disabled,
-.lib-arrange-place:disabled,
-.lib-arrange-icon:disabled,
-.lib-arrange-heading:disabled {
+html.library .lib-arrange-btn:disabled,
+html.library .lib-arrange-place:disabled,
+html.library .lib-arrange-icon:disabled,
+html.library .lib-arrange-heading:disabled {
   opacity: 0.4;
 }
-.lib-arrange-field,
-.lib-arrange-title {
+html.library .lib-arrange-field,
+html.library .lib-arrange-title {
   box-sizing: border-box;
   min-height: 28px;
   padding: 0 var(--lib-space);
@@ -45,20 +45,20 @@
   background: var(--lib-bg);
   color: var(--lib-text);
 }
-.lib-arrange-field {
+html.library .lib-arrange-field {
   width: 260px;
   max-width: 100%;
 }
-.lib-arrange-field[aria-invalid="true"] {
+html.library .lib-arrange-field[aria-invalid="true"] {
   border-color: var(--lib-danger);
 }
-.lib-arrange-head {
+html.library .lib-arrange-head {
   display: flex;
   align-items: baseline;
   gap: var(--lib-space);
   margin-bottom: calc(var(--lib-space) * 1.5);
 }
-.lib-arrange-title {
+html.library .lib-arrange-title {
   min-width: 0;
   flex: 0 1 320px;
   border-color: transparent;
@@ -66,16 +66,16 @@
   font-size: 20px;
   font-weight: 600;
 }
-.lib-arrange-title:hover:not(:disabled),
-.lib-arrange-title:focus {
+html.library .lib-arrange-title:hover:not(:disabled),
+html.library .lib-arrange-title:focus {
   border-color: var(--lib-hairline);
 }
-.lib-arrange-count {
+html.library .lib-arrange-count {
   color: var(--lib-text-3);
   font-size: 12px;
   font-weight: 400;
 }
-.lib-arrange-empty {
+html.library .lib-arrange-empty {
   padding: calc(var(--lib-space) * 5) var(--lib-space);
   border: 1px dashed var(--lib-hairline);
   border-radius: var(--lib-radius);
@@ -83,16 +83,16 @@
   text-align: center;
   font-size: 15px;
 }
-.lib-arrange-empty-on {
+html.library .lib-arrange-empty-on {
   border-color: var(--lib-accent);
   background: var(--lib-surface);
 }
-.lib-arrange-list {
+html.library .lib-arrange-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.lib-arrange-row {
+html.library .lib-arrange-row {
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -103,21 +103,21 @@
   user-select: none;
   transition: background var(--lib-motion);
 }
-.lib-arrange-row:hover,
-.lib-arrange-row-selected {
+html.library .lib-arrange-row:hover,
+html.library .lib-arrange-row-selected {
   background: var(--lib-surface);
 }
-.lib-arrange-row-dragged {
+html.library .lib-arrange-row-dragged {
   opacity: 0.5;
 }
-.lib-arrange-section {
+html.library .lib-arrange-section {
   align-items: center;
   margin-top: calc(var(--lib-space) * 2);
 }
-.lib-arrange-section:first-child {
+html.library .lib-arrange-section:first-child {
   margin-top: 0;
 }
-.lib-arrange-heading {
+html.library .lib-arrange-heading {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -128,7 +128,7 @@
   font-weight: 600;
   padding: 2px 0;
 }
-.lib-arrange-open {
+html.library .lib-arrange-open {
   display: flex;
   flex: 1;
   min-width: 0;
@@ -136,7 +136,7 @@
   gap: calc(var(--lib-space) * 1.5);
   text-align: left;
 }
-.lib-arrange-pic {
+html.library .lib-arrange-pic {
   flex: none;
   box-sizing: border-box;
   width: 64px;
@@ -145,7 +145,7 @@
   object-fit: cover;
   background: var(--lib-surface-2);
 }
-.lib-arrange-pic-none {
+html.library .lib-arrange-pic-none {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -154,25 +154,25 @@
   color: var(--lib-text-2);
   font-size: 11px;
 }
-.lib-arrange-words {
+html.library .lib-arrange-words {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 2px;
 }
-.lib-arrange-name {
+html.library .lib-arrange-name {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   font-weight: 600;
 }
-.lib-arrange-num {
+html.library .lib-arrange-num {
   color: var(--lib-text-2);
   font: 12px var(--lib-mono);
   font-weight: 400;
 }
-.lib-arrange-note {
+html.library .lib-arrange-note {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -180,16 +180,16 @@
   color: var(--lib-text-2);
   font-size: 13px;
 }
-.lib-arrange-note-none {
+html.library .lib-arrange-note-none {
   color: var(--lib-text-3);
 }
-.lib-arrange-buttons {
+html.library .lib-arrange-buttons {
   display: flex;
   flex: none;
   align-items: center;
   gap: 2px;
 }
-.lib-arrange-icon {
+html.library .lib-arrange-icon {
   position: relative;
   width: 28px;
   height: 28px;
@@ -197,37 +197,37 @@
   color: var(--lib-text);
   transition: background var(--lib-motion);
 }
-.lib-arrange-icon:hover:not(:disabled) {
+html.library .lib-arrange-icon:hover:not(:disabled) {
   background: var(--lib-surface-2);
 }
 /* Arrows and the minus are drawn in CSS: no symbol characters. */
-.lib-arrange-glyph {
+html.library .lib-arrange-glyph {
   position: absolute;
   top: 50%;
   left: 50%;
   display: block;
 }
-.lib-arrange-glyph-up,
-.lib-arrange-glyph-down {
+html.library .lib-arrange-glyph-up,
+html.library .lib-arrange-glyph-down {
   width: 7px;
   height: 7px;
   border-top: 2px solid currentColor;
   border-left: 2px solid currentColor;
 }
-.lib-arrange-glyph-up {
+html.library .lib-arrange-glyph-up {
   transform: translate(-50%, -30%) rotate(45deg);
 }
-.lib-arrange-glyph-down {
+html.library .lib-arrange-glyph-down {
   transform: translate(-50%, -70%) rotate(225deg);
 }
-.lib-arrange-glyph-minus {
+html.library .lib-arrange-glyph-minus {
   width: 12px;
   height: 2px;
   background: currentColor;
   transform: translate(-50%, -50%);
 }
 /* The line that shows where a drop would land. */
-.lib-arrange-line {
+html.library .lib-arrange-line {
   position: absolute;
   right: 0;
   left: 0;
@@ -237,39 +237,47 @@
   opacity: 0;
   pointer-events: none;
 }
-.lib-arrange-line-before {
+html.library .lib-arrange-line-before {
   top: -1px;
 }
-.lib-arrange-line-after {
+html.library .lib-arrange-line-after {
   bottom: -1px;
 }
-.lib-arrange-line-on {
+html.library .lib-arrange-line-on {
   opacity: 1;
 }
-.lib-arrange-unplaced {
+html.library .lib-arrange-unplaced {
   margin-top: calc(var(--lib-space) * 2);
   padding-bottom: var(--lib-space);
   border-radius: var(--lib-radius);
 }
-.lib-arrange-unplaced-on {
+html.library .lib-arrange-unplaced-on {
   background: var(--lib-surface);
 }
-.lib-arrange-divider {
+html.library .lib-arrange-divider {
   margin: 0 0 calc(var(--lib-space) * 2);
   border: 0;
   border-top: 1px solid var(--lib-hairline);
 }
-.lib-arrange-label {
+html.library .lib-arrange-label {
   margin: 0 0 var(--lib-space);
   color: var(--lib-text-2);
   font-size: 12px;
   font-weight: 400;
 }
-.lib-arrange-live {
+html.library .lib-arrange-live {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* High contrast: see library.css. The minus is a background. */
+@media (forced-colors: active) {
+  html.library .lib-arrange-glyph-minus {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }

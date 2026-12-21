@@ -27,6 +27,36 @@ const KEY_NUDGE_STATE: &str = "nudgeState";
 const KEY_CORNER: &str = "corner";
 const KEY_NOTICE_CLOSED: &str = "hotkeyNoticeClosed";
 
+/// The Mac modifier symbols the core draws, as Windows names them. Core stays as it is so the Mac app reads the same fixtures.
+fn win_cap(cap: &str) -> String {
+    match cap {
+        "⌃" => "Ctrl",
+        "⌥" => "Alt",
+        "⇧" => "Shift",
+        "⌘" => "Win",
+        other => other,
+    }
+    .to_string()
+}
+
+/// The key caps of a shortcut with Windows names: Ctrl, Alt, Shift, Win.
+pub fn win_caps(h: &Hotkey) -> Vec<String> {
+    h.caps().iter().map(|c| win_cap(c)).collect()
+}
+
+/// A shortcut as one line: "Ctrl+Alt+Space".
+pub fn win_display(h: &Hotkey) -> String {
+    win_caps(h).join("+")
+}
+
+/// The words for a shortcut problem, with Windows key names.
+pub fn win_problem_message(p: &HotkeyProblem) -> String {
+    match p {
+        HotkeyProblem::NeedsModifier => "Add Ctrl or Alt to the shortcut. Plain keys would block typing in other apps.".to_string(),
+        other => other.message(),
+    }
+}
+
 /// One minute between checks of the nudge.
 const NUDGE_TICK_SECONDS: f64 = 60.0;
 
@@ -346,10 +376,10 @@ impl AppModel {
 
     pub fn fill_settings(&self, ui: &mut UiState) {
         let s = &self.settings;
-        ui.hotkey = s.hotkey.display();
-        ui.hotkey_caps = s.hotkey.caps();
-        ui.hotkey_problem = s.hotkey_problem.as_ref().map(HotkeyProblem::message);
-        ui.hotkey_notice = s.hotkey_notice.as_ref().map(HotkeyProblem::message);
+        ui.hotkey = win_display(&s.hotkey);
+        ui.hotkey_caps = win_caps(&s.hotkey);
+        ui.hotkey_problem = s.hotkey_problem.as_ref().map(win_problem_message);
+        ui.hotkey_notice = s.hotkey_notice.as_ref().map(win_problem_message);
         ui.corner = s.corner.map(|c| c.raw().to_string());
         // The list is read in `refresh_system`, which runs at start. Before that, no corner is held.
         let statuses = if s.corner_statuses.is_empty() { hot_corner::all_free() } else { s.corner_statuses.clone() };
@@ -436,8 +466,8 @@ mod tests {
         assert!(r.store.get(KEY_NUDGE).is_none() && !r.sched.is_pending(Timer::Nudge));
         assert!(r.model.hover_opens_peek());
         let ui = fill(&r);
-        assert_eq!(ui.hotkey, "⌃⌥Space");
-        assert_eq!(ui.hotkey_caps, vec!["⌃", "⌥", "Space"]);
+        assert_eq!(ui.hotkey, "Ctrl+Alt+Space");
+        assert_eq!(ui.hotkey_caps, vec!["Ctrl", "Alt", "Space"]);
         assert!(ui.hotkey_problem.is_none() && ui.hotkey_notice.is_none() && ui.corner.is_none());
         assert_eq!(ui.corners.iter().map(|c| c.corner.as_str()).collect::<Vec<_>>(), ["tl", "tr", "bl", "br"]);
         assert!(ui.corners.iter().all(|c| c.free && c.taken_by.is_none()));
@@ -545,7 +575,7 @@ mod tests {
         assert_eq!(r.model.settings.hotkey, k());
         assert_eq!(current(&r), Some(k()));
         assert_eq!(Hotkey::from_json(&r.store.get("hotkey").unwrap()), Some(k()));
-        assert_eq!(fill(&r).hotkey_caps, vec!["⌃", "⌥", "K"]);
+        assert_eq!(fill(&r).hotkey_caps, vec!["Ctrl", "Alt", "K"]);
         let r2 = r.relaunch();
         assert!(r2.model.settings.hotkey == k() && current(&r2) == Some(k()));
         r.cleanup();

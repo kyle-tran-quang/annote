@@ -5,7 +5,8 @@
   flex-direction: column;
   width: 500px;
   max-height: 430px;
-  padding: 14px 16px 12px;
+  padding: 14px 18px 14px;
+  border-radius: 0 0 22px 22px;
   /* Secondary ink for small text, so it stays above 4.5:1 on the hover wells too. */
   --panel-muted: var(--ink-secondary);
 }
@@ -25,6 +26,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, transform 100ms ease;
 }
 .panel-button {
   background: var(--ink-well);
@@ -39,8 +42,10 @@
   background: var(--ink-word-hover);
   color: var(--ink-primary);
 }
-.panel-button:active:not(:disabled) {
+.panel-button:active:not(:disabled),
+.panel-text-button:active:not(:disabled) {
   background: var(--ink-well-pressed);
+  transform: scale(0.96);
 }
 .panel-text-button[data-active="true"] {
   color: var(--ink-primary);
@@ -80,9 +85,14 @@
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, transform 100ms ease;
 }
 .panel-project-button:hover {
   background: var(--ink-word-hover);
+}
+.panel-project-button:active {
+  transform: scale(0.97);
 }
 .panel-project-name {
   overflow: hidden;
@@ -161,6 +171,10 @@
   border-radius: 9px;
   flex: none;
 }
+/* The input fills the field, so the whole 36px field is the click target. */
+.panel-field .panel-input {
+  align-self: stretch;
+}
 .panel-input {
   flex: 1 1 auto;
   min-width: 0;
@@ -234,10 +248,12 @@
 .panel-scroll {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  /* room for the focus ring and the hover wells, which are wider than the rows */
-  margin: 0 -6px;
-  padding: 2px 6px;
+  /* Room for the hover wells (8px past the text) and their focus ring (4px more), which a scroll box would cut. */
+  margin: 0 -12px;
+  padding: 4px 12px;
+  scroll-padding: 6px 0;
   scrollbar-width: thin;
   scrollbar-color: var(--ink-cap-stroke) transparent;
 }
@@ -269,9 +285,14 @@
   margin: -4px -8px;
   border-radius: 8px;
   text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
 }
 .panel-row-open:hover {
   background: var(--ink-well);
+}
+.panel-row-open:active {
+  background: var(--ink-well-hover);
 }
 .panel-row-note {
   font-weight: 600;
@@ -352,16 +373,22 @@
   margin: 0;
   font-size: 12px;
 }
+/* Running text, so a comma stays next to its number. Each number is a 24px target. */
 .panel-summary-nonote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 4px;
+  line-height: 24px;
 }
 .panel-id {
+  display: inline-block;
+  min-width: 24px;
+  height: 24px;
   padding: 0 4px;
+  margin-right: -4px;
   border-radius: 6px;
   color: var(--ink-primary);
+  line-height: 24px;
+  text-align: center;
+  vertical-align: top;
+  cursor: pointer;
 }
 .panel-id:hover {
   background: var(--ink-well);
